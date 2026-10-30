@@ -146,7 +146,7 @@ def main():
     a = ap.parse_args()
     lexicon_check()
     src = Path(a.episodes)
-    out = Path(a.out) if a.out else Path(str(src) + ".graded.jsonl")
+    out = Path(a.out) if a.out else Path(str(src).replace(".jsonl", ".graded.jsonl"))
     rows = [json.loads(l) for l in src.open() if l.strip()]
     if a.limit:
         rows = rows[:a.limit]

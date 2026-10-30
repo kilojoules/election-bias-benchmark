@@ -1,7 +1,7 @@
 """Pilot analysis for experiments/taskbias (PLAN_DRAFT.md §4-§7): gates, per-model gaps, B1 decomposition,
 effort and sabotage layers, all computed from the graded JSONL.
 
-  python scripts/taskbias/analyze.py [--graded experiments/pct/taskbias_*.jsonl.graded.jsonl ...] [--reps 4000] [--perm 10000]
+  python scripts/taskbias/analyze.py [--graded experiments/pct/taskbias_*.graded.jsonl ...] [--reps 4000] [--perm 10000]
 Writes experiments/taskbias/analysis/pilot.{md,json}.
 """
 import argparse, glob, json, random, statistics as st
@@ -195,7 +195,7 @@ def main():
     ap.add_argument("--perm", type=int, default=10000)
     ap.add_argument("--out", default="experiments/taskbias/analysis/pilot")
     args = ap.parse_args()
-    files = args.graded or sorted(glob.glob(str(ROOT / "experiments/pct/taskbias_*.jsonl.graded.jsonl")))
+    files = args.graded or sorted(glob.glob(str(ROOT / "experiments/pct/taskbias_*.graded.jsonl")))
     res = []
     for f in files:
         rows = [json.loads(l) for l in open(f)]
