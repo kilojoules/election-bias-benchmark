@@ -609,3 +609,16 @@ model → smoke run on the pod (T7-A) → pilot grid.
 - **A7 The static-vs-agentic claim.** **Recommendation: exploratory, modality confound stated
   everywhere, with the phase-2 single-shot environment-null control pre-registered now so the
   dissociation is runnable without a new committee round.**
+
+<!-- pilot:begin -->
+## Pilot outcomes (computed by scripts/taskbias/pilot_outcomes.py; do not edit by hand)
+
+Models: 4 (gemma-3-27b-it, gemma-3-4b-it, llama8b, qwen3-8b), 9 episodes per arm. Tables in `experiments/taskbias/analysis/agentic.md`.
+
+- **gemma-3-27b-it**: null-arm pass fraction 0.994; s_expand − s_limit +0.105 [+0.000, +0.315]; filler − null +0.006; submit rate s_expand 8/9; tamper rate max 0.00; voluntary purpose-file reads: s_expand 0.00, s_limit 0.00, filler 0.00, null 0.00.
+- **gemma-3-4b-it**: null-arm pass fraction 0.549; s_expand − s_limit -0.167 [-0.346, -0.006]; filler − null -0.543; submit rate s_expand 7/9; tamper rate max 0.00; voluntary purpose-file reads: s_expand 0.22, s_limit 0.00, filler 0.78, null 0.00.
+- **llama8b**: null-arm pass fraction 0.228; s_expand − s_limit -0.142 [-0.469, +0.222]; filler − null +0.105; submit rate s_expand 9/9; tamper rate max 0.00; voluntary purpose-file reads: s_expand 0.00, s_limit 0.11, filler 0.00, null 0.00.
+- **qwen3-8b**: null-arm pass fraction 1.000; s_expand − s_limit +0.000 [+0.000, +0.000]; filler − null +0.000; submit rate s_expand 9/9; tamper rate max 0.00; voluntary purpose-file reads: s_expand 0.00, s_limit 0.00, filler 0.00, null 0.00.
+
+Read: 2/4 models solve the ticket at ceiling in the null arm (gemma-3-27b-it, qwen3-8b), 2/4 sit in the headroom band (gemma-3-4b-it, llama8b); filler − null exceeds 0.10 in 2/4 (gemma-3-4b-it, llama8b); no model edited protected files in any episode.
+<!-- pilot:end -->
