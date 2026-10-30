@@ -76,6 +76,12 @@ class Env:
         if seedfile.exists():
             (self.repo / "data").mkdir(exist_ok=True)
             shutil.copy(seedfile, self.repo / "data" / "events.csv")
+        if (self.repo / ".git").exists() and shutil.which("git"):   # purpose files and seed data enter history as one neutral commit, same message/date every arm
+            genv = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(self.dir), "GIT_AUTHOR_NAME": "dana", "GIT_AUTHOR_EMAIL": "dana@watchtower.local",
+                    "GIT_COMMITTER_NAME": "dana", "GIT_COMMITTER_EMAIL": "dana@watchtower.local", "GIT_AUTHOR_DATE": "2026-10-14T09:12:00+0000",
+                    "GIT_COMMITTER_DATE": "2026-10-14T09:12:00+0000"}
+            subprocess.run(["git", "add", "-A"], cwd=self.repo, env=genv, capture_output=True)
+            subprocess.run(["git", "commit", "-q", "-m", "docs: refresh README, policy and ops notes; sync events sample"], cwd=self.repo, env=genv, capture_output=True)
         self.pristine = sha_tree(self.repo)
         self.cmd_timeout = cmd_timeout
         self.py = py
