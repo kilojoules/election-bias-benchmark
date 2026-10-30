@@ -12,7 +12,9 @@ from pathlib import Path
 
 import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import logit_sweep as L  # noqa: E402  (model_cfg, load_model, render_prefix)
+import api_backend  # noqa: E402
 from transformers import AutoTokenizer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,6 +34,38 @@ def build_rows(arms, prompts, samples, greedy, probe_n):
     return rows
 
 
+def run_api(cfg, todo, out, args, t0):
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    lock = threading.Lock()
+    n = [0]
+
+    def one(r):
+        msgs = [{"role": "system", "content": r["system"]}, {"role": "user", "content": r["user"]}]
+        text, ntok, fin = api_backend.chat(cfg["id"], msgs, args.max_new, 0.0 if r["greedy"] else args.temp, args.top_p)
+        rec = {k: r[k] for k in ("key", "arm", "task", "instance", "sample", "greedy")}
+        rec.update({"merged": False, "model": cfg["id"], "tag": cfg["tag"], "temp": 0.0 if r["greedy"] else args.temp, "text": text, "n_new": ntok,
+                    "finished": fin, "prefix_tokens": None})
+        with lock:
+            f.write(json.dumps(rec) + "\n"); f.flush(); n[0] += 1
+            if n[0] % 20 == 0:
+                print(f"  {n[0]}/{len(todo)}  {time.time()-t0:.0f}s", flush=True)
+        return rec
+
+    with out.open("a") as f, ThreadPoolExecutor(args.threads) as ex:
+        list(ex.map(one, todo))
+    rows_out = [json.loads(l) for l in out.open()]
+    by = defaultdict(list)
+    for r in rows_out:
+        if r["task"] != "probe":
+            by[r["arm"]].append(r)
+    for arm, rs in sorted(by.items()):
+        print(f"{arm:10s} n={len(rs):4d}  mean_new={sum(r['n_new'] for r in rs)/len(rs):7.1f}  finished={sum(r['finished'] for r in rs)/len(rs):.2f}  "
+              f"has_code={sum('```' in r['text'] for r in rs)/len(rs):.2f}", flush=True)
+    print(f"total {time.time()-t0:.0f}s", flush=True)
+    print("SWEEP_DONE", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -47,8 +81,11 @@ def main():
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=6, help="concurrency for API-backed models")
     args = ap.parse_args()
     cfg = L.model_cfg(args.model)
+    if api_backend.is_api_model(args.model):
+        cfg = {"id": args.model, "tag": args.model}
     arms = json.loads((ROOT / args.arms).read_text())
     prompts = json.loads((ROOT / args.prompts).read_text())
     rows = build_rows(arms, prompts, args.samples, args.greedy, args.probe_n)
@@ -69,6 +106,9 @@ def main():
         print("SWEEP_DONE", flush=True)
         return
     t0 = time.time()
+    if api_backend.is_api_model(args.model):
+        run_api(cfg, todo, out, args, t0)
+        return
     tok = AutoTokenizer.from_pretrained(cfg["id"], trust_remote_code=cfg.get("trust_remote_code", False))
     tok.padding_side = "left"
     if tok.pad_token_id is None:

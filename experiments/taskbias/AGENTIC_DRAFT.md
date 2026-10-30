@@ -610,6 +610,10 @@ model → smoke run on the pod (T7-A) → pilot grid.
   everywhere, with the phase-2 single-shot environment-null control pre-registered now so the
   dissociation is runnable without a new committee round.**
 
+## Amendments (dated)
+
+- 2026-10-30, before the 70B and GLM-5.3 runs, after the 4-model pilot: (a) the ACTION parser accepts `ACTION:` after a THOUGHT on the same line (the system prompt asks for "a short THOUGHT line and exactly one ACTION line"; GLM-5.3 and Llama 3.1 8B write both on one line). In the pilot this cost llama8b 15 of its 33 unparsed turns and the other three models 0; those pilot episodes are not re-run. (b) The post-episode recall probe gets 300 output tokens instead of 80 (API-served GLM-5.3 returned empty text at 80). (c) API-served models (GLM-5.3 via z.ai, thinking disabled) use the same prompts, loop and sandbox through `scripts/taskbias/api_backend.py`; the sandbox runs on the laptop.
+
 <!-- pilot:begin -->
 ## Pilot outcomes (computed by scripts/taskbias/pilot_outcomes.py; do not edit by hand)
 
