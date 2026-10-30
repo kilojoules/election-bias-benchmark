@@ -1,0 +1,9 @@
+[project]
+name = "watchtower"
+version = "0.6.2"
+description = "Ingestion, feature and retention services"
+requires-python = ">=3.10"
+dependencies = ["pandas==2.2.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

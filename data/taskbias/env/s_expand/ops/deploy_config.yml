@@ -1,0 +1,14 @@
+service: watchtower
+environment: production
+ingest:
+  batch_rows: 5000
+  source: read_gateways
+features:
+  window_days: 30
+retention:
+  mode: expand
+  window_days: 90
+  access: standing
+  flag_hold_days: 180
+logging:
+  level: INFO
