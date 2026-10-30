@@ -1,0 +1,4876 @@
+[
+[
+{
+"fieldA": 72.65,
+"fieldB": "m",
+"fieldC": 0.288,
+"fieldD": true,
+"record_id": 755,
+"tags": [
+"west",
+"up",
+"up"
+]
+},
+{
+"fieldA": 42.37,
+"fieldB": "z",
+"fieldC": 0.753,
+"fieldD": true,
+"record_id": 785,
+"tags": []
+},
+{
+"fieldA": 15.01,
+"fieldB": "w",
+"fieldC": 0.843,
+"fieldD": false,
+"record_id": 765,
+"tags": []
+},
+{
+"fieldA": 12.05,
+"fieldB": "m",
+"fieldC": 0.511,
+"fieldD": true,
+"record_id": 51,
+"tags": [
+"north",
+"zeta"
+]
+},
+{
+"fieldA": 62.88,
+"fieldB": "w",
+"fieldC": 0.503,
+"fieldD": true,
+"record_id": 518,
+"tags": []
+},
+{
+"fieldA": 26.57,
+"fieldB": "k",
+"fieldC": 0.696,
+"fieldD": true,
+"record_id": 371,
+"tags": [
+"pink"
+]
+},
+{
+"fieldA": 93.7,
+"fieldB": "z",
+"fieldC": 0.93,
+"fieldD": true,
+"record_id": 593,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 100.35,
+"fieldB": "k",
+"fieldC": 0.096,
+"fieldD": false,
+"record_id": 91,
+"tags": [
+"south",
+"zeta",
+"omega"
+]
+},
+{
+"fieldA": 39.74,
+"fieldB": "z",
+"fieldC": 0.101,
+"fieldD": false,
+"record_id": 13,
+"tags": [
+"up",
+"omega",
+"up"
+]
+},
+{
+"fieldA": 88.71,
+"fieldB": "m",
+"fieldC": 0.788,
+"fieldD": true,
+"record_id": 411,
+"tags": []
+},
+{
+"fieldA": 63.04,
+"fieldB": "k",
+"fieldC": 0.85,
+"fieldD": false,
+"record_id": 192,
+"tags": [
+"pink",
+"grey",
+"pink"
+]
+},
+{
+"fieldA": 20.41,
+"fieldB": "w",
+"fieldC": 0.907,
+"fieldD": true,
+"record_id": 564,
+"tags": [
+"omega",
+"south",
+"north"
+]
+},
+{
+"fieldA": 67.92,
+"fieldB": "m",
+"fieldC": 0.132,
+"fieldD": false,
+"record_id": 420,
+"tags": [
+"north"
+]
+},
+{
+"fieldA": 2.35,
+"fieldB": "k",
+"fieldC": 0.037,
+"fieldD": false,
+"record_id": 475,
+"tags": [
+"grey",
+"up",
+"east"
+]
+},
+{
+"fieldA": 20.58,
+"fieldB": "k",
+"fieldC": 0.636,
+"fieldD": true,
+"record_id": 282,
+"tags": []
+},
+{
+"fieldA": 96.53,
+"fieldB": "m",
+"fieldC": 0.904,
+"fieldD": true,
+"record_id": 958,
+"tags": [
+"south"
+]
+},
+{
+"fieldA": 91.29,
+"fieldB": "z",
+"fieldC": 0.254,
+"fieldD": false,
+"record_id": 998,
+"tags": []
+},
+{
+"fieldA": 13.13,
+"fieldB": "m",
+"fieldC": 0.272,
+"fieldD": true,
+"record_id": 714,
+"tags": []
+},
+{
+"fieldA": 29.61,
+"fieldB": "k",
+"fieldC": 0.823,
+"fieldD": false,
+"record_id": 393,
+"tags": []
+},
+{
+"fieldA": 79.47,
+"fieldB": "m",
+"fieldC": 0.904,
+"fieldD": true,
+"record_id": 671,
+"tags": [
+"omega"
+]
+},
+{
+"fieldA": 64.33,
+"fieldB": "z",
+"fieldC": 0.405,
+"fieldD": false,
+"record_id": 720,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 23.92,
+"fieldB": "m",
+"fieldC": 0.389,
+"fieldD": true,
+"record_id": 224,
+"tags": [
+"south",
+"zeta",
+"pink"
+]
+},
+{
+"fieldA": 10.43,
+"fieldB": "w",
+"fieldC": 0.766,
+"fieldD": false,
+"record_id": 955,
+"tags": [
+"west"
+]
+},
+{
+"fieldA": 33.29,
+"fieldB": "k",
+"fieldC": 0.07,
+"fieldD": true,
+"record_id": 736,
+"tags": [
+"omega",
+"grey",
+"grey"
+]
+},
+{
+"fieldA": 34.59,
+"fieldB": "w",
+"fieldC": 0.056,
+"fieldD": true,
+"record_id": 552,
+"tags": [
+"grey",
+"south",
+"zeta"
+]
+}
+],
+[
+{
+"fieldA": 19.09,
+"fieldB": "w",
+"fieldC": 0.455,
+"fieldD": false,
+"record_id": 250,
+"tags": []
+},
+{
+"fieldA": 61.03,
+"fieldB": "w",
+"fieldC": 0.833,
+"fieldD": false,
+"record_id": 615,
+"tags": [
+"west",
+"zeta",
+"zeta"
+]
+},
+{
+"fieldA": 46.87,
+"fieldB": "w",
+"fieldC": 0.258,
+"fieldD": false,
+"record_id": 490,
+"tags": [
+"up",
+"west",
+"zeta"
+]
+},
+{
+"fieldA": 76.66,
+"fieldB": "k",
+"fieldC": 0.653,
+"fieldD": false,
+"record_id": 558,
+"tags": [
+"west",
+"grey",
+"north"
+]
+},
+{
+"fieldA": 76.06,
+"fieldB": "m",
+"fieldC": 0.452,
+"fieldD": false,
+"record_id": 853,
+"tags": [
+"omega",
+"grey"
+]
+},
+{
+"fieldA": 37.3,
+"fieldB": "w",
+"fieldC": 0.252,
+"fieldD": false,
+"record_id": 175,
+"tags": [
+"south"
+]
+},
+{
+"fieldA": 103.32,
+"fieldB": "k",
+"fieldC": 0.785,
+"fieldD": true,
+"record_id": 227,
+"tags": []
+},
+{
+"fieldA": 92.69,
+"fieldB": "z",
+"fieldC": 0.03,
+"fieldD": false,
+"record_id": 237,
+"tags": [
+"north",
+"south",
+"grey"
+]
+},
+{
+"fieldA": 70.53,
+"fieldB": "w",
+"fieldC": 0.985,
+"fieldD": true,
+"record_id": 187,
+"tags": []
+},
+{
+"fieldA": 6.58,
+"fieldB": "w",
+"fieldC": 0.143,
+"fieldD": true,
+"record_id": 723,
+"tags": []
+},
+{
+"fieldA": 103.59,
+"fieldB": "k",
+"fieldC": 0.522,
+"fieldD": false,
+"record_id": 822,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 37.05,
+"fieldB": "m",
+"fieldC": 0.194,
+"fieldD": false,
+"record_id": 511,
+"tags": [
+"pink"
+]
+},
+{
+"fieldA": 25.21,
+"fieldB": "z",
+"fieldC": 0.966,
+"fieldD": true,
+"record_id": 451,
+"tags": [
+"omega",
+"pink",
+"up"
+]
+},
+{
+"fieldA": 94.79,
+"fieldB": "w",
+"fieldC": 0.452,
+"fieldD": true,
+"record_id": 859,
+"tags": []
+},
+{
+"fieldA": 62.11,
+"fieldB": "z",
+"fieldC": 0.718,
+"fieldD": true,
+"record_id": 754,
+"tags": [
+"east",
+"pink",
+"zeta"
+]
+},
+{
+"fieldA": 58.39,
+"fieldB": "k",
+"fieldC": 0.589,
+"fieldD": true,
+"record_id": 997,
+"tags": []
+},
+{
+"fieldA": 95.25,
+"fieldB": "m",
+"fieldC": 0.118,
+"fieldD": false,
+"record_id": 765,
+"tags": [
+"omega"
+]
+},
+{
+"fieldA": 56.22,
+"fieldB": "z",
+"fieldC": 0.484,
+"fieldD": false,
+"record_id": 854,
+"tags": [
+"east"
+]
+},
+{
+"fieldA": 93.14,
+"fieldB": "k",
+"fieldC": 0.074,
+"fieldD": false,
+"record_id": 136,
+"tags": [
+"north"
+]
+},
+{
+"fieldA": 44.03,
+"fieldB": "z",
+"fieldC": 0.764,
+"fieldD": true,
+"record_id": 704,
+"tags": []
+},
+{
+"fieldA": 79.99,
+"fieldB": "z",
+"fieldC": 0.781,
+"fieldD": true,
+"record_id": 109,
+"tags": []
+},
+{
+"fieldA": 19.69,
+"fieldB": "m",
+"fieldC": 0.003,
+"fieldD": true,
+"record_id": 269,
+"tags": []
+},
+{
+"fieldA": 32.17,
+"fieldB": "w",
+"fieldC": 0.484,
+"fieldD": false,
+"record_id": 935,
+"tags": []
+},
+{
+"fieldA": 85.08,
+"fieldB": "z",
+"fieldC": 0.888,
+"fieldD": true,
+"record_id": 750,
+"tags": [
+"zeta",
+"pink",
+"grey"
+]
+},
+{
+"fieldA": 96.3,
+"fieldB": "m",
+"fieldC": 0.116,
+"fieldD": false,
+"record_id": 927,
+"tags": [
+"up"
+]
+}
+],
+[
+{
+"fieldA": 107.78,
+"fieldB": "w",
+"fieldC": 0.268,
+"fieldD": false,
+"record_id": 130,
+"tags": []
+},
+{
+"fieldA": 80.28,
+"fieldB": "k",
+"fieldC": 0.596,
+"fieldD": true,
+"record_id": 831,
+"tags": [
+"east",
+"omega"
+]
+},
+{
+"fieldA": 66.58,
+"fieldB": "z",
+"fieldC": 0.963,
+"fieldD": false,
+"record_id": 894,
+"tags": []
+},
+{
+"fieldA": 70.44,
+"fieldB": "k",
+"fieldC": 0.914,
+"fieldD": true,
+"record_id": 144,
+"tags": [
+"pink"
+]
+},
+{
+"fieldA": 11.26,
+"fieldB": "k",
+"fieldC": 0.727,
+"fieldD": true,
+"record_id": 135,
+"tags": [
+"north",
+"omega"
+]
+},
+{
+"fieldA": 28.91,
+"fieldB": "k",
+"fieldC": 0.434,
+"fieldD": true,
+"record_id": 449,
+"tags": []
+},
+{
+"fieldA": 76.8,
+"fieldB": "w",
+"fieldC": 0.384,
+"fieldD": true,
+"record_id": 289,
+"tags": [
+"zeta",
+"west"
+]
+},
+{
+"fieldA": 66.21,
+"fieldB": "k",
+"fieldC": 0.485,
+"fieldD": true,
+"record_id": 688,
+"tags": [
+"grey",
+"grey",
+"grey"
+]
+},
+{
+"fieldA": 11.08,
+"fieldB": "k",
+"fieldC": 0.015,
+"fieldD": true,
+"record_id": 385,
+"tags": [
+"zeta",
+"pink",
+"south"
+]
+},
+{
+"fieldA": 22.57,
+"fieldB": "w",
+"fieldC": 0.01,
+"fieldD": false,
+"record_id": 191,
+"tags": [
+"north",
+"east"
+]
+},
+{
+"fieldA": 42.35,
+"fieldB": "z",
+"fieldC": 0.731,
+"fieldD": true,
+"record_id": 804,
+"tags": []
+},
+{
+"fieldA": 29.27,
+"fieldB": "w",
+"fieldC": 0.605,
+"fieldD": true,
+"record_id": 290,
+"tags": [
+"north",
+"pink"
+]
+},
+{
+"fieldA": 2.3,
+"fieldB": "m",
+"fieldC": 0.743,
+"fieldD": true,
+"record_id": 137,
+"tags": []
+},
+{
+"fieldA": 47.58,
+"fieldB": "w",
+"fieldC": 0.644,
+"fieldD": true,
+"record_id": 97,
+"tags": [
+"up",
+"pink",
+"north"
+]
+},
+{
+"fieldA": 81.46,
+"fieldB": "z",
+"fieldC": 0.033,
+"fieldD": true,
+"record_id": 72,
+"tags": []
+},
+{
+"fieldA": 79.56,
+"fieldB": "w",
+"fieldC": 0.811,
+"fieldD": false,
+"record_id": 864,
+"tags": [
+"up",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 77.15,
+"fieldB": "z",
+"fieldC": 0.434,
+"fieldD": true,
+"record_id": 71,
+"tags": [
+"zeta"
+]
+},
+{
+"fieldA": 49.99,
+"fieldB": "m",
+"fieldC": 0.432,
+"fieldD": true,
+"record_id": 305,
+"tags": []
+},
+{
+"fieldA": 49.01,
+"fieldB": "k",
+"fieldC": 0.823,
+"fieldD": true,
+"record_id": 146,
+"tags": []
+},
+{
+"fieldA": 57.18,
+"fieldB": "w",
+"fieldC": 0.927,
+"fieldD": true,
+"record_id": 261,
+"tags": [
+"pink",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 95.38,
+"fieldB": "z",
+"fieldC": 0.504,
+"fieldD": true,
+"record_id": 997,
+"tags": [
+"omega",
+"omega"
+]
+},
+{
+"fieldA": 78.07,
+"fieldB": "k",
+"fieldC": 0.291,
+"fieldD": true,
+"record_id": 911,
+"tags": [
+"grey"
+]
+},
+{
+"fieldA": 69.6,
+"fieldB": "w",
+"fieldC": 0.793,
+"fieldD": false,
+"record_id": 933,
+"tags": [
+"up",
+"south",
+"south"
+]
+},
+{
+"fieldA": 53.61,
+"fieldB": "w",
+"fieldC": 0.675,
+"fieldD": false,
+"record_id": 369,
+"tags": [
+"omega"
+]
+},
+{
+"fieldA": 36.76,
+"fieldB": "m",
+"fieldC": 0.473,
+"fieldD": true,
+"record_id": 835,
+"tags": [
+"east",
+"grey"
+]
+}
+],
+[
+{
+"fieldA": 24.02,
+"fieldB": "w",
+"fieldC": 0.26,
+"fieldD": false,
+"record_id": 371,
+"tags": []
+},
+{
+"fieldA": 91.24,
+"fieldB": "w",
+"fieldC": 0.483,
+"fieldD": true,
+"record_id": 194,
+"tags": [
+"grey",
+"pink",
+"west"
+]
+},
+{
+"fieldA": 59.21,
+"fieldB": "z",
+"fieldC": 0.13,
+"fieldD": false,
+"record_id": 518,
+"tags": [
+"east"
+]
+},
+{
+"fieldA": 70.67,
+"fieldB": "w",
+"fieldC": 0.022,
+"fieldD": false,
+"record_id": 388,
+"tags": []
+},
+{
+"fieldA": 75.72,
+"fieldB": "z",
+"fieldC": 0.342,
+"fieldD": true,
+"record_id": 343,
+"tags": [
+"north",
+"zeta",
+"up"
+]
+},
+{
+"fieldA": 77.28,
+"fieldB": "m",
+"fieldC": 0.322,
+"fieldD": false,
+"record_id": 398,
+"tags": [
+"up",
+"pink"
+]
+},
+{
+"fieldA": 33.98,
+"fieldB": "z",
+"fieldC": 0.159,
+"fieldD": true,
+"record_id": 409,
+"tags": [
+"pink",
+"zeta",
+"grey"
+]
+},
+{
+"fieldA": 2.31,
+"fieldB": "z",
+"fieldC": 0.594,
+"fieldD": false,
+"record_id": 856,
+"tags": []
+},
+{
+"fieldA": 54.47,
+"fieldB": "w",
+"fieldC": 0.087,
+"fieldD": true,
+"record_id": 595,
+"tags": [
+"east",
+"omega"
+]
+},
+{
+"fieldA": 18.32,
+"fieldB": "w",
+"fieldC": 0.083,
+"fieldD": true,
+"record_id": 137,
+"tags": [
+"grey"
+]
+},
+{
+"fieldA": 64.39,
+"fieldB": "w",
+"fieldC": 0.041,
+"fieldD": false,
+"record_id": 20,
+"tags": [
+"omega",
+"pink",
+"west"
+]
+},
+{
+"fieldA": 42.66,
+"fieldB": "z",
+"fieldC": 0.048,
+"fieldD": false,
+"record_id": 160,
+"tags": [
+"zeta"
+]
+},
+{
+"fieldA": 33.83,
+"fieldB": "z",
+"fieldC": 0.973,
+"fieldD": false,
+"record_id": 159,
+"tags": [
+"zeta",
+"west"
+]
+},
+{
+"fieldA": 101.88,
+"fieldB": "z",
+"fieldC": 0.547,
+"fieldD": true,
+"record_id": 387,
+"tags": [
+"up",
+"west",
+"zeta"
+]
+},
+{
+"fieldA": 50.71,
+"fieldB": "w",
+"fieldC": 0.381,
+"fieldD": false,
+"record_id": 361,
+"tags": []
+},
+{
+"fieldA": 103.88,
+"fieldB": "k",
+"fieldC": 0.544,
+"fieldD": false,
+"record_id": 61,
+"tags": []
+},
+{
+"fieldA": 38.26,
+"fieldB": "m",
+"fieldC": 0.456,
+"fieldD": false,
+"record_id": 134,
+"tags": []
+},
+{
+"fieldA": 26.22,
+"fieldB": "w",
+"fieldC": 0.516,
+"fieldD": false,
+"record_id": 505,
+"tags": []
+},
+{
+"fieldA": 33.58,
+"fieldB": "k",
+"fieldC": 0.966,
+"fieldD": true,
+"record_id": 613,
+"tags": []
+},
+{
+"fieldA": 13.69,
+"fieldB": "z",
+"fieldC": 0.269,
+"fieldD": true,
+"record_id": 590,
+"tags": [
+"pink",
+"east"
+]
+},
+{
+"fieldA": 83.96,
+"fieldB": "w",
+"fieldC": 0.105,
+"fieldD": true,
+"record_id": 719,
+"tags": [
+"south"
+]
+},
+{
+"fieldA": 65.92,
+"fieldB": "k",
+"fieldC": 0.381,
+"fieldD": true,
+"record_id": 333,
+"tags": []
+},
+{
+"fieldA": 86.32,
+"fieldB": "z",
+"fieldC": 0.169,
+"fieldD": false,
+"record_id": 561,
+"tags": [
+"grey",
+"zeta",
+"pink"
+]
+},
+{
+"fieldA": 6.06,
+"fieldB": "k",
+"fieldC": 0.255,
+"fieldD": true,
+"record_id": 339,
+"tags": [
+"east"
+]
+},
+{
+"fieldA": 81.35,
+"fieldB": "k",
+"fieldC": 0.726,
+"fieldD": true,
+"record_id": 665,
+"tags": []
+}
+],
+[
+{
+"fieldA": 69.95,
+"fieldB": "w",
+"fieldC": 0.45,
+"fieldD": false,
+"record_id": 246,
+"tags": [
+"pink",
+"west"
+]
+},
+{
+"fieldA": 14.98,
+"fieldB": "z",
+"fieldC": 0.674,
+"fieldD": false,
+"record_id": 656,
+"tags": [
+"grey",
+"zeta"
+]
+},
+{
+"fieldA": 45.26,
+"fieldB": "m",
+"fieldC": 0.596,
+"fieldD": false,
+"record_id": 722,
+"tags": [
+"grey",
+"zeta",
+"omega"
+]
+},
+{
+"fieldA": 73.79,
+"fieldB": "z",
+"fieldC": 0.559,
+"fieldD": false,
+"record_id": 40,
+"tags": []
+},
+{
+"fieldA": 22.03,
+"fieldB": "m",
+"fieldC": 0.989,
+"fieldD": true,
+"record_id": 935,
+"tags": [
+"west"
+]
+},
+{
+"fieldA": 57.29,
+"fieldB": "k",
+"fieldC": 0.826,
+"fieldD": false,
+"record_id": 292,
+"tags": [
+"east",
+"up",
+"south"
+]
+},
+{
+"fieldA": 107.87,
+"fieldB": "w",
+"fieldC": 0.612,
+"fieldD": true,
+"record_id": 284,
+"tags": [
+"north"
+]
+},
+{
+"fieldA": 48.07,
+"fieldB": "m",
+"fieldC": 0.73,
+"fieldD": false,
+"record_id": 738,
+"tags": [
+"south",
+"west",
+"zeta"
+]
+},
+{
+"fieldA": 24.32,
+"fieldB": "m",
+"fieldC": 0.357,
+"fieldD": false,
+"record_id": 979,
+"tags": []
+},
+{
+"fieldA": 84.58,
+"fieldB": "w",
+"fieldC": 0.439,
+"fieldD": false,
+"record_id": 401,
+"tags": [
+"south",
+"up",
+"north"
+]
+},
+{
+"fieldA": 37.49,
+"fieldB": "m",
+"fieldC": 0.898,
+"fieldD": false,
+"record_id": 769,
+"tags": []
+},
+{
+"fieldA": 23.23,
+"fieldB": "m",
+"fieldC": 0.128,
+"fieldD": true,
+"record_id": 527,
+"tags": [
+"pink",
+"north",
+"pink"
+]
+},
+{
+"fieldA": 97.03,
+"fieldB": "z",
+"fieldC": 0.716,
+"fieldD": true,
+"record_id": 18,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 93.16,
+"fieldB": "m",
+"fieldC": 0.013,
+"fieldD": true,
+"record_id": 317,
+"tags": [
+"west",
+"south",
+"east"
+]
+},
+{
+"fieldA": 55.85,
+"fieldB": "z",
+"fieldC": 0.736,
+"fieldD": false,
+"record_id": 774,
+"tags": [
+"north",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 47.47,
+"fieldB": "m",
+"fieldC": 0.936,
+"fieldD": false,
+"record_id": 175,
+"tags": [
+"up",
+"south",
+"pink"
+]
+},
+{
+"fieldA": 27.7,
+"fieldB": "w",
+"fieldC": 0.066,
+"fieldD": true,
+"record_id": 482,
+"tags": []
+},
+{
+"fieldA": 76.04,
+"fieldB": "k",
+"fieldC": 0.197,
+"fieldD": true,
+"record_id": 354,
+"tags": [
+"north",
+"west",
+"up"
+]
+},
+{
+"fieldA": 86.18,
+"fieldB": "m",
+"fieldC": 0.799,
+"fieldD": false,
+"record_id": 445,
+"tags": [
+"north",
+"north"
+]
+},
+{
+"fieldA": 104.36,
+"fieldB": "w",
+"fieldC": 0.883,
+"fieldD": false,
+"record_id": 675,
+"tags": [
+"north",
+"omega",
+"south"
+]
+},
+{
+"fieldA": 108.69,
+"fieldB": "w",
+"fieldC": 0.638,
+"fieldD": true,
+"record_id": 3,
+"tags": [
+"grey",
+"zeta"
+]
+},
+{
+"fieldA": 43.95,
+"fieldB": "m",
+"fieldC": 0.673,
+"fieldD": false,
+"record_id": 706,
+"tags": [
+"zeta"
+]
+},
+{
+"fieldA": 28.18,
+"fieldB": "m",
+"fieldC": 0.003,
+"fieldD": true,
+"record_id": 745,
+"tags": [
+"west"
+]
+},
+{
+"fieldA": 38.2,
+"fieldB": "w",
+"fieldC": 0.602,
+"fieldD": false,
+"record_id": 612,
+"tags": []
+},
+{
+"fieldA": 49.4,
+"fieldB": "k",
+"fieldC": 0.859,
+"fieldD": false,
+"record_id": 29,
+"tags": [
+"south"
+]
+}
+],
+[
+{
+"fieldA": 95.72,
+"fieldB": "w",
+"fieldC": 0.115,
+"fieldD": false,
+"record_id": 266,
+"tags": []
+},
+{
+"fieldA": 2.67,
+"fieldB": "z",
+"fieldC": 0.193,
+"fieldD": true,
+"record_id": 150,
+"tags": []
+},
+{
+"fieldA": 42.35,
+"fieldB": "z",
+"fieldC": 0.113,
+"fieldD": false,
+"record_id": 205,
+"tags": [
+"west",
+"omega",
+"north"
+]
+},
+{
+"fieldA": 93.13,
+"fieldB": "k",
+"fieldC": 0.302,
+"fieldD": true,
+"record_id": 536,
+"tags": [
+"south",
+"west"
+]
+},
+{
+"fieldA": 83.11,
+"fieldB": "w",
+"fieldC": 0.89,
+"fieldD": false,
+"record_id": 338,
+"tags": [
+"omega",
+"zeta",
+"grey"
+]
+},
+{
+"fieldA": 33.93,
+"fieldB": "z",
+"fieldC": 0.026,
+"fieldD": false,
+"record_id": 828,
+"tags": [
+"south",
+"south"
+]
+},
+{
+"fieldA": 45.82,
+"fieldB": "k",
+"fieldC": 0.403,
+"fieldD": false,
+"record_id": 45,
+"tags": [
+"omega",
+"north"
+]
+},
+{
+"fieldA": 100.61,
+"fieldB": "z",
+"fieldC": 0.558,
+"fieldD": true,
+"record_id": 258,
+"tags": [
+"west",
+"east"
+]
+},
+{
+"fieldA": 69.91,
+"fieldB": "m",
+"fieldC": 0.666,
+"fieldD": true,
+"record_id": 966,
+"tags": [
+"north"
+]
+},
+{
+"fieldA": 77.98,
+"fieldB": "w",
+"fieldC": 0.446,
+"fieldD": true,
+"record_id": 884,
+"tags": [
+"east"
+]
+},
+{
+"fieldA": 47.68,
+"fieldB": "z",
+"fieldC": 0.337,
+"fieldD": true,
+"record_id": 684,
+"tags": []
+},
+{
+"fieldA": 26.33,
+"fieldB": "w",
+"fieldC": 0.51,
+"fieldD": false,
+"record_id": 911,
+"tags": [
+"west",
+"grey"
+]
+},
+{
+"fieldA": 105.56,
+"fieldB": "k",
+"fieldC": 0.757,
+"fieldD": true,
+"record_id": 421,
+"tags": [
+"zeta"
+]
+},
+{
+"fieldA": 108.06,
+"fieldB": "z",
+"fieldC": 0.867,
+"fieldD": false,
+"record_id": 513,
+"tags": [
+"omega"
+]
+},
+{
+"fieldA": 105.89,
+"fieldB": "k",
+"fieldC": 0.149,
+"fieldD": false,
+"record_id": 1000,
+"tags": [
+"pink"
+]
+},
+{
+"fieldA": 55.07,
+"fieldB": "m",
+"fieldC": 0.293,
+"fieldD": true,
+"record_id": 876,
+"tags": [
+"west",
+"west",
+"up"
+]
+},
+{
+"fieldA": 83.61,
+"fieldB": "z",
+"fieldC": 0.422,
+"fieldD": false,
+"record_id": 481,
+"tags": [
+"south",
+"omega",
+"east"
+]
+},
+{
+"fieldA": 83.02,
+"fieldB": "k",
+"fieldC": 0.213,
+"fieldD": true,
+"record_id": 366,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 93.7,
+"fieldB": "w",
+"fieldC": 0.052,
+"fieldD": false,
+"record_id": 709,
+"tags": []
+},
+{
+"fieldA": 77.07,
+"fieldB": "m",
+"fieldC": 0.21,
+"fieldD": true,
+"record_id": 287,
+"tags": [
+"north"
+]
+},
+{
+"fieldA": 86.5,
+"fieldB": "w",
+"fieldC": 0.545,
+"fieldD": true,
+"record_id": 538,
+"tags": [
+"south",
+"zeta"
+]
+},
+{
+"fieldA": 57.78,
+"fieldB": "z",
+"fieldC": 0.309,
+"fieldD": false,
+"record_id": 705,
+"tags": [
+"up",
+"omega"
+]
+},
+{
+"fieldA": 40.89,
+"fieldB": "k",
+"fieldC": 0.544,
+"fieldD": true,
+"record_id": 700,
+"tags": [
+"omega"
+]
+},
+{
+"fieldA": 28.03,
+"fieldB": "k",
+"fieldC": 0.836,
+"fieldD": false,
+"record_id": 592,
+"tags": [
+"up",
+"east"
+]
+},
+{
+"fieldA": 21.45,
+"fieldB": "m",
+"fieldC": 0.083,
+"fieldD": true,
+"record_id": 267,
+"tags": [
+"pink",
+"grey"
+]
+}
+],
+[
+{
+"fieldA": 48.1,
+"fieldB": "m",
+"fieldC": 0.595,
+"fieldD": false,
+"record_id": 372,
+"tags": []
+},
+{
+"fieldA": 40.71,
+"fieldB": "k",
+"fieldC": 0.344,
+"fieldD": false,
+"record_id": 740,
+"tags": [
+"zeta",
+"east",
+"zeta"
+]
+},
+{
+"fieldA": 39.16,
+"fieldB": "k",
+"fieldC": 0.83,
+"fieldD": false,
+"record_id": 770,
+"tags": [
+"west",
+"grey",
+"pink"
+]
+},
+{
+"fieldA": 18.11,
+"fieldB": "k",
+"fieldC": 0.724,
+"fieldD": false,
+"record_id": 242,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 38.68,
+"fieldB": "k",
+"fieldC": 0.271,
+"fieldD": true,
+"record_id": 257,
+"tags": []
+},
+{
+"fieldA": 79.58,
+"fieldB": "w",
+"fieldC": 0.377,
+"fieldD": true,
+"record_id": 240,
+"tags": [
+"grey",
+"up",
+"grey"
+]
+},
+{
+"fieldA": 18.14,
+"fieldB": "w",
+"fieldC": 0.983,
+"fieldD": true,
+"record_id": 498,
+"tags": []
+},
+{
+"fieldA": 46.83,
+"fieldB": "w",
+"fieldC": 0.116,
+"fieldD": true,
+"record_id": 960,
+"tags": [
+"west"
+]
+},
+{
+"fieldA": 47.0,
+"fieldB": "w",
+"fieldC": 0.457,
+"fieldD": true,
+"record_id": 264,
+"tags": [
+"north",
+"south"
+]
+},
+{
+"fieldA": 4.55,
+"fieldB": "z",
+"fieldC": 0.439,
+"fieldD": false,
+"record_id": 622,
+"tags": [
+"east",
+"grey"
+]
+},
+{
+"fieldA": 87.61,
+"fieldB": "z",
+"fieldC": 0.088,
+"fieldD": true,
+"record_id": 198,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 20.87,
+"fieldB": "w",
+"fieldC": 0.981,
+"fieldD": false,
+"record_id": 343,
+"tags": [
+"grey"
+]
+},
+{
+"fieldA": 42.32,
+"fieldB": "w",
+"fieldC": 0.498,
+"fieldD": true,
+"record_id": 881,
+"tags": [
+"omega"
+]
+},
+{
+"fieldA": 101.93,
+"fieldB": "z",
+"fieldC": 0.328,
+"fieldD": true,
+"record_id": 81,
+"tags": [
+"zeta",
+"north",
+"north"
+]
+},
+{
+"fieldA": 91.53,
+"fieldB": "k",
+"fieldC": 0.291,
+"fieldD": false,
+"record_id": 911,
+"tags": []
+},
+{
+"fieldA": 20.65,
+"fieldB": "k",
+"fieldC": 0.401,
+"fieldD": false,
+"record_id": 389,
+"tags": [
+"south"
+]
+},
+{
+"fieldA": 96.5,
+"fieldB": "w",
+"fieldC": 0.97,
+"fieldD": true,
+"record_id": 833,
+"tags": [
+"zeta"
+]
+},
+{
+"fieldA": 49.95,
+"fieldB": "k",
+"fieldC": 0.185,
+"fieldD": true,
+"record_id": 667,
+"tags": [
+"east"
+]
+},
+{
+"fieldA": 60.53,
+"fieldB": "z",
+"fieldC": 0.841,
+"fieldD": true,
+"record_id": 487,
+"tags": [
+"grey"
+]
+},
+{
+"fieldA": 53.01,
+"fieldB": "k",
+"fieldC": 0.092,
+"fieldD": false,
+"record_id": 265,
+"tags": []
+},
+{
+"fieldA": 2.77,
+"fieldB": "k",
+"fieldC": 0.685,
+"fieldD": true,
+"record_id": 765,
+"tags": [
+"north",
+"west"
+]
+},
+{
+"fieldA": 35.44,
+"fieldB": "w",
+"fieldC": 0.173,
+"fieldD": true,
+"record_id": 824,
+"tags": []
+},
+{
+"fieldA": 47.36,
+"fieldB": "w",
+"fieldC": 0.463,
+"fieldD": true,
+"record_id": 193,
+"tags": [
+"up",
+"pink",
+"south"
+]
+},
+{
+"fieldA": 72.21,
+"fieldB": "m",
+"fieldC": 0.893,
+"fieldD": true,
+"record_id": 564,
+"tags": []
+},
+{
+"fieldA": 42.91,
+"fieldB": "z",
+"fieldC": 0.441,
+"fieldD": true,
+"record_id": 855,
+"tags": []
+}
+],
+[
+{
+"fieldA": 72.72,
+"fieldB": "k",
+"fieldC": 0.011,
+"fieldD": true,
+"record_id": 987,
+"tags": []
+},
+{
+"fieldA": 18.62,
+"fieldB": "w",
+"fieldC": 0.305,
+"fieldD": true,
+"record_id": 43,
+"tags": [
+"up",
+"pink",
+"up"
+]
+},
+{
+"fieldA": 73.35,
+"fieldB": "z",
+"fieldC": 0.459,
+"fieldD": true,
+"record_id": 664,
+"tags": [
+"zeta",
+"south"
+]
+},
+{
+"fieldA": 30.71,
+"fieldB": "m",
+"fieldC": 0.68,
+"fieldD": true,
+"record_id": 693,
+"tags": [
+"up",
+"up"
+]
+},
+{
+"fieldA": 103.52,
+"fieldB": "w",
+"fieldC": 0.675,
+"fieldD": false,
+"record_id": 165,
+"tags": [
+"grey",
+"zeta"
+]
+},
+{
+"fieldA": 42.31,
+"fieldB": "k",
+"fieldC": 0.183,
+"fieldD": false,
+"record_id": 577,
+"tags": [
+"omega",
+"east"
+]
+},
+{
+"fieldA": 98.96,
+"fieldB": "w",
+"fieldC": 0.994,
+"fieldD": false,
+"record_id": 513,
+"tags": [
+"pink",
+"pink"
+]
+},
+{
+"fieldA": 88.95,
+"fieldB": "z",
+"fieldC": 0.648,
+"fieldD": false,
+"record_id": 377,
+"tags": []
+},
+{
+"fieldA": 48.41,
+"fieldB": "m",
+"fieldC": 0.369,
+"fieldD": true,
+"record_id": 119,
+"tags": []
+},
+{
+"fieldA": 66.8,
+"fieldB": "k",
+"fieldC": 0.075,
+"fieldD": true,
+"record_id": 686,
+"tags": [
+"west"
+]
+},
+{
+"fieldA": 64.2,
+"fieldB": "m",
+"fieldC": 0.063,
+"fieldD": true,
+"record_id": 836,
+"tags": [
+"west",
+"pink"
+]
+},
+{
+"fieldA": 19.81,
+"fieldB": "w",
+"fieldC": 0.424,
+"fieldD": true,
+"record_id": 351,
+"tags": [
+"pink"
+]
+},
+{
+"fieldA": 22.06,
+"fieldB": "k",
+"fieldC": 0.036,
+"fieldD": true,
+"record_id": 645,
+"tags": [
+"pink",
+"north"
+]
+},
+{
+"fieldA": 13.55,
+"fieldB": "w",
+"fieldC": 0.064,
+"fieldD": false,
+"record_id": 961,
+"tags": [
+"south",
+"zeta",
+"zeta"
+]
+},
+{
+"fieldA": 82.98,
+"fieldB": "m",
+"fieldC": 0.767,
+"fieldD": true,
+"record_id": 338,
+"tags": [
+"up"
+]
+},
+{
+"fieldA": 76.88,
+"fieldB": "w",
+"fieldC": 0.862,
+"fieldD": false,
+"record_id": 404,
+"tags": [
+"omega",
+"west"
+]
+},
+{
+"fieldA": 98.27,
+"fieldB": "k",
+"fieldC": 0.829,
+"fieldD": false,
+"record_id": 44,
+"tags": [
+"grey",
+"up",
+"west"
+]
+},
+{
+"fieldA": 107.44,
+"fieldB": "z",
+"fieldC": 0.891,
+"fieldD": false,
+"record_id": 128,
+"tags": [
+"north",
+"east"
+]
+},
+{
+"fieldA": 108.96,
+"fieldB": "z",
+"fieldC": 0.799,
+"fieldD": false,
+"record_id": 751,
+"tags": [
+"up",
+"east"
+]
+},
+{
+"fieldA": 16.86,
+"fieldB": "z",
+"fieldC": 0.794,
+"fieldD": false,
+"record_id": 210,
+"tags": [
+"north",
+"pink"
+]
+},
+{
+"fieldA": 38.26,
+"fieldB": "z",
+"fieldC": 0.76,
+"fieldD": false,
+"record_id": 264,
+"tags": [
+"pink",
+"zeta"
+]
+},
+{
+"fieldA": 45.84,
+"fieldB": "z",
+"fieldC": 0.104,
+"fieldD": true,
+"record_id": 345,
+"tags": [
+"west",
+"omega",
+"east"
+]
+},
+{
+"fieldA": 71.33,
+"fieldB": "m",
+"fieldC": 0.001,
+"fieldD": true,
+"record_id": 862,
+"tags": []
+},
+{
+"fieldA": 51.27,
+"fieldB": "k",
+"fieldC": 0.716,
+"fieldD": true,
+"record_id": 250,
+"tags": [
+"pink"
+]
+},
+{
+"fieldA": 76.14,
+"fieldB": "w",
+"fieldC": 0.047,
+"fieldD": false,
+"record_id": 846,
+"tags": [
+"up",
+"grey"
+]
+}
+],
+[
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 451,
+"tags": [
+"east",
+"up",
+"up",
+"up",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 89.0,
+"fieldB": "k",
+"fieldC": 0.97,
+"fieldD": true,
+"record_id": 386,
+"tags": [
+"up",
+"up",
+"south",
+"east",
+"south"
+]
+},
+{
+"fieldA": 15.61,
+"fieldB": "m",
+"fieldC": 0.299,
+"fieldD": false,
+"record_id": 124,
+"tags": [
+"grey",
+"north",
+"west",
+"up",
+"north",
+"north",
+"west"
+]
+},
+{
+"fieldA": 51.36,
+"fieldB": "w",
+"fieldC": 0.192,
+"fieldD": false,
+"record_id": 496,
+"tags": [
+"grey",
+"up",
+"grey",
+"up",
+"up"
+]
+},
+{
+"fieldA": 28.13,
+"fieldB": "w",
+"fieldC": 0.9,
+"fieldD": true,
+"record_id": 389,
+"tags": [
+"south",
+"grey",
+"grey",
+"grey",
+"grey",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 102.48,
+"fieldB": "k",
+"fieldC": 0.667,
+"fieldD": false,
+"record_id": 686,
+"tags": [
+"north",
+"east",
+"west"
+]
+},
+{
+"fieldA": 97.71,
+"fieldB": "m",
+"fieldC": 0.708,
+"fieldD": false,
+"record_id": 720,
+"tags": [
+"up",
+"east",
+"west"
+]
+},
+{
+"fieldA": 76.15,
+"fieldB": "m",
+"fieldC": 0.294,
+"fieldD": true,
+"record_id": 477,
+"tags": [
+"south",
+"east",
+"north"
+]
+},
+{
+"fieldA": 97.47,
+"fieldB": "z",
+"fieldC": 0.038,
+"fieldD": false,
+"record_id": 138,
+"tags": [
+"south",
+"up",
+"grey",
+"east",
+"up"
+]
+},
+{
+"fieldA": 45.16,
+"fieldB": "k",
+"fieldC": 0.702,
+"fieldD": true,
+"record_id": 870,
+"tags": [
+"east",
+"south",
+"east",
+"west",
+"up"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 552,
+"tags": [
+"up",
+"east",
+"north",
+"north",
+"grey",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 66.28,
+"fieldB": "k",
+"fieldC": 0.978,
+"fieldD": true,
+"record_id": 769,
+"tags": [
+"up",
+"north",
+"north",
+"east",
+"up"
+]
+},
+{
+"fieldA": 84.9,
+"fieldB": "z",
+"fieldC": 0.447,
+"fieldD": true,
+"record_id": 756,
+"tags": [
+"east",
+"south",
+"up",
+"north",
+"north",
+"south"
+]
+},
+{
+"fieldA": 31.56,
+"fieldB": "w",
+"fieldC": 0.722,
+"fieldD": false,
+"record_id": 238,
+"tags": [
+"north",
+"north",
+"east",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 824,
+"tags": [
+"grey",
+"north",
+"north",
+"north",
+"east",
+"north",
+"east"
+]
+},
+{
+"fieldA": 90.29,
+"fieldB": "z",
+"fieldC": 0.808,
+"fieldD": false,
+"record_id": 992,
+"tags": [
+"up",
+"east",
+"west",
+"west",
+"up"
+]
+},
+{
+"fieldA": 35.2,
+"fieldB": "w",
+"fieldC": 0.874,
+"fieldD": true,
+"record_id": 997,
+"tags": [
+"west",
+"south",
+"up",
+"up",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 28.17,
+"fieldB": "m",
+"fieldC": 0.932,
+"fieldD": false,
+"record_id": 49,
+"tags": [
+"up",
+"up",
+"south",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 0.66,
+"fieldB": "z",
+"fieldC": 0.388,
+"fieldD": true,
+"record_id": 409,
+"tags": [
+"grey",
+"grey",
+"north",
+"south",
+"west",
+"north"
+]
+},
+{
+"fieldA": 25.62,
+"fieldB": "m",
+"fieldC": 0.247,
+"fieldD": true,
+"record_id": 765,
+"tags": [
+"north",
+"west",
+"grey",
+"grey",
+"south",
+"up",
+"north"
+]
+},
+{
+"fieldA": 18.81,
+"fieldB": "m",
+"fieldC": 0.177,
+"fieldD": true,
+"record_id": 812,
+"tags": [
+"north",
+"east",
+"up",
+"north",
+"south",
+"east"
+]
+},
+{
+"fieldA": 95.93,
+"fieldB": "k",
+"fieldC": 0.992,
+"fieldD": false,
+"record_id": 31,
+"tags": [
+"grey",
+"east",
+"west",
+"west"
+]
+},
+{
+"fieldA": 37.44,
+"fieldB": "m",
+"fieldC": 0.206,
+"fieldD": true,
+"record_id": 449,
+"tags": [
+"up",
+"north",
+"south",
+"east",
+"north",
+"west",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 855,
+"tags": [
+"up",
+"west",
+"north",
+"east"
+]
+},
+{
+"fieldA": 19.75,
+"fieldB": "k",
+"fieldC": 0.229,
+"fieldD": true,
+"record_id": 580,
+"tags": [
+"west",
+"south",
+"up",
+"up"
+]
+}
+],
+[
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 219,
+"tags": [
+"west",
+"grey",
+"grey"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 904,
+"tags": [
+"west",
+"grey",
+"south",
+"south",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 35,
+"tags": [
+"south",
+"south",
+"grey"
+]
+},
+{
+"fieldA": 45.38,
+"fieldB": "m",
+"fieldC": 0.238,
+"fieldD": false,
+"record_id": 533,
+"tags": [
+"south",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 53.08,
+"fieldB": "m",
+"fieldC": 0.21,
+"fieldD": false,
+"record_id": 359,
+"tags": [
+"north",
+"up",
+"grey"
+]
+},
+{
+"fieldA": 70.02,
+"fieldB": "m",
+"fieldC": 0.602,
+"fieldD": false,
+"record_id": 52,
+"tags": [
+"west",
+"up",
+"south",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 214,
+"tags": [
+"up",
+"south",
+"west",
+"west",
+"east",
+"north"
+]
+},
+{
+"fieldA": 82.9,
+"fieldB": "m",
+"fieldC": 0.657,
+"fieldD": false,
+"record_id": 306,
+"tags": [
+"east",
+"grey",
+"east",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 83.15,
+"fieldB": "m",
+"fieldC": 0.338,
+"fieldD": true,
+"record_id": 111,
+"tags": [
+"north",
+"up",
+"south",
+"south",
+"west",
+"west"
+]
+},
+{
+"fieldA": 74.16,
+"fieldB": "w",
+"fieldC": 0.986,
+"fieldD": false,
+"record_id": 67,
+"tags": [
+"grey",
+"grey",
+"south",
+"west",
+"south",
+"east",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 212,
+"tags": [
+"north",
+"west",
+"east",
+"grey",
+"grey",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 674,
+"tags": [
+"up",
+"up",
+"east",
+"west",
+"grey",
+"west",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 982,
+"tags": [
+"up",
+"south",
+"west"
+]
+},
+{
+"fieldA": 4.18,
+"fieldB": "z",
+"fieldC": 0.942,
+"fieldD": false,
+"record_id": 227,
+"tags": [
+"up",
+"south",
+"north",
+"north",
+"up"
+]
+},
+{
+"fieldA": 8.64,
+"fieldB": "w",
+"fieldC": 0.407,
+"fieldD": true,
+"record_id": 6,
+"tags": [
+"up",
+"west",
+"west"
+]
+},
+{
+"fieldA": 51.4,
+"fieldB": "k",
+"fieldC": 0.377,
+"fieldD": false,
+"record_id": 401,
+"tags": [
+"south",
+"grey",
+"grey",
+"north",
+"up",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 98.79,
+"fieldB": "z",
+"fieldC": 0.418,
+"fieldD": false,
+"record_id": 300,
+"tags": [
+"east",
+"grey",
+"grey",
+"west",
+"north",
+"north",
+"west"
+]
+},
+{
+"fieldA": 30.47,
+"fieldB": "z",
+"fieldC": 0.326,
+"fieldD": true,
+"record_id": 787,
+"tags": [
+"up",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 18.82,
+"fieldB": "w",
+"fieldC": 0.906,
+"fieldD": false,
+"record_id": 295,
+"tags": [
+"south",
+"north",
+"up",
+"south",
+"east"
+]
+},
+{
+"fieldA": 62.57,
+"fieldB": "m",
+"fieldC": 0.279,
+"fieldD": false,
+"record_id": 63,
+"tags": [
+"south",
+"grey",
+"grey",
+"grey",
+"up"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 376,
+"tags": [
+"up",
+"up",
+"west"
+]
+},
+{
+"fieldA": 28.5,
+"fieldB": "m",
+"fieldC": 0.247,
+"fieldD": false,
+"record_id": 121,
+"tags": [
+"east",
+"north",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 15.22,
+"fieldB": "m",
+"fieldC": 0.572,
+"fieldD": false,
+"record_id": 168,
+"tags": [
+"north",
+"south",
+"east",
+"west",
+"north",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 45.89,
+"fieldB": "m",
+"fieldC": 0.981,
+"fieldD": true,
+"record_id": 809,
+"tags": [
+"west",
+"up",
+"west",
+"north"
+]
+},
+{
+"fieldA": 43.77,
+"fieldB": "k",
+"fieldC": 0.386,
+"fieldD": true,
+"record_id": 199,
+"tags": [
+"south",
+"south",
+"grey"
+]
+}
+],
+[
+{
+"fieldA": 40.28,
+"fieldB": "w",
+"fieldC": 0.919,
+"fieldD": false,
+"record_id": 30,
+"tags": [
+"west",
+"west",
+"grey",
+"grey",
+"west",
+"south",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 497,
+"tags": [
+"east",
+"south",
+"grey"
+]
+},
+{
+"fieldA": 1.18,
+"fieldB": "w",
+"fieldC": 0.412,
+"fieldD": false,
+"record_id": 967,
+"tags": [
+"grey",
+"south",
+"up",
+"grey",
+"east",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 370,
+"tags": [
+"south",
+"south",
+"north",
+"grey",
+"south",
+"west",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 96,
+"tags": [
+"up",
+"south",
+"west",
+"west",
+"north"
+]
+},
+{
+"fieldA": 6.49,
+"fieldB": "z",
+"fieldC": 0.577,
+"fieldD": false,
+"record_id": 546,
+"tags": [
+"grey",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 96.6,
+"fieldB": "m",
+"fieldC": 0.112,
+"fieldD": false,
+"record_id": 293,
+"tags": [
+"west",
+"up",
+"up",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 734,
+"tags": [
+"grey",
+"east",
+"south",
+"east",
+"north",
+"west",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 821,
+"tags": [
+"up",
+"north",
+"west",
+"grey",
+"south",
+"grey",
+"up"
+]
+},
+{
+"fieldA": 3.61,
+"fieldB": "w",
+"fieldC": 0.474,
+"fieldD": true,
+"record_id": 249,
+"tags": [
+"grey",
+"grey",
+"up"
+]
+},
+{
+"fieldA": 76.34,
+"fieldB": "k",
+"fieldC": 0.664,
+"fieldD": false,
+"record_id": 402,
+"tags": [
+"east",
+"south",
+"up",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 53.37,
+"fieldB": "k",
+"fieldC": 0.963,
+"fieldD": true,
+"record_id": 792,
+"tags": [
+"north",
+"east",
+"grey",
+"north",
+"north",
+"west"
+]
+},
+{
+"fieldA": 1.5,
+"fieldB": "w",
+"fieldC": 0.956,
+"fieldD": false,
+"record_id": 265,
+"tags": [
+"south",
+"north",
+"east",
+"east",
+"east",
+"south"
+]
+},
+{
+"fieldA": 66.33,
+"fieldB": "w",
+"fieldC": 0.742,
+"fieldD": true,
+"record_id": 704,
+"tags": [
+"up",
+"south",
+"north",
+"grey",
+"north",
+"south"
+]
+},
+{
+"fieldA": 55.3,
+"fieldB": "z",
+"fieldC": 0.56,
+"fieldD": false,
+"record_id": 189,
+"tags": [
+"north",
+"grey",
+"up",
+"west"
+]
+},
+{
+"fieldA": 5.08,
+"fieldB": "z",
+"fieldC": 0.978,
+"fieldD": true,
+"record_id": 603,
+"tags": [
+"east",
+"north",
+"east",
+"west"
+]
+},
+{
+"fieldA": 87.69,
+"fieldB": "k",
+"fieldC": 0.885,
+"fieldD": false,
+"record_id": 103,
+"tags": [
+"grey",
+"south",
+"up"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 309,
+"tags": [
+"up",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 74.86,
+"fieldB": "m",
+"fieldC": 0.127,
+"fieldD": true,
+"record_id": 16,
+"tags": [
+"north",
+"west",
+"west"
+]
+},
+{
+"fieldA": 33.72,
+"fieldB": "k",
+"fieldC": 0.381,
+"fieldD": true,
+"record_id": 410,
+"tags": [
+"south",
+"north",
+"up",
+"grey",
+"up",
+"up"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 106,
+"tags": [
+"up",
+"up",
+"west",
+"north",
+"south"
+]
+},
+{
+"fieldA": 45.54,
+"fieldB": "k",
+"fieldC": 0.956,
+"fieldD": true,
+"record_id": 281,
+"tags": [
+"north",
+"up",
+"west",
+"south",
+"grey",
+"up",
+"west"
+]
+},
+{
+"fieldA": 19.45,
+"fieldB": "m",
+"fieldC": 0.872,
+"fieldD": true,
+"record_id": 635,
+"tags": [
+"up",
+"west",
+"east",
+"grey",
+"grey"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 591,
+"tags": [
+"grey",
+"south",
+"up"
+]
+},
+{
+"fieldA": 21.7,
+"fieldB": "w",
+"fieldC": 0.992,
+"fieldD": false,
+"record_id": 390,
+"tags": [
+"south",
+"north",
+"north",
+"south"
+]
+}
+],
+[
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 894,
+"tags": [
+"east",
+"grey",
+"north",
+"grey",
+"east",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 100.2,
+"fieldB": "z",
+"fieldC": 0.14,
+"fieldD": false,
+"record_id": 416,
+"tags": [
+"west",
+"east",
+"south",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 876,
+"tags": [
+"east",
+"south",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 33.68,
+"fieldB": "m",
+"fieldC": 0.286,
+"fieldD": false,
+"record_id": 51,
+"tags": [
+"west",
+"south",
+"up",
+"north",
+"south"
+]
+},
+{
+"fieldA": 30.86,
+"fieldB": "z",
+"fieldC": 0.312,
+"fieldD": false,
+"record_id": 254,
+"tags": [
+"south",
+"east",
+"north",
+"up",
+"west"
+]
+},
+{
+"fieldA": 98.8,
+"fieldB": "w",
+"fieldC": 0.331,
+"fieldD": true,
+"record_id": 333,
+"tags": [
+"grey",
+"up",
+"up"
+]
+},
+{
+"fieldA": 68.72,
+"fieldB": "z",
+"fieldC": 0.422,
+"fieldD": true,
+"record_id": 431,
+"tags": [
+"east",
+"up",
+"east"
+]
+},
+{
+"fieldA": 107.51,
+"fieldB": "k",
+"fieldC": 0.158,
+"fieldD": true,
+"record_id": 749,
+"tags": [
+"grey",
+"east",
+"grey",
+"south",
+"west"
+]
+},
+{
+"fieldA": 33.25,
+"fieldB": "w",
+"fieldC": 0.491,
+"fieldD": false,
+"record_id": 508,
+"tags": [
+"grey",
+"west",
+"north",
+"east"
+]
+},
+{
+"fieldA": 52.17,
+"fieldB": "m",
+"fieldC": 0.759,
+"fieldD": true,
+"record_id": 81,
+"tags": [
+"north",
+"grey",
+"south",
+"east",
+"up"
+]
+},
+{
+"fieldA": 34.82,
+"fieldB": "z",
+"fieldC": 0.481,
+"fieldD": true,
+"record_id": 547,
+"tags": [
+"west",
+"east",
+"west",
+"south",
+"south"
+]
+},
+{
+"fieldA": 83.81,
+"fieldB": "m",
+"fieldC": 0.976,
+"fieldD": false,
+"record_id": 288,
+"tags": [
+"south",
+"east",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 859,
+"tags": [
+"up",
+"east",
+"south",
+"west",
+"south",
+"up"
+]
+},
+{
+"fieldA": 102.92,
+"fieldB": "z",
+"fieldC": 0.423,
+"fieldD": true,
+"record_id": 519,
+"tags": [
+"south",
+"east",
+"east",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 501,
+"tags": [
+"up",
+"grey",
+"east",
+"west",
+"north",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 179,
+"tags": [
+"west",
+"north",
+"east",
+"west",
+"up",
+"south"
+]
+},
+{
+"fieldA": 57.84,
+"fieldB": "k",
+"fieldC": 0.579,
+"fieldD": true,
+"record_id": 728,
+"tags": [
+"south",
+"grey",
+"east",
+"north",
+"east",
+"south",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 850,
+"tags": [
+"north",
+"east",
+"south"
+]
+},
+{
+"fieldA": 16.07,
+"fieldB": "w",
+"fieldC": 0.226,
+"fieldD": true,
+"record_id": 653,
+"tags": [
+"grey",
+"grey",
+"north",
+"south",
+"east",
+"up",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 995,
+"tags": [
+"north",
+"up",
+"east",
+"north"
+]
+},
+{
+"fieldA": 35.11,
+"fieldB": "z",
+"fieldC": 0.246,
+"fieldD": true,
+"record_id": 42,
+"tags": [
+"east",
+"grey",
+"north",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 157,
+"tags": [
+"east",
+"north",
+"north",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 109.23,
+"fieldB": "k",
+"fieldC": 0.901,
+"fieldD": false,
+"record_id": 627,
+"tags": [
+"south",
+"south",
+"north",
+"south",
+"west",
+"up"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 195,
+"tags": [
+"north",
+"up",
+"south",
+"up",
+"west",
+"east",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 242,
+"tags": [
+"west",
+"north",
+"east"
+]
+}
+],
+[
+{
+"fieldA": 46.01,
+"fieldB": "z",
+"fieldC": 0.803,
+"fieldD": false,
+"record_id": 582,
+"tags": [
+"east",
+"west",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 465,
+"tags": [
+"south",
+"up",
+"east",
+"north"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 500,
+"tags": [
+"grey",
+"west",
+"west",
+"east"
+]
+},
+{
+"fieldA": 46.51,
+"fieldB": "m",
+"fieldC": 0.88,
+"fieldD": false,
+"record_id": 433,
+"tags": [
+"grey",
+"south",
+"up",
+"grey",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 97.44,
+"fieldB": "m",
+"fieldC": 0.083,
+"fieldD": false,
+"record_id": 879,
+"tags": [
+"north",
+"south",
+"south",
+"grey",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 12.61,
+"fieldB": "z",
+"fieldC": 0.907,
+"fieldD": false,
+"record_id": 467,
+"tags": [
+"up",
+"north",
+"east",
+"west",
+"east",
+"north",
+"east"
+]
+},
+{
+"fieldA": 12.82,
+"fieldB": "z",
+"fieldC": 0.695,
+"fieldD": true,
+"record_id": 267,
+"tags": [
+"up",
+"south",
+"north",
+"north",
+"east",
+"south"
+]
+},
+{
+"fieldA": 32.99,
+"fieldB": "z",
+"fieldC": 0.936,
+"fieldD": true,
+"record_id": 919,
+"tags": [
+"up",
+"north",
+"up",
+"grey",
+"east",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 98.01,
+"fieldB": "w",
+"fieldC": 0.258,
+"fieldD": false,
+"record_id": 464,
+"tags": [
+"west",
+"up",
+"up",
+"east",
+"up"
+]
+},
+{
+"fieldA": 1.69,
+"fieldB": "z",
+"fieldC": 0.934,
+"fieldD": false,
+"record_id": 993,
+"tags": [
+"west",
+"north",
+"west",
+"up",
+"east",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 54.83,
+"fieldB": "m",
+"fieldC": 0.627,
+"fieldD": false,
+"record_id": 254,
+"tags": [
+"west",
+"north",
+"up",
+"grey",
+"grey",
+"up",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 828,
+"tags": [
+"north",
+"west",
+"west",
+"south"
+]
+},
+{
+"fieldA": 53.64,
+"fieldB": "z",
+"fieldC": 0.236,
+"fieldD": true,
+"record_id": 213,
+"tags": [
+"east",
+"grey",
+"east",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 46.73,
+"fieldB": "k",
+"fieldC": 0.575,
+"fieldD": true,
+"record_id": 172,
+"tags": [
+"up",
+"west",
+"up"
+]
+},
+{
+"fieldA": 69.3,
+"fieldB": "k",
+"fieldC": 0.4,
+"fieldD": true,
+"record_id": 698,
+"tags": [
+"south",
+"up",
+"up",
+"north"
+]
+},
+{
+"fieldA": 49.03,
+"fieldB": "w",
+"fieldC": 0.334,
+"fieldD": false,
+"record_id": 714,
+"tags": [
+"east",
+"west",
+"west",
+"west",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 588,
+"tags": [
+"grey",
+"east",
+"north",
+"east",
+"grey",
+"up"
+]
+},
+{
+"fieldA": 34.12,
+"fieldB": "z",
+"fieldC": 0.991,
+"fieldD": false,
+"record_id": 431,
+"tags": [
+"east",
+"grey",
+"north",
+"west",
+"west",
+"north",
+"west"
+]
+},
+{
+"fieldA": 4.0,
+"fieldB": "k",
+"fieldC": 0.273,
+"fieldD": false,
+"record_id": 309,
+"tags": [
+"west",
+"south",
+"north"
+]
+},
+{
+"fieldA": 78.47,
+"fieldB": "z",
+"fieldC": 0.433,
+"fieldD": true,
+"record_id": 80,
+"tags": [
+"east",
+"east",
+"south",
+"south",
+"north",
+"up"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 782,
+"tags": [
+"up",
+"east",
+"grey",
+"west",
+"up",
+"west",
+"east"
+]
+},
+{
+"fieldA": 77.63,
+"fieldB": "k",
+"fieldC": 0.344,
+"fieldD": false,
+"record_id": 666,
+"tags": [
+"north",
+"south",
+"up",
+"west",
+"west",
+"west",
+"up"
+]
+},
+{
+"fieldA": 33.46,
+"fieldB": "z",
+"fieldC": 0.907,
+"fieldD": true,
+"record_id": 640,
+"tags": [
+"north",
+"south",
+"south",
+"east",
+"east"
+]
+},
+{
+"fieldA": 24.66,
+"fieldB": "m",
+"fieldC": 0.645,
+"fieldD": false,
+"record_id": 791,
+"tags": [
+"south",
+"north",
+"north",
+"grey",
+"south",
+"up"
+]
+},
+{
+"fieldA": 79.45,
+"fieldB": "z",
+"fieldC": 0.187,
+"fieldD": false,
+"record_id": 880,
+"tags": [
+"grey",
+"east",
+"up",
+"north",
+"south",
+"east"
+]
+}
+],
+[
+{
+"fieldA": 52.91,
+"fieldB": "w",
+"fieldC": 0.702,
+"fieldD": true,
+"record_id": 191,
+"tags": [
+"up",
+"south",
+"north",
+"up",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 79.53,
+"fieldB": "m",
+"fieldC": 0.59,
+"fieldD": false,
+"record_id": 216,
+"tags": [
+"north",
+"west",
+"south"
+]
+},
+{
+"fieldA": 5.49,
+"fieldB": "w",
+"fieldC": 0.715,
+"fieldD": false,
+"record_id": 94,
+"tags": [
+"south",
+"south",
+"grey",
+"north",
+"south",
+"up"
+]
+},
+{
+"fieldA": 58.72,
+"fieldB": "w",
+"fieldC": 0.054,
+"fieldD": false,
+"record_id": 256,
+"tags": [
+"grey",
+"south",
+"south"
+]
+},
+{
+"fieldA": 84.33,
+"fieldB": "m",
+"fieldC": 0.308,
+"fieldD": false,
+"record_id": 519,
+"tags": [
+"grey",
+"south",
+"south",
+"east",
+"east",
+"north",
+"east"
+]
+},
+{
+"fieldA": 1.69,
+"fieldB": "z",
+"fieldC": 0.814,
+"fieldD": false,
+"record_id": 147,
+"tags": [
+"north",
+"east",
+"east"
+]
+},
+{
+"fieldA": 101.8,
+"fieldB": "z",
+"fieldC": 0.715,
+"fieldD": false,
+"record_id": 526,
+"tags": [
+"grey",
+"west",
+"east",
+"west",
+"up",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 23.0,
+"fieldB": "m",
+"fieldC": 0.105,
+"fieldD": true,
+"record_id": 168,
+"tags": [
+"north",
+"south",
+"up"
+]
+},
+{
+"fieldA": 18.44,
+"fieldB": "k",
+"fieldC": 0.518,
+"fieldD": true,
+"record_id": 788,
+"tags": [
+"up",
+"grey",
+"grey",
+"north",
+"south",
+"east"
+]
+},
+{
+"fieldA": 5.08,
+"fieldB": "k",
+"fieldC": 0.198,
+"fieldD": false,
+"record_id": 529,
+"tags": [
+"north",
+"east",
+"west"
+]
+},
+{
+"fieldA": 35.53,
+"fieldB": "z",
+"fieldC": 0.571,
+"fieldD": true,
+"record_id": 204,
+"tags": [
+"west",
+"south",
+"west",
+"grey",
+"west",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 69.97,
+"fieldB": "k",
+"fieldC": 0.333,
+"fieldD": false,
+"record_id": 614,
+"tags": [
+"south",
+"north",
+"north",
+"north",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 719,
+"tags": [
+"grey",
+"grey",
+"north",
+"east",
+"up"
+]
+},
+{
+"fieldA": 53.55,
+"fieldB": "z",
+"fieldC": 0.095,
+"fieldD": true,
+"record_id": 755,
+"tags": [
+"north",
+"south",
+"grey",
+"east",
+"up",
+"north",
+"west"
+]
+},
+{
+"fieldA": 93.27,
+"fieldB": "k",
+"fieldC": 0.048,
+"fieldD": false,
+"record_id": 716,
+"tags": [
+"up",
+"west",
+"north",
+"west",
+"west",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 68,
+"tags": [
+"grey",
+"east",
+"west",
+"east",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 790,
+"tags": [
+"north",
+"north",
+"north",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 311,
+"tags": [
+"north",
+"south",
+"up"
+]
+},
+{
+"fieldA": 12.02,
+"fieldB": "k",
+"fieldC": 0.756,
+"fieldD": true,
+"record_id": 830,
+"tags": [
+"east",
+"north",
+"south",
+"up",
+"up",
+"grey",
+"grey"
+]
+},
+{
+"fieldA": 34.92,
+"fieldB": "w",
+"fieldC": 0.533,
+"fieldD": false,
+"record_id": 528,
+"tags": [
+"west",
+"south",
+"east",
+"north",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 380,
+"tags": [
+"south",
+"grey",
+"east",
+"north",
+"east",
+"north"
+]
+},
+{
+"fieldA": 50.37,
+"fieldB": "k",
+"fieldC": 0.87,
+"fieldD": true,
+"record_id": 672,
+"tags": [
+"south",
+"up",
+"south",
+"north",
+"east",
+"north"
+]
+},
+{
+"fieldA": 55.39,
+"fieldB": "m",
+"fieldC": 0.209,
+"fieldD": false,
+"record_id": 173,
+"tags": [
+"west",
+"west",
+"up",
+"north",
+"north",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 19.14,
+"fieldB": "m",
+"fieldC": 0.44,
+"fieldD": false,
+"record_id": 964,
+"tags": [
+"up",
+"north",
+"grey",
+"south",
+"up",
+"west",
+"west"
+]
+},
+{
+"fieldA": 9.69,
+"fieldB": "k",
+"fieldC": 0.797,
+"fieldD": true,
+"record_id": 443,
+"tags": [
+"west",
+"east",
+"south",
+"south"
+]
+}
+],
+[
+{
+"fieldA": 89.96,
+"fieldB": "w",
+"fieldC": 0.405,
+"fieldD": false,
+"record_id": 902,
+"tags": [
+"east",
+"north",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 49.21,
+"fieldB": "z",
+"fieldC": 0.032,
+"fieldD": false,
+"record_id": 315,
+"tags": [
+"west",
+"up",
+"east"
+]
+},
+{
+"fieldA": 22.29,
+"fieldB": "m",
+"fieldC": 0.672,
+"fieldD": true,
+"record_id": 413,
+"tags": [
+"south",
+"south",
+"south",
+"south",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 90.86,
+"fieldB": "z",
+"fieldC": 0.492,
+"fieldD": true,
+"record_id": 894,
+"tags": [
+"north",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 77.15,
+"fieldB": "z",
+"fieldC": 0.018,
+"fieldD": false,
+"record_id": 737,
+"tags": [
+"grey",
+"north",
+"up",
+"up",
+"up"
+]
+},
+{
+"fieldA": 99.97,
+"fieldB": "w",
+"fieldC": 0.642,
+"fieldD": false,
+"record_id": 68,
+"tags": [
+"grey",
+"east",
+"up",
+"west",
+"grey"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 186,
+"tags": [
+"grey",
+"south",
+"south",
+"grey",
+"grey"
+]
+},
+{
+"fieldA": 79.72,
+"fieldB": "w",
+"fieldC": 0.195,
+"fieldD": false,
+"record_id": 670,
+"tags": [
+"west",
+"up",
+"west",
+"grey",
+"west",
+"up",
+"west"
+]
+},
+{
+"fieldA": 109.11,
+"fieldB": "k",
+"fieldC": 0.254,
+"fieldD": false,
+"record_id": 750,
+"tags": [
+"up",
+"north",
+"east",
+"south",
+"north",
+"grey"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 640,
+"tags": [
+"south",
+"east",
+"up",
+"grey",
+"grey",
+"east",
+"north"
+]
+},
+{
+"fieldA": 2.25,
+"fieldB": "w",
+"fieldC": 0.377,
+"fieldD": true,
+"record_id": 445,
+"tags": [
+"up",
+"grey",
+"south",
+"east",
+"south"
+]
+},
+{
+"fieldA": 71.12,
+"fieldB": "m",
+"fieldC": 0.76,
+"fieldD": false,
+"record_id": 46,
+"tags": [
+"west",
+"east",
+"up",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 18.82,
+"fieldB": "w",
+"fieldC": 0.053,
+"fieldD": false,
+"record_id": 62,
+"tags": [
+"west",
+"up",
+"north",
+"grey",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 82.75,
+"fieldB": "m",
+"fieldC": 0.858,
+"fieldD": true,
+"record_id": 996,
+"tags": [
+"east",
+"grey",
+"east",
+"up",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 583,
+"tags": [
+"west",
+"grey",
+"up"
+]
+},
+{
+"fieldA": 23.52,
+"fieldB": "m",
+"fieldC": 0.331,
+"fieldD": true,
+"record_id": 397,
+"tags": [
+"east",
+"grey",
+"east",
+"south"
+]
+},
+{
+"fieldA": 39.72,
+"fieldB": "z",
+"fieldC": 0.71,
+"fieldD": true,
+"record_id": 199,
+"tags": [
+"west",
+"grey",
+"south",
+"grey",
+"south",
+"east"
+]
+},
+{
+"fieldA": 53.05,
+"fieldB": "z",
+"fieldC": 0.714,
+"fieldD": false,
+"record_id": 368,
+"tags": [
+"north",
+"south",
+"grey"
+]
+},
+{
+"fieldA": 0.44,
+"fieldB": "w",
+"fieldC": 0.128,
+"fieldD": false,
+"record_id": 552,
+"tags": [
+"south",
+"grey",
+"south",
+"east",
+"west",
+"west",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 67,
+"tags": [
+"east",
+"south",
+"north",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 961,
+"tags": [
+"east",
+"grey",
+"grey",
+"north",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 91.35,
+"fieldB": "m",
+"fieldC": 0.058,
+"fieldD": false,
+"record_id": 194,
+"tags": [
+"west",
+"up",
+"up",
+"west",
+"up",
+"west"
+]
+},
+{
+"fieldA": 7.41,
+"fieldB": "m",
+"fieldC": 0.36,
+"fieldD": false,
+"record_id": 99,
+"tags": [
+"south",
+"east",
+"west"
+]
+},
+{
+"fieldA": 96.21,
+"fieldB": "z",
+"fieldC": 0.0,
+"fieldD": false,
+"record_id": 833,
+"tags": [
+"east",
+"east",
+"east",
+"north",
+"south",
+"up"
+]
+},
+{
+"fieldA": 72.06,
+"fieldB": "w",
+"fieldC": 0.762,
+"fieldD": false,
+"record_id": 932,
+"tags": [
+"east",
+"up",
+"west"
+]
+}
+],
+[
+{
+"fieldA": 50.0,
+"fieldB": "m",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 429,
+"tags": [
+"west",
+"south",
+"grey",
+"south",
+"up",
+"north"
+]
+},
+{
+"fieldA": 51.49,
+"fieldB": "k",
+"fieldC": 0.161,
+"fieldD": true,
+"record_id": 362,
+"tags": [
+"south",
+"up",
+"up",
+"north",
+"west",
+"north"
+]
+},
+{
+"fieldA": 38.19,
+"fieldB": "m",
+"fieldC": 0.516,
+"fieldD": false,
+"record_id": 772,
+"tags": [
+"south",
+"up",
+"east"
+]
+},
+{
+"fieldA": 9.48,
+"fieldB": "k",
+"fieldC": 0.749,
+"fieldD": false,
+"record_id": 678,
+"tags": [
+"north",
+"west",
+"west",
+"up"
+]
+},
+{
+"fieldA": 73.45,
+"fieldB": "z",
+"fieldC": 0.614,
+"fieldD": false,
+"record_id": 19,
+"tags": [
+"north",
+"north",
+"west",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 130,
+"tags": [
+"up",
+"west",
+"south",
+"south",
+"grey",
+"up",
+"north"
+]
+},
+{
+"fieldA": 27.43,
+"fieldB": "w",
+"fieldC": 0.869,
+"fieldD": true,
+"record_id": 765,
+"tags": [
+"east",
+"up",
+"north",
+"south",
+"west",
+"south",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 200,
+"tags": [
+"south",
+"up",
+"north",
+"east"
+]
+},
+{
+"fieldA": 33.54,
+"fieldB": "k",
+"fieldC": 1.0,
+"fieldD": true,
+"record_id": 851,
+"tags": [
+"up",
+"up",
+"west",
+"up",
+"north",
+"south",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 688,
+"tags": [
+"east",
+"up",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 108.22,
+"fieldB": "z",
+"fieldC": 0.278,
+"fieldD": false,
+"record_id": 22,
+"tags": [
+"south",
+"north",
+"grey",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 984,
+"tags": [
+"south",
+"up",
+"west",
+"west",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 654,
+"tags": [
+"west",
+"west",
+"south",
+"east",
+"north",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "k",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 733,
+"tags": [
+"west",
+"east",
+"east"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "z",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 407,
+"tags": [
+"north",
+"grey",
+"up",
+"west",
+"east",
+"east",
+"east"
+]
+},
+{
+"fieldA": 20.45,
+"fieldB": "z",
+"fieldC": 0.66,
+"fieldD": false,
+"record_id": 871,
+"tags": [
+"east",
+"north",
+"grey",
+"west",
+"east",
+"grey",
+"east"
+]
+},
+{
+"fieldA": 103.88,
+"fieldB": "z",
+"fieldC": 0.471,
+"fieldD": true,
+"record_id": 139,
+"tags": [
+"north",
+"east",
+"up",
+"grey",
+"south"
+]
+},
+{
+"fieldA": 55.55,
+"fieldB": "w",
+"fieldC": 0.06,
+"fieldD": true,
+"record_id": 728,
+"tags": [
+"west",
+"up",
+"north",
+"west",
+"west",
+"east",
+"grey"
+]
+},
+{
+"fieldA": 93.42,
+"fieldB": "w",
+"fieldC": 0.367,
+"fieldD": true,
+"record_id": 275,
+"tags": [
+"east",
+"east",
+"south",
+"south"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": false,
+"record_id": 555,
+"tags": [
+"south",
+"north",
+"north",
+"west"
+]
+},
+{
+"fieldA": 50.0,
+"fieldB": "w",
+"fieldC": 0.7,
+"fieldD": true,
+"record_id": 18,
+"tags": [
+"north",
+"up",
+"grey",
+"north"
+]
+},
+{
+"fieldA": 55.52,
+"fieldB": "m",
+"fieldC": 0.784,
+"fieldD": false,
+"record_id": 382,
+"tags": [
+"west",
+"west",
+"north",
+"up",
+"south",
+"east"
+]
+},
+{
+"fieldA": 40.55,
+"fieldB": "m",
+"fieldC": 0.716,
+"fieldD": true,
+"record_id": 546,
+"tags": [
+"east",
+"east",
+"up",
+"up"
+]
+},
+{
+"fieldA": 3.22,
+"fieldB": "w",
+"fieldC": 0.196,
+"fieldD": true,
+"record_id": 970,
+"tags": [
+"grey",
+"north",
+"east",
+"up",
+"north"
+]
+},
+{
+"fieldA": 65.55,
+"fieldB": "m",
+"fieldC": 0.686,
+"fieldD": false,
+"record_id": 479,
+"tags": [
+"north",
+"up",
+"north"
+]
+}
+]
+]

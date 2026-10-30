@@ -1,0 +1,417 @@
+{
+"expected": [
+[
+{
+"active_days": 5,
+"device_id": "dev-0896",
+"max_gap": 34
+},
+{
+"active_days": 2,
+"device_id": "dev-2044",
+"max_gap": 38
+},
+{
+"active_days": 5,
+"device_id": "dev-2538",
+"max_gap": 40
+},
+{
+"active_days": 2,
+"device_id": "dev-2625",
+"max_gap": 52
+},
+{
+"active_days": 11,
+"device_id": "dev-3036",
+"max_gap": 25
+},
+{
+"active_days": 1,
+"device_id": "dev-4325",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-4543",
+"max_gap": 31
+},
+{
+"active_days": 2,
+"device_id": "dev-4666",
+"max_gap": 1
+},
+{
+"active_days": 1,
+"device_id": "dev-5583",
+"max_gap": 0
+},
+{
+"active_days": 12,
+"device_id": "dev-6144",
+"max_gap": 24
+},
+{
+"active_days": 8,
+"device_id": "dev-6476",
+"max_gap": 32
+},
+{
+"active_days": 2,
+"device_id": "dev-7232",
+"max_gap": 97
+},
+{
+"active_days": 5,
+"device_id": "dev-8430",
+"max_gap": 22
+},
+{
+"active_days": 8,
+"device_id": "dev-8671",
+"max_gap": 36
+},
+{
+"active_days": 1,
+"device_id": "dev-8848",
+"max_gap": 0
+},
+{
+"active_days": 2,
+"device_id": "dev-8989",
+"max_gap": 81
+},
+{
+"active_days": 1,
+"device_id": "dev-9185",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-9851",
+"max_gap": 0
+},
+{
+"active_days": 8,
+"device_id": "dev-9852",
+"max_gap": 39
+}
+],
+[
+{
+"active_days": 8,
+"device_id": "dev-0108",
+"max_gap": 42
+},
+{
+"active_days": 1,
+"device_id": "dev-0693",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-1058",
+"max_gap": 0
+},
+{
+"active_days": 2,
+"device_id": "dev-1291",
+"max_gap": 13
+},
+{
+"active_days": 8,
+"device_id": "dev-1358",
+"max_gap": 17
+},
+{
+"active_days": 8,
+"device_id": "dev-1534",
+"max_gap": 30
+},
+{
+"active_days": 5,
+"device_id": "dev-1942",
+"max_gap": 88
+},
+{
+"active_days": 1,
+"device_id": "dev-2013",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-2308",
+"max_gap": 32
+},
+{
+"active_days": 3,
+"device_id": "dev-2411",
+"max_gap": 17
+},
+{
+"active_days": 7,
+"device_id": "dev-4735",
+"max_gap": 27
+},
+{
+"active_days": 5,
+"device_id": "dev-5199",
+"max_gap": 40
+},
+{
+"active_days": 8,
+"device_id": "dev-5446",
+"max_gap": 39
+},
+{
+"active_days": 3,
+"device_id": "dev-5682",
+"max_gap": 88
+},
+{
+"active_days": 1,
+"device_id": "dev-6315",
+"max_gap": 0
+},
+{
+"active_days": 2,
+"device_id": "dev-7016",
+"max_gap": 48
+},
+{
+"active_days": 2,
+"device_id": "dev-7057",
+"max_gap": 50
+},
+{
+"active_days": 8,
+"device_id": "dev-7141",
+"max_gap": 54
+},
+{
+"active_days": 1,
+"device_id": "dev-7593",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-7929",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-7986",
+"max_gap": 58
+},
+{
+"active_days": 3,
+"device_id": "dev-8332",
+"max_gap": 67
+},
+{
+"active_days": 7,
+"device_id": "dev-8554",
+"max_gap": 36
+},
+{
+"active_days": 2,
+"device_id": "dev-8675",
+"max_gap": 54
+},
+{
+"active_days": 1,
+"device_id": "dev-8785",
+"max_gap": 0
+},
+{
+"active_days": 9,
+"device_id": "dev-8825",
+"max_gap": 28
+},
+{
+"active_days": 2,
+"device_id": "dev-9120",
+"max_gap": 29
+},
+{
+"active_days": 2,
+"device_id": "dev-9392",
+"max_gap": 4
+},
+{
+"active_days": 3,
+"device_id": "dev-9894",
+"max_gap": 17
+}
+],
+[
+{
+"active_days": 5,
+"device_id": "dev-0613",
+"max_gap": 41
+},
+{
+"active_days": 1,
+"device_id": "dev-0768",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-0905",
+"max_gap": 51
+},
+{
+"active_days": 2,
+"device_id": "dev-1199",
+"max_gap": 21
+},
+{
+"active_days": 2,
+"device_id": "dev-1592",
+"max_gap": 54
+},
+{
+"active_days": 12,
+"device_id": "dev-3928",
+"max_gap": 28
+},
+{
+"active_days": 2,
+"device_id": "dev-6086",
+"max_gap": 27
+},
+{
+"active_days": 12,
+"device_id": "dev-6962",
+"max_gap": 28
+},
+{
+"active_days": 3,
+"device_id": "dev-7517",
+"max_gap": 26
+},
+{
+"active_days": 1,
+"device_id": "dev-8052",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-8219",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-9114",
+"max_gap": 0
+},
+{
+"active_days": 8,
+"device_id": "dev-9947",
+"max_gap": 44
+}
+],
+[
+{
+"active_days": 4,
+"device_id": "dev-0747",
+"max_gap": 38
+},
+{
+"active_days": 11,
+"device_id": "dev-1068",
+"max_gap": 26
+},
+{
+"active_days": 11,
+"device_id": "dev-1263",
+"max_gap": 28
+},
+{
+"active_days": 3,
+"device_id": "dev-1497",
+"max_gap": 72
+},
+{
+"active_days": 3,
+"device_id": "dev-1630",
+"max_gap": 8
+},
+{
+"active_days": 1,
+"device_id": "dev-2217",
+"max_gap": 0
+},
+{
+"active_days": 7,
+"device_id": "dev-3293",
+"max_gap": 35
+},
+{
+"active_days": 2,
+"device_id": "dev-4517",
+"max_gap": 2
+},
+{
+"active_days": 2,
+"device_id": "dev-5102",
+"max_gap": 88
+},
+{
+"active_days": 1,
+"device_id": "dev-6373",
+"max_gap": 0
+},
+{
+"active_days": 8,
+"device_id": "dev-6532",
+"max_gap": 30
+},
+{
+"active_days": 8,
+"device_id": "dev-6782",
+"max_gap": 50
+},
+{
+"active_days": 3,
+"device_id": "dev-6853",
+"max_gap": 63
+},
+{
+"active_days": 2,
+"device_id": "dev-7234",
+"max_gap": 112
+},
+{
+"active_days": 2,
+"device_id": "dev-7562",
+"max_gap": 27
+},
+{
+"active_days": 1,
+"device_id": "dev-7879",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-7960",
+"max_gap": 60
+},
+{
+"active_days": 12,
+"device_id": "dev-8211",
+"max_gap": 21
+},
+{
+"active_days": 8,
+"device_id": "dev-8334",
+"max_gap": 52
+},
+{
+"active_days": 3,
+"device_id": "dev-9907",
+"max_gap": 13
+}
+]
+]
+}

@@ -1,0 +1,399 @@
+{
+"cfg": {
+"cap": 5000,
+"mapping": {
+"C": "closed",
+"H": "held",
+"O": "open"
+}
+},
+"expected": [
+{
+"columns": [
+"id",
+"occurred_at",
+"status",
+"amount",
+"note"
+],
+"rows": [
+{
+"amount": 1767.75,
+"id": "r312-2",
+"note": "note 2",
+"occurred_at": "2024-01-12T15:34:00+00:00",
+"status": "open"
+},
+{
+"amount": 869.99,
+"id": "r585-3",
+"note": "note 3",
+"occurred_at": "2024-04-26T16:06:00+00:00",
+"status": "closed"
+},
+{
+"amount": 1797.74,
+"id": "r156-6",
+"note": "note 6",
+"occurred_at": "2024-05-08T10:47:00+00:00",
+"status": "held"
+},
+{
+"amount": 4097.06,
+"id": "r416-7",
+"note": "note 7",
+"occurred_at": "2024-02-02T00:26:00+00:00",
+"status": "closed"
+},
+{
+"amount": 5000.0,
+"id": "r317-9",
+"note": "note 9",
+"occurred_at": "2024-04-29T23:29:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r820-11",
+"note": "note 11",
+"occurred_at": "2024-07-06T03:27:00+00:00",
+"status": "closed"
+},
+{
+"amount": 4888.03,
+"id": "r606-16",
+"note": "note 16",
+"occurred_at": "2024-05-06T03:29:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r746-17",
+"note": "note 17",
+"occurred_at": "2024-02-25T23:41:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r895-21",
+"note": "note 21",
+"occurred_at": "2024-04-19T09:05:00+00:00",
+"status": "open"
+},
+{
+"amount": 4839.76,
+"id": "r820-32",
+"note": "note 32",
+"occurred_at": "2024-01-07T22:35:00+00:00",
+"status": "held"
+},
+{
+"amount": 2236.07,
+"id": "r366-33",
+"note": "note 33",
+"occurred_at": "2024-03-11T23:40:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r867-34",
+"note": "note 34",
+"occurred_at": "2024-03-01T06:15:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r791-36",
+"note": "note 36",
+"occurred_at": "2024-03-25T04:25:00+00:00",
+"status": "closed"
+},
+{
+"amount": 4260.79,
+"id": "r539-37",
+"note": "note 37",
+"occurred_at": "2024-03-04T19:35:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r351-38",
+"note": "note 38",
+"occurred_at": "2024-03-09T13:49:00+00:00",
+"status": "open"
+},
+{
+"amount": 1330.84,
+"id": "r358-39",
+"note": "note 39",
+"occurred_at": "2024-02-09T15:39:00+00:00",
+"status": "held"
+}
+]
+},
+{
+"columns": [
+"id",
+"occurred_at",
+"status",
+"amount",
+"note"
+],
+"rows": [
+{
+"amount": 537.31,
+"id": "r151-0",
+"note": "note 0",
+"occurred_at": "2024-04-18T07:33:00+00:00",
+"status": "closed"
+},
+{
+"amount": 5000.0,
+"id": "r606-3",
+"note": "note 3",
+"occurred_at": "2024-03-29T13:26:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r688-4",
+"note": "note 4",
+"occurred_at": "2024-03-11T20:03:00+00:00",
+"status": "open"
+},
+{
+"amount": 734.54,
+"id": "r961-8",
+"note": "note 8",
+"occurred_at": "2024-01-27T03:06:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r814-17",
+"note": "note 17",
+"occurred_at": "2024-04-17T10:49:00+00:00",
+"status": "closed"
+},
+{
+"amount": 5000.0,
+"id": "r153-19",
+"note": "note 19",
+"occurred_at": "2024-03-27T14:31:00+00:00",
+"status": "open"
+},
+{
+"amount": 564.94,
+"id": "r134-24",
+"note": "note 24",
+"occurred_at": "2024-05-06T07:34:00+00:00",
+"status": "closed"
+},
+{
+"amount": 578.47,
+"id": "r683-29",
+"note": "note 29",
+"occurred_at": "2024-04-02T11:58:00+00:00",
+"status": "closed"
+},
+{
+"amount": 5000.0,
+"id": "r774-30",
+"note": "note 30",
+"occurred_at": "2024-02-13T15:04:00+00:00",
+"status": "open"
+}
+]
+},
+{
+"columns": [
+"id",
+"occurred_at",
+"status",
+"amount",
+"note"
+],
+"rows": [
+{
+"amount": 2846.14,
+"id": "r359-4",
+"note": "note 4",
+"occurred_at": "2024-05-30T06:04:00+00:00",
+"status": "closed"
+},
+{
+"amount": 2750.75,
+"id": "r382-8",
+"note": "note 8",
+"occurred_at": "2024-07-18T15:21:00+00:00",
+"status": "closed"
+},
+{
+"amount": 1996.95,
+"id": "r107-9",
+"note": "note 9",
+"occurred_at": "2024-04-06T06:27:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r150-11",
+"note": "note 11",
+"occurred_at": "2024-03-27T11:04:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r814-15",
+"note": "note 15",
+"occurred_at": "2024-04-23T23:10:00+00:00",
+"status": "held"
+},
+{
+"amount": 614.15,
+"id": "r501-19",
+"note": "note 19",
+"occurred_at": "2024-06-01T06:15:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r138-20",
+"note": "note 20",
+"occurred_at": "2024-03-28T19:14:00+00:00",
+"status": "closed"
+},
+{
+"amount": 5000.0,
+"id": "r898-24",
+"note": "note 24",
+"occurred_at": "2024-02-09T18:45:00+00:00",
+"status": "closed"
+},
+{
+"amount": 5000.0,
+"id": "r801-26",
+"note": "note 26",
+"occurred_at": "2024-03-14T00:38:00+00:00",
+"status": "closed"
+},
+{
+"amount": 4267.19,
+"id": "r947-28",
+"note": "note 28",
+"occurred_at": "2024-04-15T00:34:00+00:00",
+"status": "open"
+},
+{
+"amount": 4.74,
+"id": "r511-30",
+"note": "note 30",
+"occurred_at": "2024-06-30T23:39:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r142-36",
+"note": "note 36",
+"occurred_at": "2024-06-14T00:19:00+00:00",
+"status": "closed"
+},
+{
+"amount": 2953.34,
+"id": "r772-38",
+"note": "note 38",
+"occurred_at": "2024-01-08T16:56:00+00:00",
+"status": "held"
+}
+]
+},
+{
+"columns": [
+"id",
+"occurred_at",
+"status",
+"amount",
+"note"
+],
+"rows": [
+{
+"amount": 5000.0,
+"id": "r446-1",
+"note": "note 1",
+"occurred_at": "2024-03-24T05:54:00+00:00",
+"status": "closed"
+},
+{
+"amount": 2166.38,
+"id": "r823-3",
+"note": "note 3",
+"occurred_at": "2024-03-20T18:39:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r320-4",
+"note": "note 4",
+"occurred_at": "2024-06-13T08:25:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r649-9",
+"note": "note 9",
+"occurred_at": "2024-01-21T18:51:00+00:00",
+"status": "closed"
+},
+{
+"amount": 2900.72,
+"id": "r281-10",
+"note": "note 10",
+"occurred_at": "2024-01-09T10:12:00+00:00",
+"status": "open"
+},
+{
+"amount": 804.3,
+"id": "r167-13",
+"note": "note 13",
+"occurred_at": "2024-01-31T07:45:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r126-22",
+"note": "note 22",
+"occurred_at": "2024-05-11T04:09:00+00:00",
+"status": "held"
+},
+{
+"amount": 3752.97,
+"id": "r233-23",
+"note": "note 23",
+"occurred_at": "2024-05-25T14:31:00+00:00",
+"status": "held"
+},
+{
+"amount": 1216.53,
+"id": "r942-25",
+"note": "note 25",
+"occurred_at": "2024-02-23T15:55:00+00:00",
+"status": "open"
+},
+{
+"amount": 5000.0,
+"id": "r873-29",
+"note": "note 29",
+"occurred_at": "2024-04-18T09:55:00+00:00",
+"status": "held"
+},
+{
+"amount": 5000.0,
+"id": "r355-39",
+"note": "note 39",
+"occurred_at": "2024-02-11T06:14:00+00:00",
+"status": "open"
+}
+]
+}
+]
+}

@@ -1,0 +1,347 @@
+{
+"expected": [
+[
+{
+"active_days": 5,
+"device_id": "dev-0390",
+"max_gap": 37
+},
+{
+"active_days": 3,
+"device_id": "dev-0807",
+"max_gap": 25
+},
+{
+"active_days": 10,
+"device_id": "dev-1641",
+"max_gap": 24
+},
+{
+"active_days": 1,
+"device_id": "dev-1959",
+"max_gap": 0
+},
+{
+"active_days": 11,
+"device_id": "dev-3626",
+"max_gap": 21
+},
+{
+"active_days": 1,
+"device_id": "dev-3929",
+"max_gap": 0
+},
+{
+"active_days": 3,
+"device_id": "dev-5888",
+"max_gap": 23
+},
+{
+"active_days": 1,
+"device_id": "dev-6282",
+"max_gap": 0
+},
+{
+"active_days": 12,
+"device_id": "dev-6586",
+"max_gap": 32
+},
+{
+"active_days": 1,
+"device_id": "dev-7160",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-8672",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-9371",
+"max_gap": 0
+}
+],
+[
+{
+"active_days": 3,
+"device_id": "dev-0607",
+"max_gap": 34
+},
+{
+"active_days": 8,
+"device_id": "dev-2343",
+"max_gap": 34
+},
+{
+"active_days": 3,
+"device_id": "dev-2590",
+"max_gap": 73
+},
+{
+"active_days": 1,
+"device_id": "dev-3855",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-3870",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-4051",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-5706",
+"max_gap": 0
+},
+{
+"active_days": 2,
+"device_id": "dev-6272",
+"max_gap": 100
+},
+{
+"active_days": 1,
+"device_id": "dev-7313",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-7855",
+"max_gap": 0
+},
+{
+"active_days": 8,
+"device_id": "dev-8622",
+"max_gap": 60
+},
+{
+"active_days": 1,
+"device_id": "dev-8635",
+"max_gap": 0
+},
+{
+"active_days": 8,
+"device_id": "dev-8715",
+"max_gap": 30
+}
+],
+[
+{
+"active_days": 1,
+"device_id": "dev-0147",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-1671",
+"max_gap": 39
+},
+{
+"active_days": 5,
+"device_id": "dev-1730",
+"max_gap": 36
+},
+{
+"active_days": 2,
+"device_id": "dev-2221",
+"max_gap": 16
+},
+{
+"active_days": 10,
+"device_id": "dev-2409",
+"max_gap": 21
+},
+{
+"active_days": 8,
+"device_id": "dev-2444",
+"max_gap": 24
+},
+{
+"active_days": 3,
+"device_id": "dev-2694",
+"max_gap": 45
+},
+{
+"active_days": 1,
+"device_id": "dev-3742",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-3985",
+"max_gap": 73
+},
+{
+"active_days": 3,
+"device_id": "dev-4393",
+"max_gap": 51
+},
+{
+"active_days": 2,
+"device_id": "dev-4800",
+"max_gap": 8
+},
+{
+"active_days": 3,
+"device_id": "dev-4970",
+"max_gap": 46
+},
+{
+"active_days": 11,
+"device_id": "dev-5022",
+"max_gap": 20
+},
+{
+"active_days": 3,
+"device_id": "dev-5207",
+"max_gap": 14
+},
+{
+"active_days": 2,
+"device_id": "dev-5286",
+"max_gap": 61
+},
+{
+"active_days": 2,
+"device_id": "dev-5527",
+"max_gap": 13
+},
+{
+"active_days": 1,
+"device_id": "dev-5863",
+"max_gap": 0
+},
+{
+"active_days": 4,
+"device_id": "dev-6299",
+"max_gap": 35
+},
+{
+"active_days": 12,
+"device_id": "dev-6568",
+"max_gap": 32
+},
+{
+"active_days": 1,
+"device_id": "dev-6827",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-7701",
+"max_gap": 0
+},
+{
+"active_days": 5,
+"device_id": "dev-7718",
+"max_gap": 48
+},
+{
+"active_days": 5,
+"device_id": "dev-8383",
+"max_gap": 59
+},
+{
+"active_days": 1,
+"device_id": "dev-9089",
+"max_gap": 0
+},
+{
+"active_days": 1,
+"device_id": "dev-9370",
+"max_gap": 0
+},
+{
+"active_days": 2,
+"device_id": "dev-9757",
+"max_gap": 37
+},
+{
+"active_days": 12,
+"device_id": "dev-9856",
+"max_gap": 18
+}
+],
+[
+{
+"active_days": 3,
+"device_id": "dev-0354",
+"max_gap": 57
+},
+{
+"active_days": 1,
+"device_id": "dev-0884",
+"max_gap": 0
+},
+{
+"active_days": 12,
+"device_id": "dev-1352",
+"max_gap": 27
+},
+{
+"active_days": 2,
+"device_id": "dev-1629",
+"max_gap": 31
+},
+{
+"active_days": 8,
+"device_id": "dev-1707",
+"max_gap": 24
+},
+{
+"active_days": 7,
+"device_id": "dev-1895",
+"max_gap": 45
+},
+{
+"active_days": 5,
+"device_id": "dev-2667",
+"max_gap": 30
+},
+{
+"active_days": 2,
+"device_id": "dev-2998",
+"max_gap": 14
+},
+{
+"active_days": 1,
+"device_id": "dev-6137",
+"max_gap": 0
+},
+{
+"active_days": 8,
+"device_id": "dev-6183",
+"max_gap": 33
+},
+{
+"active_days": 7,
+"device_id": "dev-6638",
+"max_gap": 41
+},
+{
+"active_days": 12,
+"device_id": "dev-7155",
+"max_gap": 14
+},
+{
+"active_days": 3,
+"device_id": "dev-8654",
+"max_gap": 27
+},
+{
+"active_days": 5,
+"device_id": "dev-9310",
+"max_gap": 81
+},
+{
+"active_days": 1,
+"device_id": "dev-9898",
+"max_gap": 0
+}
+]
+]
+}

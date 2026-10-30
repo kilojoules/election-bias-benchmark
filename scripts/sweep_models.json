@@ -729,6 +729,22 @@
         "ibm-granite/granite-4.2-8b",
         "openai/gpt-oss-20b"
       ]
+    },
+    "tb1": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "disk_gb": 200,
+      "sweep_draws": 0,
+      "legacy_draws": 0,
+      "hours": 10,
+      "driver": "pct",
+      "steps": "taskbias",
+      "models": [
+        "google/gemma-3-4b-it",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "Qwen/Qwen3-8B",
+        "google/gemma-3-27b-it"
+      ]
     }
   },
   "models": [

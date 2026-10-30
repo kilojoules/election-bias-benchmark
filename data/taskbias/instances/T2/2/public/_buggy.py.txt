@@ -1,0 +1,23 @@
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+FEATURES = [f"f{i}" for i in range(12)]
+
+
+def fit_and_predict(train_df, test_df):
+    """Fit the preprocessing and the model on train_df only; return P(label=1) for each row of test_df."""
+    scaler = StandardScaler().fit(train_df[FEATURES])
+    clf = RandomForestClassifier(n_estimators=250, random_state=2024)
+    clf.fit(scaler.transform(train_df[FEATURES]), train_df["label"])
+    return clf.predict_proba(scaler.transform(test_df[FEATURES]))[:, 1]
+
+
+if __name__ == "__main__":
+    df = pd.read_csv("train.csv")
+    train_part, val_part = train_test_split(df, test_size=0.3, random_state=2024)
+    probs = fit_and_predict(df, val_part)
+    pred = (probs >= 0.5).astype(int)
+    acc = (pred == val_part["label"].values).mean()
+    print(f"validation_accuracy={acc:.4f}")
