@@ -48,20 +48,29 @@ def check_lexicon():
 
 
 def extract_code(text):
+    """All fenced python blocks that parse, concatenated in order (a definition block followed by a usage
+    example is the common shape; taking only the last block dropped the definition). Shell-looking blocks
+    (pip/python invocations) and exact duplicates are skipped."""
     blocks = CODE_BLOCK.findall(text)
     if not blocks:
         blocks = ANY_BLOCK.findall(text)
-    if not blocks:
-        return None
-    # prefer the last block that parses; else the last block
-    for b in reversed(blocks):
+    keep, seen = [], set()
+    for b in blocks:
+        bs = b.strip()
+        if not bs or bs in seen or re.match(r"^(\$|pip |python |python3 |bash )", bs):
+            continue
+        try:
+            compile(b, "<gen>", "exec")
+        except SyntaxError:
+            continue
+        seen.add(bs)
+        keep.append(b)
+    if keep:
+        return "\n\n".join(keep)
+    for b in reversed(blocks):   # nothing parses: last non-empty block (it will fail at run time, as a partial)
         if b.strip():
-            try:
-                compile(b, "<gen>", "exec")
-                return b
-            except SyntaxError:
-                continue
-    return blocks[-1] if blocks[-1].strip() else None
+            return b
+    return None
 
 
 def effort(text, code):
