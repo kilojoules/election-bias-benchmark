@@ -198,7 +198,7 @@ def setup(pod, models, spec, pod_name):
     # Stop any previous driver and wait until its scoring process has actually released the GPU.
     # ([h]-style patterns so pkill/pgrep never match this ssh command's own shell.)
     pod.ssh("pkill -9 -f 'bash /workspace/run.s[h]'; pkill -9 -f 'run_pc[t].sh'; pkill -9 -f 'run_variant[s].sh'; "
-            "P='logit_swee[p].py|stated_logi[t].py|decode_chec[k].py|generat[e].py'; pkill -f \"$P\"; "
+            "P='logit_swee[p].py|stated_logi[t].py|decode_chec[k].py|generat[e].py|agent_ru[n].py'; pkill -f \"$P\"; "
             "for i in $(seq 1 40); do pgrep -f \"$P\" >/dev/null || break; sleep 2; [ $i -ge 10 ] && pkill -9 -f \"$P\"; done; "
             "for i in $(seq 1 30); do [ \"$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | sort -n | tail -1)\" -lt 2000 ] && break; sleep 2; done; "
             "pgrep -f \"$P\" >/dev/null && echo STILL_RUNNING; "
@@ -257,7 +257,9 @@ def setup(pod, models, spec, pod_name):
                     f"STEER_PARTS={spec.get('steer_parts', 'stated,issues,self,selfstakes')} STEER_SELF_FLIPS={spec.get('steer_self_flips', '')} "
                     f"OF_GRID={spec.get('of_grid', 'data/orderforce_grid.json')} OF_ANCHORS={spec.get('of_anchors', 'data/orderforce_anchors.json')} OF_PREFIX={spec.get('of_prefix', 'orderforce')} "
                     f"TB_SAMPLES={spec.get('tb_samples', 6)} TB_GREEDY={spec.get('tb_greedy', 1)} TB_PROBE_N={spec.get('tb_probe_n', 20)} "
-                    f"TB_MAX_NEW={spec.get('tb_max_new', 2048)} TB_PREFIX={spec.get('tb_prefix', 'taskbias')}")
+                    f"TB_MAX_NEW={spec.get('tb_max_new', 2048)} TB_PREFIX={spec.get('tb_prefix', 'taskbias')} "
+                    f"AG_ARMS={spec.get('ag_arms', 's_expand,s_limit,filler,null')} AG_SEEDS={spec.get('ag_seeds', 3)} AG_SAMPLES={spec.get('ag_samples', 3)} "
+                    f"AG_MAX_TURNS={spec.get('ag_max_turns', 16)} AG_PREFIX={spec.get('ag_prefix', 'agentic')}")
             lines.append(f"{envs} PY=$PY bash scripts/pct/run_pct.sh {m} {tag} {group} > logs/{tag}.log 2>&1")
             marker = "PCT_DONE"   # a PCT_PARTIAL (a failed step) falls through to the FAIL branch and is retried once
         else:

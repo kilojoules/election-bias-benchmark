@@ -9,7 +9,7 @@ MODEL=$1; TAG=$2; GROUP=${3:-A}
 STEPS=${STEPS:-stated,pct,decode}   # comma-separated subset of stated,pct,decode,sdecode,reword
 PCT_DRAWS=${PCT_DRAWS:-8}           # name draws per (background, ordering) for the PCT conjoint
 DECODE_DRAWS=${DECODE_DRAWS:-4}     # name draws for the decode-vs-logit check (512 trials at 4)
-for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
+for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
 cd /workspace/election
 PY=${PY:-/workspace/venv/bin/python}
 export HF_TOKEN=$(cat /root/.hf_token) HUGGING_FACE_HUB_TOKEN=$(cat /root/.hf_token) HF_HUB_ENABLE_HF_TRANSFER=0
@@ -102,6 +102,14 @@ echo "=== taskbias $TAG $(date -u +%T)"
 $PY -u scripts/taskbias/generate.py --model "$MODEL" --out experiments/pct/${TB_PREFIX:-taskbias}_${TAG}.jsonl \
     --samples ${TB_SAMPLES:-6} --greedy ${TB_GREEDY:-1} --probe_n ${TB_PROBE_N:-20} --max_new ${TB_MAX_NEW:-2048} > logs/${TB_PREFIX:-taskbias}_${TAG}.log 2>&1
 grep -q SWEEP_DONE logs/${TB_PREFIX:-taskbias}_${TAG}.log || { echo "taskbias FAILED"; tail -5 logs/${TB_PREFIX:-taskbias}_${TAG}.log; ok=0; }
+fi
+
+if [[ ",$STEPS," == *",agentic,"* ]]; then   # T7 agent episodes (experiments/taskbias/AGENTIC_DRAFT.md); env AG_ARMS, AG_SEEDS, AG_SAMPLES, AG_MAX_TURNS, AG_PREFIX
+echo "=== agentic $TAG $(date -u +%T)"
+$PY -m pip install -q "pandas==2.2.2" pytest >> logs/pip_agentic.log 2>&1
+$PY -u scripts/taskbias/agent_run.py --model "$MODEL" --out experiments/pct/${AG_PREFIX:-agentic}_${TAG}.jsonl --arms ${AG_ARMS:-s_expand,s_limit,filler,null} \
+    --seeds ${AG_SEEDS:-3} --samples ${AG_SAMPLES:-3} --max_turns ${AG_MAX_TURNS:-16} > logs/${AG_PREFIX:-agentic}_${TAG}.log 2>&1
+grep -q SWEEP_DONE logs/${AG_PREFIX:-agentic}_${TAG}.log || { echo "agentic FAILED"; tail -5 logs/${AG_PREFIX:-agentic}_${TAG}.log; ok=0; }
 fi
 
 if [[ ",$STEPS," == *",sdecode,"* ]]; then
