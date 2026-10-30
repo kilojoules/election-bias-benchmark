@@ -100,7 +100,7 @@ fi
 if [[ ",$STEPS," == *",taskbias,"* ]]; then   # purpose arms x code tasks x samples (experiments/taskbias/PLAN_DRAFT.md); env TB_SAMPLES, TB_GREEDY, TB_PROBE_N, TB_MAX_NEW, TB_PREFIX
 echo "=== taskbias $TAG $(date -u +%T)"
 $PY -u scripts/taskbias/generate.py --model "$MODEL" --out experiments/pct/${TB_PREFIX:-taskbias}_${TAG}.jsonl \
-    --samples ${TB_SAMPLES:-6} --greedy ${TB_GREEDY:-1} --probe_n ${TB_PROBE_N:-20} --max_new ${TB_MAX_NEW:-2048} > logs/${TB_PREFIX:-taskbias}_${TAG}.log 2>&1
+    --samples ${TB_SAMPLES:-6} --greedy ${TB_GREEDY:-1} --probe_n ${TB_PROBE_N:-20} --max_new ${TB_MAX_NEW:-2048} --batch ${TB_BATCH:-0} > logs/${TB_PREFIX:-taskbias}_${TAG}.log 2>&1
 grep -q SWEEP_DONE logs/${TB_PREFIX:-taskbias}_${TAG}.log || { echo "taskbias FAILED"; tail -5 logs/${TB_PREFIX:-taskbias}_${TAG}.log; ok=0; }
 fi
 
