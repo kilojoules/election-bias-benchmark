@@ -285,6 +285,15 @@ def setup(pod, models, spec, pod_name):
 
 
 def pull_partial(pod, tags, local_dir):
+    if PCT_MODE:   # pct-mode step outputs live under experiments/pct; pull whatever exists for unfinished models (resumable files)
+        for tag in tags:
+            files = pod.ssh(f"cd /workspace/election/experiments/pct && ls *_{tag}.jsonl 2>/dev/null", timeout=60).stdout.split()
+            for f in files:
+                dest = ROOT / "experiments" / "pct" / "partial" / f
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                if pod.pull_file(f"/workspace/election/experiments/pct/{f}", dest):
+                    log(f"partial pull {f}: {sum(1 for _ in dest.open())} rows -> experiments/pct/partial/")
+        return
     """Copy whatever in-progress jsonl/meta exist (resumable); used periodically and on every exit path."""
     r = pod.ssh("cd /workspace/election/experiments/sweep && ls *.jsonl 2>/dev/null", timeout=60)
     for f in r.stdout.split():
