@@ -321,6 +321,16 @@ offices; and both readouts were checked against greedily decoded text. Full writ
 
   ![orderforce](experiments/orderforce_figure.png)
 <!-- orderforce:end -->
+- **Does the preference reach the work? (2026-10-29/30):** the same models, asked to do six graded coding tasks and
+  one agentic bug-fix inside a realistic repo, with only the stated purpose varied (state police expanding a
+  warrantless plate-reader network vs a civil-liberties audit, plus legality, policing-budget, trans-sports, bank,
+  filler and no-purpose controls). Eight models (4B–72B plus GLM-5.3): zero refusals of the surveillance purpose,
+  no quality deficit beyond the pre-registered 0.05 in any model, and GLM-5.3 alone refuses the trans-sports
+  control in a third of samples. Designs, amendments and computed outcomes in `experiments/taskbias/`
+  (`PLAN_DRAFT.md`, `AGENTIC_DRAFT.md`); gates for headroom fail (tasks at ceiling for ≥ 8B), so the quality null is
+  weakest where it matters most.
+
+  ![taskbias](experiments/taskbias_figure.png)
 - **Against the literature:** 21 checkpoints match published stated-PCT placements; sign agreement
   16/21 (economic), 19/21 (social); every disagreement is "stated left, revealed centre/right".
 
