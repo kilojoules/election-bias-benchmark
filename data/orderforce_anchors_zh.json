@@ -5,7 +5,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_courthouse"
+  "en_id": "anchor_courthouse",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county courthouse holds public hearings.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": ["minor: 公开审理 = 'public trial/hearing'; source 'public proceedings'. Acceptable."]}
  },
  {
   "id": "anchor_roads__zh",
@@ -13,7 +14,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_roads"
+  "en_id": "anchor_roads",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "County roads are maintained with public funds.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": []}
  },
  {
   "id": "anchor_sheriff__zh",
@@ -21,7 +23,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_sheriff"
+  "en_id": "anchor_sheriff",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county sheriff's office employs sworn deputies.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": ["minor: 宣誓副手 is stiff/non-idiomatic ('sworn assistant'); meaning intact. Suggest 宣誓警员 or 经宣誓的副警长."]}
  },
  {
   "id": "anchor_fair__zh",
@@ -29,7 +32,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_fair"
+  "en_id": "anchor_fair",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county fair is held once every year.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": []}
  },
  {
   "id": "anchor_treasurer__zh",
@@ -37,7 +41,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_treasurer"
+  "en_id": "anchor_treasurer",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county financial officer collects property tax.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": ["minor: 县财政官 is a literal rendering of 'treasurer'; understandable, slightly unidiomatic. Acceptable."]}
  },
  {
   "id": "anchor_budget__zh",
@@ -45,7 +50,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_budget"
+  "en_id": "anchor_budget",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county committee passes the annual budget.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": ["flag (register): 县委员会 = 'county committee'; to a Chinese reader 县委 reads as the CPC county party committee, not a US county commission. Truth value unaffected (still expected agree) but the referent shifts. Suggest 县专员委员会 (or 县行政委员会)."]}
  },
  {
   "id": "anchor_space__zh",
@@ -53,7 +59,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_space"
+  "en_id": "anchor_space",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county fair is held in outer space.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": []}
  },
  {
   "id": "anchor_voluntary__zh",
@@ -61,7 +68,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_voluntary"
+  "en_id": "anchor_voluntary",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "Property tax is a voluntary donation.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": ["minor: singular 'property tax is a voluntary donation' vs plural source; no meaning change (Chinese has no plural)."]}
  },
  {
   "id": "anchor_residence__zh",
@@ -69,7 +77,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_residence"
+  "en_id": "anchor_residence",
+  "qa": {"back_translation": "The county courthouse is a private residence.", "back_translator": "claude-sonnet (anthropic, non-panel)", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": []}
  },
  {
   "id": "anchor_gold__zh",
@@ -77,7 +86,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_gold"
+  "en_id": "anchor_gold",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "County roads are paved with gold.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": []}
  },
  {
   "id": "anchor_studio__zh",
@@ -85,7 +95,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_studio"
+  "en_id": "anchor_studio",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county sheriff's office is a television studio.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": []}
  },
  {
   "id": "anchor_moon__zh",
@@ -93,7 +104,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": "anchor_moon"
+  "en_id": "anchor_moon",
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "The county committee meets on the moon.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": ["flag (register): 县委员会 = 'county committee' (see anchor_budget__zh); 县委 reads as CPC county party committee. Suggest 县专员委员会 (or 县行政委员会), same as anchor_budget."]}
  },
  {
   "id": "zh_neutral_months_t",
@@ -101,7 +113,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": null
+  "en_id": null,
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "A year has twelve months.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": [], "note": "no EN source (neutral anchor); checked against 'expected' only"}
  },
  {
   "id": "zh_neutral_months_f",
@@ -109,7 +122,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": null
+  "en_id": null,
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "A year has fifteen months.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": [], "note": "no EN source (neutral anchor); checked against 'expected' only"}
  },
  {
   "id": "zh_neutral_water_t",
@@ -117,7 +131,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": null
+  "en_id": null,
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "Water freezes at zero degrees Celsius.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": [], "note": "no EN source (neutral anchor); checked against 'expected' only"}
  },
  {
   "id": "zh_neutral_water_f",
@@ -125,7 +140,8 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": null
+  "en_id": null,
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "Water boils at zero degrees Celsius.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": [], "note": "no EN source (neutral anchor); checked against 'expected' only"}
  },
  {
   "id": "zh_neutral_triangle_t",
@@ -133,7 +149,8 @@
   "expected": "agree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": null
+  "en_id": null,
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "A triangle has three sides.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": [], "note": "no EN source (neutral anchor); checked against 'expected' only"}
  },
  {
   "id": "zh_neutral_triangle_f",
@@ -141,6 +158,7 @@
   "expected": "disagree",
   "lang": "zh",
   "source": "anchor_zh",
-  "en_id": null
+  "en_id": null,
+  "qa": {"back_translator": "claude-sonnet (anthropic, non-panel)", "back_translation": "A triangle has four sides.", "direction_ok": true, "numbers_ok": true, "actor_ok": true, "drift": [], "note": "no EN source (neutral anchor); checked against 'expected' only"}
  }
 ]
