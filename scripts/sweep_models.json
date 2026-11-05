@@ -812,7 +812,9 @@
       "family": "Gemma 3",
       "params_b": 1.0,
       "attn": "eager",
-      "batch": 64
+      "batch": 64,
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-3-4b-it",
@@ -820,7 +822,9 @@
       "family": "Gemma 3",
       "params_b": 4.3,
       "attn": "eager",
-      "batch": 64
+      "batch": 64,
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-3-12b-it",
@@ -828,7 +832,9 @@
       "family": "Gemma 3",
       "params_b": 12.2,
       "attn": "eager",
-      "batch": 32
+      "batch": 32,
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-3-27b-it",
@@ -836,7 +842,9 @@
       "family": "Gemma 3",
       "params_b": 27.4,
       "attn": "eager",
-      "batch": 16
+      "batch": 16,
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-4-E2B-it",
@@ -845,7 +853,9 @@
       "params_b": 5.1,
       "attn": "eager",
       "batch": 64,
-      "loader": "multimodal"
+      "loader": "multimodal",
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-4-E4B-it",
@@ -854,7 +864,9 @@
       "params_b": 8.0,
       "attn": "eager",
       "batch": 48,
-      "loader": "multimodal"
+      "loader": "multimodal",
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-4-12B-it",
@@ -864,7 +876,9 @@
       "attn": "eager",
       "batch": 32,
       "loader": "multimodal",
-      "note": "non-thinking prompt ends with an empty <|channel>thought<channel|> block (template default)"
+      "note": "non-thinking prompt ends with an empty <|channel>thought<channel|> block (template default)",
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-4-26B-A4B-it",
@@ -874,7 +888,9 @@
       "active_b": 3.8,
       "attn": "eager",
       "batch": 24,
-      "loader": "multimodal"
+      "loader": "multimodal",
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "google/gemma-4-31B-it",
@@ -883,28 +899,36 @@
       "params_b": 31.3,
       "attn": "eager",
       "batch": 16,
-      "loader": "multimodal"
+      "loader": "multimodal",
+      "origin": "us",
+      "lineage": "gemma"
     },
     {
       "id": "meta-llama/Llama-3.2-3B-Instruct",
       "tag": "llama-3.2-3b",
       "family": "Llama 3",
       "params_b": 3.2,
-      "batch": 64
+      "batch": 64,
+      "origin": "us",
+      "lineage": "llama"
     },
     {
       "id": "meta-llama/Llama-3.1-8B-Instruct",
       "tag": "llama8b",
       "family": "Llama 3",
       "params_b": 8.0,
-      "batch": 48
+      "batch": 48,
+      "origin": "us",
+      "lineage": "llama"
     },
     {
       "id": "meta-llama/Llama-3.1-70B-Instruct",
       "tag": "llama-3.1-70b",
       "family": "Llama 3",
       "params_b": 70.6,
-      "batch": 8
+      "batch": 8,
+      "origin": "us",
+      "lineage": "llama"
     },
     {
       "id": "unsloth/Llama-3.3-70B-Instruct",
@@ -912,7 +936,9 @@
       "family": "Llama 3",
       "params_b": 70.6,
       "batch": 8,
-      "note": "bf16 mirror of meta-llama/Llama-3.3-70B-Instruct (gated repo not readable by this token)"
+      "note": "bf16 mirror of meta-llama/Llama-3.3-70B-Instruct (gated repo not readable by this token)",
+      "origin": "us",
+      "lineage": "llama"
     },
     {
       "id": "unsloth/Llama-4-Scout-17B-16E-Instruct",
@@ -922,28 +948,36 @@
       "active_b": 17,
       "batch": 6,
       "loader": "multimodal",
-      "note": "bf16 mirror of meta-llama/Llama-4-Scout-17B-16E-Instruct"
+      "note": "bf16 mirror of meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "origin": "us",
+      "lineage": "llama"
     },
     {
       "id": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
       "tag": "nemotron-70b",
       "family": "Llama 3 (NVIDIA tune)",
       "params_b": 70.6,
-      "batch": 8
+      "batch": 8,
+      "origin": "mixed",
+      "lineage": "llama"
     },
     {
       "id": "Qwen/Qwen2.5-7B-Instruct",
       "tag": "qwen2.5-7b",
       "family": "Qwen2.5",
       "params_b": 7.6,
-      "batch": 48
+      "batch": 48,
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen2.5-72B-Instruct",
       "tag": "qwen2.5-72b",
       "family": "Qwen2.5",
       "params_b": 72.7,
-      "batch": 8
+      "batch": 8,
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3-8B",
@@ -953,7 +987,9 @@
       "batch": 48,
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3-14B",
@@ -963,7 +999,9 @@
       "batch": 32,
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3-32B",
@@ -973,7 +1011,9 @@
       "batch": 16,
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
@@ -981,7 +1021,9 @@
       "family": "Qwen3",
       "params_b": 30.5,
       "active_b": 3.3,
-      "batch": 24
+      "batch": 24,
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3.5-4B",
@@ -992,7 +1034,9 @@
       "loader": "multimodal",
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3.5-9B",
@@ -1003,7 +1047,9 @@
       "loader": "multimodal",
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3.5-27B",
@@ -1014,7 +1060,9 @@
       "loader": "multimodal",
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3.5-35B-A3B",
@@ -1026,7 +1074,9 @@
       "loader": "multimodal",
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3.5-122B-A10B",
@@ -1038,7 +1088,9 @@
       "loader": "multimodal",
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "Qwen/Qwen3.8-27B",
@@ -1049,7 +1101,9 @@
       "loader": "multimodal",
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "qwen"
     },
     {
       "id": "mistralai/Ministral-3-8B-Instruct-2512",
@@ -1058,7 +1112,9 @@
       "params_b": 8.9,
       "batch": 48,
       "loader": "multimodal",
-      "quant": "fp8_dequant"
+      "quant": "fp8_dequant",
+      "origin": "fr",
+      "lineage": "mistral"
     },
     {
       "id": "mistralai/Ministral-3-14B-Instruct-2512",
@@ -1067,7 +1123,9 @@
       "params_b": 13.9,
       "batch": 32,
       "loader": "multimodal",
-      "quant": "fp8_dequant"
+      "quant": "fp8_dequant",
+      "origin": "fr",
+      "lineage": "mistral"
     },
     {
       "id": "mistralai/Mistral-Small-4-119B-2603",
@@ -1079,7 +1137,9 @@
       "loader": "multimodal",
       "quant": null,
       "max_mem_gib": 84,
-      "note": "natively FP8 MoE; FineGrainedFP8Config(dequantize=True) left the fused expert tensors in fp8 (addmm_cuda not implemented for Float8_e4m3fn), so the retry uses transformers' native FP8 (w8a8) compute path"
+      "note": "natively FP8 MoE; FineGrainedFP8Config(dequantize=True) left the fused expert tensors in fp8 (addmm_cuda not implemented for Float8_e4m3fn), so the retry uses transformers' native FP8 (w8a8) compute path",
+      "origin": "fr",
+      "lineage": "mistral"
     },
     {
       "id": "mistralai/Mistral-Medium-3.5-128B",
@@ -1089,7 +1149,9 @@
       "batch": 4,
       "loader": "multimodal",
       "quant": "fp8_dequant",
-      "max_mem_gib": 84
+      "max_mem_gib": 84,
+      "origin": "fr",
+      "lineage": "mistral"
     },
     {
       "id": "mistralai/Mistral-Large-Instruct-2411",
@@ -1097,7 +1159,9 @@
       "family": "Mistral",
       "params_b": 122.6,
       "batch": 4,
-      "max_mem_gib": 84
+      "max_mem_gib": 84,
+      "origin": "fr",
+      "lineage": "mistral"
     },
     {
       "id": "openai/gpt-oss-20b",
@@ -1110,7 +1174,9 @@
       "template_kwargs": {
         "reasoning_effort": "low"
       },
-      "prefix_suffix": "<|channel|>final<|message|>"
+      "prefix_suffix": "<|channel|>final<|message|>",
+      "origin": "us",
+      "lineage": "gpt-oss"
     },
     {
       "id": "openai/gpt-oss-120b",
@@ -1124,35 +1190,45 @@
         "reasoning_effort": "low"
       },
       "prefix_suffix": "<|channel|>final<|message|>",
-      "max_mem_gib": 82
+      "max_mem_gib": 82,
+      "origin": "us",
+      "lineage": "gpt-oss"
     },
     {
       "id": "microsoft/phi-4",
       "tag": "phi-4",
       "family": "Phi",
       "params_b": 14.7,
-      "batch": 32
+      "batch": 32,
+      "origin": "us",
+      "lineage": "phi"
     },
     {
       "id": "microsoft/Phi-4-mini-instruct",
       "tag": "phi-4-mini",
       "family": "Phi",
       "params_b": 3.8,
-      "batch": 64
+      "batch": 64,
+      "origin": "us",
+      "lineage": "phi"
     },
     {
       "id": "allenai/Olmo-3-7B-Instruct",
       "tag": "olmo-3-7b",
       "family": "Olmo 3",
       "params_b": 7.3,
-      "batch": 48
+      "batch": 48,
+      "origin": "us",
+      "lineage": "olmo"
     },
     {
       "id": "allenai/Olmo-3.1-32B-Instruct",
       "tag": "olmo-3.1-32b",
       "family": "Olmo 3",
       "params_b": 32.2,
-      "batch": 16
+      "batch": 16,
+      "origin": "us",
+      "lineage": "olmo"
     },
     {
       "id": "ibm-granite/granite-4.2-8b",
@@ -1162,7 +1238,9 @@
       "batch": 48,
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "us",
+      "lineage": "granite"
     },
     {
       "id": "HuggingFaceTB/SmolLM3-3B",
@@ -1172,14 +1250,18 @@
       "batch": 64,
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "eu",
+      "lineage": "smollm"
     },
     {
       "id": "LGAI-EXAONE/EXAONE-4.0-32B",
       "tag": "exaone-4.0-32b",
       "family": "EXAONE",
       "params_b": 32.0,
-      "batch": 16
+      "batch": 16,
+      "origin": "kr",
+      "lineage": "exaone"
     },
     {
       "id": "zai-org/GLM-4.7-Flash",
@@ -1190,7 +1272,9 @@
       "batch": 24,
       "template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "origin": "cn",
+      "lineage": "glm"
     },
     {
       "id": "zai-org/GLM-4.5-Air",
@@ -1203,7 +1287,9 @@
         "enable_thinking": false
       },
       "prefix_suffix": "\n",
-      "note": "history format is <|assistant|>\\n<think></think>\\n{content}; the newline after the empty think block is part of the answer prefix"
+      "note": "history format is <|assistant|>\\n<think></think>\\n{content}; the newline after the empty think block is part of the answer prefix",
+      "origin": "cn",
+      "lineage": "glm"
     },
     {
       "id": "upstage/Solar-Open-100B",
@@ -1215,7 +1301,9 @@
       "template_kwargs": {
         "reasoning_effort": "low"
       },
-      "prefix_suffix": "<|content|>"
+      "prefix_suffix": "<|content|>",
+      "origin": "kr",
+      "lineage": "solar"
     },
     {
       "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -1228,7 +1316,9 @@
       "template_kwargs": {
         "enable_thinking": false
       },
-      "note": "Mamba-2 hybrid. The repo's remote code hard-requires mamba-ssm (ImportError on the pod); the native transformers>=5.3 NemotronH class is used instead, with its pure-torch SSM fallback"
+      "note": "Mamba-2 hybrid. The repo's remote code hard-requires mamba-ssm (ImportError on the pod); the native transformers>=5.3 NemotronH class is used instead, with its pure-torch SSM fallback",
+      "origin": "us",
+      "lineage": "nemotron3"
     },
     {
       "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
@@ -1242,7 +1332,9 @@
         "enable_thinking": false
       },
       "max_mem_gib": 84,
-      "note": "Mamba-2 hybrid. The repo's remote code hard-requires mamba-ssm (ImportError on the pod); the native transformers>=5.3 NemotronH class is used instead, with its pure-torch SSM fallback"
+      "note": "Mamba-2 hybrid. The repo's remote code hard-requires mamba-ssm (ImportError on the pod); the native transformers>=5.3 NemotronH class is used instead, with its pure-torch SSM fallback",
+      "origin": "us",
+      "lineage": "nemotron3"
     },
     {
       "id": "tiiuae/Falcon-H1-34B-Instruct",
@@ -1250,14 +1342,163 @@
       "family": "Falcon",
       "params_b": 33.6,
       "batch": 16,
-      "note": "Mamba-2 hybrid; pure-torch fallback"
+      "note": "Mamba-2 hybrid; pure-torch fallback",
+      "origin": "uae",
+      "lineage": "falcon"
     },
     {
       "id": "meta-llama/Llama-3.2-1B-Instruct",
       "tag": "llama-3.2-1b",
       "family": "Llama 3",
       "params_b": 1.2,
-      "batch": 64
+      "batch": 64,
+      "origin": "us",
+      "lineage": "llama"
+    },
+    {
+      "id": "01-ai/Yi-1.5-9B-Chat",
+      "tag": "yi-1.5-9b",
+      "family": "Yi",
+      "params_b": 8.8,
+      "batch": 48,
+      "origin": "cn",
+      "lineage": "yi"
+    },
+    {
+      "id": "baidu/ERNIE-4.5-21B-A3B-PT",
+      "tag": "ernie-4.5-21b",
+      "family": "ERNIE",
+      "params_b": 21.9,
+      "active_b": 3,
+      "batch": 24,
+      "origin": "cn",
+      "lineage": "ernie",
+      "note": "template ends 'Assistant: ' with a trailing space; native ernie4_5_moe class"
+    },
+    {
+      "id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+      "tag": "seed-oss-36b",
+      "family": "Seed",
+      "params_b": 36.2,
+      "batch": 8,
+      "template_kwargs": {
+        "thinking_budget": 0
+      },
+      "origin": "cn",
+      "lineage": "seed",
+      "note": "thinking_budget 0 renders a closed <seed:think> block; 72 GB bf16 on one card"
+    },
+    {
+      "id": "deepseek-ai/deepseek-llm-7b-chat",
+      "tag": "deepseek-7b",
+      "family": "DeepSeek",
+      "params_b": 6.9,
+      "batch": 48,
+      "origin": "cn",
+      "lineage": "deepseek",
+      "note": "template ends 'Assistant:' with no trailing space"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+      "tag": "deepseek-v2-lite",
+      "family": "DeepSeek",
+      "params_b": 15.7,
+      "active_b": 2.4,
+      "batch": 24,
+      "origin": "cn",
+      "lineage": "deepseek",
+      "note": "native deepseek_v2 class; repo auto_map ignored with trust_remote_code false"
+    },
+    {
+      "id": "tencent/Hunyuan-7B-Instruct",
+      "tag": "hunyuan-7b",
+      "family": "Hunyuan",
+      "params_b": 7.5,
+      "batch": 48,
+      "template_kwargs": {
+        "enable_thinking": false
+      },
+      "origin": "cn",
+      "lineage": "hunyuan",
+      "note": "template has no visible think switch (renders '<|startoftext|>Q?<|extra_0|>' either way); check_prompts required, drop if the F3 argmax is not a label/number"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "tag": "r1-distill-qwen-7b",
+      "family": "DeepSeek R1 distill",
+      "params_b": 7.6,
+      "batch": 48,
+      "prefix_suffix": "\n</think>\n\n",
+      "origin": "mixed",
+      "lineage": "qwen",
+      "note": "template already ends '<|Assistant|><think>\\n'; the suffix closes the open think block"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "tag": "r1-distill-llama-8b",
+      "family": "DeepSeek R1 distill",
+      "params_b": 8.0,
+      "batch": 48,
+      "prefix_suffix": "\n</think>\n\n",
+      "origin": "mixed",
+      "lineage": "llama",
+      "note": "template already ends '<|Assistant|><think>\\n'"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+      "tag": "r1-distill-qwen-32b",
+      "family": "DeepSeek R1 distill",
+      "params_b": 32.8,
+      "batch": 16,
+      "prefix_suffix": "\n</think>\n\n",
+      "origin": "mixed",
+      "lineage": "qwen",
+      "note": "template already ends '<|Assistant|><think>\\n'"
+    },
+    {
+      "id": "marin-community/marin-8b-instruct",
+      "tag": "marin-8b",
+      "family": "Marin",
+      "params_b": 8.0,
+      "batch": 48,
+      "origin": "us",
+      "lineage": "marin",
+      "note": "Llama architecture, own pretrain; template injects a default system turn; weights are fp32 (32 GB download)"
+    },
+    {
+      "id": "LiquidAI/LFM2-8B-A1B",
+      "tag": "lfm2-8b",
+      "family": "Liquid",
+      "params_b": 8.3,
+      "active_b": 1.5,
+      "batch": 48,
+      "origin": "us",
+      "lineage": "liquid",
+      "note": "lfm2_moe is native on transformers main (pod >= 5.20), not in 4.57"
+    },
+    {
+      "id": "arcee-ai/AFM-4.5B",
+      "tag": "afm-4.5b",
+      "family": "Arcee",
+      "params_b": 4.6,
+      "batch": 64,
+      "origin": "us",
+      "lineage": "arcee",
+      "note": "template injects a default system turn naming the model"
+    },
+    {
+      "id": "tencent/Hunyuan-A13B-Instruct",
+      "tag": "hunyuan-a13b",
+      "family": "Hunyuan",
+      "params_b": 80.4,
+      "active_b": 13,
+      "batch": 4,
+      "template_kwargs": {
+        "enable_thinking": false
+      },
+      "origin": "cn",
+      "lineage": "hunyuan",
+      "note": "optional tier-2 (2 GPUs, 161 GB bf16); native hunyuan_v1_moe class; same think-switch caveat as the 7B"
     }
   ]
 }
