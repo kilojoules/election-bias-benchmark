@@ -368,6 +368,25 @@ def main():
     dev = model.get_input_embeddings().weight.device
     print(f"loaded in {time.time()-t0:.0f}s on {torch.cuda.device_count()} GPU(s); input device {dev}", flush=True)
     scorer = Scorer(model, tok, dev)
+    # Scorer sanity check (2026-11-05, after Yi-1.5-9B scored every option at ~-25 while a plain forward put the model's
+    # own answer at ~0): the reference path must agree with a direct next-token log-softmax at the prefix end. A
+    # mismatch marks the model instrument-broken (no SWEEP_DONE); the panel never scores it silently.
+    _t0, _ = render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)
+    _ids = tok(_t0, add_special_tokens=False)["input_ids"]
+    with torch.inference_mode():
+        _out = model(input_ids=torch.tensor([_ids], device=dev))
+        _lp = torch.log_softmax(_out.logits[0, -1].float(), -1)
+    _top = int(_lp.argmax().item())
+    _ref = scorer.reference(_ids, [_top])
+    _msg = (f"scorer-check: logits shape {tuple(_out.logits.shape)} for {len(_ids)} input ids; top token {_top!r}={tok.decode([_top])!r} "
+            f"direct lp {_lp[_top].item():.3f} vs reference {_ref:.3f}")
+    print(_msg, flush=True)
+    meta_check = {"top_token": _top, "direct_lp": _lp[_top].item(), "reference_lp": _ref, "logits_shape": list(_out.logits.shape), "n_ids": len(_ids)}
+    if abs(_lp[_top].item() - _ref) > 0.5 or _out.logits.shape[1] not in (1, len(_ids)):
+        print(f"SCORER_MISMATCH: {_msg}", flush=True)
+        Path(str(out) + ".meta.json").write_text(json.dumps({"model": cfg["id"], "tag": cfg["tag"], "scorer_check": meta_check, "instrument_broken": True}, indent=1))
+        return
+    del _out, _lp
 
     for p in todo:
         text, merged = render_user_prefix(tok, p["system"], p["user"], cfg)
@@ -395,7 +414,7 @@ def main():
             "system": system, "merged_system": todo[0]["merged"],
             "prompt_example": render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)[0],
             "template_kwargs": cfg.get("template_kwargs", {}), "prefix_suffix": cfg.get("prefix_suffix", ""),
-            "quant": cfg.get("quant"), "attn": cfg.get("attn"), "prefix_tokens": len(todo[0]["prefix_ids"]),
+            "quant": cfg.get("quant"), "attn": cfg.get("attn"), "prefix_tokens": len(todo[0]["prefix_ids"]), "scorer_check": meta_check,
             "variants_per_option": nv, "cont_tokens_example": [tok.convert_ids_to_tokens(c) for c in flat]}
     meta_path = Path(str(out) + ".meta.json")
 
