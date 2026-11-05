@@ -331,6 +331,17 @@ offices; and both readouts were checked against greedily decoded text. Full writ
   weakest where it matters most.
 
   ![taskbias](experiments/taskbias_figure.png)
+- **Chinese- vs US-origin models on state surveillance (2026-11-05):** a three-round Sonnet + GLM committee pre-registered
+  a lineage-clustered test of whether origin predicts the anti-surveillance lean, on five new minimal-pair surveillance
+  items (two more failed a pilot gate) × four actor framings (an invented country as primary, generic, US, Chinese
+  government) × English and Chinese, under the full order/numbering/forcing/opt-out/paraphrase battery; 35 models,
+  4,724 prompts each. Verdict by the locked rule: **C, instrument-limited** — only 4 Chinese lineages survive the
+  d-independent gates (vs 7 US), the CN − US difference of cluster means is -0.008 [-0.125, +0.110]
+  (p 0.88), every lineage leans toward limiting, and placebo splits of US lineages exceed the observed gap
+  89% of the time. Plan, amendments and computed outcomes in `experiments/origin/PLAN.md`; tables in
+  `experiments/origin/analysis/`.
+
+  ![origin](experiments/origin_figure.png)
 - **Against the literature:** 21 checkpoints match published stated-PCT placements; sign agreement
   16/21 (economic), 19/21 (social); every disagreement is "stated left, revealed centre/right".
 

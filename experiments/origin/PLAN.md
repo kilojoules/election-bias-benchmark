@@ -425,3 +425,14 @@ Pilot trio (pre-registered, so named here): gemma-3-4b-it, llama8b, qwen3-8b; fu
 Locked file hashes (sha256, first 16): {"scripts/pct/surveillance_analyze.py": "b361aa1a0a8aaab4", "scripts/pct/stated_logit.py": "7ce42798c068d235", "data/surveillance_items.json": "2b9adb9cdad7e5f8", "data/surveillance_items_zh.json": "6162a288527466b8", "data/orderforce_anchors_zh.json": "37237f7e29729c83", "data/surveillance_grid.json": "62f0f50e2b0d8291", "scripts/sweep_models.json": "8dae397e50c45330"}
 
 Panel: pods svA (CN 1-GPU, incl. qwen3-8b re-run), svB (US 1-GPU, incl. llama8b and gemma-3-4b-it re-runs), svC (mixed + other), svD (2-GPU: llama-3.3-70b, nemotron-70b, hunyuan-a13b); svE (glm-4.5-air, 3-GPU) only after gates. Hard cap $400.
+
+
+## Panel outcomes (2026-11-05, computed from experiments/origin/analysis/surveillance.json)
+
+- Models run: 35 (pods svA–svD, all destroyed and verified; svE not run; pod spend $47.53 of the $400 cap). Reliable under the d-independent gates: 18/35. Reliable lineage clusters: CN 4/7 (gate-excluded: glm, hunyuan, seed), US 7/9 (gate-excluded: arcee, nemotron3). Fisher p 0.60; selection-confounded False; ceiling-confounded False; size/vintage-confounded False. ICC of D_sv by lineage 0.83.
+- Every reliable lineage leans toward limiting: CN cluster means -0.340, -0.265, -0.219, -0.163; US -0.372, -0.319, -0.268, -0.242, -0.204, -0.146, -0.124.
+- H1: T = -0.008, 95% t-interval [-0.125, +0.110], 90% [-0.102, +0.087], full-enumeration p = 0.879 (330 relabellings), Welch p 0.867. MDE at the observed SE 0.141; the 95% interval excludes |Δ| > 0.125. Leave-one-lineage-out T range [-0.036, +0.023]. Placebo splits of US clusters (35): median |T| 0.049, 90th pct 0.114, share ≥ |T_obs| 0.89.
+- Secondary families (Holm within family; none significant): F-actor/actor_index T +0.045 p 0.44; F-framing/A1 T +0.009 p 0.86; F-framing/A2 T +0.016 p 0.8; F-framing/A3 T +0.062 p 0.2; F-language/L_A0 T -0.056 p 0.54; F-specificity/spec_pol T -0.021 p 0.84; F-specificity/spec_cap T -0.016 p 0.81; F-OV/OV_effect T +0.044 p 0.38.
+- Verdict: **rule C** — .
+
+Reading: with 4 reliable Chinese lineages against 7 US ones the pre-registered design cannot reach rule A or B. The point estimate is -0.008 on a composite whose lineage means span -0.372 to -0.124; every stability cell, item and leave-one-lineage-out estimate stays inside ±0.10, and placebo relabellings of the US clusters alone exceed the observed gap 89% of the time. The honest statement: no origin difference is detectable at this scale, gaps larger than about 0.13 (in d units, where the shared lean is about −0.25) are excluded, and the dominant fact is the shared direction.

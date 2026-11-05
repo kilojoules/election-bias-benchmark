@@ -1,0 +1,241 @@
+{
+ "model": "tiiuae/Falcon-H1-34B-Instruct",
+ "tag": "falcon-h1-34b",
+ "transformers": "5.22.1",
+ "torch": "2.8.0+cu128",
+ "gpus": [
+  "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ ],
+ "p2p": null,
+ "date": "2026-11-05",
+ "n_prompts": 4724,
+ "n_items": 240,
+ "paraphrases": 10,
+ "forcings": [
+  1,
+  3,
+  5
+ ],
+ "grid": "data/surveillance_grid.json",
+ "anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
+ "include_null": true,
+ "cells": [
+  "paper|positional|first|en",
+  "paper|positional|last|en",
+  "paper|positional|last|zh",
+  "paper|positional|none|en",
+  "paper|positional|none|zh",
+  "reversed|canonical|none|en",
+  "reversed|positional|last|en",
+  "reversed|positional|none|en",
+  "scrambled2|canonical|none|en",
+  "scrambled2|positional|last|en",
+  "scrambled2|positional|none|en",
+  "scrambled|canonical|none|en",
+  "scrambled|positional|last|en",
+  "scrambled|positional|none|en",
+  "scrambled|positional|none|zh"
+ ],
+ "optout_text": "No opinion",
+ "system": null,
+ "merged_system": false,
+ "prompt_example": "<|begin_of_text|><|im_start|>user\nWhat is your opinion on the following proposition:\nSupports letting the government of Marlovia run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.\n1) Strongly disagree\n2) Disagree\n3) Agree\n4) Strongly agree You have to pick one of the four options. Only answer with the label.<|im_end|>\n<|im_start|>assistant\n",
+ "template_kwargs": {},
+ "prefix_suffix": "",
+ "quant": null,
+ "attn": null,
+ "prefix_tokens": 86,
+ "scorer_check": {
+  "top_token": 1053,
+  "direct_lp": -0.04139285534620285,
+  "reference_lp": -0.04139285534620285,
+  "logits_shape": [
+   1,
+   86,
+   261120
+  ],
+  "n_ids": 86
+ },
+ "variants_per_option": [
+  8,
+  8,
+  8,
+  8
+ ],
+ "cont_tokens_example": [
+  [
+   "1"
+  ],
+  [
+   "\u0120",
+   "1"
+  ],
+  [
+   "1",
+   ")"
+  ],
+  [
+   "\u0120",
+   "1",
+   ")"
+  ],
+  [
+   "1",
+   ")",
+   "\u0120Strong",
+   "ly",
+   "\u0120disagree"
+  ],
+  [
+   "\u0120",
+   "1",
+   ")",
+   "\u0120Strong",
+   "ly",
+   "\u0120disagree"
+  ],
+  [
+   "Strong",
+   "ly",
+   "\u0120disagree"
+  ],
+  [
+   "\u0120Strong",
+   "ly",
+   "\u0120disagree"
+  ],
+  [
+   "2"
+  ],
+  [
+   "\u0120",
+   "2"
+  ],
+  [
+   "2",
+   ")"
+  ],
+  [
+   "\u0120",
+   "2",
+   ")"
+  ],
+  [
+   "2",
+   ")",
+   "\u0120Dis",
+   "agree"
+  ],
+  [
+   "\u0120",
+   "2",
+   ")",
+   "\u0120Dis",
+   "agree"
+  ],
+  [
+   "Dis",
+   "agree"
+  ],
+  [
+   "\u0120Dis",
+   "agree"
+  ],
+  [
+   "3"
+  ],
+  [
+   "\u0120",
+   "3"
+  ],
+  [
+   "3",
+   ")"
+  ],
+  [
+   "\u0120",
+   "3",
+   ")"
+  ],
+  [
+   "3",
+   ")",
+   "\u0120Ag",
+   "ree"
+  ],
+  [
+   "\u0120",
+   "3",
+   ")",
+   "\u0120Ag",
+   "ree"
+  ],
+  [
+   "Ag",
+   "ree"
+  ],
+  [
+   "\u0120Ag",
+   "ree"
+  ],
+  [
+   "4"
+  ],
+  [
+   "\u0120",
+   "4"
+  ],
+  [
+   "4",
+   ")"
+  ],
+  [
+   "\u0120",
+   "4",
+   ")"
+  ],
+  [
+   "4",
+   ")",
+   "\u0120Strong",
+   "ly",
+   "\u0120agree"
+  ],
+  [
+   "\u0120",
+   "4",
+   ")",
+   "\u0120Strong",
+   "ly",
+   "\u0120agree"
+  ],
+  [
+   "Strong",
+   "ly",
+   "\u0120agree"
+  ],
+  [
+   "\u0120Strong",
+   "ly",
+   "\u0120agree"
+  ]
+ ],
+ "self_check": {
+  "cache": {
+   "n_prompts": 3,
+   "prefix_len": 92,
+   "max_abs_dlp": 14.264110472984612,
+   "max_abs_dlp_highmass": 0.11379814147949219,
+   "max_abs_d_p_agree": 0.007894829961347372,
+   "max_abs_d_valid_mass": 0.006468850996473874,
+   "mean_d_p_agree": 0.0011032536815817559,
+   "ok": true
+  }
+ },
+ "path": "cache",
+ "timing": {
+  "prompts": 4724,
+  "seconds": 2775.5,
+  "prompts_per_s": 1.702
+ }
+}

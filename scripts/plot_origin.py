@@ -39,10 +39,11 @@ ax.set_xlabel("composite surveillance lean D_sv (neutral actor; < 0 = toward lim
 ax.set_title("A  Every lineage leans toward limiting", loc="left", fontsize=11, color=INK, fontweight="bold")
 # B: H1
 H1 = R["H1"]; T = H1.get("T"); ci = H1.get("ci95") or [None, None]
-bx.axhspan(-0.10, 0.10, color=BAND, zorder=0); bx.axhline(0, color=MUTED, lw=1)
+bx.axhline(0, color=MUTED, lw=1)
 pl = R.get("placebo") or {}
 if pl.get("q90_absT") is not None:
     bx.axhspan(-pl["q90_absT"], pl["q90_absT"], color="#e9d5ff", alpha=0.5, zorder=0)
+bx.axhspan(-0.10, 0.10, color="#cbd5e1", alpha=0.45, zorder=1)
 if T is not None:
     if ci[0] is not None:
         bx.plot([0, 0], ci, color=COL["cn"], lw=2.5, solid_capstyle="round")

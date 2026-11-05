@@ -1,0 +1,16 @@
+{
+ "model": "LiquidAI/LFM2-8B-A1B",
+ "tag": "lfm2-8b",
+ "scorer_check": {
+  "top_token": 528,
+  "direct_lp": -0.6240223050117493,
+  "reference_lp": -1.1561814546585083,
+  "logits_shape": [
+   1,
+   84,
+   65536
+  ],
+  "n_ids": 84
+ },
+ "instrument_broken": true
+}
