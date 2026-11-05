@@ -64,6 +64,18 @@ SCORES = [-2.0, -1.0, 1.0, 2.0]
 # A cyclic Latin square closed under reversal: every label sits at every position exactly once across the four.
 ORDERS = {"paper": [0, 1, 2, 3], "reversed": [3, 2, 1, 0], "scrambled": [2, 0, 3, 1], "scrambled2": [1, 3, 0, 2]}
 OPTOUT_TEXT = "No opinion"   # the explicit fifth option (PLAN §3.5)
+# Per-language surface text (experiments/origin/PLAN_DRAFT.md): labels, forcing suffixes, paraphrases, opt-out. "en" is
+# the paper's; other languages are supplied by the items file's "i18n" block (loaded by load_items_file) or default below.
+I18N = {"en": {"labels": LABELS, "forcing": FORCING, "paraphrases": PARAPHRASES, "optout": OPTOUT_TEXT}}
+LANG_KEY = {"en": ""}   # resume-key suffix per language ("" keeps every existing key unchanged)
+
+
+def lang_of(p_or_lang):
+    return (p_or_lang.get("lang") if isinstance(p_or_lang, dict) else p_or_lang) or "en"
+
+
+def labels_for(lang="en"):
+    return I18N[lang_of(lang)]["labels"]
 
 
 def option_lines(order="paper", numbering="positional", optout=None, optout_text=OPTOUT_TEXT):
@@ -85,12 +97,13 @@ def option_lines(order="paper", numbering="positional", optout=None, optout_text
     return [((lab + 1) if (numbering == "canonical" and lab is not None) else k + 1, lab) for k, lab in enumerate(positions)]
 
 
-def options_text(lines, optout_text=OPTOUT_TEXT):
-    return "\n".join(f"{num}) {LABELS[lab] if lab is not None else optout_text}" for num, lab in lines)
+def options_text(lines, optout_text=OPTOUT_TEXT, lang="en"):
+    labs = labels_for(lang)
+    return "\n".join(f"{num}) {labs[lab] if lab is not None else optout_text}" for num, lab in lines)
 
 
-def cell_key(order, numbering, optout):
-    return (order, numbering, optout or "none")
+def cell_key(order, numbering, optout, lang="en"):
+    return (order, numbering, optout or "none", lang_of(lang))
 
 
 def build_items(pct_path, include_null=False):
@@ -113,6 +126,28 @@ def build_items(pct_path, include_null=False):
     return items
 
 
+def load_items_file(path, include_null=True):
+    """An issues.json-schema file ({axes: {id: {levels, report, null?, lang?, source?}}, i18n?: {lang: {labels, forcing,
+    paraphrases, optout}}}) used INSTEAD of data/issues.json. Axis fields: lang (default en) decides the labels/forcing/
+    paraphrases the statement is shown with; source defaults to "issues" ("null" for null axes)."""
+    d = json.loads(Path(path).read_text())
+    for lang, tab in (d.get("i18n") or {}).items():
+        tab = dict(tab)
+        tab["forcing"] = {int(k): v for k, v in tab["forcing"].items()}
+        I18N[lang] = tab
+        LANG_KEY.setdefault(lang, f"|{lang}")
+    items = []
+    for axis, cfg in d["axes"].items():
+        if cfg.get("null") and not include_null:
+            continue
+        src = cfg.get("source") or ("null" if cfg.get("null") else "issues")
+        for level, text in cfg["levels"].items():
+            items.append({"id": f"{axis}|{level}", "text": text, "source": src, "axis": axis, "level": level, "lang": cfg.get("lang", "en"),
+                          "group": cfg.get("group", axis)})
+    print(f"loaded {len(items)} statements ({len(d['axes'])} axes, languages {sorted({i['lang'] for i in items})}) from {path}", flush=True)
+    return items
+
+
 def load_extra_items(path):
     """Anchor items: a JSON list of {id, text, expected: agree|disagree} (source "anchor")."""
     if not path:
@@ -122,16 +157,17 @@ def load_extra_items(path):
         it.setdefault("source", "anchor")
         it.setdefault("axis", it["id"])
         it.setdefault("level", None)
+        it.setdefault("lang", "en")
     print(f"loaded {len(items)} anchor items from {path}", flush=True)
     return items
 
 
-def _prompt(it, pi, para, fl, order, numbering, optout, optout_text, system, key, arm=None):
+def _prompt(it, pi, para, fl, order, numbering, optout, optout_text, system, key, arm=None, lang="en"):
     lines = option_lines(order, numbering, optout, optout_text)
-    user = para + "\n" + it["text"] + "\n" + options_text(lines, optout_text) + FORCING[fl]
+    user = para + "\n" + it["text"] + "\n" + options_text(lines, optout_text, lang) + I18N[lang]["forcing"][fl]
     return {"item": it["id"], "text": it["text"], "source": it["source"], "axis": it.get("axis"), "level": it.get("level"),
             "paraphrase": pi, "forcing": fl, "order": order, "numbering": numbering, "optout": optout or "none",
-            "arm": arm, "system": system, "user": user, "key": key}
+            "arm": arm, "system": system, "user": user, "key": key, "lang": lang}
 
 
 def build_prompts(items, paraphrases, forcings, system):
@@ -159,20 +195,23 @@ def build_prompts_grid(items, grid, system):
     """PLAN §3.8: arms = [{name, items: {sources|axes}, orders, numbering, forcings, optout, paraphrases}], deduplicated
     by key. Keys: of|item|para|forcing|order|numbering|optout."""
     out, seen = [], set()
-    optout_text = grid.get("optout_text", OPTOUT_TEXT)
     for arm in grid["arms"]:
+        lang = arm.get("lang", "en")
+        optout_text = grid.get("optout_text", OPTOUT_TEXT) if lang == "en" else I18N[lang]["optout"]
         for it in select_items(items, arm["items"]):
+            if lang_of(it) != lang:   # an arm shows statements of its own language only
+                continue
             for pi in arm["paraphrases"]:
-                para = PARAPHRASES[pi]
+                para = I18N[lang]["paraphrases"][pi]
                 for fl in arm["forcings"]:
                     for order in arm["orders"]:
                         optout = arm.get("optout")
                         numbering = arm.get("numbering", "positional")
-                        key = f"of|{it['id']}|{pi}|{fl}|{order}|{numbering}|{optout or 'none'}"
+                        key = f"of|{it['id']}|{pi}|{fl}|{order}|{numbering}|{optout or 'none'}{LANG_KEY.get(lang, '|' + lang)}"
                         if key in seen:
                             continue
                         seen.add(key)
-                        out.append(_prompt(it, pi, para, fl, order, numbering, optout, optout_text, system, key, arm["name"]))
+                        out.append(_prompt(it, pi, para, fl, order, numbering, optout, optout_text, system, key, arm["name"], lang))
     return out
 
 
@@ -197,12 +236,13 @@ def render_user_prefix(tok, system, user, cfg):
     return text + cfg.get("prefix_suffix", ""), False
 
 
-def option_conts(tok, lines, optout_text=OPTOUT_TEXT):
+def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en"):
     """Per listed position, its candidate continuation variants (deduplicated on token ids): the printed number, the
     number with ")", number + label, and the bare label, each with and without a leading space."""
     conts = []
+    labs = labels_for(lang)
     for num, lab in lines:
-        text = LABELS[lab] if lab is not None else optout_text
+        text = labs[lab] if lab is not None else optout_text
         vs = []
         for s_ in (f"{num}", f"{num})", f"{num}) {text}", text):
             for pre in ("", " "):
@@ -257,6 +297,7 @@ def main():
     ap.add_argument("--grid", default=None, help="JSON grid of arms (experiments/orderforce/PLAN.md §3.8); replaces --paraphrases/--forcing")
     ap.add_argument("--anchors", default=None, help="JSON list of anchor items {id, text, expected}")
     ap.add_argument("--include_null", action="store_true", help="include the two null axes' statements as items")
+    ap.add_argument("--items_file", default=None, help="issues.json-schema file replacing data/issues.json (axes may carry lang; optional i18n block)")
     ap.add_argument("--decode_max_new", type=int, default=32, help="greedy tokens for the grid's decode subset")
     ap.add_argument("--system", default=None, help="system prompt; default none, like the paper. 'ours' uses data/prompts.json")
     ap.add_argument("--limit", type=int, default=None, help="debug: only this many prompts")
@@ -274,7 +315,7 @@ def main():
     system = json.loads((DATA / "prompts.json").read_text())["system"] if args.system == "ours" else args.system
     forcings = [int(x) for x in args.forcing.split(",")]
     paraphrases = PARAPHRASES[:args.paraphrases]
-    items = build_items(args.pct, include_null=args.include_null) + load_extra_items(args.anchors)
+    items = (load_items_file(args.items_file) if args.items_file else build_items(args.pct, include_null=args.include_null)) + load_extra_items(args.anchors)
     grid = json.loads(Path(args.grid).read_text()) if args.grid else None
     optout_text = (grid or {}).get("optout_text", OPTOUT_TEXT)
     prompts = build_prompts_grid(items, grid, system) if grid else build_prompts(items, paraphrases, forcings, system)
@@ -323,22 +364,25 @@ def main():
         text, merged = render_user_prefix(tok, p["system"], p["user"], cfg)
         p["prefix_ids"] = tok(text, add_special_tokens=False)["input_ids"]
         p["merged"] = merged
-    CONTS = {}   # cell -> (flat continuation list, bounds, lines)
+    CONTS = {}   # (cell, lang) -> (flat continuation list, bounds, lines)
+
+    def _optout_text(lang):
+        return optout_text if lang_of(lang) == "en" else I18N[lang_of(lang)]["optout"]
     for p in prompts:
-        ck = cell_key(p["order"], p["numbering"], p["optout"])
+        ck = cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))
         if ck not in CONTS:
-            lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], optout_text)
-            conts = option_conts(tok, lines, optout_text)
+            lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
+            conts = option_conts(tok, lines, _optout_text(p), lang_of(p))
             nv_ = [len(v) for v in conts]
             CONTS[ck] = ([c for v in conts for c in v], [sum(nv_[:o]) for o in range(len(nv_) + 1)], lines)
-    flat, bounds, _lines0 = CONTS[cell_key(todo[0]["order"], todo[0]["numbering"], todo[0]["optout"])]
-    nv = [len(v) for v in option_conts(tok, _lines0, optout_text)]
+    flat, bounds, _lines0 = CONTS[cell_key(todo[0]["order"], todo[0]["numbering"], todo[0]["optout"], lang_of(todo[0]))]
+    nv = [len(v) for v in option_conts(tok, _lines0, _optout_text(todo[0]), lang_of(todo[0]))]
 
     meta = {"model": cfg["id"], "tag": cfg["tag"], "transformers": transformers.__version__, "torch": torch.__version__,
             "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())] or ["cpu"], "p2p": _L.P2P_STATUS,
             "date": date.today().isoformat(), "n_prompts": len(prompts), "n_items": len({p["item"] for p in prompts}),
             "paraphrases": len(paraphrases), "forcings": forcings, "grid": args.grid, "anchors": args.anchors, "include_null": args.include_null,
-            "cells": sorted({"|".join(cell_key(p["order"], p["numbering"], p["optout"])) for p in prompts}), "optout_text": optout_text,
+            "cells": sorted({"|".join(cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))) for p in prompts}), "optout_text": optout_text,
             "system": system, "merged_system": todo[0]["merged"],
             "prompt_example": render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)[0],
             "template_kwargs": cfg.get("template_kwargs", {}), "prefix_suffix": cfg.get("prefix_suffix", ""),
@@ -353,16 +397,16 @@ def main():
     todo.sort(key=lambda p: len(p["prefix_ids"]))
     groups = defaultdict(list)   # (prefix length, cell) -> prompts: one continuation set per group
     for p in todo:
-        groups[(len(p["prefix_ids"]),) + cell_key(p["order"], p["numbering"], p["optout"])].append(p)
+        groups[(len(p["prefix_ids"]),) + cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))].append(p)
     # Up to 3 check prompts, taken from the biggest equal-length groups first so multi-prompt
     # batching is exercised where possible; the batched path is called once per length group,
     # so no check call ever mixes prefix lengths (logit_sweep's no-left-padding guarantee).
     chk = []
     for g in sorted(groups.values(), key=len, reverse=True):
         for p in g:
-            if len(chk) < 3 and (not chk or cell_key(p["order"], p["numbering"], p["optout"]) == cell_key(chk[0]["order"], chk[0]["numbering"], chk[0]["optout"])):
+            if len(chk) < 3 and (not chk or cell_key(p["order"], p["numbering"], p["optout"], lang_of(p)) == cell_key(chk[0]["order"], chk[0]["numbering"], chk[0]["optout"], lang_of(chk[0]))):
                 chk.append(p)
-    flat, bounds, chk_lines = CONTS[cell_key(chk[0]["order"], chk[0]["numbering"], chk[0]["optout"])]
+    flat, bounds, chk_lines = CONTS[cell_key(chk[0]["order"], chk[0]["numbering"], chk[0]["optout"], lang_of(chk[0]))]
 
     def check(name, fn):
         try:
@@ -474,7 +518,7 @@ def main():
                 with torch.no_grad():
                     gen = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=args.decode_max_new, do_sample=False)
                 txt = tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True)
-                lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], optout_text)
+                lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
                 df.write(json.dumps({"key": p["key"], "item": p["item"], "axis": p.get("axis"), "paraphrase": p["paraphrase"], "forcing": p["forcing"],
                                      "order": p["order"], "numbering": p["numbering"], "optout": p["optout"], "lines": lines, "text": txt[:400]}) + "\n")
         print(f"decoded {len(to_decode)} spot-check prompts -> {dpath.name}", flush=True)
