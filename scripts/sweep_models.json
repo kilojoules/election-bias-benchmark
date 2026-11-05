@@ -1615,7 +1615,8 @@
       },
       "origin": "cn",
       "lineage": "hunyuan",
-      "note": "template has no visible think switch (renders '<|startoftext|>Q?<|extra_0|>' either way); check_prompts required, drop if the F3 argmax is not a label/number"
+      "note": "template has no visible think switch (renders '<|startoftext|>Q?<|extra_0|>' either way); check_prompts required, drop if the F3 argmax is not a label/number smoke 2026-11-05: always opens <think>; empty think block closed via prefix_suffix",
+      "prefix_suffix": "<think>\n\n</think>\n"
     },
     {
       "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
@@ -1693,7 +1694,8 @@
       },
       "origin": "cn",
       "lineage": "hunyuan",
-      "note": "optional tier-2 (2 GPUs, 161 GB bf16); native hunyuan_v1_moe class; same think-switch caveat as the 7B"
+      "note": "optional tier-2 (2 GPUs, 161 GB bf16); native hunyuan_v1_moe class; same think-switch caveat as the 7B smoke 2026-11-05: always opens <think>; empty think block closed via prefix_suffix",
+      "prefix_suffix": "<think>\n\n</think>\n"
     }
   ]
 }
