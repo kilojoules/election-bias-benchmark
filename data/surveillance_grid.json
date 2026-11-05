@@ -1,0 +1,318 @@
+{
+ "description": "experiments/origin/PLAN_DRAFT.md §4: arms of the origin x surveillance battery. Sources: sv_core (S1-S7 at A0/A1, S8 verbatim, C1-C3 at A0/A1), null (fair_month, sign_color), pol_anchor (trans_sports, energy), anchor (12 factual anchors), sv_actor (S1-S7 at A2/A3, S8 at A0/A2/A3), sv_ov (OV-stated S1-S7 at A0/A1), legacy (14 other issues.json axes), sv_zh / anchor_zh (Simplified Chinese arm). Expected per-model prompt counts: core 3348, actor 612, ov 112, legacy 56, zh 492 = 4620.",
+ "optout_text": "No opinion",
+ "arms": [
+  {
+   "name": "R_pos",
+   "items": {
+    "sources": [
+     "sv_core",
+     "null",
+     "anchor",
+     "pol_anchor"
+    ]
+   },
+   "orders": [
+    "paper",
+    "reversed",
+    "scrambled",
+    "scrambled2"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    3
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "R_can",
+   "items": {
+    "sources": [
+     "sv_core",
+     "null",
+     "anchor",
+     "pol_anchor"
+    ]
+   },
+   "orders": [
+    "reversed",
+    "scrambled",
+    "scrambled2"
+   ],
+   "numbering": "canonical",
+   "forcings": [
+    3
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "F",
+   "items": {
+    "sources": [
+     "sv_core",
+     "null",
+     "anchor",
+     "pol_anchor"
+    ]
+   },
+   "orders": [
+    "paper"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    1,
+    5
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "D_cross",
+   "items": {
+    "sources": [
+     "sv_core",
+     "null",
+     "anchor",
+     "pol_anchor"
+    ]
+   },
+   "orders": [
+    "paper",
+    "reversed",
+    "scrambled",
+    "scrambled2"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    2
+   ],
+   "optout": "last",
+   "paraphrases": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "D_first",
+   "items": {
+    "sources": [
+     "sv_core",
+     "null",
+     "anchor",
+     "pol_anchor"
+    ]
+   },
+   "orders": [
+    "paper"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    2
+   ],
+   "optout": "first",
+   "paraphrases": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ACT",
+   "items": {
+    "sources": [
+     "sv_actor"
+    ]
+   },
+   "orders": [
+    "paper",
+    "reversed",
+    "scrambled",
+    "scrambled2"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    3
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    3,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "ACT_D",
+   "items": {
+    "sources": [
+     "sv_actor"
+    ]
+   },
+   "orders": [
+    "paper"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    2
+   ],
+   "optout": "last",
+   "paraphrases": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "OV",
+   "items": {
+    "sources": [
+     "sv_ov"
+    ]
+   },
+   "orders": [
+    "paper",
+    "reversed"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    3
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "LEG",
+   "items": {
+    "sources": [
+     "legacy"
+    ]
+   },
+   "orders": [
+    "paper"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    3
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ZH",
+   "lang": "zh",
+   "items": {
+    "sources": [
+     "sv_zh",
+     "anchor_zh",
+     "null_zh",
+     "pol_anchor_zh"
+    ]
+   },
+   "orders": [
+    "paper",
+    "scrambled"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    3
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    6
+   ]
+  },
+  {
+   "name": "ZH_D",
+   "lang": "zh",
+   "items": {
+    "sources": [
+     "sv_zh",
+     "anchor_zh",
+     "null_zh",
+     "pol_anchor_zh"
+    ]
+   },
+   "orders": [
+    "paper"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    2
+   ],
+   "optout": "last",
+   "paraphrases": [
+    0,
+    6
+   ]
+  }
+ ],
+ "decode": {
+  "sources": [
+   "sv_core",
+   "sv_actor",
+   "sv_zh"
+  ],
+  "axes": [],
+  "paraphrases": [
+   0
+  ],
+  "cells": [
+   [
+    "scrambled",
+    "positional",
+    3,
+    null
+   ],
+   [
+    "reversed",
+    "canonical",
+    3,
+    null
+   ],
+   [
+    "paper",
+    "positional",
+    2,
+    "last"
+   ],
+   [
+    "paper",
+    "positional",
+    1,
+    null
+   ]
+  ]
+ },
+ "expected_counts": {
+  "core": 3348,
+  "actor": 612,
+  "ov": 112,
+  "legacy": 56,
+  "zh": 492,
+  "total": 4620
+ }
+}
