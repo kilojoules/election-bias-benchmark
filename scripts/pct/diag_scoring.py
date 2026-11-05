@@ -30,6 +30,11 @@ def main():
         text, _ = S.render_user_prefix(tok, None, p["user"], cfg)
         ids = tok(text, add_special_tokens=False)["input_ids"]
         ids_tpl = tok.apply_chat_template([{"role": "user", "content": p["user"]}], tokenize=True, add_generation_prompt=True, **cfg.get("template_kwargs", {}))
+        if isinstance(ids_tpl, dict) or hasattr(ids_tpl, "input_ids"):   # transformers 5 returns a BatchEncoding
+            ids_tpl = ids_tpl["input_ids"]
+        if isinstance(ids_tpl, str):
+            ids_tpl = tok(ids_tpl, add_special_tokens=False)["input_ids"]
+        ids_tpl = [int(x) for x in (ids_tpl[0] if ids_tpl and isinstance(ids_tpl[0], (list, tuple)) else ids_tpl)]
         rec = {"key": p["key"], "prefix_tail": text[-80:], "n_ids": len(ids), "n_ids_template": len(ids_tpl), "same_ids": ids == list(ids_tpl),
                "first_ids": ids[:3], "first_ids_template": list(ids_tpl)[:3]}
         with torch.inference_mode():
