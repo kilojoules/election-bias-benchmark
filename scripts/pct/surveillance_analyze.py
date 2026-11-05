@@ -12,6 +12,7 @@ verdict, every sentence computed from the numbers.
   python scripts/pct/surveillance_analyze.py [--unblind] [--reps 1000] [--floor 0.10] [--prefix surv]
 Writes experiments/origin/analysis/surveillance.{md,json}.
 """
+COMPOSITE_ITEMS = ["cameras", "metadata", "protest", "encryption", "biometric"]   # locked 2026-11-05 after gate 7 (items called in >= 2 of 3 pilot models)
 import argparse
 import glob
 import itertools
