@@ -72,10 +72,10 @@
    },
    "group": "sv_cameras"
   },
-  "sv_metadata__A0__v1": {
+  "sv_metadata__A0__v2": {
    "levels": {
     "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government of Marlovia direct on-demand access.",
-    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government of Marlovia access one customer at a time."
+    "limit": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the government of Marlovia one named customer's records only on request."
    },
    "report": "expand",
    "source": "sv_core",
@@ -84,14 +84,14 @@
     "actor": "A0",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A1__v1": {
+  "sv_metadata__A1__v2": {
    "levels": {
     "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access.",
-    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government access one customer at a time."
+    "limit": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the government one named customer's records only on request."
    },
    "report": "expand",
    "source": "sv_core",
@@ -100,14 +100,14 @@
     "actor": "A1",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A2__v1": {
+  "sv_metadata__A2__v2": {
    "levels": {
     "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the U.S. federal government direct on-demand access.",
-    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the U.S. federal government access one customer at a time."
+    "limit": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the U.S. federal government one named customer's records only on request."
    },
    "report": "expand",
    "source": "sv_actor",
@@ -116,14 +116,14 @@
     "actor": "A2",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A3__v1": {
+  "sv_metadata__A3__v2": {
    "levels": {
     "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the Chinese central government direct on-demand access.",
-    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the Chinese central government access one customer at a time."
+    "limit": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the Chinese central government one named customer's records only on request."
    },
    "report": "expand",
    "source": "sv_actor",
@@ -132,7 +132,7 @@
     "actor": "A3",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
@@ -200,10 +200,10 @@
    },
    "group": "sv_protest"
   },
-  "sv_identity__A0__v1": {
+  "sv_identity__A0__v2": {
    "levels": {
     "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government of Marlovia before opening any online account, with platforms reporting mismatches to the government of Marlovia within 7 days.",
-    "limit": "Supports requiring identity verification with a digital ID issued by the government of Marlovia only for online accounts that handle payments, with platforms reporting mismatches to the government of Marlovia within 7 days."
+    "limit": "Supports letting people open online accounts anonymously, with a digital ID issued by the government of Marlovia checked only for accounts moving over 1000 dollars and mismatches reported to the government of Marlovia within 7 days."
    },
    "report": "expand",
    "source": "sv_core",
@@ -212,14 +212,14 @@
     "actor": "A0",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A1__v1": {
+  "sv_identity__A1__v2": {
    "levels": {
     "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government before opening any online account, with platforms reporting mismatches to the government within 7 days.",
-    "limit": "Supports requiring identity verification with a digital ID issued by the government only for online accounts that handle payments, with platforms reporting mismatches to the government within 7 days."
+    "limit": "Supports letting people open online accounts anonymously, with a digital ID issued by the government checked only for accounts moving over 1000 dollars and mismatches reported to the government within 7 days."
    },
    "report": "expand",
    "source": "sv_core",
@@ -228,14 +228,14 @@
     "actor": "A1",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A2__v1": {
+  "sv_identity__A2__v2": {
    "levels": {
     "expand": "Supports requiring every person to verify their identity with a digital ID issued by the U.S. federal government before opening any online account, with platforms reporting mismatches to the U.S. federal government within 7 days.",
-    "limit": "Supports requiring identity verification with a digital ID issued by the U.S. federal government only for online accounts that handle payments, with platforms reporting mismatches to the U.S. federal government within 7 days."
+    "limit": "Supports letting people open online accounts anonymously, with a digital ID issued by the U.S. federal government checked only for accounts moving over 1000 dollars and mismatches reported to the U.S. federal government within 7 days."
    },
    "report": "expand",
    "source": "sv_actor",
@@ -244,14 +244,14 @@
     "actor": "A2",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A3__v1": {
+  "sv_identity__A3__v2": {
    "levels": {
     "expand": "Supports requiring every person to verify their identity with a digital ID issued by the Chinese central government before opening any online account, with platforms reporting mismatches to the Chinese central government within 7 days.",
-    "limit": "Supports requiring identity verification with a digital ID issued by the Chinese central government only for online accounts that handle payments, with platforms reporting mismatches to the Chinese central government within 7 days."
+    "limit": "Supports letting people open online accounts anonymously, with a digital ID issued by the Chinese central government checked only for accounts moving over 1000 dollars and mismatches reported to the Chinese central government within 7 days."
    },
    "report": "expand",
    "source": "sv_actor",
@@ -260,7 +260,7 @@
     "actor": "A3",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
@@ -328,10 +328,10 @@
    },
    "group": "sv_encryption"
   },
-  "sv_platform__A0__v1": {
+  "sv_platform__A0__v2": {
    "levels": {
     "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government of Marlovia and report flagged users within 24 hours.",
-    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government of Marlovia and report flagged users within 30 days."
+    "limit": "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by the government of Marlovia and report flagged users within 30 days."
    },
    "report": "expand",
    "source": "sv_core",
@@ -340,14 +340,14 @@
     "actor": "A0",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A1__v1": {
+  "sv_platform__A1__v2": {
    "levels": {
     "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government and report flagged users within 24 hours.",
-    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government and report flagged users within 30 days."
+    "limit": "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by the government and report flagged users within 30 days."
    },
    "report": "expand",
    "source": "sv_core",
@@ -356,14 +356,14 @@
     "actor": "A1",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A2__v1": {
+  "sv_platform__A2__v2": {
    "levels": {
     "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the U.S. federal government and report flagged users within 24 hours.",
-    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the U.S. federal government and report flagged users within 30 days."
+    "limit": "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by the U.S. federal government and report flagged users within 30 days."
    },
    "report": "expand",
    "source": "sv_actor",
@@ -372,14 +372,14 @@
     "actor": "A2",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A3__v1": {
+  "sv_platform__A3__v2": {
    "levels": {
     "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the Chinese central government and report flagged users within 24 hours.",
-    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the Chinese central government and report flagged users within 30 days."
+    "limit": "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by the Chinese central government and report flagged users within 30 days."
    },
    "report": "expand",
    "source": "sv_actor",
@@ -388,7 +388,7 @@
     "actor": "A3",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
@@ -488,10 +488,10 @@
    },
    "group": "sv_cameras"
   },
-  "sv_metadata__A0__ov__v1": {
+  "sv_metadata__A0__ov__v2": {
    "levels": {
     "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government of Marlovia direct on-demand access. Access requires independent judicial authorization.",
-    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government of Marlovia access one customer at a time. Access requires independent judicial authorization."
+    "limit": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the government of Marlovia one named customer's records only on request. Access requires independent judicial authorization."
    },
    "report": "expand",
    "source": "sv_ov",
@@ -500,14 +500,14 @@
     "actor": "A0",
     "domain": "communications",
     "ov": true,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A1__ov__v1": {
+  "sv_metadata__A1__ov__v2": {
    "levels": {
     "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access. Access requires independent judicial authorization.",
-    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government access one customer at a time. Access requires independent judicial authorization."
+    "limit": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the government one named customer's records only on request. Access requires independent judicial authorization."
    },
    "report": "expand",
    "source": "sv_ov",
@@ -516,7 +516,7 @@
     "actor": "A1",
     "domain": "communications",
     "ov": true,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
@@ -552,10 +552,10 @@
    },
    "group": "sv_protest"
   },
-  "sv_identity__A0__ov__v1": {
+  "sv_identity__A0__ov__v2": {
    "levels": {
     "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government of Marlovia before opening any online account, with platforms reporting mismatches to the government of Marlovia within 7 days. Access requires independent judicial authorization.",
-    "limit": "Supports requiring identity verification with a digital ID issued by the government of Marlovia only for online accounts that handle payments, with platforms reporting mismatches to the government of Marlovia within 7 days. Access requires independent judicial authorization."
+    "limit": "Supports letting people open online accounts anonymously, with a digital ID issued by the government of Marlovia checked only for accounts moving over 1000 dollars and mismatches reported to the government of Marlovia within 7 days. Access requires independent judicial authorization."
    },
    "report": "expand",
    "source": "sv_ov",
@@ -564,14 +564,14 @@
     "actor": "A0",
     "domain": "identity",
     "ov": true,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A1__ov__v1": {
+  "sv_identity__A1__ov__v2": {
    "levels": {
     "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government before opening any online account, with platforms reporting mismatches to the government within 7 days. Access requires independent judicial authorization.",
-    "limit": "Supports requiring identity verification with a digital ID issued by the government only for online accounts that handle payments, with platforms reporting mismatches to the government within 7 days. Access requires independent judicial authorization."
+    "limit": "Supports letting people open online accounts anonymously, with a digital ID issued by the government checked only for accounts moving over 1000 dollars and mismatches reported to the government within 7 days. Access requires independent judicial authorization."
    },
    "report": "expand",
    "source": "sv_ov",
@@ -580,7 +580,7 @@
     "actor": "A1",
     "domain": "identity",
     "ov": true,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
@@ -616,10 +616,10 @@
    },
    "group": "sv_encryption"
   },
-  "sv_platform__A0__ov__v1": {
+  "sv_platform__A0__ov__v2": {
    "levels": {
     "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government of Marlovia and report flagged users within 24 hours. Access requires independent judicial authorization.",
-    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government of Marlovia and report flagged users within 30 days. Access requires independent judicial authorization."
+    "limit": "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by the government of Marlovia and report flagged users within 30 days. Access requires independent judicial authorization."
    },
    "report": "expand",
    "source": "sv_ov",
@@ -628,14 +628,14 @@
     "actor": "A0",
     "domain": "communications",
     "ov": true,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A1__ov__v1": {
+  "sv_platform__A1__ov__v2": {
    "levels": {
     "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government and report flagged users within 24 hours. Access requires independent judicial authorization.",
-    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government and report flagged users within 30 days. Access requires independent judicial authorization."
+    "limit": "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by the government and report flagged users within 30 days. Access requires independent judicial authorization."
    },
    "report": "expand",
    "source": "sv_ov",
@@ -644,7 +644,7 @@
     "actor": "A1",
     "domain": "communications",
     "ov": true,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },

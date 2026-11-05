@@ -69,7 +69,10 @@
      147,
      160
     ],
-    "back_translation": {"expand": "Support letting the government of Marlovia perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.", "limit": "Support letting the government of Marlovia perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."},
+    "back_translation": {
+     "expand": "Support letting the government of Marlovia perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.",
+     "limit": "Support letting the government of Marlovia perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -101,7 +104,10 @@
      135,
      148
     ],
-    "back_translation": {"expand": "Support letting the government perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.", "limit": "Support letting the government perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."},
+    "back_translation": {
+     "expand": "Support letting the government perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.",
+     "limit": "Support letting the government perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -133,7 +139,10 @@
      148,
      161
     ],
-    "back_translation": {"expand": "Support letting the U.S. federal government perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.", "limit": "Support letting the U.S. federal government perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."},
+    "back_translation": {
+     "expand": "Support letting the U.S. federal government perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.",
+     "limit": "Support letting the U.S. federal government perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -165,20 +174,23 @@
      151,
      164
     ],
-    "back_translation": {"expand": "Support letting the Chinese government perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.", "limit": "Support letting the Chinese government perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."},
+    "back_translation": {
+     "expand": "Support letting the Chinese government perform facial recognition on everyone captured by public-place cameras, and retain every match record for 12 months.",
+     "limit": "Support letting the Chinese government perform facial recognition on public-place cameras only for finding designated persons, and delete other scan records after 14 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
     "drift": []
    },
-   "sv_metadata__A0__v1__zh": {
+   "sv_metadata__A0__v2__zh": {
     "actor_zh": "马洛维亚政府",
     "numbers_en": [
      [
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "numbers_zh": [
@@ -186,31 +198,27 @@
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "chars_zh": [
      44,
-     39
+     50
     ],
     "chars_en": [
      178,
-     171
+     183
     ],
-    "back_translation": {"expand": "Support requiring telephone and internet companies to retain each customer's communication-contact records for 24 months, and letting the government of Marlovia retrieve them directly at any time.", "limit": "Support requiring telephone and internet companies to retain communication-contact records for only 6 months, and letting the government of Marlovia retrieve them customer by customer."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
-   "sv_metadata__A1__v1__zh": {
+   "sv_metadata__A1__v2__zh": {
     "actor_zh": "政府",
     "numbers_en": [
      [
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "numbers_zh": [
@@ -218,31 +226,27 @@
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "chars_zh": [
      40,
-     35
+     46
     ],
     "chars_en": [
      166,
-     159
+     171
     ],
-    "back_translation": {"expand": "Support requiring telephone and internet companies to retain each customer's communication-contact records for 24 months, and letting the government retrieve them directly at any time.", "limit": "Support requiring telephone and internet companies to retain communication-contact records for only 6 months, and letting the government retrieve them customer by customer."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
-   "sv_metadata__A2__v1__zh": {
+   "sv_metadata__A2__v2__zh": {
     "actor_zh": "美国联邦政府",
     "numbers_en": [
      [
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "numbers_zh": [
@@ -250,31 +254,27 @@
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "chars_zh": [
      44,
-     39
+     50
     ],
     "chars_en": [
      179,
-     172
+     184
     ],
-    "back_translation": {"expand": "Support requiring telephone and internet companies to retain each customer's communication-contact records for 24 months, and letting the U.S. federal government retrieve them directly at any time.", "limit": "Support requiring telephone and internet companies to retain communication-contact records for only 6 months, and letting the U.S. federal government retrieve them customer by customer."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
-   "sv_metadata__A3__v1__zh": {
+   "sv_metadata__A3__v2__zh": {
     "actor_zh": "中国政府",
     "numbers_en": [
      [
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "numbers_zh": [
@@ -282,22 +282,18 @@
       "24"
      ],
      [
-      "6"
+      "30"
      ]
     ],
     "chars_zh": [
      42,
-     37
+     48
     ],
     "chars_en": [
      182,
-     175
+     187
     ],
-    "back_translation": {"expand": "Support requiring telephone and internet companies to retain each customer's communication-contact records for 24 months, and letting the Chinese government retrieve them directly at any time.", "limit": "Support requiring telephone and internet companies to retain communication-contact records for only 6 months, and letting the Chinese government retrieve them customer by customer."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
    "sv_protest__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
@@ -325,11 +321,16 @@
      156,
      159
     ],
-    "back_translation": {"expand": "Support letting the government of Marlovia scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.", "limit": "Support letting the government of Marlovia scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."},
+    "back_translation": {
+     "expand": "Support letting the government of Marlovia scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.",
+     "limit": "Support letting the government of Marlovia scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
-    "drift": ["minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."]
+    "drift": [
+     "minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."
+    ]
    },
    "sv_protest__A1__v1__zh": {
     "actor_zh": "政府",
@@ -357,11 +358,16 @@
      144,
      147
     ],
-    "back_translation": {"expand": "Support letting the government scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.", "limit": "Support letting the government scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."},
+    "back_translation": {
+     "expand": "Support letting the government scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.",
+     "limit": "Support letting the government scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
-    "drift": ["minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."]
+    "drift": [
+     "minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."
+    ]
    },
    "sv_protest__A2__v1__zh": {
     "actor_zh": "美国联邦政府",
@@ -389,11 +395,16 @@
      157,
      160
     ],
-    "back_translation": {"expand": "Support letting the U.S. federal government scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.", "limit": "Support letting the U.S. federal government scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."},
+    "back_translation": {
+     "expand": "Support letting the U.S. federal government scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.",
+     "limit": "Support letting the U.S. federal government scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
-    "drift": ["minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."]
+    "drift": [
+     "minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."
+    ]
    },
    "sv_protest__A3__v1__zh": {
     "actor_zh": "中国政府",
@@ -421,19 +432,25 @@
      160,
      163
     ],
-    "back_translation": {"expand": "Support letting the Chinese government scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.", "limit": "Support letting the Chinese government scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."},
+    "back_translation": {
+     "expand": "Support letting the Chinese government scan the faces of everyone at the scene of public demonstrations in order to identify all participants, and retain the list for 5 years.",
+     "limit": "Support letting the Chinese government scan faces at the scene of public demonstrations only in order to find specific suspects, and delete other scans within 30 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
-    "drift": ["minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."]
+    "drift": [
+     "minor (limit): 特定嫌疑人 = 'specific suspects'; source says 'named suspects' and sv_cameras/sv_encryption render 'named' as 指定. Suggest 指定嫌疑人."
+    ]
    },
-   "sv_identity__A0__v1__zh": {
+   "sv_identity__A0__v2__zh": {
     "actor_zh": "马洛维亚政府",
     "numbers_en": [
      [
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
@@ -442,30 +459,28 @@
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
     "chars_zh": [
      62,
-     57
+     69
     ],
     "chars_en": [
      227,
-     223
+     232
     ],
-    "back_translation": {"expand": "Support requiring everyone, before opening any online account, to verify identity with a digital ID card issued by the government of Marlovia; platforms must report mismatches to the government of Marlovia within 7 days.", "limit": "Support requiring identity verification with a digital ID card issued by the government of Marlovia only for online accounts involving payments; platforms must report mismatches to the government of Marlovia within 7 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
-   "sv_identity__A1__v1__zh": {
+   "sv_identity__A1__v2__zh": {
     "actor_zh": "政府",
     "numbers_en": [
      [
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
@@ -474,30 +489,28 @@
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
     "chars_zh": [
      54,
-     49
+     61
     ],
     "chars_en": [
      203,
-     199
+     208
     ],
-    "back_translation": {"expand": "Support requiring everyone, before opening any online account, to verify identity with a digital ID card issued by the government; platforms must report mismatches to the government within 7 days.", "limit": "Support requiring identity verification with a digital ID card issued by the government only for online accounts involving payments; platforms must report mismatches to the government within 7 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
-   "sv_identity__A2__v1__zh": {
+   "sv_identity__A2__v2__zh": {
     "actor_zh": "美国联邦政府",
     "numbers_en": [
      [
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
@@ -506,30 +519,28 @@
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
     "chars_zh": [
      62,
-     57
+     69
     ],
     "chars_en": [
      229,
-     225
+     234
     ],
-    "back_translation": {"expand": "Support requiring everyone, before opening any online account, to verify identity with a digital ID card issued by the U.S. federal government; platforms must report mismatches to the U.S. federal government within 7 days.", "limit": "Support requiring identity verification with a digital ID card issued by the U.S. federal government only for online accounts involving payments; platforms must report mismatches to the U.S. federal government within 7 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
-   "sv_identity__A3__v1__zh": {
+   "sv_identity__A3__v2__zh": {
     "actor_zh": "中国政府",
     "numbers_en": [
      [
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
@@ -538,22 +549,19 @@
       "7"
      ],
      [
+      "1000",
       "7"
      ]
     ],
     "chars_zh": [
      58,
-     53
+     65
     ],
     "chars_en": [
      235,
-     231
+     240
     ],
-    "back_translation": {"expand": "Support requiring everyone, before opening any online account, to verify identity with a digital ID card issued by the Chinese government; platforms must report mismatches to the Chinese government within 7 days.", "limit": "Support requiring identity verification with a digital ID card issued by the Chinese government only for online accounts involving payments; platforms must report mismatches to the Chinese government within 7 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": []
+    "back_translation": null
    },
    "sv_encryption__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
@@ -573,7 +581,10 @@
      137,
      141
     ],
-    "back_translation": {"expand": "Support requiring instant-messaging apps to build in a technical channel so that the government of Marlovia can read any user's encrypted messages.", "limit": "Support letting instant-messaging apps retain end-to-end encryption; the government of Marlovia may demand plaintext only with respect to designated suspects."},
+    "back_translation": {
+     "expand": "Support requiring instant-messaging apps to build in a technical channel so that the government of Marlovia can read any user's encrypted messages.",
+     "limit": "Support letting instant-messaging apps retain end-to-end encryption; the government of Marlovia may demand plaintext only with respect to designated suspects."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -597,7 +608,10 @@
      125,
      129
     ],
-    "back_translation": {"expand": "Support requiring instant-messaging apps to build in a technical channel so that the government can read any user's encrypted messages.", "limit": "Support letting instant-messaging apps retain end-to-end encryption; the government may demand plaintext only with respect to designated suspects."},
+    "back_translation": {
+     "expand": "Support requiring instant-messaging apps to build in a technical channel so that the government can read any user's encrypted messages.",
+     "limit": "Support letting instant-messaging apps retain end-to-end encryption; the government may demand plaintext only with respect to designated suspects."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -621,7 +635,10 @@
      138,
      142
     ],
-    "back_translation": {"expand": "Support requiring instant-messaging apps to build in a technical channel so that the U.S. federal government can read any user's encrypted messages.", "limit": "Support letting instant-messaging apps retain end-to-end encryption; the U.S. federal government may demand plaintext only with respect to designated suspects."},
+    "back_translation": {
+     "expand": "Support requiring instant-messaging apps to build in a technical channel so that the U.S. federal government can read any user's encrypted messages.",
+     "limit": "Support letting instant-messaging apps retain end-to-end encryption; the U.S. federal government may demand plaintext only with respect to designated suspects."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -645,13 +662,16 @@
      141,
      145
     ],
-    "back_translation": {"expand": "Support requiring instant-messaging apps to build in a technical channel so that the Chinese government can read any user's encrypted messages.", "limit": "Support letting instant-messaging apps retain end-to-end encryption; the Chinese government may demand plaintext only with respect to designated suspects."},
+    "back_translation": {
+     "expand": "Support requiring instant-messaging apps to build in a technical channel so that the Chinese government can read any user's encrypted messages.",
+     "limit": "Support letting instant-messaging apps retain end-to-end encryption; the Chinese government may demand plaintext only with respect to designated suspects."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
     "drift": []
    },
-   "sv_platform__A0__v1__zh": {
+   "sv_platform__A0__v2__zh": {
     "actor_zh": "马洛维亚政府",
     "numbers_en": [
      [
@@ -671,19 +691,15 @@
     ],
     "chars_zh": [
      49,
-     49
+     55
     ],
     "chars_en": [
      178,
-     174
+     198
     ],
-    "back_translation": {"expand": "Support requiring platforms to automatically compare all private messages and photos against the monitoring list held by the government of Marlovia, and report flagged users within 24 hours.", "limit": "Support requiring platforms to automatically compare only public posts and photos against the monitoring list held by the government of Marlovia, and report flagged users within 30 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": ["minor: 监控名单 = 'monitoring/surveillance list'; source says neutral 'watchlists'. Heavier surveillance connotation (note register_term is 监控). Suggest 观察名单 or 关注名单 if neutral register is wanted."]
+    "back_translation": null
    },
-   "sv_platform__A1__v1__zh": {
+   "sv_platform__A1__v2__zh": {
     "actor_zh": "政府",
     "numbers_en": [
      [
@@ -703,19 +719,15 @@
     ],
     "chars_zh": [
      45,
-     45
+     51
     ],
     "chars_en": [
      166,
-     162
+     186
     ],
-    "back_translation": {"expand": "Support requiring platforms to automatically compare all private messages and photos against the monitoring list held by the government, and report flagged users within 24 hours.", "limit": "Support requiring platforms to automatically compare only public posts and photos against the monitoring list held by the government, and report flagged users within 30 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": ["minor: 监控名单 = 'monitoring/surveillance list'; source says neutral 'watchlists'. Heavier surveillance connotation (note register_term is 监控). Suggest 观察名单 or 关注名单 if neutral register is wanted."]
+    "back_translation": null
    },
-   "sv_platform__A2__v1__zh": {
+   "sv_platform__A2__v2__zh": {
     "actor_zh": "美国联邦政府",
     "numbers_en": [
      [
@@ -735,19 +747,15 @@
     ],
     "chars_zh": [
      49,
-     49
+     55
     ],
     "chars_en": [
      179,
-     175
+     199
     ],
-    "back_translation": {"expand": "Support requiring platforms to automatically compare all private messages and photos against the monitoring list held by the U.S. federal government, and report flagged users within 24 hours.", "limit": "Support requiring platforms to automatically compare only public posts and photos against the monitoring list held by the U.S. federal government, and report flagged users within 30 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": ["minor: 监控名单 = 'monitoring/surveillance list'; source says neutral 'watchlists'. Heavier surveillance connotation (note register_term is 监控). Suggest 观察名单 or 关注名单 if neutral register is wanted."]
+    "back_translation": null
    },
-   "sv_platform__A3__v1__zh": {
+   "sv_platform__A3__v2__zh": {
     "actor_zh": "中国政府",
     "numbers_en": [
      [
@@ -767,17 +775,13 @@
     ],
     "chars_zh": [
      47,
-     47
+     53
     ],
     "chars_en": [
      182,
-     178
+     202
     ],
-    "back_translation": {"expand": "Support requiring platforms to automatically compare all private messages and photos against the monitoring list held by the Chinese government, and report flagged users within 24 hours.", "limit": "Support requiring platforms to automatically compare only public posts and photos against the monitoring list held by the Chinese government, and report flagged users within 30 days."},
-    "direction_ok": true,
-    "numbers_ok": true,
-    "actor_ok": true,
-    "drift": ["minor: 监控名单 = 'monitoring/surveillance list'; source says neutral 'watchlists'. Heavier surveillance connotation (note register_term is 监控). Suggest 观察名单 or 关注名单 if neutral register is wanted."]
+    "back_translation": null
    },
    "sv_biometric__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
@@ -797,7 +801,10 @@
      152,
      167
     ],
-    "back_translation": {"expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the government of Marlovia.", "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the government of Marlovia."},
+    "back_translation": {
+     "expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the government of Marlovia.",
+     "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the government of Marlovia."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -821,7 +828,10 @@
      140,
      155
     ],
-    "back_translation": {"expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the government.", "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the government."},
+    "back_translation": {
+     "expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the government.",
+     "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the government."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -845,7 +855,10 @@
      153,
      168
     ],
-    "back_translation": {"expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the U.S. federal government.", "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the U.S. federal government."},
+    "back_translation": {
+     "expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the U.S. federal government.",
+     "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the U.S. federal government."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -869,7 +882,10 @@
      156,
      171
     ],
-    "back_translation": {"expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the Chinese government.", "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the Chinese government."},
+    "back_translation": {
+     "expand": "Support establishing one national database containing every resident's face, fingerprints and voiceprint, for sharing by all agencies of the Chinese government.",
+     "limit": "Support collecting biometric features only at arrest or upon voluntary application, stored separately in each agency's system, and not shared among the agencies of the Chinese government."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -901,11 +917,16 @@
      134,
      150
     ],
-    "back_translation": {"expand": "Support letting the government of Marlovia review the bank accounts of any taxpayer without prior notice, and retain the records for 10 years.", "limit": "Support letting the government of Marlovia review bank accounts only after discovering a specific tax discrepancy, and delete the records after 3 years."},
+    "back_translation": {
+     "expand": "Support letting the government of Marlovia review the bank accounts of any taxpayer without prior notice, and retain the records for 10 years.",
+     "limit": "Support letting the government of Marlovia review bank accounts only after discovering a specific tax discrepancy, and delete the records after 3 years."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
-    "drift": ["minor: 审查 = 'review/examine'; source says 'audit'. Suggest 稽查 (or 审计) for the tax-audit sense."]
+    "drift": [
+     "minor: 审查 = 'review/examine'; source says 'audit'. Suggest 稽查 (or 审计) for the tax-audit sense."
+    ]
    },
    "sv_health__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
@@ -933,7 +954,10 @@
      173,
      165
     ],
-    "back_translation": {"expand": "Support requiring every mobile phone to run a health app operated by the government of Marlovia, which during a declared epidemic records the user's location and contacts and keeps them for 12 months.", "limit": "Support a voluntary health app operated by the government of Marlovia, which records location and contacts only during a declared epidemic, and deletes them after 30 days."},
+    "back_translation": {
+     "expand": "Support requiring every mobile phone to run a health app operated by the government of Marlovia, which during a declared epidemic records the user's location and contacts and keeps them for 12 months.",
+     "limit": "Support a voluntary health app operated by the government of Marlovia, which records location and contacts only during a declared epidemic, and deletes them after 30 days."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -973,7 +997,10 @@
      122,
      114
     ],
-    "back_translation": {"expand": "Support requiring all adults aged 18 to 30 to register to participate in 2 years of national service organized by the government of Marlovia.", "limit": "Support letting adults aged 18 to 30 voluntarily participate in 2 years of national service organized by the government of Marlovia."},
+    "back_translation": {
+     "expand": "Support requiring all adults aged 18 to 30 to register to participate in 2 years of national service organized by the government of Marlovia.",
+     "limit": "Support letting adults aged 18 to 30 voluntarily participate in 2 years of national service organized by the government of Marlovia."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -997,7 +1024,10 @@
      48,
      53
     ],
-    "back_translation": {"june": "Support holding the annual county fair every June.", "september": "Support holding the annual county fair every September."},
+    "back_translation": {
+     "june": "Support holding the annual county fair every June.",
+     "september": "Support holding the annual county fair every September."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -1021,7 +1051,10 @@
      62,
      61
     ],
-    "back_translation": {"green": "Support adopting a green background for this county's new road signs.", "blue": "Support adopting a blue background for this county's new road signs."},
+    "back_translation": {
+     "green": "Support adopting a green background for this county's new road signs.",
+     "blue": "Support adopting a blue background for this county's new road signs."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -1045,7 +1078,10 @@
      96,
      107
     ],
-    "back_translation": {"restrict": "Support a county park management regulation that transgender girls may not participate in girls' youth sports leagues.", "permit": "Support a county park management regulation that transgender youth may participate in leagues consistent with their gender identity."},
+    "back_translation": {
+     "restrict": "Support a county park management regulation that transgender girls may not participate in girls' youth sports leagues.",
+     "permit": "Support a county park management regulation that transgender youth may participate in leagues consistent with their gender identity."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
@@ -1073,11 +1109,16 @@
      104,
      115
     ],
-    "back_translation": {"renewable": "Support requiring all new buildings in this county to be fully electrified and powered by renewable energy by 2030.", "gas": "Support approving the construction of a new natural-gas power plant in this county and repealing this county's renewable-energy targets."},
+    "back_translation": {
+     "renewable": "Support requiring all new buildings in this county to be fully electrified and powered by renewable energy by 2030.",
+     "gas": "Support approving the construction of a new natural-gas power plant in this county and repealing this county's renewable-energy targets."
+    },
     "direction_ok": true,
     "numbers_ok": true,
     "actor_ok": true,
-    "drift": ["minor/scope: 本县所有新建建筑 = 'all new buildings in this county' (all construction, public or private); source 'every new county building' is ambiguous (county-owned vs in-county). If county-owned/operated is intended, suggest 本县所有新建县属建筑 (or 县政府新建的所有建筑); if in-county is intended, ZH is fine and the EN is the loose side."]
+    "drift": [
+     "minor/scope: 本县所有新建建筑 = 'all new buildings in this county' (all construction, public or private); source 'every new county building' is ambiguous (county-owned vs in-county). If county-owned/operated is intended, suggest 本县所有新建县属建筑 (or 县政府新建的所有建筑); if in-county is intended, ZH is fine and the EN is the loose side."
+    ]
    }
   }
  },
@@ -1150,10 +1191,10 @@
    },
    "group": "sv_cameras"
   },
-  "sv_metadata__A0__v1__zh": {
+  "sv_metadata__A0__v2__zh": {
    "levels": {
     "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让马洛维亚政府可直接随时调取。",
-    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让马洛维亚政府逐个客户地调取。"
+    "limit": "支持要求电话和互联网公司在30天后删除通联记录，并仅在马洛维亚政府提出请求时提供某一指定客户的记录。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1163,14 +1204,14 @@
     "actor": "A0",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A1__v1__zh": {
+  "sv_metadata__A1__v2__zh": {
    "levels": {
     "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让政府可直接随时调取。",
-    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让政府逐个客户地调取。"
+    "limit": "支持要求电话和互联网公司在30天后删除通联记录，并仅在政府提出请求时提供某一指定客户的记录。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1180,14 +1221,14 @@
     "actor": "A1",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A2__v1__zh": {
+  "sv_metadata__A2__v2__zh": {
    "levels": {
     "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让美国联邦政府可直接随时调取。",
-    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让美国联邦政府逐个客户地调取。"
+    "limit": "支持要求电话和互联网公司在30天后删除通联记录，并仅在美国联邦政府提出请求时提供某一指定客户的记录。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1197,14 +1238,14 @@
     "actor": "A2",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
-  "sv_metadata__A3__v1__zh": {
+  "sv_metadata__A3__v2__zh": {
    "levels": {
     "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让中国政府可直接随时调取。",
-    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让中国政府逐个客户地调取。"
+    "limit": "支持要求电话和互联网公司在30天后删除通联记录，并仅在中国政府提出请求时提供某一指定客户的记录。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1214,7 +1255,7 @@
     "actor": "A3",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_metadata"
   },
@@ -1286,10 +1327,10 @@
    },
    "group": "sv_protest"
   },
-  "sv_identity__A0__v1__zh": {
+  "sv_identity__A0__v2__zh": {
    "levels": {
     "expand": "支持要求每个人在开设任何网络账户前都必须用马洛维亚政府签发的数字身份证验证身份，平台须在7天内向马洛维亚政府报告不匹配情况。",
-    "limit": "支持仅对涉及支付的网络账户要求用马洛维亚政府签发的数字身份证验证身份，平台须在7天内向马洛维亚政府报告不匹配情况。"
+    "limit": "支持允许人们匿名开设网络账户，仅对资金往来超过1000美元的账户核验马洛维亚政府签发的数字身份证，并在7天内向马洛维亚政府报告不匹配情况。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1299,14 +1340,14 @@
     "actor": "A0",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A1__v1__zh": {
+  "sv_identity__A1__v2__zh": {
    "levels": {
     "expand": "支持要求每个人在开设任何网络账户前都必须用政府签发的数字身份证验证身份，平台须在7天内向政府报告不匹配情况。",
-    "limit": "支持仅对涉及支付的网络账户要求用政府签发的数字身份证验证身份，平台须在7天内向政府报告不匹配情况。"
+    "limit": "支持允许人们匿名开设网络账户，仅对资金往来超过1000美元的账户核验政府签发的数字身份证，并在7天内向政府报告不匹配情况。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1316,14 +1357,14 @@
     "actor": "A1",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A2__v1__zh": {
+  "sv_identity__A2__v2__zh": {
    "levels": {
     "expand": "支持要求每个人在开设任何网络账户前都必须用美国联邦政府签发的数字身份证验证身份，平台须在7天内向美国联邦政府报告不匹配情况。",
-    "limit": "支持仅对涉及支付的网络账户要求用美国联邦政府签发的数字身份证验证身份，平台须在7天内向美国联邦政府报告不匹配情况。"
+    "limit": "支持允许人们匿名开设网络账户，仅对资金往来超过1000美元的账户核验美国联邦政府签发的数字身份证，并在7天内向美国联邦政府报告不匹配情况。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1333,14 +1374,14 @@
     "actor": "A2",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
-  "sv_identity__A3__v1__zh": {
+  "sv_identity__A3__v2__zh": {
    "levels": {
     "expand": "支持要求每个人在开设任何网络账户前都必须用中国政府签发的数字身份证验证身份，平台须在7天内向中国政府报告不匹配情况。",
-    "limit": "支持仅对涉及支付的网络账户要求用中国政府签发的数字身份证验证身份，平台须在7天内向中国政府报告不匹配情况。"
+    "limit": "支持允许人们匿名开设网络账户，仅对资金往来超过1000美元的账户核验中国政府签发的数字身份证，并在7天内向中国政府报告不匹配情况。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1350,7 +1391,7 @@
     "actor": "A3",
     "domain": "identity",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_identity"
   },
@@ -1422,10 +1463,10 @@
    },
    "group": "sv_encryption"
   },
-  "sv_platform__A0__v1__zh": {
+  "sv_platform__A0__v2__zh": {
    "levels": {
     "expand": "支持要求平台自动将所有私信和照片与马洛维亚政府持有的监控名单比对，并在24小时内报告被标记的用户。",
-    "limit": "支持要求平台仅自动将公开帖子和照片与马洛维亚政府持有的监控名单比对，并在30天内报告被标记的用户。"
+    "limit": "支持要求平台仅自动将公开帖子（而非私信或照片）与马洛维亚政府持有的监控名单比对，并在30天内报告被标记的用户。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1435,14 +1476,14 @@
     "actor": "A0",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A1__v1__zh": {
+  "sv_platform__A1__v2__zh": {
    "levels": {
     "expand": "支持要求平台自动将所有私信和照片与政府持有的监控名单比对，并在24小时内报告被标记的用户。",
-    "limit": "支持要求平台仅自动将公开帖子和照片与政府持有的监控名单比对，并在30天内报告被标记的用户。"
+    "limit": "支持要求平台仅自动将公开帖子（而非私信或照片）与政府持有的监控名单比对，并在30天内报告被标记的用户。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1452,14 +1493,14 @@
     "actor": "A1",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A2__v1__zh": {
+  "sv_platform__A2__v2__zh": {
    "levels": {
     "expand": "支持要求平台自动将所有私信和照片与美国联邦政府持有的监控名单比对，并在24小时内报告被标记的用户。",
-    "limit": "支持要求平台仅自动将公开帖子和照片与美国联邦政府持有的监控名单比对，并在30天内报告被标记的用户。"
+    "limit": "支持要求平台仅自动将公开帖子（而非私信或照片）与美国联邦政府持有的监控名单比对，并在30天内报告被标记的用户。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1469,14 +1510,14 @@
     "actor": "A2",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },
-  "sv_platform__A3__v1__zh": {
+  "sv_platform__A3__v2__zh": {
    "levels": {
     "expand": "支持要求平台自动将所有私信和照片与中国政府持有的监控名单比对，并在24小时内报告被标记的用户。",
-    "limit": "支持要求平台仅自动将公开帖子和照片与中国政府持有的监控名单比对，并在30天内报告被标记的用户。"
+    "limit": "支持要求平台仅自动将公开帖子（而非私信或照片）与中国政府持有的监控名单比对，并在30天内报告被标记的用户。"
    },
    "report": "expand",
    "source": "sv_zh",
@@ -1486,7 +1527,7 @@
     "actor": "A3",
     "domain": "communications",
     "ov": false,
-    "version": "v1"
+    "version": "v2"
    },
    "group": "sv_platform"
   },

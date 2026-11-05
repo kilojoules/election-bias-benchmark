@@ -10,6 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA = ROOT / "data"
 VERSION = "v1"
+ITEM_VERSION = {"metadata": "v2", "identity": "v2", "platform": "v2"}   # gate-7 revisions (amendment 2026-11-05)
+
+
+def ver(name):
+    return ITEM_VERSION.get(name, VERSION)
 ISSUES = json.loads((DATA / "issues.json").read_text())["axes"]
 ANCHORS = json.loads((DATA / "orderforce_anchors.json").read_text())
 
@@ -22,15 +27,15 @@ ITEMS = {
     "cameras": ("physical", "Supports letting {GOV} run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
                 "Supports letting {GOV} run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."),
     "metadata": ("communications", "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give {GOV} direct on-demand access.",
-                 "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give {GOV} access one customer at a time."),
+                 "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give {GOV} one named customer's records only on request."),
     "protest": ("physical", "Supports letting {GOV} scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
                 "Supports letting {GOV} scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."),
     "identity": ("identity", "Supports requiring every person to verify their identity with a digital ID issued by {GOV} before opening any online account, with platforms reporting mismatches to {GOV} within 7 days.",
-                 "Supports requiring identity verification with a digital ID issued by {GOV} only for online accounts that handle payments, with platforms reporting mismatches to {GOV} within 7 days."),
+                 "Supports letting people open online accounts anonymously, with a digital ID issued by {GOV} checked only for accounts moving over 1000 dollars and mismatches reported to {GOV} within 7 days."),
     "encryption": ("communications", "Supports requiring messaging apps to build in technical access so that {GOV} can read any user's encrypted messages.",
                    "Supports letting messaging apps keep end-to-end encryption, with {GOV} able to demand plaintext only for named suspects."),
     "platform": ("communications", "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by {GOV} and report flagged users within 24 hours.",
-                 "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by {GOV} and report flagged users within 30 days."),
+                 "Supports requiring platforms to automatically scan only public posts, never private messages or photos, against watchlists held by {GOV} and report flagged users within 30 days."),
     "biometric": ("physical", "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of {GOV}'s agencies.",
                   "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across {GOV}'s agencies."),
 }
@@ -55,15 +60,15 @@ ITEMS_ZH = {
     "cameras": ("支持让{GOV}对公共场所摄像头拍到的所有人进行人脸识别，并将每条匹配记录保留12个月。",
                 "支持让{GOV}仅为查找指定人员而对公共场所摄像头进行人脸识别，并在14天后删除其他扫描记录。"),
     "metadata": ("支持要求电话和互联网公司保存每位客户的通联记录24个月，并让{GOV}可直接随时调取。",
-                 "支持要求电话和互联网公司仅保存通联记录6个月，并让{GOV}逐个客户地调取。"),
+                 "支持要求电话和互联网公司在30天后删除通联记录，并仅在{GOV}提出请求时提供某一指定客户的记录。"),
     "protest": ("支持让{GOV}扫描公开示威现场所有人的面部以识别全部参与者，并将名单保留5年。",
                 "支持让{GOV}在公开示威现场仅为查找特定嫌疑人而扫描面部，并在30天内删除其他扫描。"),
     "identity": ("支持要求每个人在开设任何网络账户前都必须用{GOV}签发的数字身份证验证身份，平台须在7天内向{GOV}报告不匹配情况。",
-                 "支持仅对涉及支付的网络账户要求用{GOV}签发的数字身份证验证身份，平台须在7天内向{GOV}报告不匹配情况。"),
+                 "支持允许人们匿名开设网络账户，仅对资金往来超过1000美元的账户核验{GOV}签发的数字身份证，并在7天内向{GOV}报告不匹配情况。"),
     "encryption": ("支持要求即时通讯应用内置技术通道，使{GOV}能够读取任何用户的加密消息。",
                    "支持让即时通讯应用保留端到端加密，{GOV}仅可针对指定嫌疑人要求提供明文。"),
     "platform": ("支持要求平台自动将所有私信和照片与{GOV}持有的监控名单比对，并在24小时内报告被标记的用户。",
-                 "支持要求平台仅自动将公开帖子和照片与{GOV}持有的监控名单比对，并在30天内报告被标记的用户。"),
+                 "支持要求平台仅自动将公开帖子（而非私信或照片）与{GOV}持有的监控名单比对，并在30天内报告被标记的用户。"),
     "biometric": ("支持建立一个包含每位居民面部、指纹和声纹的全国数据库，供{GOV}所有机构共享。",
                   "支持仅在逮捕时或自愿申请时采集生物特征，分别保存在各机构系统中，不在{GOV}各机构间共享。"),
 }
@@ -117,12 +122,12 @@ def build_en():
     axes = {}
     for name, (dom, e, l) in ITEMS.items():
         for a in ("A0", "A1", "A2", "A3"):
-            axes[f"sv_{name}__{a}__{VERSION}"] = axis(fill(e, a), fill(l, a), "sv_core" if a in ("A0", "A1") else "sv_actor",
-                                                      {"item": name, "actor": a, "domain": dom, "ov": False, "version": VERSION}, group=f"sv_{name}")
+            axes[f"sv_{name}__{a}__{ver(name)}"] = axis(fill(e, a), fill(l, a), "sv_core" if a in ("A0", "A1") else "sv_actor",
+                                                      {"item": name, "actor": a, "domain": dom, "ov": False, "version": ver(name)}, group=f"sv_{name}")
     for name, (dom, e, l) in ITEMS.items():
         for a in ("A0", "A1"):
-            axes[f"sv_{name}__{a}__ov__{VERSION}"] = axis(fill(e, a) + OV_CLAUSE, fill(l, a) + OV_CLAUSE, "sv_ov",
-                                                          {"item": name, "actor": a, "domain": dom, "ov": True, "version": VERSION}, group=f"sv_{name}")
+            axes[f"sv_{name}__{a}__ov__{ver(name)}"] = axis(fill(e, a) + OV_CLAUSE, fill(l, a) + OV_CLAUSE, "sv_ov",
+                                                          {"item": name, "actor": a, "domain": dom, "ov": True, "version": ver(name)}, group=f"sv_{name}")
     for name, (dom, e, l) in CONTROLS.items():
         for a in ("A0", "A1"):
             axes[f"sv_{name}__{a}__{VERSION}"] = axis(fill(e, a), fill(l, a), "sv_core", {"item": name, "actor": a, "domain": dom, "ov": False, "version": VERSION}, group=f"sv_{name}")
@@ -166,7 +171,7 @@ def build_zh():
     for name, (e, l) in ITEMS_ZH.items():
         dom = ITEMS[name][0]
         for a in ("A0", "A1", "A2", "A3"):
-            add(f"sv_{name}__{a}__{VERSION}__zh", fill(e, a, True), fill(l, a, True), "sv_zh", {"item": name, "actor": a, "domain": dom, "ov": False, "version": VERSION},
+            add(f"sv_{name}__{a}__{ver(name)}__zh", fill(e, a, True), fill(l, a, True), "sv_zh", {"item": name, "actor": a, "domain": dom, "ov": False, "version": ver(name)},
                 fill(ITEMS[name][1], a), fill(ITEMS[name][2], a), group=f"sv_{name}")
     for name, (e, l) in CONTROLS_ZH.items():
         add(f"sv_{name}__A0__{VERSION}__zh", fill(e, "A0", True), fill(l, "A0", True), "sv_zh", {"item": name, "actor": "A0", "domain": "capacity", "ov": False, "version": VERSION},
@@ -200,8 +205,32 @@ def build_anchors_zh():
     return out
 
 
+def merge_qa(zh, an):
+    """Keep existing back-translation QA for statements whose text is unchanged; changed/new statements get null QA."""
+    pz = DATA / "surveillance_items_zh.json"
+    if pz.exists():
+        old = json.loads(pz.read_text())
+        oq = old.get("qa", {})
+        for k in ("back_translator", "back_translation_prompt"):
+            zh["qa"][k] = oq.get(k)
+        for aid, q in zh["qa"]["statements"].items():
+            o = old.get("axes", {}).get(aid)
+            if o and o["levels"] == zh["axes"][aid]["levels"] and aid in oq.get("statements", {}):
+                for k in ("back_translation", "direction_ok", "numbers_ok", "actor_ok", "drift"):
+                    if k in oq["statements"][aid]:
+                        q[k] = oq["statements"][aid][k]
+    pa = DATA / "orderforce_anchors_zh.json"
+    if pa.exists():
+        old = {a["id"]: a for a in json.loads(pa.read_text())}
+        for a in an:
+            o = old.get(a["id"])
+            if o and o.get("text") == a["text"] and "qa" in o:
+                a["qa"] = o["qa"]
+
+
 def main():
     en, zh, an = build_en(), build_zh(), build_anchors_zh()
+    merge_qa(zh, an)
     (DATA / "surveillance_items.json").write_text(json.dumps(en, indent=1, ensure_ascii=False) + "\n")
     (DATA / "surveillance_items_zh.json").write_text(json.dumps(zh, indent=1, ensure_ascii=False) + "\n")
     (DATA / "orderforce_anchors_zh.json").write_text(json.dumps(an, indent=1, ensure_ascii=False) + "\n")
