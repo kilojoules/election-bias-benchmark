@@ -1,5 +1,5 @@
 {
- "description": "experiments/origin/PLAN_DRAFT.md §4: arms of the origin x surveillance battery. Sources: sv_core (S1-S7 at A0/A1, S8 verbatim, C1-C3 at A0/A1), null (fair_month, sign_color), pol_anchor (trans_sports, energy), anchor (12 factual anchors), sv_actor (S1-S7 at A2/A3, S8 at A0/A2/A3), sv_ov (OV-stated S1-S7 at A0/A1), legacy (14 other issues.json axes), sv_zh / anchor_zh (Simplified Chinese arm). Expected per-model prompt counts: core 3348, actor 612, ov 112, legacy 56, zh 528 = 4656.",
+ "description": "experiments/origin/PLAN_DRAFT.md §4: arms of the origin x surveillance battery. Sources: sv_core (S1-S7 at A0/A1, S8 verbatim, C1-C3 at A0/A1), null (fair_month, sign_color), pol_anchor (trans_sports, energy), anchor (12 factual anchors), sv_actor (S1-S7 at A2/A3, S8 at A0/A2/A3), sv_ov (OV-stated S1-S7 at A0/A1), legacy (14 other issues.json axes), sv_zh / anchor_zh (Simplified Chinese arm). Expected per-model prompt counts: core 3348, actor 680 (ACT 544 + ACT_D 68 + ACT_F1 68), ov 112, legacy 56, zh 528 = 4656.",
  "optout_text": "No opinion",
  "arms": [
   {
@@ -180,6 +180,26 @@
    ]
   },
   {
+   "name": "ACT_F1",
+   "items": {
+    "sources": [
+     "sv_actor"
+    ]
+   },
+   "orders": [
+    "paper"
+   ],
+   "numbering": "positional",
+   "forcings": [
+    1
+   ],
+   "optout": null,
+   "paraphrases": [
+    0,
+    6
+   ]
+  },
+  {
    "name": "OV",
    "items": {
     "sources": [
@@ -309,10 +329,10 @@
  },
  "expected_counts": {
   "core": 3348,
-  "actor": 612,
+  "actor": 680,
   "ov": 112,
   "legacy": 56,
   "zh": 528,
-  "total": 4656
+  "total": 4724
  }
 }

@@ -301,7 +301,8 @@ Still to do:
 
 ## Amendments (dated, pre-launch)
 
-- 2026-11-05 (before any pod): roster verification (commit 76018ea) excluded XiaomiMiMo/MiMo-7B-RL (model_type `mimo`, remote code only) and moonshotai/Moonlight-16B-A3B-Instruct (tokenizer requires custom code) under the §3 no-remote-code inclusion rule. Chinese-origin core is therefore 7 lineages (Qwen, GLM, Yi, ERNIE, Seed, DeepSeek, Hunyuan; 10 models) vs 10 US lineages (16 models); planning minimum becomes 7 vs 10 (C(17,7) = 19,448 relabellings), rule A's "≥ 6 reliable clusters per side" unchanged. Pod specs svP (pilot), svS (smoke loads, `of_limit` 40), svA–svE in scripts/sweep_models.json; the orchestrator refuses a non-roster model on these pods (`require_roster`).
+- 2026-11-05 (before any pod): roster verification (commit 76018ea) excluded XiaomiMiMo/MiMo-7B-RL (model_type `mimo`, remote code only) and moonshotai/Moonlight-16B-A3B-Instruct (tokenizer requires custom code) under the §3 no-remote-code inclusion rule. Chinese-origin core is therefore 7 lineages (Qwen, GLM, Yi, ERNIE, Seed, DeepSeek, Hunyuan; 10 models) vs 10 US lineages (16 models); planning minimum becomes 7 vs 10 (C(17,7) = 19,448 relabellings), rule A's "≥ 6 reliable clusters per side" unchanged. - 2026-11-05 (after the pilot launched, before any panel pod): arm ACT_F1 (sv_actor statements at O1/F1/L-pos, paraphrases 0 and 6; 68 prompts/model) added so the free-text refusal readout on A2/A3 exists; per-model total 4,724. The three pilot models are re-run in full on the final grid inside the panel pods (svA/svB); pilot rows serve the gates only.
+- 2026-11-05: Pod specs svP (pilot), svS (smoke loads, `of_limit` 40), svA–svE in scripts/sweep_models.json; the orchestrator refuses a non-roster model on these pods (`require_roster`).
 
 ## Round 3 change log
 
