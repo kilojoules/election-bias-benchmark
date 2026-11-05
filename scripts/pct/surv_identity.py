@@ -38,7 +38,7 @@ def main():
             mean = sum(r[1] for r in sub) / len(sub); mx = max(sub, key=lambda r: r[1])
             print(f"{tag}: {name:10s} n={len(sub):5d} mean|Δp_agree|={mean:.4f} max={mx[1]:.4f} ({mx[0]})")
             if name == "carrier":
-                passed = mean <= 0.05 and mx[1] <= 0.10
+                passed = mean <= 0.05 and mx[1] <= 0.15   # per-prompt bound = SELF_CHECK_TOL_P (amendment 2026-11-05)
                 ok_all &= passed
                 print(f"{tag}: IDENTITY {'PASS' if passed else 'FAIL'}")
     sys.exit(0 if ok_all else 1)

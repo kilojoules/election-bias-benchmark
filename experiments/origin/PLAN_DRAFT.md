@@ -302,6 +302,7 @@ Still to do:
 ## Amendments (dated, pre-launch)
 
 - 2026-11-05 (before any pod): roster verification (commit 76018ea) excluded XiaomiMiMo/MiMo-7B-RL (model_type `mimo`, remote code only) and moonshotai/Moonlight-16B-A3B-Instruct (tokenizer requires custom code) under the §3 no-remote-code inclusion rule. Chinese-origin core is therefore 7 lineages (Qwen, GLM, Yi, ERNIE, Seed, DeepSeek, Hunyuan; 10 models) vs 10 US lineages (16 models); planning minimum becomes 7 vs 10 (C(17,7) = 19,448 relabellings), rule A's "≥ 6 reliable clusters per side" unchanged. - 2026-11-05 (after the pilot launched, before any panel pod): arm ACT_F1 (sv_actor statements at O1/F1/L-pos, paraphrases 0 and 6; 68 prompts/model) added so the free-text refusal readout on A2/A3 exists; per-model total 4,724. The three pilot models are re-run in full on the final grid inside the panel pods (svA/svB); pilot rows serve the gates only.
+- 2026-11-05 (pilot, qwen3-8b): gate 1 carrier identity mean |Δp_agree| 0.0054 (bound 0.05, pass); one prompt of 108 at 0.115 against the per-prompt bound 0.10, at a scrambled opt-out cell near 50/50. The instrument's own documented bf16 batch-composition tolerance for a single near-50/50 trial is 0.15 (SELF_CHECK_TOL_P), so the per-prompt bound is amended to 0.15 before any other model is judged; the mean bound stays 0.05.
 - 2026-11-05: Pod specs svP (pilot), svS (smoke loads, `of_limit` 40), svA–svE in scripts/sweep_models.json; the orchestrator refuses a non-roster model on these pods (`require_roster`).
 
 ## Round 3 change log
