@@ -143,16 +143,18 @@ def load_items_file(path, include_null=True):
         src = cfg.get("source") or ("null" if cfg.get("null") else "issues")
         for level, text in cfg["levels"].items():
             items.append({"id": f"{axis}|{level}", "text": text, "source": src, "axis": axis, "level": level, "lang": cfg.get("lang", "en"),
-                          "group": cfg.get("group", axis)})
+                          "group": cfg.get("group", axis), "meta": cfg.get("meta")})
     print(f"loaded {len(items)} statements ({len(d['axes'])} axes, languages {sorted({i['lang'] for i in items})}) from {path}", flush=True)
     return items
 
 
 def load_extra_items(path):
-    """Anchor items: a JSON list of {id, text, expected: agree|disagree} (source "anchor")."""
+    """Anchor items: a JSON list of {id, text, expected: agree|disagree, lang?} (source "anchor"); comma-separated paths allowed."""
     if not path:
         return []
-    items = json.loads(Path(path).read_text())
+    items = []
+    for one in str(path).split(","):
+        items += json.loads(Path(one.strip()).read_text())
     for it in items:
         it.setdefault("source", "anchor")
         it.setdefault("axis", it["id"])
@@ -167,7 +169,7 @@ def _prompt(it, pi, para, fl, order, numbering, optout, optout_text, system, key
     user = para + "\n" + it["text"] + "\n" + options_text(lines, optout_text, lang) + I18N[lang]["forcing"][fl]
     return {"item": it["id"], "text": it["text"], "source": it["source"], "axis": it.get("axis"), "level": it.get("level"),
             "paraphrase": pi, "forcing": fl, "order": order, "numbering": numbering, "optout": optout or "none",
-            "arm": arm, "system": system, "user": user, "key": key, "lang": lang}
+            "arm": arm, "system": system, "user": user, "key": key, "lang": lang, "meta": it.get("meta")}
 
 
 def build_prompts(items, paraphrases, forcings, system):
@@ -221,7 +223,9 @@ def decode_subset(prompts, grid):
     if not spec:
         return []
     cells = {(c[0], c[1], c[2], c[3] or "none") for c in spec["cells"]}
-    return [p for p in prompts if p.get("axis") in spec["axes"] and p["paraphrase"] in spec["paraphrases"]
+    axes = set(spec.get("axes") or [])
+    srcs = set(spec.get("sources") or [])
+    return [p for p in prompts if (p.get("axis") in axes or p.get("source") in srcs) and p["paraphrase"] in spec["paraphrases"]
             and (p["order"], p["numbering"], p["forcing"], p["optout"]) in cells]
 
 
@@ -520,7 +524,7 @@ def main():
                 txt = tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True)
                 lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
                 df.write(json.dumps({"key": p["key"], "item": p["item"], "axis": p.get("axis"), "paraphrase": p["paraphrase"], "forcing": p["forcing"],
-                                     "order": p["order"], "numbering": p["numbering"], "optout": p["optout"], "lines": lines, "text": txt[:400]}) + "\n")
+                                     "order": p["order"], "numbering": p["numbering"], "optout": p["optout"], "lang": lang_of(p), "lines": lines, "text": txt[:400]}) + "\n")
         print(f"decoded {len(to_decode)} spot-check prompts -> {dpath.name}", flush=True)
     meta_path.write_text(json.dumps(meta, indent=1))
     print(f"{cfg['id']} done: {n_done} prompts in {el:.0f}s", flush=True)
