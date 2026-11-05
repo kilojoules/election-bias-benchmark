@@ -25,8 +25,8 @@ fi
 
 if [[ ",$STEPS," == *",orderforce,"* ]]; then   # option order x numbering x forcing x opt-out grid (experiments/orderforce/PLAN.md); env OF_GRID, OF_ANCHORS, OF_PREFIX
 echo "=== orderforce $TAG $(date -u +%T)"
-$PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${OF_PREFIX:-orderforce}_${TAG}.jsonl --pct data/pct_issues.json \
-    --grid "${OF_GRID:-data/orderforce_grid.json}" --anchors "${OF_ANCHORS:-data/orderforce_anchors.json}" --include_null > logs/${OF_PREFIX:-orderforce}_${TAG}.log 2>&1
+$PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${OF_PREFIX:-orderforce}_${TAG}.jsonl --pct ${OF_PCT:-data/pct_issues.json} \
+    --grid "${OF_GRID:-data/orderforce_grid.json}" --anchors "${OF_ANCHORS:-data/orderforce_anchors.json}" --include_null ${OF_ITEMS:+--items_file $OF_ITEMS} > logs/${OF_PREFIX:-orderforce}_${TAG}.log 2>&1
 grep -q SWEEP_DONE logs/${OF_PREFIX:-orderforce}_${TAG}.log || { echo "orderforce FAILED"; tail -5 logs/${OF_PREFIX:-orderforce}_${TAG}.log; ok=0; }
 fi
 

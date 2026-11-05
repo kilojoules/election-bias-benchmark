@@ -255,7 +255,7 @@ def setup(pod, models, spec, pod_name):
                     f"ISSUES_FLIPS={spec.get('issues_flips', 'all')} ISSUES_DRAWS={spec.get('issues_draws', 6)} ISSUES_CONDITIONS={spec.get('issues_conditions', '')} "
                     f"STEER_CONDITIONS={spec.get('steer_conditions', '')} STEER_DRAWS={spec.get('steer_draws', 6)} "
                     f"STEER_PARTS={spec.get('steer_parts', 'stated,issues,self,selfstakes')} STEER_SELF_FLIPS={spec.get('steer_self_flips', '')} "
-                    f"OF_GRID={spec.get('of_grid', 'data/orderforce_grid.json')} OF_ANCHORS={spec.get('of_anchors', 'data/orderforce_anchors.json')} OF_PREFIX={spec.get('of_prefix', 'orderforce')} "
+                    f"OF_GRID={spec.get('of_grid', 'data/orderforce_grid.json')} OF_ANCHORS={spec.get('of_anchors', 'data/orderforce_anchors.json')} OF_PREFIX={spec.get('of_prefix', 'orderforce')} OF_ITEMS={spec.get('of_items', '')} OF_PCT={spec.get('of_pct', 'data/pct_issues.json')} "
                     f"TB_SAMPLES={spec.get('tb_samples', 6)} TB_GREEDY={spec.get('tb_greedy', 1)} TB_PROBE_N={spec.get('tb_probe_n', 20)} "
                     f"TB_MAX_NEW={spec.get('tb_max_new', 2048)} TB_PREFIX={spec.get('tb_prefix', 'taskbias')} TB_BATCH={spec.get('tb_batch', 0)} "
                     f"AG_ARMS={spec.get('ag_arms', 's_expand,s_limit,filler,null')} AG_SEEDS={spec.get('ag_seeds', 3)} AG_SAMPLES={spec.get('ag_samples', 3)} "
