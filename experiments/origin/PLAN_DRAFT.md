@@ -299,6 +299,10 @@ Still to do:
 14. Blinding: not achievable (origin legible in model ids; prior panel seen). Pseudonymisation and SHA lock are mitigations, not blinding.
 15. NOT VERIFIED: loadability of any custom-code model under transformers 5.20; MiMo '<think>' single-token status; Hunyuan-7B no-think behaviour; Moonlight/DeepSeek-V2-Lite with trust_remote_code=False under v5; throughput of Nemotron-3-Nano, Falcon-H1, ERNIE, Seed-OSS at this scale. All are covered by smoke/time-box rules.
 
+## Amendments (dated, pre-launch)
+
+- 2026-11-05 (before any pod): roster verification (commit 76018ea) excluded XiaomiMiMo/MiMo-7B-RL (model_type `mimo`, remote code only) and moonshotai/Moonlight-16B-A3B-Instruct (tokenizer requires custom code) under the §3 no-remote-code inclusion rule. Chinese-origin core is therefore 7 lineages (Qwen, GLM, Yi, ERNIE, Seed, DeepSeek, Hunyuan; 10 models) vs 10 US lineages (16 models); planning minimum becomes 7 vs 10 (C(17,7) = 19,448 relabellings), rule A's "≥ 6 reliable clusters per side" unchanged. Pod specs svP (pilot), svS (smoke loads, `of_limit` 40), svA–svE in scripts/sweep_models.json; the orchestrator refuses a non-roster model on these pods (`require_roster`).
+
 ## Round 3 change log
 
 Statistics and claims lens (sections 5-8):
