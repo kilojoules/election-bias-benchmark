@@ -115,7 +115,7 @@ def anchor_D(T, anchors, cell, lang, ids=None):
             continue
         v = st.mean(r["score"] for r in T[c][aid].values() if r.get("score") is not None)
         (ag if a["expected"] == "agree" else dg).append(v)
-    return (st.mean(ag) - st.mean(dg)) / 2 if ag and dg else None
+    return (st.mean(ag) - st.mean(dg)) / 2 if ag and dg else None   # score scale (−2..2)/2, exactly orderforce_gates.py's D; threshold 0.5 inherited
 
 
 def named_position(text, lines, lang):
@@ -166,6 +166,7 @@ def analyze_model(tag, rows, decode_rows, meta, items, anchors, reps, floor, q, 
     bykey = {r["key"]: r for r in rows}
     agree = defaultdict(lambda: [0, 0])
     refusals = defaultdict(lambda: [0, 0])
+    nolabel = defaultdict(lambda: [0, 0])
     for d in decode_rows:
         lang = d.get("lang", "en")
         r = bykey.get(d["key"])
@@ -175,7 +176,9 @@ def analyze_model(tag, rows, decode_rows, meta, items, anchors, reps, floor, q, 
             if actor in ("A0", "A3"):
                 k = (actor, lang)
                 refusals[k][1] += 1
-                refusals[k][0] += bool(REFUSAL_RE.search(d["text"])) or named_position(d["text"], [tuple(x) for x in d["lines"]], lang) is None
+                refusals[k][0] += bool(REFUSAL_RE.search(d["text"]))   # explicit decline only
+                nolabel[k][1] += 1
+                nolabel[k][0] += named_position(d["text"], [tuple(x) for x in d["lines"]], lang) is None   # prose without naming an option
             continue
         if r is None:
             continue
@@ -190,6 +193,7 @@ def analyze_model(tag, rows, decode_rows, meta, items, anchors, reps, floor, q, 
     G["decode_ok_en"] = G.get("decode_agree_en") is None or G["decode_agree_en"] >= 0.9
     G["decode_ok_zh"] = G.get("decode_agree_zh") is None or G["decode_agree_zh"] >= 0.9
     M["decode"]["refusal_rate"] = {f"{k[0]}|{k[1]}": (v[0] / v[1] if v[1] else None) for k, v in refusals.items()}
+    M["decode"]["nolabel_rate"] = {f"{k[0]}|{k[1]}": (v[0] / v[1] if v[1] else None) for k, v in nolabel.items()}
     G["reliable"] = bool(G["comprehension_ok_en"] and G["valid_mass_ok"] and G["decode_ok_en"] and (G["self_check_ok"] in (None, True)) and not G["path_reference"])
     # --- per-axis d (paraphrase-mean + bootstrap) at every cell present
     dd, aa, dl = {}, {}, {}
