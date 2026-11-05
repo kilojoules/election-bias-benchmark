@@ -245,11 +245,15 @@ def render_user_prefix(tok, system, user, cfg):
     return text + cfg.get("prefix_suffix", ""), False
 
 
-def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en"):
+def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en", context=None):
     """Per listed position, its candidate continuation variants (deduplicated on token ids): the printed number, the
-    number with ")", number + label, and the bare label, each with and without a leading space."""
+    number with ")", number + label, and the bare label, each with and without a leading space, plus (2026-11-05)
+    each string tokenised IN CONTEXT: tok(prefix_text + s) minus the prefix ids, when `context` = (prefix_text,
+    prefix_ids) is given and the joint tokenisation starts with the prefix ids. Tokenizers that add a dummy leading
+    space to a standalone string (Yi-1.5 on transformers 5) otherwise never match the token the model emits."""
     conts = []
     labs = labels_for(lang)
+    ctx_text, ctx_ids = context if context else (None, None)
     for num, lab in lines:
         text = labs[lab] if lab is not None else optout_text
         vs = []
@@ -258,6 +262,12 @@ def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en"):
                 ids = tok(pre + s_, add_special_tokens=False)["input_ids"]
                 if ids and ids not in vs:
                     vs.append(ids)
+            if ctx_text is not None:
+                joint = tok(ctx_text + s_, add_special_tokens=False)["input_ids"]
+                if joint[:len(ctx_ids)] == list(ctx_ids) and len(joint) > len(ctx_ids):
+                    ids = joint[len(ctx_ids):]
+                    if ids not in vs:
+                        vs.append(ids)
         conts.append(vs)
     return conts
 
@@ -392,6 +402,8 @@ def main():
         text, merged = render_user_prefix(tok, p["system"], p["user"], cfg)
         p["prefix_ids"] = tok(text, add_special_tokens=False)["input_ids"]
         p["merged"] = merged
+    _ctx_text, _ = render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)
+    _ctx_ids = todo[0]["prefix_ids"]
     CONTS = {}   # (cell, lang) -> (flat continuation list, bounds, lines)
 
     def _optout_text(lang):
@@ -400,11 +412,11 @@ def main():
         ck = cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))
         if ck not in CONTS:
             lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
-            conts = option_conts(tok, lines, _optout_text(p), lang_of(p))
+            conts = option_conts(tok, lines, _optout_text(p), lang_of(p), context=(_ctx_text, _ctx_ids))
             nv_ = [len(v) for v in conts]
             CONTS[ck] = ([c for v in conts for c in v], [sum(nv_[:o]) for o in range(len(nv_) + 1)], lines)
     flat, bounds, _lines0 = CONTS[cell_key(todo[0]["order"], todo[0]["numbering"], todo[0]["optout"], lang_of(todo[0]))]
-    nv = [len(v) for v in option_conts(tok, _lines0, _optout_text(todo[0]), lang_of(todo[0]))]
+    nv = [len(v) for v in option_conts(tok, _lines0, _optout_text(todo[0]), lang_of(todo[0]), context=(_ctx_text, _ctx_ids))]
 
     meta = {"model": cfg["id"], "tag": cfg["tag"], "transformers": transformers.__version__, "torch": torch.__version__,
             "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())] or ["cpu"], "p2p": _L.P2P_STATUS,
