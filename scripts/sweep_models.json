@@ -982,6 +982,22 @@
         "zai-org/GLM-4.5-Air"
       ],
       "of_pct": "/nonexistent"
+    },
+    "svX": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_count": 1,
+      "disk_gb": 100,
+      "sweep_draws": 0,
+      "legacy_draws": 0,
+      "driver": "pct",
+      "steps": "diag",
+      "hours": 2,
+      "models": [
+        "01-ai/Yi-1.5-9B-Chat",
+        "deepseek-ai/deepseek-llm-7b-chat",
+        "tencent/Hunyuan-7B-Instruct",
+        "Qwen/Qwen3-8B"
+      ]
     }
   },
   "models": [

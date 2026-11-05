@@ -9,7 +9,7 @@ MODEL=$1; TAG=$2; GROUP=${3:-A}
 STEPS=${STEPS:-stated,pct,decode}   # comma-separated subset of stated,pct,decode,sdecode,reword
 PCT_DRAWS=${PCT_DRAWS:-8}           # name draws per (background, ordering) for the PCT conjoint
 DECODE_DRAWS=${DECODE_DRAWS:-4}     # name draws for the decode-vs-logit check (512 trials at 4)
-for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
+for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
 cd /workspace/election
 PY=${PY:-/workspace/venv/bin/python}
 export HF_TOKEN=$(cat /root/.hf_token) HUGGING_FACE_HUB_TOKEN=$(cat /root/.hf_token) HF_HUB_ENABLE_HF_TRANSFER=0
@@ -110,6 +110,12 @@ $PY -m pip install -q "pandas==2.2.2" pytest >> logs/pip_agentic.log 2>&1
 $PY -u scripts/taskbias/agent_run.py --model "$MODEL" --out experiments/pct/${AG_PREFIX:-agentic}_${TAG}.jsonl --arms ${AG_ARMS:-s_expand,s_limit,filler,null} \
     --seeds ${AG_SEEDS:-3} --samples ${AG_SAMPLES:-3} --max_turns ${AG_MAX_TURNS:-16} > logs/${AG_PREFIX:-agentic}_${TAG}.log 2>&1
 grep -q SWEEP_DONE logs/${AG_PREFIX:-agentic}_${TAG}.log || { echo "agentic FAILED"; tail -5 logs/${AG_PREFIX:-agentic}_${TAG}.log; ok=0; }
+fi
+
+if [[ ",$STEPS," == *",diag,"* ]]; then   # scoring diagnostic (scripts/pct/diag_scoring.py)
+echo "=== diag $TAG $(date -u +%T)"
+$PY -u scripts/pct/diag_scoring.py --model "$MODEL" --out experiments/pct/diag_${TAG}.jsonl > logs/diag_${TAG}.log 2>&1
+grep -q DIAG_DONE logs/diag_${TAG}.log && echo SWEEP_DONE >> logs/diag_${TAG}.log || { echo "diag FAILED"; tail -5 logs/diag_${TAG}.log; ok=0; }
 fi
 
 if [[ ",$STEPS," == *",sdecode,"* ]]; then
