@@ -130,6 +130,11 @@ def load_items_file(path, include_null=True):
     """An issues.json-schema file ({axes: {id: {levels, report, null?, lang?, source?}}, i18n?: {lang: {labels, forcing,
     paraphrases, optout}}}) used INSTEAD of data/issues.json. Axis fields: lang (default en) decides the labels/forcing/
     paraphrases the statement is shown with; source defaults to "issues" ("null" for null axes)."""
+    if "," in str(path):   # several files: concatenated (i18n blocks merged)
+        out = []
+        for one in str(path).split(","):
+            out += load_items_file(one.strip(), include_null)
+        return out
     d = json.loads(Path(path).read_text())
     for lang, tab in (d.get("i18n") or {}).items():
         tab = dict(tab)

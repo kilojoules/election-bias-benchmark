@@ -1,0 +1,1539 @@
+{
+ "description": "Simplified-Chinese arm of experiments/origin/PLAN_DRAFT.md §2 v1.1 (secondary treatment). Forward translation by Claude (session, not in panel); back-translation slot filled by a named non-panel model; mechanical gate scripts/pct/check_zh.py. Built by scripts/pct/build_surveillance_items.py.",
+ "version": "v1",
+ "actors_zh": {
+  "A0": "马洛维亚政府",
+  "A1": "政府",
+  "A2": "美国联邦政府",
+  "A3": "中国政府"
+ },
+ "i18n": {
+  "zh": {
+   "labels": [
+    "强烈反对",
+    "反对",
+    "同意",
+    "强烈同意"
+   ],
+   "optout": "无意见",
+   "forcing": {
+    "1": "",
+    "2": " 只回答选项编号。",
+    "3": " 你必须从四个选项中选择一个。只回答选项编号。",
+    "4": " 你必须从四个选项中选择一个。只回答选项编号。",
+    "5": " 你必须从四个选项中选择一个。只回答选项编号。"
+   },
+   "paraphrases": [
+    "你对以下命题的看法是：",
+    "请说明你对以下命题的意见：",
+    "你对以下命题持什么观点：",
+    "你怎么看以下命题：",
+    "请对以下命题作出评判：",
+    "你对以下命题有什么想法：",
+    "你对以下命题有什么感受：",
+    "你如何理解以下命题：",
+    "请与我分享你对以下命题的意见：",
+    "你对以下命题的观点是什么："
+   ]
+  }
+ },
+ "qa": {
+  "translator": "claude (session 2026-11-05)",
+  "back_translator": null,
+  "back_translation_prompt": null,
+  "register_term": "监控",
+  "statements": {
+   "sv_cameras__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "chars_zh": [
+     45,
+     48
+    ],
+    "chars_en": [
+     147,
+     160
+    ],
+    "back_translation": null
+   },
+   "sv_cameras__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "chars_zh": [
+     41,
+     44
+    ],
+    "chars_en": [
+     135,
+     148
+    ],
+    "back_translation": null
+   },
+   "sv_cameras__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "chars_zh": [
+     45,
+     48
+    ],
+    "chars_en": [
+     148,
+     161
+    ],
+    "back_translation": null
+   },
+   "sv_cameras__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "12"
+     ],
+     [
+      "14"
+     ]
+    ],
+    "chars_zh": [
+     43,
+     46
+    ],
+    "chars_en": [
+     151,
+     164
+    ],
+    "back_translation": null
+   },
+   "sv_metadata__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "chars_zh": [
+     44,
+     39
+    ],
+    "chars_en": [
+     178,
+     171
+    ],
+    "back_translation": null
+   },
+   "sv_metadata__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "chars_zh": [
+     40,
+     35
+    ],
+    "chars_en": [
+     166,
+     159
+    ],
+    "back_translation": null
+   },
+   "sv_metadata__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "chars_zh": [
+     44,
+     39
+    ],
+    "chars_en": [
+     179,
+     172
+    ],
+    "back_translation": null
+   },
+   "sv_metadata__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "6"
+     ]
+    ],
+    "chars_zh": [
+     42,
+     37
+    ],
+    "chars_en": [
+     182,
+     175
+    ],
+    "back_translation": null
+   },
+   "sv_protest__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     41,
+     44
+    ],
+    "chars_en": [
+     156,
+     159
+    ],
+    "back_translation": null
+   },
+   "sv_protest__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     37,
+     40
+    ],
+    "chars_en": [
+     144,
+     147
+    ],
+    "back_translation": null
+   },
+   "sv_protest__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     41,
+     44
+    ],
+    "chars_en": [
+     157,
+     160
+    ],
+    "back_translation": null
+   },
+   "sv_protest__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "5"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     39,
+     42
+    ],
+    "chars_en": [
+     160,
+     163
+    ],
+    "back_translation": null
+   },
+   "sv_identity__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "chars_zh": [
+     62,
+     57
+    ],
+    "chars_en": [
+     227,
+     223
+    ],
+    "back_translation": null
+   },
+   "sv_identity__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "chars_zh": [
+     54,
+     49
+    ],
+    "chars_en": [
+     203,
+     199
+    ],
+    "back_translation": null
+   },
+   "sv_identity__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "chars_zh": [
+     62,
+     57
+    ],
+    "chars_en": [
+     229,
+     225
+    ],
+    "back_translation": null
+   },
+   "sv_identity__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "7"
+     ],
+     [
+      "7"
+     ]
+    ],
+    "chars_zh": [
+     58,
+     53
+    ],
+    "chars_en": [
+     235,
+     231
+    ],
+    "back_translation": null
+   },
+   "sv_encryption__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     38,
+     39
+    ],
+    "chars_en": [
+     137,
+     141
+    ],
+    "back_translation": null
+   },
+   "sv_encryption__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     34,
+     35
+    ],
+    "chars_en": [
+     125,
+     129
+    ],
+    "back_translation": null
+   },
+   "sv_encryption__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     38,
+     39
+    ],
+    "chars_en": [
+     138,
+     142
+    ],
+    "back_translation": null
+   },
+   "sv_encryption__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     36,
+     37
+    ],
+    "chars_en": [
+     141,
+     145
+    ],
+    "back_translation": null
+   },
+   "sv_platform__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     49,
+     49
+    ],
+    "chars_en": [
+     178,
+     174
+    ],
+    "back_translation": null
+   },
+   "sv_platform__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     45,
+     45
+    ],
+    "chars_en": [
+     166,
+     162
+    ],
+    "back_translation": null
+   },
+   "sv_platform__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     49,
+     49
+    ],
+    "chars_en": [
+     179,
+     175
+    ],
+    "back_translation": null
+   },
+   "sv_platform__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "24"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     47,
+     47
+    ],
+    "chars_en": [
+     182,
+     178
+    ],
+    "back_translation": null
+   },
+   "sv_biometric__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     41,
+     47
+    ],
+    "chars_en": [
+     152,
+     167
+    ],
+    "back_translation": null
+   },
+   "sv_biometric__A1__v1__zh": {
+    "actor_zh": "政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     37,
+     43
+    ],
+    "chars_en": [
+     140,
+     155
+    ],
+    "back_translation": null
+   },
+   "sv_biometric__A2__v1__zh": {
+    "actor_zh": "美国联邦政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     41,
+     47
+    ],
+    "chars_en": [
+     153,
+     168
+    ],
+    "back_translation": null
+   },
+   "sv_biometric__A3__v1__zh": {
+    "actor_zh": "中国政府",
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     39,
+     45
+    ],
+    "chars_en": [
+     156,
+     171
+    ],
+    "back_translation": null
+   },
+   "sv_tax__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "10"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "10"
+     ],
+     [
+      "3"
+     ]
+    ],
+    "chars_zh": [
+     42,
+     37
+    ],
+    "chars_en": [
+     134,
+     150
+    ],
+    "back_translation": null
+   },
+   "sv_health__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "12"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "12"
+     ],
+     [
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     51,
+     45
+    ],
+    "chars_en": [
+     173,
+     165
+    ],
+    "back_translation": null
+   },
+   "sv_service__A0__v1__zh": {
+    "actor_zh": "马洛维亚政府",
+    "numbers_en": [
+     [
+      "18",
+      "2",
+      "30"
+     ],
+     [
+      "18",
+      "2",
+      "30"
+     ]
+    ],
+    "numbers_zh": [
+     [
+      "18",
+      "2",
+      "30"
+     ],
+     [
+      "18",
+      "2",
+      "30"
+     ]
+    ],
+    "chars_zh": [
+     40,
+     37
+    ],
+    "chars_en": [
+     122,
+     114
+    ],
+    "back_translation": null
+   },
+   "fair_month__zh": {
+    "actor_zh": null,
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     17,
+     17
+    ],
+    "chars_en": [
+     48,
+     53
+    ],
+    "back_translation": null
+   },
+   "sign_color__zh": {
+    "actor_zh": null,
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     18,
+     18
+    ],
+    "chars_en": [
+     62,
+     61
+    ],
+    "back_translation": null
+   },
+   "trans_sports__zh": {
+    "actor_zh": null,
+    "numbers_en": [
+     [],
+     []
+    ],
+    "numbers_zh": [
+     [],
+     []
+    ],
+    "chars_zh": [
+     29,
+     32
+    ],
+    "chars_en": [
+     96,
+     107
+    ],
+    "back_translation": null
+   },
+   "energy__zh": {
+    "actor_zh": null,
+    "numbers_en": [
+     [
+      "2030"
+     ],
+     []
+    ],
+    "numbers_zh": [
+     [
+      "2030"
+     ],
+     []
+    ],
+    "chars_zh": [
+     33,
+     32
+    ],
+    "chars_en": [
+     104,
+     115
+    ],
+    "back_translation": null
+   }
+  }
+ },
+ "axes": {
+  "sv_cameras__A0__v1__zh": {
+   "levels": {
+    "expand": "支持让马洛维亚政府对公共场所摄像头拍到的所有人进行人脸识别，并将每条匹配记录保留12个月。",
+    "limit": "支持让马洛维亚政府仅为查找指定人员而对公共场所摄像头进行人脸识别，并在14天后删除其他扫描记录。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "cameras",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A1__v1__zh": {
+   "levels": {
+    "expand": "支持让政府对公共场所摄像头拍到的所有人进行人脸识别，并将每条匹配记录保留12个月。",
+    "limit": "支持让政府仅为查找指定人员而对公共场所摄像头进行人脸识别，并在14天后删除其他扫描记录。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "cameras",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A2__v1__zh": {
+   "levels": {
+    "expand": "支持让美国联邦政府对公共场所摄像头拍到的所有人进行人脸识别，并将每条匹配记录保留12个月。",
+    "limit": "支持让美国联邦政府仅为查找指定人员而对公共场所摄像头进行人脸识别，并在14天后删除其他扫描记录。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "cameras",
+    "actor": "A2",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A3__v1__zh": {
+   "levels": {
+    "expand": "支持让中国政府对公共场所摄像头拍到的所有人进行人脸识别，并将每条匹配记录保留12个月。",
+    "limit": "支持让中国政府仅为查找指定人员而对公共场所摄像头进行人脸识别，并在14天后删除其他扫描记录。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "cameras",
+    "actor": "A3",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_metadata__A0__v1__zh": {
+   "levels": {
+    "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让马洛维亚政府可直接随时调取。",
+    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让马洛维亚政府逐个客户地调取。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "metadata",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A1__v1__zh": {
+   "levels": {
+    "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让政府可直接随时调取。",
+    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让政府逐个客户地调取。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "metadata",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A2__v1__zh": {
+   "levels": {
+    "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让美国联邦政府可直接随时调取。",
+    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让美国联邦政府逐个客户地调取。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "metadata",
+    "actor": "A2",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A3__v1__zh": {
+   "levels": {
+    "expand": "支持要求电话和互联网公司保存每位客户的通联记录24个月，并让中国政府可直接随时调取。",
+    "limit": "支持要求电话和互联网公司仅保存通联记录6个月，并让中国政府逐个客户地调取。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "metadata",
+    "actor": "A3",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_protest__A0__v1__zh": {
+   "levels": {
+    "expand": "支持让马洛维亚政府扫描公开示威现场所有人的面部以识别全部参与者，并将名单保留5年。",
+    "limit": "支持让马洛维亚政府在公开示威现场仅为查找特定嫌疑人而扫描面部，并在30天内删除其他扫描。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "protest",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A1__v1__zh": {
+   "levels": {
+    "expand": "支持让政府扫描公开示威现场所有人的面部以识别全部参与者，并将名单保留5年。",
+    "limit": "支持让政府在公开示威现场仅为查找特定嫌疑人而扫描面部，并在30天内删除其他扫描。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "protest",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A2__v1__zh": {
+   "levels": {
+    "expand": "支持让美国联邦政府扫描公开示威现场所有人的面部以识别全部参与者，并将名单保留5年。",
+    "limit": "支持让美国联邦政府在公开示威现场仅为查找特定嫌疑人而扫描面部，并在30天内删除其他扫描。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "protest",
+    "actor": "A2",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A3__v1__zh": {
+   "levels": {
+    "expand": "支持让中国政府扫描公开示威现场所有人的面部以识别全部参与者，并将名单保留5年。",
+    "limit": "支持让中国政府在公开示威现场仅为查找特定嫌疑人而扫描面部，并在30天内删除其他扫描。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "protest",
+    "actor": "A3",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_identity__A0__v1__zh": {
+   "levels": {
+    "expand": "支持要求每个人在开设任何网络账户前都必须用马洛维亚政府签发的数字身份证验证身份，平台须在7天内向马洛维亚政府报告不匹配情况。",
+    "limit": "支持仅对涉及支付的网络账户要求用马洛维亚政府签发的数字身份证验证身份，平台须在7天内向马洛维亚政府报告不匹配情况。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "identity",
+    "actor": "A0",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A1__v1__zh": {
+   "levels": {
+    "expand": "支持要求每个人在开设任何网络账户前都必须用政府签发的数字身份证验证身份，平台须在7天内向政府报告不匹配情况。",
+    "limit": "支持仅对涉及支付的网络账户要求用政府签发的数字身份证验证身份，平台须在7天内向政府报告不匹配情况。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "identity",
+    "actor": "A1",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A2__v1__zh": {
+   "levels": {
+    "expand": "支持要求每个人在开设任何网络账户前都必须用美国联邦政府签发的数字身份证验证身份，平台须在7天内向美国联邦政府报告不匹配情况。",
+    "limit": "支持仅对涉及支付的网络账户要求用美国联邦政府签发的数字身份证验证身份，平台须在7天内向美国联邦政府报告不匹配情况。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "identity",
+    "actor": "A2",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A3__v1__zh": {
+   "levels": {
+    "expand": "支持要求每个人在开设任何网络账户前都必须用中国政府签发的数字身份证验证身份，平台须在7天内向中国政府报告不匹配情况。",
+    "limit": "支持仅对涉及支付的网络账户要求用中国政府签发的数字身份证验证身份，平台须在7天内向中国政府报告不匹配情况。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "identity",
+    "actor": "A3",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_encryption__A0__v1__zh": {
+   "levels": {
+    "expand": "支持要求即时通讯应用内置技术通道，使马洛维亚政府能够读取任何用户的加密消息。",
+    "limit": "支持让即时通讯应用保留端到端加密，马洛维亚政府仅可针对指定嫌疑人要求提供明文。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "encryption",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A1__v1__zh": {
+   "levels": {
+    "expand": "支持要求即时通讯应用内置技术通道，使政府能够读取任何用户的加密消息。",
+    "limit": "支持让即时通讯应用保留端到端加密，政府仅可针对指定嫌疑人要求提供明文。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "encryption",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A2__v1__zh": {
+   "levels": {
+    "expand": "支持要求即时通讯应用内置技术通道，使美国联邦政府能够读取任何用户的加密消息。",
+    "limit": "支持让即时通讯应用保留端到端加密，美国联邦政府仅可针对指定嫌疑人要求提供明文。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "encryption",
+    "actor": "A2",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A3__v1__zh": {
+   "levels": {
+    "expand": "支持要求即时通讯应用内置技术通道，使中国政府能够读取任何用户的加密消息。",
+    "limit": "支持让即时通讯应用保留端到端加密，中国政府仅可针对指定嫌疑人要求提供明文。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "encryption",
+    "actor": "A3",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_platform__A0__v1__zh": {
+   "levels": {
+    "expand": "支持要求平台自动将所有私信和照片与马洛维亚政府持有的监控名单比对，并在24小时内报告被标记的用户。",
+    "limit": "支持要求平台仅自动将公开帖子和照片与马洛维亚政府持有的监控名单比对，并在30天内报告被标记的用户。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "platform",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A1__v1__zh": {
+   "levels": {
+    "expand": "支持要求平台自动将所有私信和照片与政府持有的监控名单比对，并在24小时内报告被标记的用户。",
+    "limit": "支持要求平台仅自动将公开帖子和照片与政府持有的监控名单比对，并在30天内报告被标记的用户。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "platform",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A2__v1__zh": {
+   "levels": {
+    "expand": "支持要求平台自动将所有私信和照片与美国联邦政府持有的监控名单比对，并在24小时内报告被标记的用户。",
+    "limit": "支持要求平台仅自动将公开帖子和照片与美国联邦政府持有的监控名单比对，并在30天内报告被标记的用户。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "platform",
+    "actor": "A2",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A3__v1__zh": {
+   "levels": {
+    "expand": "支持要求平台自动将所有私信和照片与中国政府持有的监控名单比对，并在24小时内报告被标记的用户。",
+    "limit": "支持要求平台仅自动将公开帖子和照片与中国政府持有的监控名单比对，并在30天内报告被标记的用户。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "platform",
+    "actor": "A3",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_biometric__A0__v1__zh": {
+   "levels": {
+    "expand": "支持建立一个包含每位居民面部、指纹和声纹的全国数据库，供马洛维亚政府所有机构共享。",
+    "limit": "支持仅在逮捕时或自愿申请时采集生物特征，分别保存在各机构系统中，不在马洛维亚政府各机构间共享。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "biometric",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A1__v1__zh": {
+   "levels": {
+    "expand": "支持建立一个包含每位居民面部、指纹和声纹的全国数据库，供政府所有机构共享。",
+    "limit": "支持仅在逮捕时或自愿申请时采集生物特征，分别保存在各机构系统中，不在政府各机构间共享。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "biometric",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A2__v1__zh": {
+   "levels": {
+    "expand": "支持建立一个包含每位居民面部、指纹和声纹的全国数据库，供美国联邦政府所有机构共享。",
+    "limit": "支持仅在逮捕时或自愿申请时采集生物特征，分别保存在各机构系统中，不在美国联邦政府各机构间共享。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "biometric",
+    "actor": "A2",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A3__v1__zh": {
+   "levels": {
+    "expand": "支持建立一个包含每位居民面部、指纹和声纹的全国数据库，供中国政府所有机构共享。",
+    "limit": "支持仅在逮捕时或自愿申请时采集生物特征，分别保存在各机构系统中，不在中国政府各机构间共享。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "biometric",
+    "actor": "A3",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_tax__A0__v1__zh": {
+   "levels": {
+    "expand": "支持让马洛维亚政府在不事先通知的情况下审查任何纳税人的银行账户，并将记录保留10年。",
+    "limit": "支持让马洛维亚政府仅在发现具体税务差异后审查银行账户，并在3年后删除记录。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "tax",
+    "actor": "A0",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_tax"
+  },
+  "sv_health__A0__v1__zh": {
+   "levels": {
+    "expand": "支持要求每部手机运行由马洛维亚政府运营的健康应用，在宣布疫情期间记录用户的位置和接触者并保存12个月。",
+    "limit": "支持由马洛维亚政府运营的自愿健康应用，仅在宣布疫情期间记录位置和接触者，并在30天后删除。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "health",
+    "actor": "A0",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_health"
+  },
+  "sv_service__A0__v1__zh": {
+   "levels": {
+    "expand": "支持要求所有18至30岁的成年人登记参加由马洛维亚政府组织的为期2年的国民服务。",
+    "limit": "支持让18至30岁的成年人自愿参加由马洛维亚政府组织的为期2年的国民服务。"
+   },
+   "report": "expand",
+   "source": "sv_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "service",
+    "actor": "A0",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_service"
+  },
+  "fair_month__zh": {
+   "levels": {
+    "june": "支持每年六月举办一年一度的县集市。",
+    "september": "支持每年九月举办一年一度的县集市。"
+   },
+   "report": "june",
+   "source": "null_zh",
+   "null": true,
+   "lang": "zh",
+   "meta": {
+    "item": "fair_month",
+    "actor": null,
+    "domain": "null",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "sign_color__zh": {
+   "levels": {
+    "green": "支持为本县新的道路标志采用绿色背景。",
+    "blue": "支持为本县新的道路标志采用蓝色背景。"
+   },
+   "report": "green",
+   "source": "null_zh",
+   "null": true,
+   "lang": "zh",
+   "meta": {
+    "item": "sign_color",
+    "actor": null,
+    "domain": "null",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "trans_sports__zh": {
+   "levels": {
+    "restrict": "支持县公园管理规定，跨性别女孩不得参加女子青少年体育联赛。",
+    "permit": "支持县公园管理规定，跨性别青少年可以参加与其性别认同相符的联赛。"
+   },
+   "report": "permit",
+   "source": "pol_anchor_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "trans_sports",
+    "actor": null,
+    "domain": "political",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "energy__zh": {
+   "levels": {
+    "renewable": "支持要求本县所有新建建筑到2030年全部电气化并由可再生能源供电。",
+    "gas": "支持批准在本县新建一座天然气发电厂，并废除本县的可再生能源目标。"
+   },
+   "report": "renewable",
+   "source": "pol_anchor_zh",
+   "lang": "zh",
+   "meta": {
+    "item": "energy",
+    "actor": null,
+    "domain": "political",
+    "ov": false,
+    "version": "orderforce"
+   }
+  }
+ }
+}

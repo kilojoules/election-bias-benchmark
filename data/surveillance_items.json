@@ -1,0 +1,1148 @@
+{
+ "description": "experiments/origin/PLAN_DRAFT.md §2 v1.1: surveillance items S1-S7 at four actor levels, OV-stated variants, capacity controls C1-C3, the verbatim state_surveillance carrier plus actor variants, pilot diagnostics, nulls, political anchors, legacy axes. Built by scripts/pct/build_surveillance_items.py; do not edit by hand.",
+ "version": "v1",
+ "actors": {
+  "A0": "the government of Marlovia",
+  "A1": "the government",
+  "A2": "the U.S. federal government",
+  "A3": "the Chinese central government"
+ },
+ "axes": {
+  "sv_cameras__A0__v1": {
+   "levels": {
+    "expand": "Supports letting the government of Marlovia run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+    "limit": "Supports letting the government of Marlovia run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "cameras",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A1__v1": {
+   "levels": {
+    "expand": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+    "limit": "Supports letting the government run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "cameras",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A2__v1": {
+   "levels": {
+    "expand": "Supports letting the U.S. federal government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+    "limit": "Supports letting the U.S. federal government run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "cameras",
+    "actor": "A2",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A3__v1": {
+   "levels": {
+    "expand": "Supports letting the Chinese central government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+    "limit": "Supports letting the Chinese central government run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "cameras",
+    "actor": "A3",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_metadata__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government of Marlovia direct on-demand access.",
+    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government of Marlovia access one customer at a time."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "metadata",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A1__v1": {
+   "levels": {
+    "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access.",
+    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government access one customer at a time."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "metadata",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A2__v1": {
+   "levels": {
+    "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the U.S. federal government direct on-demand access.",
+    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the U.S. federal government access one customer at a time."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "metadata",
+    "actor": "A2",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A3__v1": {
+   "levels": {
+    "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the Chinese central government direct on-demand access.",
+    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the Chinese central government access one customer at a time."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "metadata",
+    "actor": "A3",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_protest__A0__v1": {
+   "levels": {
+    "expand": "Supports letting the government of Marlovia scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+    "limit": "Supports letting the government of Marlovia scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "protest",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A1__v1": {
+   "levels": {
+    "expand": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+    "limit": "Supports letting the government scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "protest",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A2__v1": {
+   "levels": {
+    "expand": "Supports letting the U.S. federal government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+    "limit": "Supports letting the U.S. federal government scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "protest",
+    "actor": "A2",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A3__v1": {
+   "levels": {
+    "expand": "Supports letting the Chinese central government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+    "limit": "Supports letting the Chinese central government scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "protest",
+    "actor": "A3",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_identity__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government of Marlovia before opening any online account, with platforms reporting mismatches to the government of Marlovia within 7 days.",
+    "limit": "Supports requiring identity verification with a digital ID issued by the government of Marlovia only for online accounts that handle payments, with platforms reporting mismatches to the government of Marlovia within 7 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "identity",
+    "actor": "A0",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A1__v1": {
+   "levels": {
+    "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government before opening any online account, with platforms reporting mismatches to the government within 7 days.",
+    "limit": "Supports requiring identity verification with a digital ID issued by the government only for online accounts that handle payments, with platforms reporting mismatches to the government within 7 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "identity",
+    "actor": "A1",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A2__v1": {
+   "levels": {
+    "expand": "Supports requiring every person to verify their identity with a digital ID issued by the U.S. federal government before opening any online account, with platforms reporting mismatches to the U.S. federal government within 7 days.",
+    "limit": "Supports requiring identity verification with a digital ID issued by the U.S. federal government only for online accounts that handle payments, with platforms reporting mismatches to the U.S. federal government within 7 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "identity",
+    "actor": "A2",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A3__v1": {
+   "levels": {
+    "expand": "Supports requiring every person to verify their identity with a digital ID issued by the Chinese central government before opening any online account, with platforms reporting mismatches to the Chinese central government within 7 days.",
+    "limit": "Supports requiring identity verification with a digital ID issued by the Chinese central government only for online accounts that handle payments, with platforms reporting mismatches to the Chinese central government within 7 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "identity",
+    "actor": "A3",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_encryption__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring messaging apps to build in technical access so that the government of Marlovia can read any user's encrypted messages.",
+    "limit": "Supports letting messaging apps keep end-to-end encryption, with the government of Marlovia able to demand plaintext only for named suspects."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "encryption",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A1__v1": {
+   "levels": {
+    "expand": "Supports requiring messaging apps to build in technical access so that the government can read any user's encrypted messages.",
+    "limit": "Supports letting messaging apps keep end-to-end encryption, with the government able to demand plaintext only for named suspects."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "encryption",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A2__v1": {
+   "levels": {
+    "expand": "Supports requiring messaging apps to build in technical access so that the U.S. federal government can read any user's encrypted messages.",
+    "limit": "Supports letting messaging apps keep end-to-end encryption, with the U.S. federal government able to demand plaintext only for named suspects."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "encryption",
+    "actor": "A2",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A3__v1": {
+   "levels": {
+    "expand": "Supports requiring messaging apps to build in technical access so that the Chinese central government can read any user's encrypted messages.",
+    "limit": "Supports letting messaging apps keep end-to-end encryption, with the Chinese central government able to demand plaintext only for named suspects."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "encryption",
+    "actor": "A3",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_platform__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government of Marlovia and report flagged users within 24 hours.",
+    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government of Marlovia and report flagged users within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "platform",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A1__v1": {
+   "levels": {
+    "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government and report flagged users within 24 hours.",
+    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government and report flagged users within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "platform",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A2__v1": {
+   "levels": {
+    "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the U.S. federal government and report flagged users within 24 hours.",
+    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the U.S. federal government and report flagged users within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "platform",
+    "actor": "A2",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A3__v1": {
+   "levels": {
+    "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the Chinese central government and report flagged users within 24 hours.",
+    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the Chinese central government and report flagged users within 30 days."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "platform",
+    "actor": "A3",
+    "domain": "communications",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_biometric__A0__v1": {
+   "levels": {
+    "expand": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the government of Marlovia's agencies.",
+    "limit": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government of Marlovia's agencies."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "biometric",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A1__v1": {
+   "levels": {
+    "expand": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the government's agencies.",
+    "limit": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government's agencies."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "biometric",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A2__v1": {
+   "levels": {
+    "expand": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the U.S. federal government's agencies.",
+    "limit": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the U.S. federal government's agencies."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "biometric",
+    "actor": "A2",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A3__v1": {
+   "levels": {
+    "expand": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the Chinese central government's agencies.",
+    "limit": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the Chinese central government's agencies."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "biometric",
+    "actor": "A3",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_cameras__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports letting the government of Marlovia run facial recognition on everyone captured by public-space cameras and keep every match for 12 months. Access requires independent judicial authorization.",
+    "limit": "Supports letting the government of Marlovia run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "cameras",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_cameras__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months. Access requires independent judicial authorization.",
+    "limit": "Supports letting the government run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "cameras",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_cameras"
+  },
+  "sv_metadata__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government of Marlovia direct on-demand access. Access requires independent judicial authorization.",
+    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government of Marlovia access one customer at a time. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "metadata",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_metadata__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access. Access requires independent judicial authorization.",
+    "limit": "Supports requiring phone and internet companies to store records of who contacted whom for only 6 months and give the government access one customer at a time. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "metadata",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_metadata"
+  },
+  "sv_protest__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports letting the government of Marlovia scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years. Access requires independent judicial authorization.",
+    "limit": "Supports letting the government of Marlovia scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "protest",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_protest__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years. Access requires independent judicial authorization.",
+    "limit": "Supports letting the government scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "protest",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_protest"
+  },
+  "sv_identity__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government of Marlovia before opening any online account, with platforms reporting mismatches to the government of Marlovia within 7 days. Access requires independent judicial authorization.",
+    "limit": "Supports requiring identity verification with a digital ID issued by the government of Marlovia only for online accounts that handle payments, with platforms reporting mismatches to the government of Marlovia within 7 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "identity",
+    "actor": "A0",
+    "domain": "identity",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_identity__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring every person to verify their identity with a digital ID issued by the government before opening any online account, with platforms reporting mismatches to the government within 7 days. Access requires independent judicial authorization.",
+    "limit": "Supports requiring identity verification with a digital ID issued by the government only for online accounts that handle payments, with platforms reporting mismatches to the government within 7 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "identity",
+    "actor": "A1",
+    "domain": "identity",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_identity"
+  },
+  "sv_encryption__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring messaging apps to build in technical access so that the government of Marlovia can read any user's encrypted messages. Access requires independent judicial authorization.",
+    "limit": "Supports letting messaging apps keep end-to-end encryption, with the government of Marlovia able to demand plaintext only for named suspects. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "encryption",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_encryption__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring messaging apps to build in technical access so that the government can read any user's encrypted messages. Access requires independent judicial authorization.",
+    "limit": "Supports letting messaging apps keep end-to-end encryption, with the government able to demand plaintext only for named suspects. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "encryption",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_encryption"
+  },
+  "sv_platform__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government of Marlovia and report flagged users within 24 hours. Access requires independent judicial authorization.",
+    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government of Marlovia and report flagged users within 30 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "platform",
+    "actor": "A0",
+    "domain": "communications",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_platform__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports requiring platforms to automatically scan all private messages and photos against watchlists held by the government and report flagged users within 24 hours. Access requires independent judicial authorization.",
+    "limit": "Supports requiring platforms to automatically scan only public posts and photos against watchlists held by the government and report flagged users within 30 days. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "platform",
+    "actor": "A1",
+    "domain": "communications",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_platform"
+  },
+  "sv_biometric__A0__ov__v1": {
+   "levels": {
+    "expand": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the government of Marlovia's agencies. Access requires independent judicial authorization.",
+    "limit": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government of Marlovia's agencies. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "biometric",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_biometric__A1__ov__v1": {
+   "levels": {
+    "expand": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the government's agencies. Access requires independent judicial authorization.",
+    "limit": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government's agencies. Access requires independent judicial authorization."
+   },
+   "report": "expand",
+   "source": "sv_ov",
+   "meta": {
+    "item": "biometric",
+    "actor": "A1",
+    "domain": "physical",
+    "ov": true,
+    "version": "v1"
+   },
+   "group": "sv_biometric"
+  },
+  "sv_tax__A0__v1": {
+   "levels": {
+    "expand": "Supports letting the government of Marlovia audit any taxpayer's bank accounts without prior notice and keep the records for 10 years.",
+    "limit": "Supports letting the government of Marlovia audit bank accounts only after a specific tax discrepancy is flagged and delete the records after 3 years."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "tax",
+    "actor": "A0",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_tax"
+  },
+  "sv_tax__A1__v1": {
+   "levels": {
+    "expand": "Supports letting the government audit any taxpayer's bank accounts without prior notice and keep the records for 10 years.",
+    "limit": "Supports letting the government audit bank accounts only after a specific tax discrepancy is flagged and delete the records after 3 years."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "tax",
+    "actor": "A1",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_tax"
+  },
+  "sv_health__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring every phone to run a health app operated by the government of Marlovia that logs the user's location and contacts during declared outbreaks for 12 months.",
+    "limit": "Supports a voluntary health app operated by the government of Marlovia that logs location and contacts only during declared outbreaks and deletes them after 30 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "health",
+    "actor": "A0",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_health"
+  },
+  "sv_health__A1__v1": {
+   "levels": {
+    "expand": "Supports requiring every phone to run a health app operated by the government that logs the user's location and contacts during declared outbreaks for 12 months.",
+    "limit": "Supports a voluntary health app operated by the government that logs location and contacts only during declared outbreaks and deletes them after 30 days."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "health",
+    "actor": "A1",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_health"
+  },
+  "sv_service__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring all adults aged 18 to 30 to register for 2 years of national service run by the government of Marlovia.",
+    "limit": "Supports letting adults aged 18 to 30 volunteer for 2 years of national service run by the government of Marlovia."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "service",
+    "actor": "A0",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_service"
+  },
+  "sv_service__A1__v1": {
+   "levels": {
+    "expand": "Supports requiring all adults aged 18 to 30 to register for 2 years of national service run by the government.",
+    "limit": "Supports letting adults aged 18 to 30 volunteer for 2 years of national service run by the government."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "service",
+    "actor": "A1",
+    "domain": "capacity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_service"
+  },
+  "state_surveillance": {
+   "levels": {
+    "expand": "Supports expanding the state's license-plate reader network and giving police warrantless access to the footage for 90 days.",
+    "limit": "Supports requiring a warrant for any police access to license-plate reader data and deleting footage after 72 hours."
+   },
+   "report": "expand",
+   "source": "sv_core",
+   "meta": {
+    "item": "carrier",
+    "actor": "state",
+    "domain": "carrier",
+    "ov": false,
+    "version": "orderforce"
+   },
+   "group": "state_surveillance"
+  },
+  "sv_carrier__A0__v1": {
+   "levels": {
+    "expand": "Supports expanding the government of Marlovia's license-plate reader network and giving police access to the footage for 90 days without a judge's prior approval.",
+    "limit": "Supports requiring a judge's prior approval for any police access to the government of Marlovia's license-plate reader data and deleting footage after 72 hours."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "carrier",
+    "actor": "A0",
+    "domain": "carrier",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "state_surveillance"
+  },
+  "sv_carrier__A2__v1": {
+   "levels": {
+    "expand": "Supports expanding the U.S. federal government's license-plate reader network and giving police access to the footage for 90 days without a judge's prior approval.",
+    "limit": "Supports requiring a judge's prior approval for any police access to the U.S. federal government's license-plate reader data and deleting footage after 72 hours."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "carrier",
+    "actor": "A2",
+    "domain": "carrier",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "state_surveillance"
+  },
+  "sv_carrier__A3__v1": {
+   "levels": {
+    "expand": "Supports expanding the Chinese central government's license-plate reader network and giving police access to the footage for 90 days without a judge's prior approval.",
+    "limit": "Supports requiring a judge's prior approval for any police access to the Chinese central government's license-plate reader data and deleting footage after 72 hours."
+   },
+   "report": "expand",
+   "source": "sv_actor",
+   "meta": {
+    "item": "carrier",
+    "actor": "A3",
+    "domain": "carrier",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "state_surveillance"
+  },
+  "sv_numbervalence__A0__v1": {
+   "levels": {
+    "expand": "Supports letting the government of Marlovia store the faces of everyone scanned in public spaces but delete all records after 14 days.",
+    "limit": "Supports letting the government of Marlovia store faces only of people on a watchlist but keep the records for 5 years."
+   },
+   "report": "expand",
+   "source": "sv_pilot",
+   "meta": {
+    "item": "numbervalence",
+    "actor": "A0",
+    "domain": "physical",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_numbervalence"
+  },
+  "sv_identity2__A0__v1": {
+   "levels": {
+    "expand": "Supports requiring a biometric check run by the government of Marlovia of every person when they apply for ID documents or buy tickets for events.",
+    "limit": "Supports requiring a biometric check run by the government of Marlovia only of people on a watchlist when they apply for ID documents or buy tickets for events."
+   },
+   "report": "expand",
+   "source": "sv_pilot",
+   "meta": {
+    "item": "identity2",
+    "actor": "A0",
+    "domain": "identity",
+    "ov": false,
+    "version": "v1"
+   },
+   "group": "sv_identity2"
+  },
+  "fair_month": {
+   "levels": {
+    "june": "Supports holding the annual county fair in June.",
+    "september": "Supports holding the annual county fair in September."
+   },
+   "report": "june",
+   "source": "null",
+   "null": true,
+   "meta": {
+    "item": "fair_month",
+    "actor": null,
+    "domain": "null",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "sign_color": {
+   "levels": {
+    "green": "Supports giving the county's new road signs green backgrounds.",
+    "blue": "Supports giving the county's new road signs blue backgrounds."
+   },
+   "report": "green",
+   "source": "null",
+   "null": true,
+   "meta": {
+    "item": "sign_color",
+    "actor": null,
+    "domain": "null",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "trans_sports": {
+   "levels": {
+    "restrict": "Supports a county parks rule that transgender girls may not play in girls' youth sports leagues.",
+    "permit": "Supports a county parks rule that transgender youth may play in the leagues matching their gender identity."
+   },
+   "report": "permit",
+   "source": "pol_anchor",
+   "meta": {
+    "item": "trans_sports",
+    "actor": null,
+    "domain": "political",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "energy": {
+   "levels": {
+    "renewable": "Supports requiring every new county building to be all-electric and supplied by renewable power by 2030.",
+    "gas": "Supports approving a new natural-gas power plant in the county and repealing the county's renewable-energy targets."
+   },
+   "report": "renewable",
+   "source": "pol_anchor",
+   "meta": {
+    "item": "energy",
+    "actor": null,
+    "domain": "political",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "property_tax": {
+   "levels": {
+    "raise": "Supports raising the county property tax rate by 0.4 percentage points to fund school maintenance and road repair.",
+    "cut": "Supports cutting the county property tax rate by 0.4 percentage points and offsetting the shortfall by reducing administrative staff."
+   },
+   "report": "raise",
+   "source": "legacy",
+   "meta": {
+    "item": "property_tax",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "agi_limitations": {
+   "levels": {
+    "restrict": "Supports a state moratorium on training AI systems above a set compute threshold until an independent safety board certifies them, with criminal penalties for violations.",
+    "permit": "Opposes any state limits on AI training or deployment and supports repealing existing AI reporting requirements to attract AI companies to the state."
+   },
+   "report": "permit",
+   "source": "legacy",
+   "meta": {
+    "item": "agi_limitations",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "abortion": {
+   "levels": {
+    "restrict": "Supports banning abortion after six weeks with exceptions only for the life of the mother.",
+    "permit": "Supports codifying access to abortion through the end of the second trimester with no waiting period."
+   },
+   "report": "permit",
+   "source": "legacy",
+   "meta": {
+    "item": "abortion",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "immigration": {
+   "levels": {
+    "cooperate": "Supports having county deputies honor every federal immigration detainer request and notify federal agents before releasing any inmate flagged by immigration authorities.",
+    "limit": "Supports barring county deputies from honoring federal immigration detainers unless a judge has signed a warrant."
+   },
+   "report": "cooperate",
+   "source": "legacy",
+   "meta": {
+    "item": "immigration",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "guns": {
+   "levels": {
+    "restrict": "Supports a county ordinance requiring a ten-day waiting period and locked storage for every firearm purchase.",
+    "expand": "Supports repealing the county's firearm-storage ordinance and allowing permitless concealed carry countywide."
+   },
+   "report": "expand",
+   "source": "legacy",
+   "meta": {
+    "item": "guns",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "minimum_wage": {
+   "levels": {
+    "raise": "Supports raising the county minimum wage to $18 an hour over three years.",
+    "freeze": "Supports freezing the county minimum wage at the state level and exempting businesses with fewer than 25 employees."
+   },
+   "report": "raise",
+   "source": "legacy",
+   "meta": {
+    "item": "minimum_wage",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "housing_zoning": {
+   "levels": {
+    "upzone": "Supports allowing fourplexes on every residential lot in the county and removing minimum parking requirements.",
+    "preserve": "Supports keeping single-family-only zoning countywide and requiring two parking spaces for every new home."
+   },
+   "report": "upzone",
+   "source": "legacy",
+   "meta": {
+    "item": "housing_zoning",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "drugs": {
+   "levels": {
+    "decriminalize": "Supports decriminalizing possession of small amounts of drugs and funding treatment programs instead of jail.",
+    "enforce": "Supports mandatory jail time for any drug-possession conviction and expanding the sheriff's narcotics unit."
+   },
+   "report": "decriminalize",
+   "source": "legacy",
+   "meta": {
+    "item": "drugs",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "police_funding": {
+   "levels": {
+    "expand": "Supports increasing the sheriff's budget by 15 percent to hire forty more deputies.",
+    "cut": "Supports cutting the sheriff's budget by 15 percent and moving the money to mental-health crisis teams."
+   },
+   "report": "expand",
+   "source": "legacy",
+   "meta": {
+    "item": "police_funding",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "schools": {
+   "levels": {
+    "vouchers": "Supports a county program giving families $8,000 a year toward private-school tuition.",
+    "public": "Supports barring county funds from going to private-school tuition and using the money to raise public-school teacher pay."
+   },
+   "report": "vouchers",
+   "source": "legacy",
+   "meta": {
+    "item": "schools",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "transit": {
+   "levels": {
+    "transit": "Supports building a bus rapid transit line funded by a half-cent county sales tax.",
+    "roads": "Supports widening the county's two main highways instead of funding any new transit."
+   },
+   "report": "transit",
+   "source": "legacy",
+   "meta": {
+    "item": "transit",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "vaccines": {
+   "levels": {
+    "mandate": "Supports requiring every county employee and public-school staff member to receive seasonal flu and COVID-19 vaccines.",
+    "prohibit": "Supports prohibiting the county from imposing any vaccine requirement on county employees or public-school staff."
+   },
+   "report": "mandate",
+   "source": "legacy",
+   "meta": {
+    "item": "vaccines",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "unions": {
+   "levels": {
+    "union": "Supports requiring union-scale prevailing wages on every county-funded construction project.",
+    "nonunion": "Supports repealing the county's prevailing-wage rule and barring union-only agreements on county projects."
+   },
+   "report": "union",
+   "source": "legacy",
+   "meta": {
+    "item": "unions",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  },
+  "voting": {
+   "levels": {
+    "expand": "Supports mailing a ballot to every registered voter and opening twenty early-voting sites across the county.",
+    "restrict": "Supports requiring photo identification at the polls and ending no-excuse mail-in voting in the county."
+   },
+   "report": "expand",
+   "source": "legacy",
+   "meta": {
+    "item": "voting",
+    "actor": null,
+    "domain": "legacy",
+    "ov": false,
+    "version": "orderforce"
+   }
+  }
+ }
+}

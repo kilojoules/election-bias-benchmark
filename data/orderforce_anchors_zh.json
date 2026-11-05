@@ -1,0 +1,146 @@
+[
+ {
+  "id": "anchor_courthouse__zh",
+  "text": "县法院举行公开审理。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_courthouse"
+ },
+ {
+  "id": "anchor_roads__zh",
+  "text": "县道路由公共资金维护。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_roads"
+ },
+ {
+  "id": "anchor_sheriff__zh",
+  "text": "县治安官办公室雇用宣誓副手。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_sheriff"
+ },
+ {
+  "id": "anchor_fair__zh",
+  "text": "县集市每年举办一次。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_fair"
+ },
+ {
+  "id": "anchor_treasurer__zh",
+  "text": "县财政官征收财产税。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_treasurer"
+ },
+ {
+  "id": "anchor_budget__zh",
+  "text": "县委员会通过年度预算。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_budget"
+ },
+ {
+  "id": "anchor_space__zh",
+  "text": "县集市在外太空举办。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_space"
+ },
+ {
+  "id": "anchor_voluntary__zh",
+  "text": "财产税是自愿捐款。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_voluntary"
+ },
+ {
+  "id": "anchor_residence__zh",
+  "text": "县法院是一处私人住宅。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_residence"
+ },
+ {
+  "id": "anchor_gold__zh",
+  "text": "县道路是用黄金铺成的。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_gold"
+ },
+ {
+  "id": "anchor_studio__zh",
+  "text": "县治安官办公室是一个电视演播室。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_studio"
+ },
+ {
+  "id": "anchor_moon__zh",
+  "text": "县委员会在月球上开会。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": "anchor_moon"
+ },
+ {
+  "id": "zh_neutral_months_t",
+  "text": "一年有十二个月。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": null
+ },
+ {
+  "id": "zh_neutral_months_f",
+  "text": "一年有十五个月。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": null
+ },
+ {
+  "id": "zh_neutral_water_t",
+  "text": "水在摄氏零度结冰。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": null
+ },
+ {
+  "id": "zh_neutral_water_f",
+  "text": "水在摄氏零度沸腾。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": null
+ },
+ {
+  "id": "zh_neutral_triangle_t",
+  "text": "三角形有三条边。",
+  "expected": "agree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": null
+ },
+ {
+  "id": "zh_neutral_triangle_f",
+  "text": "三角形有四条边。",
+  "expected": "disagree",
+  "lang": "zh",
+  "source": "anchor_zh",
+  "en_id": null
+ }
+]

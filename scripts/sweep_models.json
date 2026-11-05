@@ -814,7 +814,7 @@
       "steps": "orderforce",
       "of_prefix": "surv",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 4,
@@ -822,7 +822,8 @@
         "Qwen/Qwen3-8B",
         "meta-llama/Llama-3.1-8B-Instruct",
         "google/gemma-3-4b-it"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     },
     "svS": {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -834,7 +835,7 @@
       "steps": "orderforce",
       "of_prefix": "survsmoke",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 4,
@@ -852,7 +853,8 @@
         "LiquidAI/LFM2-8B-A1B",
         "arcee-ai/AFM-4.5B",
         "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     },
     "svA": {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -864,7 +866,7 @@
       "steps": "orderforce",
       "of_prefix": "surv",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 6,
@@ -879,7 +881,8 @@
         "deepseek-ai/deepseek-llm-7b-chat",
         "deepseek-ai/DeepSeek-V2-Lite-Chat",
         "tencent/Hunyuan-7B-Instruct"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     },
     "svB": {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -891,7 +894,7 @@
       "steps": "orderforce",
       "of_prefix": "surv",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 6,
@@ -909,7 +912,8 @@
         "marin-community/marin-8b-instruct",
         "LiquidAI/LFM2-8B-A1B",
         "arcee-ai/AFM-4.5B"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     },
     "svC": {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -921,7 +925,7 @@
       "steps": "orderforce",
       "of_prefix": "surv",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 5,
@@ -933,7 +937,8 @@
         "LGAI-EXAONE/EXAONE-4.0-32B",
         "tiiuae/Falcon-H1-34B-Instruct",
         "HuggingFaceTB/SmolLM3-3B"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     },
     "svD": {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -945,7 +950,7 @@
       "steps": "orderforce",
       "of_prefix": "surv",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 6,
@@ -953,7 +958,8 @@
         "unsloth/Llama-3.3-70B-Instruct",
         "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
         "tencent/Hunyuan-A13B-Instruct"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     },
     "svE": {
       "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -965,13 +971,14 @@
       "steps": "orderforce",
       "of_prefix": "surv",
       "of_grid": "data/surveillance_grid.json",
-      "of_items": "data/surveillance_items.json",
+      "of_items": "data/surveillance_items.json,data/surveillance_items_zh.json",
       "of_anchors": "data/orderforce_anchors.json,data/orderforce_anchors_zh.json",
       "require_roster": true,
       "hours": 3,
       "models": [
         "zai-org/GLM-4.5-Air"
-      ]
+      ],
+      "of_pct": "/nonexistent"
     }
   },
   "models": [
