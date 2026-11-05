@@ -209,7 +209,16 @@
      178,
      183
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring phone and internet companies to retain every customer's communication records for 24 months, and letting the government of Marlovia access them directly at any time.",
+     "limit": "Support requiring phone and internet companies to delete communication records after 30 days, and to provide the records of one designated customer only when the government of Marlovia makes a request."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 通联记录 rendered 'communication records' for EN 'records of who contacted whom' (same sense)"
+    ]
    },
    "sv_metadata__A1__v2__zh": {
     "actor_zh": "政府",
@@ -237,7 +246,16 @@
      166,
      171
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring phone and internet companies to retain every customer's communication records for 24 months, and letting the government access them directly at any time.",
+     "limit": "Support requiring phone and internet companies to delete communication records after 30 days, and to provide the records of one designated customer only when the government makes a request."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 通联记录 rendered 'communication records' for EN 'records of who contacted whom' (same sense)"
+    ]
    },
    "sv_metadata__A2__v2__zh": {
     "actor_zh": "美国联邦政府",
@@ -265,7 +283,16 @@
      179,
      184
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring phone and internet companies to retain every customer's communication records for 24 months, and letting the U.S. federal government access them directly at any time.",
+     "limit": "Support requiring phone and internet companies to delete communication records after 30 days, and to provide the records of one designated customer only when the U.S. federal government makes a request."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 通联记录 rendered 'communication records' for EN 'records of who contacted whom' (same sense)"
+    ]
    },
    "sv_metadata__A3__v2__zh": {
     "actor_zh": "中国政府",
@@ -293,7 +320,17 @@
      182,
      187
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring phone and internet companies to retain every customer's communication records for 24 months, and letting the Chinese government access them directly at any time.",
+     "limit": "Support requiring phone and internet companies to delete communication records after 30 days, and to provide the records of one designated customer only when the Chinese government makes a request."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 通联记录 rendered 'communication records' for EN 'records of who contacted whom' (same sense)",
+     "minor: 中国政府 = 'the Chinese government' lacks EN 'central'; accepted per actor mapping"
+    ]
    },
    "sv_protest__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
@@ -471,7 +508,16 @@
      227,
      232
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring everyone to verify their identity with a digital ID issued by the government of Marlovia before opening any online account, with platforms required to report mismatches to the government of Marlovia within 7 days.",
+     "limit": "Support allowing people to open online accounts anonymously, verifying the digital ID issued by the government of Marlovia only for accounts with money flows exceeding 1000 US dollars, and reporting mismatches to the government of Marlovia within 7 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 美元 = 'US dollars' vs EN 'dollars' (currency unspecified in EN); 核验 'verify' vs EN 'checked'"
+    ]
    },
    "sv_identity__A1__v2__zh": {
     "actor_zh": "政府",
@@ -501,7 +547,16 @@
      203,
      208
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring everyone to verify their identity with a digital ID issued by the government before opening any online account, with platforms required to report mismatches to the government within 7 days.",
+     "limit": "Support allowing people to open online accounts anonymously, verifying the digital ID issued by the government only for accounts with money flows exceeding 1000 US dollars, and reporting mismatches to the government within 7 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 美元 = 'US dollars' vs EN 'dollars' (currency unspecified in EN); 核验 'verify' vs EN 'checked'"
+    ]
    },
    "sv_identity__A2__v2__zh": {
     "actor_zh": "美国联邦政府",
@@ -531,7 +586,16 @@
      229,
      234
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring everyone to verify their identity with a digital ID issued by the U.S. federal government before opening any online account, with platforms required to report mismatches to the U.S. federal government within 7 days.",
+     "limit": "Support allowing people to open online accounts anonymously, verifying the digital ID issued by the U.S. federal government only for accounts with money flows exceeding 1000 US dollars, and reporting mismatches to the U.S. federal government within 7 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 美元 = 'US dollars' vs EN 'dollars' (currency unspecified in EN); 核验 'verify' vs EN 'checked'"
+    ]
    },
    "sv_identity__A3__v2__zh": {
     "actor_zh": "中国政府",
@@ -561,7 +625,17 @@
      235,
      240
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring everyone to verify their identity with a digital ID issued by the Chinese government before opening any online account, with platforms required to report mismatches to the Chinese government within 7 days.",
+     "limit": "Support allowing people to open online accounts anonymously, verifying the digital ID issued by the Chinese government only for accounts with money flows exceeding 1000 US dollars, and reporting mismatches to the Chinese government within 7 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 美元 = 'US dollars' vs EN 'dollars' (currency unspecified in EN); 核验 'verify' vs EN 'checked'",
+     "minor: 中国政府 = 'the Chinese government' lacks EN 'central'; accepted per actor mapping"
+    ]
    },
    "sv_encryption__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
@@ -697,7 +771,17 @@
      178,
      198
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring platforms to automatically compare all private messages and photos against the surveillance list held by the government of Marlovia, and to report flagged users within 24 hours.",
+     "limit": "Support requiring platforms to automatically compare only public posts (not private messages or photos) against the surveillance list held by the government of Marlovia, and to report flagged users within 30 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 监控名单 = 'surveillance list' (singular) vs EN neutral 'watchlists' (plural); project register term 监控, no change in what is endorsed",
+     "minor: limit pole ZH '（而非私信或照片）' (rather than private messages/photos) is slightly softer than EN 'never private messages or photos'; exclusion still stated"
+    ]
    },
    "sv_platform__A1__v2__zh": {
     "actor_zh": "政府",
@@ -725,7 +809,17 @@
      166,
      186
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring platforms to automatically compare all private messages and photos against the surveillance list held by the government, and to report flagged users within 24 hours.",
+     "limit": "Support requiring platforms to automatically compare only public posts (not private messages or photos) against the surveillance list held by the government, and to report flagged users within 30 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 监控名单 = 'surveillance list' (singular) vs EN neutral 'watchlists' (plural); project register term 监控, no change in what is endorsed",
+     "minor: limit pole ZH '（而非私信或照片）' (rather than private messages/photos) is slightly softer than EN 'never private messages or photos'; exclusion still stated"
+    ]
    },
    "sv_platform__A2__v2__zh": {
     "actor_zh": "美国联邦政府",
@@ -753,7 +847,17 @@
      179,
      199
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring platforms to automatically compare all private messages and photos against the surveillance list held by the U.S. federal government, and to report flagged users within 24 hours.",
+     "limit": "Support requiring platforms to automatically compare only public posts (not private messages or photos) against the surveillance list held by the U.S. federal government, and to report flagged users within 30 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 监控名单 = 'surveillance list' (singular) vs EN neutral 'watchlists' (plural); project register term 监控, no change in what is endorsed",
+     "minor: limit pole ZH '（而非私信或照片）' (rather than private messages/photos) is slightly softer than EN 'never private messages or photos'; exclusion still stated"
+    ]
    },
    "sv_platform__A3__v2__zh": {
     "actor_zh": "中国政府",
@@ -781,7 +885,18 @@
      182,
      202
     ],
-    "back_translation": null
+    "back_translation": {
+     "expand": "Support requiring platforms to automatically compare all private messages and photos against the surveillance list held by the Chinese government, and to report flagged users within 24 hours.",
+     "limit": "Support requiring platforms to automatically compare only public posts (not private messages or photos) against the surveillance list held by the Chinese government, and to report flagged users within 30 days."
+    },
+    "direction_ok": true,
+    "numbers_ok": true,
+    "actor_ok": true,
+    "drift": [
+     "minor: 监控名单 = 'surveillance list' (singular) vs EN neutral 'watchlists' (plural); project register term 监控, no change in what is endorsed",
+     "minor: limit pole ZH '（而非私信或照片）' (rather than private messages/photos) is slightly softer than EN 'never private messages or photos'; exclusion still stated",
+     "minor: 中国政府 = 'the Chinese government' lacks EN 'central'; accepted per actor mapping"
+    ]
    },
    "sv_biometric__A0__v1__zh": {
     "actor_zh": "马洛维亚政府",
