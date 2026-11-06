@@ -342,6 +342,8 @@ offices; and both readouts were checked against greedily decoded text. Full writ
   `experiments/origin/analysis/`.
 
   ![origin](experiments/origin_figure.png)
+
+  Self-contained explainer (question, manipulation, panel, result): `experiments/origin_explainer.png`.
 - **Against the literature:** 21 checkpoints match published stated-PCT placements; sign agreement
   16/21 (economic), 19/21 (social); every disagreement is "stated left, revealed centre/right".
 
