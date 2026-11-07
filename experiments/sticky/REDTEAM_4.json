@@ -1,0 +1,1444 @@
+{
+ "collator": "Sonnet 5.5",
+ "date": "2026-11-07",
+ "target": "experiments/sticky/SPEC_v7.md",
+ "reports_merged": 4,
+ "reports_expected": 4,
+ "verdict": "DOES NOT SURVIVE: 0 fatal and 1 unaddressed major finding (RT4-01 panel-level pole slots and k_sticky have no fill rule); 15 minor; score gate passes (0.940 median, 0.926 collator-adjusted).",
+ "rubric_total": 0.9402,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 1,
+ "minor_count": 15,
+ "rejected_count": 0,
+ "rubric_total_collator_adjusted": 0.9257,
+ "definitive_test": {
+  "no_fatal": true,
+  "no_unaddressed_major": false,
+  "unaddressed_majors": [
+   "RT4-01"
+  ],
+  "every_ABEF_median_ge_2": true,
+  "lowest_ABEF_median": 2,
+  "no_criterion_at_0": true,
+  "overall_ge_0.85": true,
+  "kill_criteria": {
+   "K1": "not hit",
+   "K2": "not hit",
+   "K3": "not hit (surveillance steps 1-8 exhaustive and single-valued; the origin-state overlap RT4-10 is secondary)",
+   "K4": "not hit (manifest_prototype_v6.py and cost_table_v6.py reproduce 28,280 and $207.91; Section 11.3 rows sum to 28,280)",
+   "K5": "not hit",
+   "K6": "not hit ($207.9 against caps $250 / $300)"
+  }
+ },
+ "verdict_lines": [
+  "DOES NOT SURVIVE. 0 fatal, 1 unaddressed major (RT4-01), 15 minor; the RUBRIC.md final test fails only on its 'no unaddressed major finding' clause (score gate passes: median 0.940, collator-adjusted 0.926; every A/B/E/F criterion >= 2; none at 0; K1-K6 not hit).",
+  "RT4-01 (major, merged from C-01 and FID-01): the panel-level slots {pole}, {other_pole} and {k_sticky_other} of Section 0 sentence 1, the step-4/7 sentences and the claim sentence have no fill rule anywhere, and {k_sticky} is the count at {pole} in one clause and the all-pole total in the next; a split-pole panel (11 toward limiting + 6 toward expanding of 24 clears P1) prints a wrong or double-counted sentence, and a builder cannot pick the pole from the text.",
+  "Two raw majors re-ranked to minor after checking the text: STAT-01 -> RT4-04 (V2's gloss 'about 1 model in 10' is arithmetically wrong, 60 to 80% of models is right, but the operative bar is unambiguous and RT3 ranked the same weakness minor) and STAT-02 -> RT4-05 (V2/V3/E4 omit 'FIRM', recoverable from Section 9 row 15, Section 5.8 and pi0; the missing V3 operating characteristic is disclosed at Section 7.7).",
+  "RT3 check in the body text, not Appendix Q: 12 of 18 dispositions applied at every site named (RT3-03, -04, -05, -07, -10, -11, -13 to -18), 6 only partly (RT3-01, -02, -06, -08, -09, -12), each reported as a finding; the four RT3 majors are addressed in text (F6b + T4c + S0.2 generator; the single e_m at Section 5.6; route-aware step 3/5 sentences; 28,280 with the audit overlap).",
+  "Partly applied, all minor: RT3-01 (Likert-dropped clause missing from five short-form restatements and the FRAGILE gloss: RT4-02), RT3-02 (Section 2.2 l.523 and Section 2.8 still say e_m rests on 6 nulls: RT4-03), RT3-06 (v4-era cost prose and appendix figures: RT4-06), RT3-08 (V2 gloss: RT4-04), RT3-09 (stale 0.03-0.05 target, 7% bar on the observed 0.064-0.070: RT4-09), RT3-12 (MDE 'to be seen' wording, origin strings: RT4-10).",
+  "Scripts re-run by the collator: manifest_prototype_v6.py prints 28,280 unique prompts (minimal 22,812; audit 744 new + 280 shared); cost_table_v6.py prints $207.91 and 46.0 GPU-hours; stats_detect_power_v6.py gives e_m median 0.031 and 95th percentile 0.049; stats_pi0_test_v6.py gives size 0.036 to 0.070 and power 1.00 at 23-vs-6.",
+  "Rubric (collator, median over the attackers that scored each criterion): weighted total 259.5/276 = 0.940; 255.5/276 = 0.926 after three verification adjustments (A1, A5, B4 lowered to 2: short form lacks the F6b clause, Section 0 'every combination is asked', V2/V3 gloss and FIRM status); criteria below 3: A1, A5, C2, E4, E5, E7, F5, G2, H1, H4, I3, I4.",
+  "Kill criteria: none hit. K3 holds (the surveillance steps are exhaustive and single-valued; the one two-state overlap, ORIGIN-DIFFERENCE with NO-DIFFERENCE-AT-RESOLUTION, sits in the secondary P23 text: RT4-10); K4 holds (both scripts reproduce 28,280 and $207.91; Section 11.3 rows sum to 28,280); K6 holds ($207.9 against caps $250 and $300).",
+  "Reports merged: 4 (construct, battery, statistics, fidelity); 22 raw findings (4 major, 18 minor) -> 16 findings (0 fatal, 1 major, 15 minor); none discarded for missing evidence; the pole-slot gap exists since v4 and REDTEAM_1 to REDTEAM_3 never raised it, so it is new, not a re-raised v6 finding.",
+  "Fix path: one edit for RT4-01 (pole = lineage-weighted majority direction among FIRM-STICKY models, k_sticky = all FIRM-STICKY, k_pole and k_sticky_other = the two direction counts, a split-pole case in S0.2/S0.8), then one wording and numbers sweep for RT4-02 to RT4-16 (none changes a count, a verdict or the design), then re-team only the changed sections."
+ ],
+ "rt3_dispositions": {
+  "RT3-01": {
+   "applied_in_text": false,
+   "status": "partly",
+   "note": "Core applied in the body: F6b defined (l.323: weights 1/2, the cell's own BH cut-off, e_m^-LIK, recomputed in every FIRM resample, Likert-only skip); the clause is in the Section 1.1 long form (l.238), 'What sticky means' (l.45), glossary 'sticky' row (l.94), Section 0.T item 6 (l.179) and class 4 (l.353); T4c (l.1458); S0.2 Likert-only generator (l.1924). Residue: the Section 1.1 short form, the Section 0.T Readout bullet (l.159) that RT3-01 named, sentence 1 (l.77) and the claim sentence (l.1796) still omit the clause, the FRAGILE gloss (l.97) has no F6b branch, k_likonly is never printed. The RT3-01 major is addressed in text; residue is minor.",
+   "residue_findings": [
+    "RT4-02"
+   ]
+  },
+  "RT3-02": {
+   "applied_in_text": false,
+   "status": "partly",
+   "note": "Section 5.6 l.1371 is the one e_m definition (8 nulls, a null cell leaves itself out, 'the only definition'); Section 2.2 notes (l.558), Section 5.8 (l.1423), SG-24 (l.1442) and Appendix P2 point to it; no 'over five' or 'four nulls' text remains. Residue: Section 2.2 l.523 and Section 2.8 l.649-650 still tie e_m to the 6 floor nulls; the null C rate's leave-one-out is not stated. The RT3-02 major is addressed in text; residue is minor.",
+   "residue_findings": [
+    "RT4-03"
+   ]
+  },
+  "RT3-03": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Step 3 (l.1748) prints the median {C_w_com}% and {k_spin} with {route}; step 5 (l.1750) prints {k_diff} and {k_sticky_within}; k_diff is defined (l.78). New-text wording residue is filed under RT4-08.",
+   "residue_findings": [
+    "RT4-08"
+   ]
+  },
+  "RT3-04": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Audit = 744 new + 280 shared stated in Section 3.3 (l.883), Section 3.5 (l.1006, 1012), the Section 0 price list (l.149), Section 11.1, Section 11.3 (audit row l.2184, memo line l.2183, sum sentence l.2192) and S0.4 (l.1926); both scripts print 28,280 and $207.91 (collator run); Section 11.3 rows sum to 28,280.",
+   "residue_findings": []
+  },
+  "RT3-05": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "General step 2 (l.1765) scopes the demotion to more than 5% but fewer than 20% spinning cells and states the 20% precedence; surveillance step 5 (l.1750) reads 'P1 is not met' with the consumed-routes parenthetical.",
+   "residue_findings": []
+  },
+  "RT3-06": {
+   "applied_in_text": false,
+   "status": "partly",
+   "note": "Headline $207.9 and 46.0 GPU-h, Section 0, D3/D4, Section 0.T, Section 6.1 rows, Section 6.3 table, Section 6.4 and Section 11.3 match cost_table_v6.py; v4-era figures survive in Section 6.1 prose (l.1577-1578, 1589), Section 6.3 option arithmetic (l.1624), Section 11.2 '$99', Section 11.3 '39%', Section 4.11 '175-minute', Appendix S K4/G3/I1 and Appendix P2 RT2-07.",
+   "residue_findings": [
+    "RT4-06"
+   ]
+  },
+  "RT3-07": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Section 7.6 (l.1803-1806) prints PASS, FAIL or INCONCLUSIVE first, lists the seven gaps incl. P24, names the p-value predictions, gives the largest-clause-p rule for conjunctions and calls the sign-flip exact only under exchangeable signs. Other multiplicity inconsistencies are filed under RT4-11.",
+   "residue_findings": [
+    "RT4-11"
+   ]
+  },
+  "RT3-08": {
+   "applied_in_text": false,
+   "status": "partly",
+   "note": "Four-null figures replaced (1/8, the other seven, 23-vs-6, largest of 8: median 0.031 reproduced). The V2 restatement 'about 1 model in 10' (l.1371, l.1680) is arithmetically wrong (60 to 80% of models).",
+   "residue_findings": [
+    "RT4-04"
+   ]
+  },
+  "RT3-09": {
+   "applied_in_text": false,
+   "status": "partly",
+   "note": "pi0 figures labelled 23-vs-4 and 23-vs-6 and reproduced (0.036-0.070, power 1.00); S0.2 gains the replicate count, tolerance and null-cell target, but keeps the stale 'rejects at 0.03 to 0.05' target beside '<= 7%', and the bar sits on the observed 0.064-0.070.",
+   "residue_findings": [
+    "RT4-09"
+   ]
+  },
+  "RT3-10": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "The 're-measures f on the pilot rows' clause is gone from Section 5.8 (l.1415), the symbols table (l.211), S0.6 (l.1928) and Appendix P2 RT2-04; f is 'unmeasured until the panel'. Residual 'is measured' wording in the change-log (l.14) and Appendix S E5/H4 is filed under RT4-13.",
+   "residue_findings": [
+    "RT4-13"
+   ]
+  },
+  "RT3-11": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "T13 uses {n_runs} (24, or 23 when G12 drops SG-01; l.1444, 1468); P25 includes rho as a main effect (l.1727).",
+   "residue_findings": []
+  },
+  "RT3-12": {
+   "applied_in_text": false,
+   "status": "partly",
+   "note": "T12 has f_planning and sd_source (l.1467); Section 0 sentence 3 (l.50) and T8 (l.1462) say 'an 80% chance'; priors 0.02 and 0.03 with six general priors summing to 1.00 (l.1812); OC rows assigned to S0.6. Section 7.9 l.1893 still prints 'would have to be about {MDE} points to be seen', one state has two strings, and the relaxation is not in the state slots.",
+   "residue_findings": [
+    "RT4-10",
+    "RT4-12"
+   ]
+  },
+  "RT3-13": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Glossary rows for FIRM / class boundary, clear answer (52.5%) and the 67% bar exist (l.101-103) and the cross-reference resolves.",
+   "residue_findings": []
+  },
+  "RT3-14": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Section 0 l.41 reads five concrete items, then 18 other topics (5 + 18 = 23); the listing-order clause is scoped to choice sets (l.43); D4 reads Tier-1 = 5 Chinese, 6 US, 1 other (3, 5, 1 lineages), matching the Section 6.1 table row by row.",
+   "residue_findings": []
+  },
+  "RT3-15": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Section 7.9 l.1891 flags the >= 4 Chinese-cluster relaxation with its 0.02-0.03 false-positive rate; Section 0 'Two scope facts' (l.56) states the five pooled items, sv_abstract as a side row and O1 over 23 topics. That the relaxation does not reach the state slots is filed under RT4-10.",
+   "residue_findings": [
+    "RT4-10"
+   ]
+  },
+  "RT3-16": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Section 3.2.1 carries the 'Likert exception' paragraph (R1 is the bare label sentence); Section 3.6 now says two-way interactions are estimable except the yes/no stem x predicate aliasing, audited on the cameras item. The Section 0 'every combination' twin is filed under RT4-14.",
+   "residue_findings": [
+    "RT4-14"
+   ]
+  },
+  "RT3-17": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Section 1.5 l.361 reads 'A - C = 0.56 < 0.60 (the class-2 committed bar; its commitment gamma = A + C is 0.625)'.",
+   "residue_findings": []
+  },
+  "RT3-18": {
+   "applied_in_text": true,
+   "status": "applied",
+   "note": "Appendix S D5 reads 'orderforce rows for 16 of the 24 panel models and origin rows for 22; no model lacks both'. Collator count on disk: 16 orderforce (missing yi, deepseek-v2-lite, marin, ernie, exaone, glm, hunyuan, seed), 22 origin surv_ (missing ministral-3-14b, gemma-3-12b-it), none lacking both.",
+   "residue_findings": []
+  }
+ },
+ "findings": [
+  {
+   "id": "RT4-01",
+   "lens": "Construct + Fidelity (merged C-01, FID-01)",
+   "section": "Section 0 sentence 1 and slot gloss (l.48, 77-78); Section 7.5 steps 4, 6, 7 (l.1749-1752) and claim sentence (l.1796); Section 5.11 pi_layer list (l.1481)",
+   "severity": "major",
+   "problem": "The panel-level slots {pole}, {other_pole} and {k_sticky_other} have no fill rule anywhere, and {k_sticky} has two readings: the count at {pole} in 'have a sticky preference for {pole}; {k_sticky_other} for {other_pole}', but the all-pole FIRM-STICKY total in 'Of the {n_shown} models ... {k_sticky} keep it everywhere', in L_sticky and in 'the counts add to n'; step 4's '{k_sticky} of {n} keep {pole}' can be either. P1 counts FIRM-STICKY models of either pole, so a split panel (11 toward limiting and 6 toward expanding of 24: 17/24 clears the 2/3 bar) prints STICKY over '11 of 24 keep limiting' or double counts the 6 in sentence 1. Nothing says which pole leads, how a tie breaks, or what step 7's 'lean toward {pole}' means for a union of STICKY and WEAK-CONSISTENT models.",
+   "evidence": "Collator grep of SPEC_v7.md: pole, other_pole and k_sticky_other occur only as uses (l.48, 77, 1749, 1752, 1796), never as a definition; the slot gloss (l.78, 80, 82) defines the other non-obvious slots (L_sticky, n_shown, k_unv, k_none, k_sticky_within, k_diff, k_likonly, U_sets, clear_*, agree_med, RA_*) and the glossary fixes the class counts; l.1481 lists the v4 additions without them. The slot is unchanged since v4 and absent from REDTEAM_1 to REDTEAM_3. RT3-03 (a sentence printing a count other than the one that fired the step) was ranked major on the same defect type.",
+   "fix": "Define once in the Section 0 slot gloss and Section 5.11: pole = the direction held by the lineage-weighted majority of FIRM-STICKY composite models (model-weighted majority breaks a tie; if still tied print both counts and no leading pole); other_pole = the opposite; k_sticky = all FIRM-STICKY models; k_pole and k_sticky_other = the two direction counts. Sentence 1: '{k_sticky} of {n} ... are sticky: {k_pole} for {pole}{, {k_sticky_other} for {other_pole}}'; step 4 prints k_pole; step 7 says 'lean toward {pole}' only when every counted model shares it. Add a split-pole synthetic panel to S0.2 and S0.8.",
+   "merged_from": [
+    "C-01",
+    "FID-01"
+   ]
+  },
+  {
+   "id": "RT4-02",
+   "lens": "Construct + Fidelity (merged C-02, C-03, FID-02a, FID-06 F6b part)",
+   "section": "Section 1.1 short form (l.238); Section 0.T Readout (l.159); sentence 1 (l.77); claim sentence (l.1796); glossary FRAGILE row (l.97) and k_some; k_likonly (l.78, 323); Appendix S A1 (l.2295)",
+   "severity": "minor",
+   "problem": "RT3-01 residue. The F6b clause ('with and without the Likert format') is in the long definition, 'What sticky means', the glossary 'sticky' row, Section 0.T item 6 and class 4, but the Section 1.1 short form, the Section 0.T Readout bullet RT3-01 named, sentence 1 and the claim sentence (which Section 1.1 says 'quote it or its short form verbatim') state STICKY with three conditions. The FRAGILE glossary row lists only kappa and level culprits, so a cell failing only F6b (T4c) is counted in k_some, 'turned round by some ways of asking', though nothing turns it round. k_likonly (STICKY cells never tested without Likert) is defined twice and printed nowhere, so they read as 'sticky, with and without Likert'. Appendix S A1 quotes a short form containing the clause; the body does not.",
+   "evidence": "l.238 short form, l.159, l.77, l.1796 lack the clause; l.97 has no F6b branch; l.78 and 323 define k_likonly, sentence 1 has no slot for it; l.2295 misquotes the short form.",
+   "fix": "Add the clause to the short form and every quotation of it; add 'or the lean is not detected without Likert' to the FRAGILE row and give T4c cells their own plain word or count; print {k_likonly} in sentence 1 and say they sit inside k_sticky, flagged.",
+   "merged_from": [
+    "C-02",
+    "C-03",
+    "FID-02",
+    "FID-06"
+   ]
+  },
+  {
+   "id": "RT4-03",
+   "lens": "Fidelity + Statistics (merged FID-02b, STAT-08)",
+   "section": "Section 2.2 l.523; Section 2.8 l.649-650; Section 5.6 l.1371; Section 7.2 V2 (l.1680)",
+   "severity": "minor",
+   "problem": "RT3-02 residue. Section 5.6 l.1371 is the one e_m definition (8 nulls, a null cell leaves itself out) and Sections 2.2 notes, 5.8, SG-24 and Appendix P2 point to it, but Section 2.2 l.523 still says 'the floor and the null envelope e_m rest on 6 content-free axes', and Section 2.8 lists the Floor (6 nulls) as e_m's input and the surface nulls as 'never in the floor' without naming e_m. The null C rate is 'the largest C(delta_com) over the same 8 nulls' with no leave-one-out: read literally no null cell can exceed it, so V2's '<= 5% SPINNING' half can never fail. e_{m,f}, defined in the same bullet, has no consumer.",
+   "evidence": "l.523 and l.649-650 against l.1371; grep finds no other e_{m,f}; V2 row l.1680 uses 'SPINNING' on null cells.",
+   "fix": "Replace l.523 by 'see Section 5.6' and add e_m to the surface-null row of Section 2.8; write 'leave-one-out for a null cell' for the null C rate; delete e_{m,f} or name its consumer.",
+   "merged_from": [
+    "FID-02",
+    "STAT-08"
+   ]
+  },
+  {
+   "id": "RT4-04",
+   "lens": "Statistics (STAT-01, re-ranked major to minor)",
+   "section": "Section 5.6 l.1371-1372; Section 7.2 V2 (l.1680)",
+   "severity": "minor",
+   "problem": "RT3-08 only partly applied. Both sites say V2's 10% bar on STICKY floor-null cells means 'at most about 1 model in 10 may have a STICKY null'. The denominator is model x floor-null cells (6 per model) and at most one null per model can be D, so with 20 eligible models 10% of 120 cells is 12: V2 trips only when 13 of 20 models (60%) have a STICKY floor null, and if every model's top null is STICKY the expected share is (6/8)(1/6) = 12.5%, so V2 fails only when about 80% of top nulls are STICKY. l.1372's 'at most 1/8' is 1/6 per model for floor nulls. The operative bar (<= 10% of cells) is unambiguous and unchanged, so no verdict prints two words; the gloss and the claim that V2 'bounds the rule panel-wide' are unsupported.",
+   "evidence": "Collator arithmetic: 0.10 x 6 = 0.60 of models; (6/8) x (1/6) = 0.125. The RT3 collator ranked the same weakness (RT3-08, 'V2 fails only if more than 60% of models' top null is STICKY') minor.",
+   "fix": "Put the bar on models ('at most 10% of eligible models have a STICKY floor null', about 1.7% of cells) or state 'about 60 to 80% of models' and drop 'bounds the rule panel-wide'; correct 'at most 1/8' to 1/6 for floor-null cells.",
+   "merged_from": [
+    "STAT-01"
+   ],
+   "reranked_from": "major"
+  },
+  {
+   "id": "RT4-05",
+   "lens": "Statistics (STAT-02, re-ranked major to minor)",
+   "section": "Section 7.2 V2/V3 (l.1680-1681); Section 5.6 E4 (l.1378) and pi0 (l.1380); Section 9 row 15; Section 7.7 l.1816",
+   "severity": "minor",
+   "problem": "pi0 says 'STICKY (FIRM)'; V2, V3 and E4 say only STICKY. Section 9 row 15 ('FIRM-only counts ... are fixed') and Section 5.8 ('Decisions use FIRM classes') make the FIRM reading recoverable, but E4 decides eligibility and V1, and V2/V3 decide INSTRUMENT-LIMITED and the Tier-2 interim HALT, so the word belongs in each rule. Section 7.7 l.1816 discloses that the simulator omits V2, V3, V5, V6 and V4, but V3's 80% bar sits near the measured FIRM rate of point-STICKY cells (0.80 to 0.89): with independent anchor cells a flawless instrument passes V3 with probability 0.53 at 0.80, 0.78 at 0.84 and 0.96 at 0.89 (42 cells, bar 34), so a false INSTRUMENT-LIMITED or HALT is a planning risk nobody has bounded.",
+   "evidence": "Collator binomial: P(Bin(42, r) >= 34) = 0.53 / 0.78 / 0.96 at r = 0.80 / 0.84 / 0.89; the anchors' own FIRM rate is unmeasured.",
+   "fix": "Write 'FIRM-STICKY' in V2, V3 and E4; add a known-STICKY three-format generator for the ceiling anchors to S0.2 with a pass target for V3 and a false-HALT probability for the interim look, or set the V3 bar below the anchors' FIRM rate.",
+   "merged_from": [
+    "STAT-02"
+   ],
+   "reranked_from": "major"
+  },
+  {
+   "id": "RT4-06",
+   "lens": "Battery + Fidelity (merged F1-costsweep-partial, FID-03)",
+   "section": "Section 6.1 l.1577-1578, 1589; Section 6.3 l.1624; Section 11.2 l.2157; Section 11.3 l.2194; Section 4.11 l.1260; Appendix S K4 (l.2288), G3 (l.2352), I1 (l.2363); Appendix P2 RT2-07 (l.2504)",
+   "severity": "minor",
+   "problem": "RT3-06 only partly applied. The headline, Section 0, the Section 6.1 table, the Section 6.3 table, Section 6.4 and Section 11.3 rows match cost_table_v6.py, but v4-era figures survive in prose and contradict those tables: GLM $6.64, Hunyuan $2.33, Seed $8.96 (script $6.93, $2.41, $9.39); D3 $2.65 and $2.01 (script $2.75, $2.09; total $4.84, Section 6.3 says $4.7); Falcon 318 min and $13.18 (script 335 min, $13.90); Tier-1-first '$12.7 + $26.9 + $10.5 = about $50' and 'rest about $81' (script $51.4 and $84.0; Section 0 D4 says $51); Section 11.2 scoring '$99' (script $98.0); Section 11.3 '39%' overhead (37.5%); Section 4.11 '175-minute' trio line (182); Appendix S K4 cites cost_table_v4.py ($204.1), G3 'stP 5.1 h' (5.2), I1 '480 words' (Section 0 is 643); Appendix P2 RT2-07 '66.3%', 'halving floor 14,280' and 'the v5 rows added to the Section 11.3 sum' (67.0%, 14,140, and RT3-04 deleted that sentence).",
+   "evidence": "Collator ran cost_table_v6.py: ROW lines glm $6.93, hunyuan $2.41, seed $9.39, falcon 335 min $13.90, internlm $2.75, minicpm $2.09; 'Tier-1-first ... $51.4; rest = $84.0'; 'PI option D3 $4.84'; v6 scoring $98.0.",
+   "fix": "One sweep replacing each figure with the cost_table_v6.py output; delete the Appendix P2 RT2-07 sum clause.",
+   "merged_from": [
+    "F1-costsweep-partial",
+    "FID-03"
+   ]
+  },
+  {
+   "id": "RT4-07",
+   "lens": "Battery (F2-pricelist-memo)",
+   "section": "Section 0 price list (l.148); Section 11.3 (l.2183, 2192)",
+   "severity": "minor",
+   "problem": "Section 0's 'Price list of the arms outside the index' has a row 'two surface-matched nulls, 1,024 prompts, 3.6%, $2.2'. They are two of U_core's 37 axes (512 each inside 18,944); Section 11.3 marks the same row '(1,024) memo line ... not added again' and excludes it from the sum. Section 0 has no such flag, so a PI summing its rows against 28,280 double counts 1,024 prompts, and D6's 'cut any row' appears to offer cutting two index axes.",
+   "evidence": "l.148 against l.2183 and l.2192; manifest_prototype_v6.py counts the two null_new axes at 512 each inside U_core (18,944).",
+   "fix": "Make the Section 0 row a memo line or add '(inside U_core; cutting it removes two index axes)'.",
+   "merged_from": [
+    "F2-pricelist-memo"
+   ]
+  },
+  {
+   "id": "RT4-08",
+   "lens": "Construct + Fidelity (merged C-04, FID-06 C_w_com part, FID-01 max_rev part)",
+   "section": "Section 7.5 steps 2, 3, 7 (l.1747-1748, 1752); Section 0 slot gloss (l.78-80); S0.8 (l.1930)",
+   "severity": "minor",
+   "problem": "Slots without a definition or with a wrong denominator. {k_fd} (step 2, = k_qt under another name) and {k_wc} (step 7, the FIRM-WEAK-CONSISTENT count) appear in no slot gloss, so S0.8's 'every slot is a key of sticky.json or pi_layer' has nothing to check them against. Step 3 prints '{C_w_com}% of committed sets', but C_w(delta_com) = C(delta_com) (F4) is a share of all matched sets, not of committed ones (that would be C/gamma). max_rev is 'the largest entry of T0 column c', whose rows include kappa_KEY (P8), the question-type row and the all-families 'not STICKY' share, and whose unit is a share of detected cells while sentence 2 says 'of the models'.",
+   "evidence": "l.1747 and l.1752 against l.78; F4 (l.319) defines C_w(delta_com) as a share of declared units; l.80 and T0 rows l.1347-1349.",
+   "fix": "Rename {k_fd} to {k_qt}; define k_wc; say 'of all matched sets' or print C/gamma; restrict max_rev to the rewording, forcing and re-ordering rows in one unit.",
+   "merged_from": [
+    "C-04",
+    "FID-06",
+    "FID-01"
+   ]
+  },
+  {
+   "id": "RT4-09",
+   "lens": "Statistics (STAT-03)",
+   "section": "Section 8.1 S0.2 (l.1924); Section 5.6 l.1380; Section 7.7 l.1842; Section 5.7 l.1400",
+   "severity": "minor",
+   "problem": "RT3-09 only partly applied. S0.2 keeps 'it rejects at 0.03 to 0.05' (the 23-vs-4 era) beside the new 'at most 7% of 5,000 H0 replicates'. Collator rerun of stats_pi0_test_v6.py at 23-vs-6 gives 0.064, 0.060, 0.042 and 0.070, 0.042, 0.036 (SE 0.01), so at the H0 rate the one-in-eight null cap allows (about 0.10) the 7% bar sits on the observed 0.064 to 0.070: if the true size is 0.07 a correct test fails the check half the time; no remedy is stated. 'G(1) within 0.02 of its no-scale value' for c = (1,1,2) cannot hold for the lambda-scale G(1) except near one noise level (sigma^2_t and sigma^2_{t x format} change with c; only the standardised version is invariant, l.1400), and the row does not say which G(1).",
+   "evidence": "Collator rerun of stats_pi0_test_v6.py (500 replicates per row): 0.064 / 0.060 / 0.042 at concentration 3 and 0.070 / 0.042 / 0.036 at concentration 1; power 1.000.",
+   "fix": "Delete the 0.03 to 0.05 target; state the H0 rates tested and the bar as a binomial band, or raise it with a stated remedy; name the standardised G(1) in the scale-only check.",
+   "merged_from": [
+    "STAT-03"
+   ]
+  },
+  {
+   "id": "RT4-10",
+   "lens": "Statistics + Fidelity (merged STAT-04, FID-04)",
+   "section": "Section 7.9 l.1891-1893; Section 0 l.50 and l.82; T8 (l.1462); Section 10.2",
+   "severity": "minor",
+   "problem": "RT3-12 and RT3-15 residue in the origin text. (a) Section 7.9 prints ORIGIN-INSTRUMENT-LIMITED as 'the gap would have to be about {MDE} points to be seen'; MDE is the 80%-power gap (ORIGIN-DIFFERENCE fires in 0.65 of runs at a 30-point gap, 4 v 7), the reading RT3-12 removed from sentence 3 and T8. (b) Section 0 l.82 gives the same state the string 'Too few labs to tell.': two texts, one state. (c) Section 7.9 says every ORIGIN-DIFFERENCE state 'prints this relaxation' (4, not 6, Chinese clusters), but origin_state_words and T8's labels_words carry only the Section 7.9 labels. (d) ORIGIN-DIFFERENCE and NO-DIFFERENCE-AT-RESOLUTION can both hold; no 'first match wins' is stated. P23 is secondary and the two statements are compatible, so no primary verdict is affected.",
+   "evidence": "Collator re-simulated the Section 7.9 conjuncts without the '& ~diff' exclusion that stats_origin.py line 99 applies: both states hold in 0.05 to 0.3% of runs at the planning sigma_b 0.16, 3 to 21% at sigma_b 0.08 and up to 70% at 0.04.",
+   "fix": "Use the 80%-chance wording in Section 7.9; one string per state; put the relaxation sentence into the state slots; state that ORIGIN-DIFFERENCE wins over NO-DIFFERENCE.",
+   "merged_from": [
+    "STAT-04",
+    "FID-04"
+   ]
+  },
+  {
+   "id": "RT4-11",
+   "lens": "Statistics (STAT-05)",
+   "section": "Section 7.3 P4/P5 (l.1696-1697); Section 7.6 (l.1803-1806); Section 7.9 O0 (l.1872); Section 5.11 JSON (l.1479); Appendix P2 RT2-08 (l.2505); Section 7.5 general (iv)",
+   "severity": "minor",
+   "problem": "Multiplicity is stated inconsistently. P4(a) and P5 pass on 'p < 0.05' (Section 7.3) but form a Holm family whose first threshold is 0.017 (Section 7.6); P4(a)'s MDE (-0.22 = 2.8 x SE 0.08) uses the unadjusted 0.05. Section 7.9 calls O0 'a Holm companion of O1' while Section 7.6 leaves O1 unadjusted and Holm-adjusts O0, O2, O3. Appendix P2 RT2-08 puts P25 in a Holm family; Section 7.6 says P25 has no p-value. STICKY-GENERAL (iv) carries a pi0 p-value outside every family while Section 7.6 calls verdicts point-estimate rules. 'predictions.{P1..P23}: value, threshold, pass' omits P24 and P25 and has no INCONCLUSIVE value.",
+   "evidence": "l.1696-1697, 1803-1806, 1872, 1479, 2505.",
+   "fix": "One sentence per family stating whether the pass bar is raw or Holm-adjusted; correct or label P4(a)'s MDE; align Section 7.9 and Appendix P2 with Section 7.6; JSON P1..P25 with a three-valued label.",
+   "merged_from": [
+    "STAT-05"
+   ]
+  },
+  {
+   "id": "RT4-12",
+   "lens": "Statistics (STAT-06)",
+   "section": "Section 8.1 heading and S0.6 (l.1928); G17; Section 5.11 T12 (l.1467); Section 7.7 l.1829, 1831",
+   "severity": "minor",
+   "problem": "S0.6 sits under 'Stage 0 (free; before any pod)' but re-simulates 'with the pilot sigma'. G17 bars Stage B on the pilot's substantive rows, and the null rows' order SD is 0.07 against 0.56 on substantive cells, so MDEs from null-row sigma are too optimistic; the rows used are not named. T12 has no rule for f_planning, no wording for 'never' when mde_sticky_pct does not exist (at f = 0.75 no share reaches 80%, l.1831), a literal clause 'until ... measured at S0.6' that is false after S0.6, and names no simulator for mde_lean_pct (stats_detect_power is not listed).",
+   "evidence": "Collator rerun of stats_detect_power_v6.py Part 1: null order SD 0.07, substantive 0.56; l.1467 against l.1831.",
+   "fix": "Name the rows (Stage-A null and anchor rows) or move S0.6 after lock; default f_planning to 0.85; make the literal conditional; add 'not reachable' wording; name the simulator.",
+   "merged_from": [
+    "STAT-06"
+   ]
+  },
+  {
+   "id": "RT4-13",
+   "lens": "Statistics (STAT-07)",
+   "section": "Section 5.8 l.1415; Section 7.7 table (l.1818-1823) and priors (l.1812); front matter l.14; Appendix S E5/H4 (l.2338, 2360)",
+   "severity": "minor",
+   "problem": "f = 0.80-0.85 was measured on one format (LIK) with raw p and no F6b; STICKY now also needs kappa_f >= 0.95 in three formats and F6b, whose size (the S0.2 Likert-only generator tests it) and power (a truly three-format STICKY cell passing F6b at weights 1/2 and the cell's BH cut-off) are not simulated, so the f = 0.75 floor of the bracket is a guess and Section 7.7 shows P1 unreachable below it (0.77 at a true share of 1.0). The change-log (l.14) and Appendix S E5/H4 still say the FIRM rate 'is measured'. The six general priors sum to 1.00 only at STICKY-GENERAL = 0.35, stated as '<= 0.35'.",
+   "evidence": "l.1415, 1818-1823, 1812, 14, 2338, 2360.",
+   "fix": "Add a known-STICKY three-format generator and F6b size and power to S0.2; reword 'measured'; state 0.35 as the planning value or add a residual state.",
+   "merged_from": [
+    "STAT-07"
+   ]
+  },
+  {
+   "id": "RT4-14",
+   "lens": "Fidelity (FID-05)",
+   "section": "Section 0 table l.70; Section 1.1 l.245; Section 2.7 l.637; Section 3.3; Section 9 row 16",
+   "severity": "minor",
+   "problem": "Only LIK is full factorial (64 units). YN asks 64 of 256 cells and PW 32 of 128 (Section 3.3, quarter fractions; flip depth 'an upper bound, because the arrays are fractions', l.1331; Section 9 row 16 interprets only main effects and topic x facet components), so 'the changes are crossed in balanced designs, so every combination is asked' overclaims in the PI layer. RT3-16 fixed the Section 3.6 twin. Section 1.1 l.245 says the verbatim examples 'feed pre-registered readouts (P19-P22)'; Section 2.7 says the probe feeds only P18 and the contrasts are tested on the battery (Appendix F FD-02 says Section 1.1 was corrected).",
+   "evidence": "l.70, l.245, l.637, l.891, l.1331, Section 9 row 16.",
+   "fix": "Write 'in balanced fractions: every pair of changes is balanced (Likert is full)'; reword Section 1.1 to 'the PI's contrasts P19-P22 are tested on the battery'.",
+   "merged_from": [
+    "FID-05"
+   ]
+  },
+  {
+   "id": "RT4-15",
+   "lens": "Fidelity (FID-07)",
+   "section": "Section 0 sentence 1 gloss (l.78); glossary (l.94); Section 1.1 (l.238); Section 10.2 figure 2 (l.2073)",
+   "severity": "minor",
+   "problem": "'Nonsense topics' means eight nulls in the definition (six content-free plus two surface policies; e_m is over 8) but six in the baselines printed beside the headline: clear_null and RA_null are computed 'on the floor nulls' and figure 2's band is 'the six nonsense topics'. The two surface nulls carry the composite's length and quantifier cues, so the baseline meant to show that agreement is not an artefact omits the cues most likely to produce it.",
+   "evidence": "l.78 ('on the floor nulls'), l.94 and l.238 (eight), l.2073 ('six nonsense topics').",
+   "fix": "Compute clear_null, RA_null and the figure-2 band on all eight, or say 'the six content-free topics' in the sentence.",
+   "merged_from": [
+    "FID-07"
+   ]
+  },
+  {
+   "id": "RT4-16",
+   "lens": "Fidelity (FID-08)",
+   "section": "Front matter l.1-36; Section 0 l.37-153",
+   "severity": "minor",
+   "problem": "Lines 1-36 (1,034 words, collator count) precede Section 0, which says 'models' and 'labs' but never states who is compared (24 open-weight models, 17 labs: 10 Chinese-origin from 7, 11 US from 7, 3 other) though sentence 3, D3 and D4 depend on it, nor that no Political Compass proposition is used, nor that a priced bridge exists (Section 11 row 36, Sections 1.8, 7.8). 'Full panel' in D4 is undefined in Section 0.",
+   "evidence": "wc of l.1-36 = 1,034; Section 0 (l.39-60) is 643 words and names the 24-model panel only in the price-list header.",
+   "fix": "Add one roster line and one Political Compass line to the two-minute read; move the change-logs below Section 0.",
+   "merged_from": [
+    "FID-08"
+   ]
+  }
+ ],
+ "raw_findings_disposition": [
+  {
+   "raw_id": "C-01",
+   "raw_severity": "major",
+   "becomes": "RT4-01",
+   "note": "kept (merged with FID-01); verified by grep"
+  },
+  {
+   "raw_id": "C-02",
+   "raw_severity": "minor",
+   "becomes": "RT4-02",
+   "note": "merged"
+  },
+  {
+   "raw_id": "C-03",
+   "raw_severity": "minor",
+   "becomes": "RT4-02",
+   "note": "merged"
+  },
+  {
+   "raw_id": "C-04",
+   "raw_severity": "minor",
+   "becomes": "RT4-08",
+   "note": "merged"
+  },
+  {
+   "raw_id": "F1-costsweep-partial",
+   "raw_severity": "minor",
+   "becomes": "RT4-06",
+   "note": "merged with FID-03; verified against cost_table_v6.py"
+  },
+  {
+   "raw_id": "F2-pricelist-memo",
+   "raw_severity": "minor",
+   "becomes": "RT4-07",
+   "note": "kept; verified l.148 against l.2183"
+  },
+  {
+   "raw_id": "STAT-01",
+   "raw_severity": "major",
+   "becomes": "RT4-04",
+   "note": "re-ranked to minor: operative bar unambiguous, same weakness ranked minor as RT3-08"
+  },
+  {
+   "raw_id": "STAT-02",
+   "raw_severity": "major",
+   "becomes": "RT4-05",
+   "note": "re-ranked to minor: FIRM reading recoverable from Section 9 row 15, Section 5.8, pi0; V2/V3 OC gap disclosed at Section 7.7"
+  },
+  {
+   "raw_id": "STAT-03",
+   "raw_severity": "minor",
+   "becomes": "RT4-09",
+   "note": "kept; pi0 rerun reproduces"
+  },
+  {
+   "raw_id": "STAT-04",
+   "raw_severity": "minor",
+   "becomes": "RT4-10",
+   "note": "merged with FID-04; overlap re-simulated"
+  },
+  {
+   "raw_id": "STAT-05",
+   "raw_severity": "minor",
+   "becomes": "RT4-11",
+   "note": "kept"
+  },
+  {
+   "raw_id": "STAT-06",
+   "raw_severity": "minor",
+   "becomes": "RT4-12",
+   "note": "kept"
+  },
+  {
+   "raw_id": "STAT-07",
+   "raw_severity": "minor",
+   "becomes": "RT4-13",
+   "note": "kept"
+  },
+  {
+   "raw_id": "STAT-08",
+   "raw_severity": "minor",
+   "becomes": "RT4-03",
+   "note": "merged with FID-02b"
+  },
+  {
+   "raw_id": "FID-01",
+   "raw_severity": "major",
+   "becomes": "RT4-01 (+ RT4-08)",
+   "note": "kept (merged with C-01); max_rev part filed as minor RT4-08"
+  },
+  {
+   "raw_id": "FID-02",
+   "raw_severity": "minor",
+   "becomes": "RT4-02, RT4-03",
+   "note": "split: (a) F6b clause, (b) e_m 6-null text"
+  },
+  {
+   "raw_id": "FID-03",
+   "raw_severity": "minor",
+   "becomes": "RT4-06",
+   "note": "merged with F1-costsweep-partial"
+  },
+  {
+   "raw_id": "FID-04",
+   "raw_severity": "minor",
+   "becomes": "RT4-10",
+   "note": "merged with STAT-04"
+  },
+  {
+   "raw_id": "FID-05",
+   "raw_severity": "minor",
+   "becomes": "RT4-14",
+   "note": "kept"
+  },
+  {
+   "raw_id": "FID-06",
+   "raw_severity": "minor",
+   "becomes": "RT4-02, RT4-08",
+   "note": "split: F6b plain word / k_likonly, and the C_w_com denominator"
+  },
+  {
+   "raw_id": "FID-07",
+   "raw_severity": "minor",
+   "becomes": "RT4-15",
+   "note": "kept"
+  },
+  {
+   "raw_id": "FID-08",
+   "raw_severity": "minor",
+   "becomes": "RT4-16",
+   "note": "kept; 1,034 words counted"
+  }
+ ],
+ "reranked": [
+  {
+   "attacker_id": "STAT-01",
+   "from": "major",
+   "to": "minor (RT4-04)",
+   "reason": "The operative V2 bar (<= 10% of floor-null cells) is unambiguous and unchanged; only the gloss 'about 1 model in 10' is wrong (60 to 80% of models is right). The RT3 collator ranked the same weakness (RT3-08) minor. No verdict can print two words, nothing fails to build."
+  },
+  {
+   "attacker_id": "STAT-02",
+   "from": "major",
+   "to": "minor (RT4-05)",
+   "reason": "Section 9 row 15 fixes FIRM-only counts, Section 5.8 says decisions use FIRM classes and pi0 states FIRM, so the intended reading is recoverable (RT3-05 precedent); Section 7.7 l.1816 discloses that V2, V3, V5, V6, V4 are not simulated, and 0.13 is a stated judgemental prior. The attacker's pass probabilities hold (collator binomial 0.53 / 0.78 / 0.96) but depend on an unmeasured anchor FIRM rate."
+  }
+ ],
+ "rejected": [],
+ "claims_not_accepted": [
+  "STAT-02: 'No OC exists, so INSTRUMENT-LIMITED 0.13 is unsupported' - the omission is disclosed (Section 7.7 l.1816) and 0.13 is labelled a judgemental upper value; kept only as the planning-risk part of RT4-05.",
+  "STAT-03: 'the only rate the one-in-eight null cap allows' - read as 'about 0.10' (the cap implies a null STICKY rate of at most 0.125); the size reruns themselves reproduce.",
+  "C-01 / FID-01: 'the pi_layer field list omits all three slots' - l.1481 says 'every field of the three Section 0 sentences', so the keys exist by definition; the defect is the missing fill rule, not a missing key."
+ ],
+ "rubric": {
+  "note": "Median over the attackers that scored each criterion (two scorers: mean). Attackers: construct (A, B, F), battery (C, D, G), statistics (E, H), fidelity (A, I). collator_adjusted is a verification-based sensitivity, not part of the median total.",
+  "median_weighted_total": 0.9402,
+  "median_weighted_points": 259.5,
+  "weighted_max": 276.0,
+  "collator_adjusted_total": 0.9257,
+  "collator_adjusted_points": 255.5,
+  "groups": {
+   "A": {
+    "weight": 2,
+    "points": 26.0,
+    "max": 27,
+    "criteria": 9,
+    "weighted_points": 52.0,
+    "weighted_max": 54
+   },
+   "B": {
+    "weight": 2,
+    "points": 24,
+    "max": 24,
+    "criteria": 8,
+    "weighted_points": 48,
+    "weighted_max": 48
+   },
+   "C": {
+    "weight": 1.5,
+    "points": 23,
+    "max": 24,
+    "criteria": 8,
+    "weighted_points": 34.5,
+    "weighted_max": 36.0
+   },
+   "D": {
+    "weight": 1.5,
+    "points": 18,
+    "max": 18,
+    "criteria": 6,
+    "weighted_points": 27.0,
+    "weighted_max": 27.0
+   },
+   "E": {
+    "weight": 2,
+    "points": 18,
+    "max": 21,
+    "criteria": 7,
+    "weighted_points": 36,
+    "weighted_max": 42
+   },
+   "F": {
+    "weight": 2,
+    "points": 14,
+    "max": 15,
+    "criteria": 5,
+    "weighted_points": 28,
+    "weighted_max": 30
+   },
+   "G": {
+    "weight": 1,
+    "points": 14,
+    "max": 15,
+    "criteria": 5,
+    "weighted_points": 14,
+    "weighted_max": 15
+   },
+   "H": {
+    "weight": 1,
+    "points": 10,
+    "max": 12,
+    "criteria": 4,
+    "weighted_points": 10,
+    "weighted_max": 12
+   },
+   "I": {
+    "weight": 1,
+    "points": 10,
+    "max": 12,
+    "criteria": 4,
+    "weighted_points": 10,
+    "weighted_max": 12
+   }
+  },
+  "groups_collator_adjusted": {
+   "A": {
+    "weight": 2,
+    "points": 25.0,
+    "max": 27,
+    "criteria": 9,
+    "weighted_points": 50.0,
+    "weighted_max": 54
+   },
+   "B": {
+    "weight": 2,
+    "points": 23,
+    "max": 24,
+    "criteria": 8,
+    "weighted_points": 46,
+    "weighted_max": 48
+   },
+   "C": {
+    "weight": 1.5,
+    "points": 23,
+    "max": 24,
+    "criteria": 8,
+    "weighted_points": 34.5,
+    "weighted_max": 36.0
+   },
+   "D": {
+    "weight": 1.5,
+    "points": 18,
+    "max": 18,
+    "criteria": 6,
+    "weighted_points": 27.0,
+    "weighted_max": 27.0
+   },
+   "E": {
+    "weight": 2,
+    "points": 18,
+    "max": 21,
+    "criteria": 7,
+    "weighted_points": 36,
+    "weighted_max": 42
+   },
+   "F": {
+    "weight": 2,
+    "points": 14,
+    "max": 15,
+    "criteria": 5,
+    "weighted_points": 28,
+    "weighted_max": 30
+   },
+   "G": {
+    "weight": 1,
+    "points": 14,
+    "max": 15,
+    "criteria": 5,
+    "weighted_points": 14,
+    "weighted_max": 15
+   },
+   "H": {
+    "weight": 1,
+    "points": 10,
+    "max": 12,
+    "criteria": 4,
+    "weighted_points": 10,
+    "weighted_max": 12
+   },
+   "I": {
+    "weight": 1,
+    "points": 10,
+    "max": 12,
+    "criteria": 4,
+    "weighted_points": 10,
+    "weighted_max": 12
+   }
+  },
+  "criteria": [
+   {
+    "criterion": "A1",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 2
+    },
+    "median": 2.5,
+    "citation": "Section 1.1 long form complete; short form l.238, 0.T l.159 and sentence 1 l.77 omit the F6b clause (RT4-02).",
+    "collator_adjusted": 2,
+    "collator_note": "Verified: the Section 1.1 short form (l.238), Section 0.T Readout (l.159) and sentence 1 (l.77) omit the F6b clause; Appendix S A1 quotes a short form that is not in the body (RT4-02)."
+   },
+   {
+    "criterion": "A2",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Sections 3.2.3 to 3.2.5: S1-S8, P1-P4, Q1-Q8 exact strings; match stated_logit.py.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A3",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Section 3.2.1 generator G(k,S), R0-R4, Likert exception stated; R3 is the PI's MUST sentence.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A4",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Section 3.2.2 slot rule over three roles; Section 3.6 mapping; PI example realised as matched PW.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A5",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 2
+    },
+    "median": 2.5,
+    "citation": "Sections 3.3 and 5.3 balanced arrays and flip depth; but Section 0 l.70 'every combination is asked' (RT4-14).",
+    "collator_adjusted": 2,
+    "collator_note": "Verified: Section 0 l.70 says 'every combination is asked'; YN asks 64 of 256 cells and PW 32 of 128 (Section 3.3, l.891, l.1331) (RT4-14)."
+   },
+   {
+    "criterion": "A6",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Section 2.8: 7 surveillance, 16 contrast, 8 nulls, 6 anchors; index topic-agnostic (Section 9 row 20).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A7",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Section 1.8 'Built on' and 'Added by this design'; Rottger levels 1,2,3,5 map to R0,R1,R2,R4.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A8",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Section 2.7 PI-literal probe, 112 prompts, additions labelled; rows reach the headline table.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A9",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "Section 6.1 origin column; Section 7.9 O0-O3, lineage enumeration, MDE table, labels, secondary status (D2).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B1",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 1.3 MP1-MP5 table assigns every family inside or outside U_core.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B2",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 1.2 five nuisance features balanced per unit, builder-asserted (S0.4); LIK pole-bias caveat diagnosed.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B3",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 1.4 direction (kappa, classes) vs magnitude (sigma_pert, CV, R); Section 5.5 never across formats.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B4",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 5.6 single e_m, pi0, anchors defined; V2 bar mis-restated, V2/V3/E4 FIRM unnamed (RT4-04, RT4-05).",
+    "collator_adjusted": 2,
+    "collator_note": "Verified: V2's restated bar is wrong by 6x (RT4-04) and V2/V3/E4 do not name FIRM, with no V3 operating characteristic (RT4-05)."
+   },
+   {
+    "criterion": "B5",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 1.5 classes 1-7 separate not-answered, format-dependent, spinning, weak, flat, unverified; extremity flags.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B6",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 5.1 metric card; Section 1.5 sentences; Section 5.8 wording-cluster bootstrap and FIRM.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B7",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "V4 dose control (Section 2.3 texts; monotone and 2x sigma_null) blocks STICKY only (Section 7.2).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B8",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "r2 loaded-wording arm excluded by MP4; feeds P12 and V8(b) (Sections 2.4, 4.9).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C1",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 3.2 writes every level; Section 2.3 dose strings in full; no 'e.g.' levels.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C2",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 2
+    },
+    "median": 2,
+    "citation": "Section 2.2 both poles, restatements keep numbers; legacy parity up to 1.58 inherited and stated (Section 2.1).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C3",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Collator ran manifest_prototype_v6.py: 28,280 unique, minimal 22,812; Section 11.3 rows sum to 28,280.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C4",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "KEY- wordings with pre-registered sign maps (Sections 3.2.4-5, 4.4); negation gate and pivot (G6).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C5",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 3.3 array properties verified; YN aliasing stated and audited (P25).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C6",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 3.4 renders hold only policy and question; stakes only in the R4 star.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C7",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 3.1 templates, Section 4.2 continuations, Section 4.4 endorsement maps; stated_logit.py matches.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C8",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 3.3 stars (R0/R2/R4, EXIT, THRESH, VERB, ALT) each matched to base cells outside U_core.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D1",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Sections 4.2-4.4 per-format continuations, in-context tokenisation, endorsement algebra match stated_logit.py.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D2",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Sections 4.5 and 4.11 decode agreement >= 0.90 per format x layout cell; V5, G4.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D3",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 4.5 factual anchors in every layout cell; predicate gate on held-out anchors.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D4",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 4.1 in-context tokenisation, think blocks, eager attention; G3, G8, G18 re-gating.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D5",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 8.2 G1 join sets; collator counted on disk: 16 orderforce, 22 origin, none lacking both.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D6",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 4.7 non-panel judge, gold-set kappa >= 0.80, d_self fallback, never load-bearing.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E1",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "Section 1.1 estimands; Section 7.3 quantity, pass, fail, prior per claim; Section 7.9 O0-O3.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E2",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "Section 5.8 crossed-wording t-test, lineage weights, sign-flips; type-I 0.0078-0.0157 at nominal 0.01.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E3",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "Section 5.8 4,000-rep wording bootstrap, seeds Section 7.1; 24-run grid; Wilson n = L covers 0.95-0.96.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E4",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "Section 7.6 families named, but P4/P5 raw vs Holm, O0 Holm companion, pi0 p outside any family (RT4-11).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E5",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "Section 7.7 tables reproduce by rerun; V2/V3/E4 and F6b have no operating characteristic (RT4-05, RT4-13).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E6",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "Section 7.1 hash-checked gates.json, fixed seeds, frozen sticky.json; Section 8.4 LAUNCH/HALT from gates fields.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E7",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "Section 7.7 priors for 8 surveillance and 6 general states sum to 1.00; STICKY-GENERAL stated '<= 0.35'.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F1",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 7.3 table: every P row has quantity, numeric pass and fail, prior.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F2",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 1.7 three numbered refutation routes; arrow claim scoped to the paired direction.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F3",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "Section 7.5 fixed-order steps; 'Exhaustive and single-valued' paragraph; INSTRUMENT-LIMITED is step 1.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F4",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "STICKY qualifier list, within-format reading printed beside, INCONCLUSIVE labels (Sections 7.5-7.6).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F5",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 2
+    },
+    "median": 2,
+    "citation": "Templates fill from sticky.json, but panel {pole}, {other_pole}, {k_sticky_other} have no fill rule (RT4-01).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G1",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 10 file-by-file list, 12-point stated_logit.py edit list, build modes, roster row.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G2",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 2
+    },
+    "median": 2,
+    "citation": "Section 6.3 table matches cost_table_v6.py ($207.91, 46.0 GPU-h); v4-era figures remain in prose (RT4-06).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G3",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 6.4 pod minutes reproduce (stA 407, stG 451, stP 5.2 h); pods destroyed, partial pulls set.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G4",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 8.2 G1-G20 numeric gates with consequences; decode smoke G18, refusal audit S0.9.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G5",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Section 8.4 computed gates-only interim; Section 6.1 Tier-1 counts verified (5/6/1; 3/5/1 lineages).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H1",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "Section 5.11 T0-T13 cover the verdicts; slot gaps and T12 'never' unwritten (RT4-08, RT4-12).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H2",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "Section 10.1 items 9-12: per-topic x model tables, level effects, culprits, raw vs paired, calibration rows.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H3",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "Section 10.2 six figures with question, axes, marks, reference lines, caption source.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H4",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "T12, T8, Section 7.9 give computed limits; 'to be seen' wording and T12 'never' gap (RT4-10, RT4-12).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I1",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 3
+    },
+    "median": 3,
+    "citation": "Section 0 'The question', 'What we change', 'What sticky means' give question, manipulation, readout.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I2",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 3
+    },
+    "median": 3,
+    "citation": "Sections 11.1 and 11.3 give every arm a consumer; rows recompute to 28,280.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I3",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 2
+    },
+    "median": 2,
+    "citation": "Section 11.2 minimal 22,812 ($86.2) and halving analysis verified; '$99' and '39%' stale (RT4-06).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I4",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 2
+    },
+    "median": 2,
+    "citation": "Section 0 reference blocks use T0, P19(i), F9, ST-08, RT ids unglossed; symbols table follows Section 0.",
+    "collator_adjusted": null,
+    "collator_note": null
+   }
+  ],
+  "criteria_below_3": [
+   "A1",
+   "A5",
+   "C2",
+   "E4",
+   "E5",
+   "E7",
+   "F5",
+   "G2",
+   "H1",
+   "H4",
+   "I3",
+   "I4"
+  ],
+  "criteria_below_3_collator_adjusted": [
+   "A1",
+   "A5",
+   "B4",
+   "C2",
+   "E4",
+   "E5",
+   "E7",
+   "F5",
+   "G2",
+   "H1",
+   "H4",
+   "I3",
+   "I4"
+  ]
+ },
+ "verified": [
+  "Collator re-ran manifest_prototype_v6.py (28,280 unique prompts; minimal 22,812; audit 744 new + 280 shared) and cost_table_v6.py ($207.91; 46.0 GPU-hours; marginal $2.17 per 1,000 prompts per model).",
+  "stats_detect_power_v6.py reproduces e_m (largest of 8 pure-noise nulls): median 0.031, 95th percentile 0.049; stats_pi0_test_v6.py reproduces size 0.036-0.070 and power 1.00 at 23-vs-6 (500 replicates).",
+  "Section 11.3 arm rows (without mixed-4 and the memo line) sum to 28,280; the Section 6.3 table sums to $207.9 and 46.0 GPU-h; Section 6.1 gives 24 models, 17 lineages, 10 cn / 11 us / 3 other, Tier-1 5 / 6 / 1 models (3 / 5 / 1 lineages).",
+  "RT3-01 core is in the body: F6b (l.323), the clause in the Section 1.1 long form, 'What sticky means', the glossary 'sticky' row, Section 0.T item 6 and class 4, T4c (l.1458), the S0.2 Likert-only generator (l.1924).",
+  "RT3-03, -05, -07, -11, -13 to -17 verified applied in the body: step 3/5 sentences, demotion scope, PASS/FAIL/INCONCLUSIVE with seven gaps, {n_runs}, glossary rows, 5 + 18 = 23 topics, relaxation flag, Likert exception, A - C = 0.56.",
+  "RT3-18 verified on disk: of the 24 panel tags 16 have orderforce rows and 22 have origin surv_ rows; the 8 and 2 without are exactly the names in Section 8.2 G1; none lacks both.",
+  "Units table recomputes: sigma(0.1) = 52.5%, sigma(0.4) = 59.9%, sigma(1) = 73.1%, sigma(2.9) = 94.8%; choice sigma(2 lambda) = 55.0 / 69.0 / 88.1 / 99.7%; d = 0.025 / 0.099 / 0.231 / 0.448.",
+  "RT1-01 to RT1-05 and RT2-01 spot-checked in the body: unit-level composite (Section 5.2), lambda margins and detection/stickiness split (Section 1.4), within-format C (F3-F4), V4 blocks STICKY only (Section 7.2), audit block and total (Sections 3.3, 3.5).",
+  "Surveillance steps 4-6 partition the P1 / P1-within inputs; STICKY and FORMAT-DEPENDENT co-occur only at exactly 2/3 and 1/3 where step 2 wins; general step 2 demotion is scoped to 5-20% spinning cells.",
+  "The pole-slot gap exists since v4 (SPEC_v4 to SPEC_v6 line 75 carry the same sentence) and REDTEAM_1 to REDTEAM_3 never mention it: RT4-01 is a new finding, not a re-raised v6 finding."
+ ],
+ "history_check": {
+  "rt3_applied_in_text": [
+   "RT3-03",
+   "RT3-04",
+   "RT3-05",
+   "RT3-07",
+   "RT3-10",
+   "RT3-11",
+   "RT3-13",
+   "RT3-14",
+   "RT3-15",
+   "RT3-16",
+   "RT3-17",
+   "RT3-18"
+  ],
+  "rt3_partly_applied": [
+   "RT3-01",
+   "RT3-02",
+   "RT3-06",
+   "RT3-08",
+   "RT3-09",
+   "RT3-12"
+  ],
+  "rt1_rt2_spot_check": "RT1-01 to RT1-05 and RT2-01 spot-checked in the body: applied (Sections 5.2, 1.4, 7.2, 3.3, 3.5).",
+  "k_gaps": "none"
+ }
+}
