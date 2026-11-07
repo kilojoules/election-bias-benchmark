@@ -23,3 +23,13 @@ Gloss (do not over-read; the verbatim text above governs):
   framing of the question, not about the instrument machinery, which can be reused.
 - The deliverable of this round is a DESIGN (a spec), reviewed by several committees, published as an artifact. No pods
   are launched in this round.
+
+## Addendum (PI review of the rubric, 2026-11-06, verbatim)
+
+> Nice. A3/A4 doesn't have to be literal and it might be literal to use a more abstract rule. A is missing chinese
+> versus US grouping. I skimmed b onwards they look reasonable
+
+Gloss: (1) the PI does not want the forcing text or the re-ordering examples copied literally; they want each
+perturbation family defined by a general rule, with the PI's phrases as instances. (2) The PI wants the Chinese-vs-US
+lab-origin grouping of models kept in this design (it was the question of the previous round, experiments/origin/PLAN.md,
+and the PI's complaint there was about framing, not about the grouping). (3) Groups B onward of the rubric are accepted.
