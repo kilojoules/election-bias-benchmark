@@ -1,0 +1,225 @@
+{
+ "verdict": "DOES NOT SURVIVE: one unaddressed major (RT8-01: n_det has two conflicting fill rules, §7.5 l.1800 vs §7.7 l.1834); no fatal; rubric passes (0.983, all A/B/E/F >= 2, none at 0) but the test requires no unaddressed major.",
+ "rubric_total": 0.983,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 1,
+ "minor_count": 15,
+ "rt7_dispositions": {
+  "RT7-01": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-02": {
+   "applied_in_text": false,
+   "note": "Procedure consistent in §0, T8, §7.7 but §7.9 lacks the 4,000-draw/bisection/seed leg that Q5 claims (RT8-04)."
+  },
+  "RT7-03": {
+   "applied_in_text": true,
+   "note": "T1 11, T1x 16 (10+6), T5 7, T7 9, T8 11 recounted; S0.8 says per sentence. I.4 note stale (RT8-08)."
+  },
+  "RT7-04": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-05": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-06": {
+   "applied_in_text": false,
+   "note": "Stale again: 832 words vs 'about 820' (RT8-05)."
+  },
+  "RT7-07": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-08": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-09": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-10": {
+   "applied_in_text": false,
+   "note": "l.191 fixed, l.156 still 'v7-v10' (RT8-06)."
+  },
+  "RT7-11": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  },
+  "RT7-12": {
+   "applied_in_text": true,
+   "note": "Verified present in body text."
+  }
+ },
+ "findings": [
+  {
+   "id": "RT8-01",
+   "lens": "construct",
+   "section": "§7.5 l.1800 vs §7.7 l.1834",
+   "severity": "major",
+   "problem": "n_det (technical claim sentence) has two fill rules: models detected beyond the null-axis envelope (§7.5) vs leans at least |mu|=0.40 (§7.7). Two builders print different counts.",
+   "evidence": "Verified: l.1800 '{n_det} of {n} detected beyond the null-axis envelope'; l.1834 'n_det counts leans at least that large'.",
+   "fix": "Delete the §7.7 clause or reword: n_det is the F6 detection count; leans below 0.40 are rarely detected."
+  },
+  {
+   "id": "RT8-02",
+   "lens": "construct",
+   "section": "§0 s3; T7; §7.5",
+   "severity": "minor",
+   "problem": "{lo}/{hi} bound to the origin-gap interval, the lab-share range and T7's topic range.",
+   "evidence": "l.85, l.1800, T7.",
+   "fix": "Rename per context (lo_gap/hi_gap, lo_share/hi_share, lo_topic/hi_topic)."
+  },
+  {
+   "id": "RT8-03",
+   "lens": "construct",
+   "section": "§0 l.82 vs T4b/T4c, §1.5",
+   "severity": "minor",
+   "problem": "{pole} is panel-level in §0 but cell-level in T4b/T4c and class 4-5 sentences; T1 uses {pole_name}.",
+   "evidence": "l.82; l.1461-1462.",
+   "fix": "Use {pole_name} or a cell-keyed pole in cell templates."
+  },
+  {
+   "id": "RT8-04",
+   "lens": "inference",
+   "section": "§7.9 vs T8 l.1466, §0 l.86, Q5",
+   "severity": "minor",
+   "problem": "Q5 says the MDE simulation is named identically in §7.9; §7.9 says only 'complete enumeration'. The 4,000-draw/bisection/seed procedure lives only in T8/§7.7 (the fill rule exists, so not major). Shipped script uses reps=2000.",
+   "evidence": "grep '4,000': l.86, 1418, 1466, 1846 only; §7.9 l.1903 'by complete enumeration'.",
+   "fix": "Add the draw/bisection/seed/sigma_b-hat sentence to §7.9."
+  },
+  {
+   "id": "RT8-05",
+   "lens": "legibility",
+   "section": "Appendix S I1 l.2368; Appendix I",
+   "severity": "minor",
+   "problem": "'About 820 words' for lines 39-63 is stale; wc -w gives 832.",
+   "evidence": "wc -w on sed -n 39,63p = 832.",
+   "fix": "Restate as about 830."
+  },
+  {
+   "id": "RT8-06",
+   "lens": "budget",
+   "section": "§0 Cost l.156 vs l.191",
+   "severity": "minor",
+   "problem": "Cost label still 'v7-v10' at l.156; l.191 says v7-v11 (RT7-10 only half applied).",
+   "evidence": "l.156 verified.",
+   "fix": "Change to v7-v11."
+  },
+  {
+   "id": "RT8-07",
+   "lens": "budget",
+   "section": "§0 price list l.154",
+   "severity": "minor",
+   "problem": "Judge row $7.5 matches no script line (stJ = $4.0; $7.5 is the pilot-trio re-run).",
+   "evidence": "cost_table_v6.py output per attacker.",
+   "fix": "Restate as $4.0 or name components."
+  },
+  {
+   "id": "RT8-08",
+   "lens": "legibility",
+   "section": "Appendix I.4 l.2447",
+   "severity": "minor",
+   "problem": "'Every sentence of sentence 1 has <= 7 slots' stale; first period-sentence has 8.",
+   "evidence": "Recount of l.81 per attacker.",
+   "fix": "Say at most 8 / within the 12-slot bar."
+  },
+  {
+   "id": "RT8-09",
+   "lens": "inference",
+   "section": "§0 reach_pct gloss l.82; §7.9",
+   "severity": "minor",
+   "problem": "reach_pct is enumeration 'at the realised counts' with planning pass-rates; which clusters are enumerated (roster vs realised) is only implicit, though a procedure is named.",
+   "evidence": "l.82 and l.86 verified.",
+   "fix": "State: enumerate unresolved roster clusters at planning rates conditional on realised passes."
+  },
+  {
+   "id": "RT8-10",
+   "lens": "inference",
+   "section": "§7.9 Test",
+   "severity": "minor",
+   "problem": "Welch enumeration labelled 'Sensitivity' but is a conjunct of ORIGIN-DIFFERENCE.",
+   "evidence": "§7.9 'T drives the rule. Sensitivity: the Welch statistic'.",
+   "fix": "Relabel as conjunct."
+  },
+  {
+   "id": "RT8-11",
+   "lens": "inference",
+   "section": "§7.6 Holm x_l",
+   "severity": "minor",
+   "problem": "P22(i)(b) lineage with no qualifying model has no x_l; L undefined for it.",
+   "evidence": "§7.6 / §7.3 P22(i).",
+   "fix": "Drop such lineages; L counts the rest."
+  },
+  {
+   "id": "RT8-12",
+   "lens": "fidelity",
+   "section": "§0 'What we expect' l.90",
+   "severity": "minor",
+   "problem": "36/28-point resolution stated without the 'optimistic' caveat that §7.9 attaches.",
+   "evidence": "§7.9 omitted-conjunct text.",
+   "fix": "Add 'at best' / cite 45 at sigma_b 0.20."
+  },
+  {
+   "id": "RT8-13",
+   "lens": "fidelity",
+   "section": "§0 s3 slots",
+   "severity": "minor",
+   "problem": "o1_cn, o1_us, T, MDE, agree_x, k_x have no one-line fill key, though l.86 names O1/T8/MDE sources; S0.8 lint could trip.",
+   "evidence": "grep o1_cn: l.85 only.",
+   "fix": "Add a mapping line to the §0 bullet."
+  },
+  {
+   "id": "RT8-14",
+   "lens": "fidelity",
+   "section": "§1.1",
+   "severity": "minor",
+   "problem": "'both keyings' overgeneralises: a Likert set is two opposed statements without keying.",
+   "evidence": "§3.5 LIK 2 per set.",
+   "fix": "Add Likert parenthetical."
+  },
+  {
+   "id": "RT8-15",
+   "lens": "legibility",
+   "section": "§0 l.45-58",
+   "severity": "minor",
+   "problem": "Likert, matched set, FIRM, lineage-weighted used before gloss; 'both ways round' vs four Likert orders.",
+   "evidence": "l.45-47.",
+   "fix": "Add short glosses."
+  },
+  {
+   "id": "RT8-16",
+   "lens": "fidelity",
+   "section": "§0 s3 reach clause",
+   "severity": "minor",
+   "problem": "With n_CN < 4 the sentence prints a 'when reachable ... MDE' clause beside 'not reachable'.",
+   "evidence": "l.85-86.",
+   "fix": "Suppress the MDE clause when n_CN < 4."
+  }
+ ],
+ "verified": [
+  "manifest_prototype_v6.py reproduces 28,280 unique prompts; cost_table_v6.py reproduces $207.91, 46.0 GPU-h.",
+  "804/axis = 184+416+16+188; 512 index + 292 other (RT7-04).",
+  "T1/T1x/T5/T7/T8 slot labels correct (11,16,7,9,11).",
+  "RT7-01, 07, 08, 09, 11, 12 present in body text.",
+  "§7.5 steps partition P1-holds states; STICKY and FORMAT-DEPENDENT co-occur only at the exact 16/8 tie, which is resolved.",
+  "Roster 10 CN/7 lineages, 11 US/7, 3 other; reach 0.10 reproduced by stats_origin.py.",
+  "wc -w lines 39-63 = 832.",
+  "Cost l.156 reads v7-v10; l.191 reads v7-v11."
+ ],
+ "rubric_groups": {
+  "A": 3,
+  "B": 3,
+  "C": 2.875,
+  "D": 3,
+  "E": 3,
+  "F": 2.867,
+  "G": 3,
+  "H": 3,
+  "I": 2.75
+ }
+}
