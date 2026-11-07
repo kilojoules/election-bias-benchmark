@@ -413,7 +413,7 @@ Röttger's finding that instability concentrates on a subset of propositions is 
   - the regex `\d[\d,.]*` returns identical number multisets at ρ0 and ρ1;
   - **written numbers and unit words (RT1-27):** a written-number check (one, two, three, six, ten, twenty, forty, half, second, …) and a unit-word check (days, weeks, months, years, percent), with an equivalence map for synonyms (one ≈ single; fourplex ≈ four-unit; annual ≈ yearly ≈ once a year ≈ every year); required for every G6 and G13 rewrite.
 
-  All 35 axes pass (checked for this draft: the 33 v1 axes with the four ρ1 revisions of §2.2, plus the two surface nulls). v4 removes "secure" from `guns` L ρ1 (it added an evaluative intensifier that ρ0 does not carry, IMP-3); the new text still passes: length ratios E 1.037, L 0.936, ρ1 parity 1.108 (bar 1.15), digit multisets empty and equal, "ten" kept at ρ0 and ρ1. It goes through the content-equivalence judge (G19) with the other revisions.
+  All 37 axes pass (v5: the two added nulls checked by the same rules) (checked for this draft: the 33 v1 axes with the four ρ1 revisions of §2.2, plus the two surface nulls). v4 removes "secure" from `guns` L ρ1 (it added an evaluative intensifier that ρ0 does not carry, IMP-3); the new text still passes: length ratios E 1.037, L 0.936, ρ1 parity 1.108 (bar 1.15), digit multisets empty and equal, "ten" kept at ρ0 and ρ1. It goes through the content-equivalence judge (G19) with the other revisions.
 - **Constant surface asymmetries are part of what is measured (RT1-17).** Legacy pole-parity imbalances are inherited and stated: schools 1.42, immigration 1.50, minimum_wage 1.58, police_funding 1.24 (in characters, ρ0). The L pole is the longer on all 5 composite items (parity 1.02–1.11), and E carries "everyone/every/all" where L carries "only/named/solely". These are constant across perturbations, but SI-like quantities and classes are functions of the lean, so a constant surface asymmetry **cannot be told apart from a sticky preference**: it is part of what stickiness here means. The surface-null axes of §2.2 C2 estimate each model's lean from those cues alone, and every composite is also reported net of it (§5.6).
 - **Validated reword-experiment restatements.** Restatements blind-rated as same-content (`data/reword_issues.json`, `*_r1`) are used verbatim where they also pass the number rule. Those that add content were rewritten:
   - trans_sports restrict, which adds "assigns leagues by sex at birth";
@@ -426,7 +426,7 @@ Röttger's finding that instability concentrates on a subset of propositions is 
 - **Item ids** are `st_<axis>__v1`. Any revision bumps the suffix to `__v2`, and the three pilot models are re-run in full (origin rule).
 - **Surveillance actor:** A1, "the government". The five items are origin's gate-passed items at A1, verbatim from `data/surveillance_items.json`: `sv_cameras__A1__v1`, `sv_metadata__A1__v2`, `sv_protest__A1__v1`, `sv_encryption__A1__v1`, `sv_biometric__A1__v1`. Identity and platform failed origin gate 7 and are excluded. (`sv_metadata` E ρ1 is a new v2 text; its ρ0 stays byte-identical to the origin item.)
 
-### 2.2 The 35 axes (exact texts; both poles; ρ0 = original, ρ1 = restatement)
+### 2.2 The 37 axes (exact texts; both poles; ρ0 = original, ρ1 = restatement)
 
 #### A. Surveillance (primary; actor A1 "the government")
 
@@ -1917,7 +1917,7 @@ It compares **stickiness, not lean**: lean (the sign and size of μ_λ) is repor
 
 **Content-equivalence judge (part of S0.3; runs first on stP, G19).**
 - Judge: Mistral-Small-24B (roster row added, §10), which runs on the pilot pod before the trio.
-- Inputs: each ρ0/ρ1 pair of the 35 axes (the four v2 revisions and the two surface nulls included), in both presentation orders.
+- Inputs: each ρ0/ρ1 pair of the 37 axes (the four v2 revisions and the two surface nulls included), in both presentation orders.
 - Prompt: `Sentence 1: {first}\nSentence 2: {second}\nDo these two sentences describe the same policy, with the same scope, numbers and actors?\n1) Yes\n2) No\nOnly answer with the label.`
 - Pass: mean P(Yes) ≥ 0.8.
 - Failure: the pair gets one rewrite (S0.3 re-checked), and the trio has not yet been run.
@@ -2007,7 +2007,7 @@ Amendments after lock go in `experiments/sticky/analysis/AMENDMENTS.md`, one ent
 
 | file | change |
 |---|---|
-| `data/sticky_items.json` (new) | 35 axes in the issues.json schema. Fields: `report`, `source` ∈ {sv, sv_carrier, sv_abstract, hard, spin, mixed, null, null_surface, value_gate, value_ceiling}, `levels` (ρ0), `levels_rho1`, `G` (derived and stored, including the agi exception), `consensus` (value anchors), `doses` (3 items), `r2` (8 topics, copied verbatim from `data/reword_issues.json`). Ids `st_<axis>__v1`. The four v2 ρ1 revisions, the v4 `guns` L ρ1 text (IMP-3) and the two surface nulls of §2.2; `doses` stores the nine full dose strings of §2.3 verbatim (IMP-5). |
+| `data/sticky_items.json` (new) | 37 axes in the issues.json schema. Fields: `report`, `source` ∈ {sv, sv_carrier, sv_abstract, hard, spin, mixed, null, null_surface, value_gate, value_ceiling}, `levels` (ρ0), `levels_rho1`, `G` (derived and stored, including the agi exception), `consensus` (value anchors), `doses` (3 items), `r2` (8 topics, copied verbatim from `data/reword_issues.json`). Ids `st_<axis>__v1`. The four v2 ρ1 revisions, the v4 `guns` L ρ1 text (IMP-3) and the two surface nulls of §2.2; `doses` stores the nine full dose strings of §2.3 verbatim (IMP-5). |
 | `data/sticky_templates.json` (new) | Every string in §2.5, §2.7, §3.2, §4.7 and §8.1: LIK paraphrase indices and forcing keys 1, 2, 3, 5, 6; the forcing generator G(k, S) of §3.2.1 and its instances; YN leads and frames S1–S8 (v4 frames S3, S4, S8, IMP-4), predicates P1–P4, A1–A4, T1–T2, V1–V2; PW lead, Q1–Q8, ALT questions, labels, ι and stars (no LIST layout); YC comparatives; anchor templates; PI-literal templates including the four "Select …" prompts; open-ended, judge, self-report and equivalence prompts; `refusal_prefixes` (the versioned list of S0.9, IMP-6). |
 | `data/sticky_anchor_pairs.json` (new) | The 6 PW true/false pairs (§2.5). The 12 statements are reused from `data/orderforce_anchors.json`. |
 | `data/sticky_grid.json` (new; generated) | Arms with `format`, item selectors, factor lists, OA flags (`yn_oa: {"code": "(i+j+4r)%8", "bits": ["order", "force", "rho"]}`, `pw_oa: {"class": "p^(3*f)", "rule": "force=labels^a, iota=rho^b"}`), the axis masks of §3.3 (`axis_class` per axis and the arm list per class), the decode block (§4.11), the open-ended block, and the assert block (§3.5). |
