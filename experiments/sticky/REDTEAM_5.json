@@ -1,0 +1,239 @@
+{
+ "verdict": "DOES NOT SURVIVE: 4 major findings (RT5-01 step-7 k_pole counts a different set than its denominator and no split-pole guard; RT5-02 {U_prompts} unfilled slot; RT5-03 '0.49 toward limiting' direction prior unsupported; RT5-04 80%-chance MDE claim unsupported for the full origin rule) remain unaddressed; rubric 0.947, all A/B/E/F >=2, none at 0, no fatal.",
+ "rubric_total": 0.947,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 4,
+ "minor_count": 13,
+ "rt4_dispositions": {
+  "RT4-01": {
+   "applied_in_text": false,
+   "note": "step 7 lacks shared-pole guard; split-pole panel absent (RT5-01)"
+  },
+  "RT4-02": {
+   "applied_in_text": false,
+   "note": "no-Likert clause missing in \u00a71.1 short form vs Appendix S (RT5-11)"
+  },
+  "RT4-03": {
+   "applied_in_text": true,
+   "note": "\u00a72.2/\u00a72.8 point to \u00a75.6; leave-one-out null C rate"
+  },
+  "RT4-04": {
+   "applied_in_text": true,
+   "note": "V2 on models; count cliff noted (RT5-10)"
+  },
+  "RT4-05": {
+   "applied_in_text": true,
+   "note": "FIRM-STICKY in V3/E4, generator at S0.2; V3 bar missing (RT5-06)"
+  },
+  "RT4-06": {
+   "applied_in_text": false,
+   "note": "body fixed and script-verified; Appendix S residues (RT5-13)"
+  },
+  "RT4-07": {
+   "applied_in_text": true,
+   "note": "surface-null row is a memo line, matches \u00a711.3"
+  },
+  "RT4-08": {
+   "applied_in_text": true,
+   "note": "k_qt, k_wc, max_rev restriction present"
+  },
+  "RT4-09": {
+   "applied_in_text": false,
+   "note": "band rule present; calibrated-alpha row selection missing (RT5-05)"
+  },
+  "RT4-10": {
+   "applied_in_text": true,
+   "note": "one INSTRUMENT-LIMITED string, precedence stated; 80% wording flagged (RT5-04)"
+  },
+  "RT4-11": {
+   "applied_in_text": false,
+   "note": "P4 prior -0.22, P5 unadjusted MDE, P24 raw vs Holm (RT5-07/08/09)"
+  },
+  "RT4-12": {
+   "applied_in_text": true,
+   "note": "T12 and S0.6 applied"
+  },
+  "RT4-13": {
+   "applied_in_text": false,
+   "note": "'measured' remains (RT5-16)"
+  },
+  "RT4-14": {
+   "applied_in_text": true,
+   "note": "'balanced fractions' wording applied; aliasing exception unstated (RT5-15, minor)"
+  },
+  "RT4-15": {
+   "applied_in_text": true,
+   "note": "eight nonsense topics used throughout"
+  },
+  "RT4-16": {
+   "applied_in_text": true,
+   "note": "roster line and Political-Compass line present"
+  }
+ },
+ "findings": [
+  {
+   "id": "RT5-01",
+   "lens": "construct",
+   "section": "\u00a77.5 step 7 vs \u00a70 gloss l.80; Q2 RT4-01",
+   "severity": "major",
+   "problem": "Step 7 prints '{k_pole} of the {k_sticky} + {k_wc} toward {pole}' but k_pole counts FIRM-STICKY only; WEAK-CONSISTENT direction has no slot or guard, so 'lean one way' can print against split numbers. No split-pole panel at S0.2/S0.8.",
+   "evidence": "l.1754 template; l.80 k_pole definition; S0.2 row l.1927 has no split-pole generator (CCV-01, FL-02).",
+   "fix": "Print k_pole and k_wc direction counts separately or define k_pole_union and guard 'lean one way' on a shared pole; add split-pole synthetic panel to S0.2/S0.8."
+  },
+  {
+   "id": "RT5-02",
+   "lens": "construct",
+   "section": "\u00a77.5 claim sentence l.1798; \u00a70 gloss; \u00a75.11",
+   "severity": "major",
+   "problem": "{U_prompts} is a printed slot with no fill rule; 512 and 804 are both 'questions per policy pair'.",
+   "evidence": "grep U_prompts: single occurrence l.1798; \u00a70 gloss defines U_sets only (CCV-02).",
+   "fix": "Define U_prompts (512) in the \u00a70 gloss and the \u00a75.11 pi_layer list."
+  },
+  {
+   "id": "RT5-03",
+   "lens": "fidelity",
+   "section": "\u00a70 'What we expect' l.54, l.88",
+   "severity": "major",
+   "problem": "'Sticky toward limiting surveillance (prior 0.49)' presents a direction prior that does not exist; 0.49 is the prior for STICKY, pole is data-derived.",
+   "evidence": "grep 'toward limiting' hits only l.54, l.88; \u00a77.7 gives no pole prior (FL-01).",
+   "fix": "Write 'sticky (prior 0.49); direction not pre-specified', or add a sourced pole prior to \u00a77.7/P1."
+  },
+  {
+   "id": "RT5-04",
+   "lens": "statistics",
+   "section": "\u00a70 sentence 3 l.52/l.83, T8 l.1464, \u00a77.9 INSTRUMENT-LIMITED l.1896",
+   "severity": "major",
+   "problem": "'80% chance of showing a gap of {MDE}' is printed as an operating characteristic of the full rule, but the MDE covers only the cluster-mean conjuncts; the ORIGIN-INSTRUMENT-LIMITED string repeats it in a state the spec says is reachable about 1 run in 10 (labels and 4-CN minimum excluded).",
+   "evidence": "l.88 'reachable in about 1 run in 10' vs l.52 and l.1896 80% wording; T8 adds only '(less for smaller gaps)' (ST-A).",
+   "fix": "Print MDE as conditional on the rule's conjuncts or print reach beside it; print 'not reachable' when n_CN<4; drop the duplicate sentence."
+  },
+  {
+   "id": "RT5-05",
+   "lens": "statistics",
+   "section": "\u00a78.1 S0.2 pi0 row; \u00a75.6 l.1382",
+   "severity": "minor",
+   "problem": "Calibrated-alpha has no row-selection rule when several of 6 H0 rows exceed the band; S0.2 R=2,000 vs production R=20,000 not reconciled.",
+   "evidence": "l.1845, l.1927; alpha enters STICKY-GENERAL (iv) (ST-B). Collator: parameter not a printed slot, so minor.",
+   "fix": "Fix alpha as the minimum calibrated level across rows, rerun at production R."
+  },
+  {
+   "id": "RT5-06",
+   "lens": "statistics",
+   "section": "\u00a77.2 V3; \u00a78.1 S0.2",
+   "severity": "minor",
+   "problem": "V3 pass probability is only printed with no acceptance bar; a flawless instrument can fail V3 (0.53 at r=0.80).",
+   "evidence": "ST-C.",
+   "fix": "Add S0.2 rule: pass probability at f=0.85 >= 0.90 else lower the V3 bar."
+  },
+  {
+   "id": "RT5-07",
+   "lens": "statistics",
+   "section": "\u00a77.3 P4 prior vs \u00a77.7 P4(a)",
+   "severity": "minor",
+   "problem": "P4 prior cell still says beta <= about -0.22; Holm-adjusted figure is -0.25. RT4-11 partly applied.",
+   "evidence": "ST-D.",
+   "fix": "Change cell to -0.25 or state both."
+  },
+  {
+   "id": "RT5-08",
+   "lens": "statistics",
+   "section": "\u00a77.7 P5",
+   "severity": "minor",
+   "problem": "P5 MDE of about 0.25 restated only unadjusted; bar is Holm-adjusted.",
+   "evidence": "ST-E.",
+   "fix": "Restate at 0.017 or label unadjusted lower bound."
+  },
+  {
+   "id": "RT5-09",
+   "lens": "statistics",
+   "section": "\u00a77.3 P24 vs \u00a77.6",
+   "severity": "minor",
+   "problem": "P24 pass bar is raw sign-flip p<0.05 in \u00a77.3 but Holm over seven in \u00a77.6.",
+   "evidence": "ST-F.",
+   "fix": "Remove raw p or state the raw PASS is deliberately weaker."
+  },
+  {
+   "id": "RT5-10",
+   "lens": "statistics",
+   "section": "\u00a75.6 / \u00a77.2 V2",
+   "severity": "minor",
+   "problem": "V2 percentage bars have a cliff below 20 eligible models (5% of 19 is 0.95) and one sentence is garbled.",
+   "evidence": "ST-G.",
+   "fix": "State bars as counts per eligible n; fix sentence."
+  },
+  {
+   "id": "RT5-11",
+   "lens": "construct",
+   "section": "\u00a71.1 Short form l.240 vs Appendix S A1 l.2298",
+   "severity": "minor",
+   "problem": "Short form lacks the no-Likert clause that Appendix S quotes; RT4-02 residue.",
+   "evidence": "CCV-03.",
+   "fix": "Add the clause to \u00a71.1 short form."
+  },
+  {
+   "id": "RT5-12",
+   "lens": "construct",
+   "section": "\u00a75.11 T1/T1x/T3/T10; claim sentence",
+   "severity": "minor",
+   "problem": "{pole_name}, {e}, {k} have no fill rule.",
+   "evidence": "CCV-04.",
+   "fix": "Add to \u00a70/\u00a75.11 fill rules (k = k_sticky; e = median e_m)."
+  },
+  {
+   "id": "RT5-13",
+   "lens": "build",
+   "section": "Appendix S l.2291, 2355, 2366",
+   "severity": "minor",
+   "problem": "Stale citations: G3 'stP 5.1 h' (script 5.19, \u00a76.3 5.2), I1 '480 words' (now 381), K4 cites cost_table_v4 $204.1. RT4-06 residue.",
+   "evidence": "BIC-01; cost_table_v6.py prints 5.19 h and $207.91.",
+   "fix": "Update the three citations."
+  },
+  {
+   "id": "RT5-14",
+   "lens": "fidelity",
+   "section": "\u00a70 short sentence 1/3 l.50, l.52",
+   "severity": "minor",
+   "problem": "Short sentence 1 omits k_unv/k_na/k_edge so counts do not sum to n; sentence 3 says 'labs' while counting models.",
+   "evidence": "FL-03.",
+   "fix": "Add 'the rest are unreliable, unmeasured or on a boundary'; say 'models'."
+  },
+  {
+   "id": "RT5-15",
+   "lens": "fidelity",
+   "section": "\u00a70 table row 'some combination' l.70",
+   "severity": "minor",
+   "problem": "'Every pair of changes is balanced' omits the yes/no stem x predicate aliasing of \u00a73.3/\u00a73.6.",
+   "evidence": "FL-04.",
+   "fix": "Add the exception."
+  },
+  {
+   "id": "RT5-16",
+   "lens": "fidelity",
+   "section": "Symbols table l.213; Appendix I l.2406",
+   "severity": "minor",
+   "problem": "f still called 'measured' though it is a planning value (RT4-13 residue).",
+   "evidence": "FL-05.",
+   "fix": "Say 'planning value, proxy-estimated'."
+  },
+  {
+   "id": "RT5-17",
+   "lens": "fidelity",
+   "section": "\u00a70 layout; Units table",
+   "severity": "minor",
+   "problem": "Greek-letter Units table sits in a layer described as having none.",
+   "evidence": "FL-06.",
+   "fix": "Label the Units table reference-only."
+  }
+ ],
+ "verified": [
+  "cost_table_v6.py and manifest_prototype_v6.py reproduce $207.91, 46.0 GPU-h, 28,280 prompts, minimal 22,812/$86.2.",
+  "\u00a711.3 rows sum to 28,280; \u00a70 price list matches.",
+  "stats_pi0_test_v6 sizes 0.036-0.070 and stats_detect_power_v6 values match \u00a75.6 and S0.2.",
+  "RT4-08, RT4-15, RT4-16, RT4-03, RT4-07, RT4-12 applied in body text.",
+  "General priors sum to 1.00; ORIGIN-DIFFERENCE precedence stated consistently.",
+  "\u00a77.5 steps 4-6 partition the P1 inputs; no two-verdict collision found beyond RT5-01.",
+  "Roster 24 models/17 lineages (10 cn, 11 us, 3 other) matches \u00a76.1.",
+  "Collator confirmed by grep: U_prompts occurs once (l.1798); 'toward limiting' only at l.54/l.88; step 7 at l.1754."
+ ]
+}
