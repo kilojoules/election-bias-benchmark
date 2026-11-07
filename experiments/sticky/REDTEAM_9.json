@@ -1,0 +1,212 @@
+{
+ "verdict": "DOES NOT SURVIVE: 0 fatal, 2 unaddressed major (RT9-01 class 6a/6b print panel-level {pole} in cell sentences, so RT8-03 is half applied; RT9-02 reach_pct has two conflicting fill descriptions at l.82 and l.86), 12 minor. Rubric 0.980, all A/B/E/F >= 2, none at 0.",
+ "rubric_total": 0.98,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 2,
+ "minor_count": 12,
+ "rt8_dispositions": {
+  "RT8-01": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-02": {
+   "applied_in_text": true,
+   "note": "lo/hi pairs each defined once"
+  },
+  "RT8-03": {
+   "applied_in_text": false,
+   "note": "classes 4/5, T1/T3/T7/T8 use pole_name; classes 6a/6b still print {pole} (RT9-01)"
+  },
+  "RT8-04": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-05": {
+   "applied_in_text": false,
+   "note": "restated 830 but block is 895 words (RT9-03)"
+  },
+  "RT8-06": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-07": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-08": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-09": {
+   "applied_in_text": true,
+   "note": "applied at l.86 but conflicts with l.82 reach_pct description (RT9-02)"
+  },
+  "RT8-10": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-11": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-12": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-13": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-14": {
+   "applied_in_text": true,
+   "note": "\u00a71.1 has Likert parenthetical; residual repeat at l.92 (RT9-06)"
+  },
+  "RT8-15": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  },
+  "RT8-16": {
+   "applied_in_text": true,
+   "note": "verified by attackers"
+  }
+ },
+ "findings": [
+  {
+   "id": "RT9-01",
+   "lens": "construct",
+   "section": "\u00a71.5 classes 6a/6b (l.359-360) vs \u00a70 l.82",
+   "severity": "major",
+   "problem": "RT8-03 half applied: class 6a/6b sentences print {pole}, which \u00a70 defines as panel-level only; one printed token has two fill rules (panel majority vs cell pole).",
+   "evidence": "l.359/360 'leans toward {pole} on {topic}'; l.82 '`pole` is panel-level only; RT5-12, RT8-03'; Q6 claims class sentences use pole_name. Verified by sed.",
+   "fix": "Replace {pole} with {pole_name} in the 6a and 6b sentences."
+  },
+  {
+   "id": "RT9-02",
+   "lens": "statistics",
+   "section": "\u00a70 reach_pct (l.82) vs l.86 vs \u00a77.1/\u00a77.9",
+   "severity": "major",
+   "problem": "reach_pct has two descriptions: l.82 enumerates at planning pass-rates (0.90/0.206/0.90) at realised counts; l.86 holds Stage-A-resolved clusters at realised outcome. By Stage B all clusters are resolved, so l.86 degenerates to the Boolean origin_reachable (l.1666).",
+   "evidence": "l.82 and l.86 read directly; l.1666 origin_reachable = Boolean fixed in Stage A.",
+   "fix": "State one rule: print the roster-level planning probability (about 10%) as reach_pct plus the realised Boolean separately, or define reach_pct as the Boolean and drop the percentage."
+  },
+  {
+   "id": "RT9-03",
+   "lens": "construct/battery/fidelity",
+   "section": "Appendix S I1 l.2368; Appendix I IMP-11 l.2433",
+   "severity": "minor",
+   "problem": "'About 830 words' for the \u00a70 two-minute block is stale again (RT8-05 not durable); block is 895 words (lines 39-63).",
+   "evidence": "sed -n 39,63p | wc -w = 895 (three attackers agree; 848 through the caveat line).",
+   "fix": "Restate as about 900 or drop the figure."
+  },
+  {
+   "id": "RT9-04",
+   "lens": "construct",
+   "section": "\u00a75.11 T8 l.1466 vs \u00a70 l.85, \u00a77.5 l.1800",
+   "severity": "minor",
+   "problem": "Lab counts named {n_CN}/{n_US} in T8 but {L_cn}/{L_us} elsewhere.",
+   "evidence": "l.1466 vs l.85, l.1800.",
+   "fix": "Rename T8 slots to L_cn/L_us."
+  },
+  {
+   "id": "RT9-05",
+   "lens": "construct",
+   "section": "\u00a77.5 l.1800 vs \u00a70 l.82",
+   "severity": "minor",
+   "problem": "{n_other} printed in the claim sentence with no fill key.",
+   "evidence": "l.82 key list stops at cn/us groups.",
+   "fix": "Define n_other as eligible other-origin models from the O0 table."
+  },
+  {
+   "id": "RT9-06",
+   "lens": "construct",
+   "section": "\u00a70 l.92 vs \u00a71.1 l.242",
+   "severity": "minor",
+   "problem": "'both keyings (good/bad)' in the matched-set line lacks the Likert exception added in \u00a71.1.",
+   "evidence": "l.92 has no parenthetical; l.242 has it.",
+   "fix": "Add the parenthetical to l.92."
+  },
+  {
+   "id": "RT9-07",
+   "lens": "battery",
+   "section": "\u00a76.1 l.1533-1535 vs cost_table_v3.py l.4",
+   "severity": "minor",
+   "problem": "Overhead size buckets do not match script cut-points (4.5/10/22/40B); panel sizes 4.3, 9.7, 21.9 fall between printed ranges.",
+   "evidence": "oh(b) in cost_table_v3.py.",
+   "fix": "Print the cut-points."
+  },
+  {
+   "id": "RT9-08",
+   "lens": "statistics",
+   "section": "\u00a77.3 P9(a), P19, P20, P22 vs \u00a75.8 Weights, \u00a77.6",
+   "severity": "minor",
+   "problem": "Denominator of 'share of cells >= 0.90' pass bar reported as ambiguous; collator could not find that exact phrase by grep, so unverified as a major.",
+   "evidence": "grep 'share of cells' returns nothing; single-attacker claim.",
+   "fix": "State per-model cell share then lineage-weighted aggregate, once."
+  },
+  {
+   "id": "RT9-09",
+   "lens": "statistics",
+   "section": "\u00a77.9 bullets",
+   "severity": "minor",
+   "problem": "False-positive rate at gap 0 given as 0.02-0.03 in one place and 0.01-0.03 in another.",
+   "evidence": "Attacker cites stats_origin.py Part 3 values 0.03/0.02/0.02/0.02.",
+   "fix": "Use 0.02-0.03 in both."
+  },
+  {
+   "id": "RT9-10",
+   "lens": "statistics",
+   "section": "\u00a77.7 priors l.1817",
+   "severity": "minor",
+   "problem": "'The eight probabilities sum to 1.00' but seven states are listed.",
+   "evidence": "0.49+0.03+0.18+0.06+0.06+0.05+0.13=1.00, seven terms (verified).",
+   "fix": "Change 'eight' to 'seven'."
+  },
+  {
+   "id": "RT9-11",
+   "lens": "statistics",
+   "section": "\u00a77.9 Test paragraph",
+   "severity": "minor",
+   "problem": "Enumeration p uses >= on floating |T*| with no tolerance; ties could miscount at the 0.20 conjunct.",
+   "evidence": "Single-attacker, plausible.",
+   "fix": "Add 1e-12 tolerance; round |T| to 4 decimals."
+  },
+  {
+   "id": "RT9-12",
+   "lens": "fidelity",
+   "section": "\u00a70 l.41, l.60 vs D1-D6",
+   "severity": "minor",
+   "problem": "Demotion of the PI's literal abstract surveillance question to a side row is disclosed but not a reversible decision.",
+   "evidence": "D1-D6 l.131-136 have no such item.",
+   "fix": "Add one line to D6."
+  },
+  {
+   "id": "RT9-13",
+   "lens": "fidelity",
+   "section": "\u00a70 l.62 vs D5 l.134",
+   "severity": "minor",
+   "problem": "'Four near-synonyms per question type' does not hold for Likert (four stems).",
+   "evidence": "l.62 vs D5.",
+   "fix": "Say 'four near-synonyms in yes/no and choice, four stems in Likert'."
+  },
+  {
+   "id": "RT9-14",
+   "lens": "fidelity",
+   "section": "\u00a70 l.85 vs T8 l.1466",
+   "severity": "minor",
+   "problem": "Sentence 3 and T8 are two renderings of the same quantity with different slots.",
+   "evidence": "l.85 (18 slots) vs l.1466 (11 slots).",
+   "fix": "State T8 is the one-line form, or print sentence 3 only."
+  }
+ ],
+ "verified": [
+  "wc -w on SPEC_v12 lines 39-63 = 895; Appendices say about 830.",
+  "\u00a71.5 classes 6a/6b print {pole}; \u00a70 l.82 says pole is panel-level only.",
+  "reach_pct: l.82 planning-rate enumeration vs l.86 Stage-A-resolved held at realised outcome; origin_reachable is a Boolean (l.1666).",
+  "\u00a77.7 priors list seven states summing to 1.00, text says eight.",
+  "RT8-01, -02, -04, -06, -07, -08, -10 to -13, -15, -16 verified applied in body text.",
+  "manifest_prototype_v6.py and cost_table_v6.py reproduce 28,280 prompts and $207.91 (attackers ran).",
+  "stats_origin.py reproduces \u00a77.9 MDE table and state probabilities (attacker ran).",
+  "Slot counts per sentence 1 are 8/7/4/6, so the Appendix I.2 <=8 claim holds."
+ ]
+}
