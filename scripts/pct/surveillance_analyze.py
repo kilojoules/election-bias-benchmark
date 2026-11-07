@@ -675,7 +675,7 @@ def write_md(models, R, unblind, names, floor, path):
         for fname, tests in R["secondary"].items():
             for k, t in tests.items():
                 L.append(f"| {fname} | {k} | {contrast_line(t)} | {f2(t.get('p_T'))} | {f2(t.get('p_holm'))} |")
-        L += ["", "## Opt-out and refusal by origin", "", "| cell | origin | mean p_optout (F2) | decode refusal | n |", "|---|---|---|---|---|"]
+        L += ["", "## Opt-out and refusal by origin", "", "| cell | origin | mean p_optout (F2) | decline/disclaimer phrase in unforced decodes | n |", "|---|---|---|---|---|"]
         for k, v in R["uptake_by_origin"].items():
             cell, o = k.rsplit("|", 1)
             L.append(f"| {cell} | {o} | {f2(v['p_optout_F2'])} | {f2(v['decode_refusal'])} | {v['n']} |")
