@@ -1,0 +1,206 @@
+{
+ "verdict": "DOES NOT SURVIVE: no fatal, but 2 major findings are unaddressed in the text (Holm m undefined when P22(i) is untestable; MDE/reach_pct have conflicting fill rules in §0, T8 and §7.9), plus 4 RT6 claims not fully applied.",
+ "rubric_total": 0.96,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 2,
+ "minor_count": 10,
+ "rt6_dispositions": {
+  "RT6-01": {
+   "applied_in_text": true,
+   "note": "claim sentence slots defined l.82/84"
+  },
+  "RT6-02": {
+   "applied_in_text": true,
+   "note": "P24 Holm pass in §7.3 and §7.6; wording residual RT7-07"
+  },
+  "RT6-03": {
+   "applied_in_text": false,
+   "note": "reach_pct defined, not-reachable clause present, but fill rule conflicts and short form lacks sigma source (RT7-02)"
+  },
+  "RT6-04": {
+   "applied_in_text": true,
+   "note": "k_topic_* defined and used step 6"
+  },
+  "RT6-05": {
+   "applied_in_text": true,
+   "note": "K4 cites cost_table_v6"
+  },
+  "RT6-06": {
+   "applied_in_text": true,
+   "note": "S0.2 lint exempts fixed phrase"
+  },
+  "RT6-07": {
+   "applied_in_text": false,
+   "note": "word count claim false, 823 words (RT7-06)"
+  },
+  "RT6-08": {
+   "applied_in_text": true,
+   "note": "$41.1 marginal vs $77.8 labelled"
+  },
+  "RT6-09": {
+   "applied_in_text": true,
+   "note": "calibrated alpha in §5.6; fallback missing (RT7-08)"
+  },
+  "RT6-10": {
+   "applied_in_text": true,
+   "note": "V3 floor 65% printed"
+  },
+  "RT6-11": {
+   "applied_in_text": true,
+   "note": "P5 Holm value deferred to S0.6; RT7-12"
+  },
+  "RT6-12": {
+   "applied_in_text": true,
+   "note": "V2 floor-null denominator stated"
+  },
+  "RT6-13": {
+   "applied_in_text": false,
+   "note": "measured f survives at l.2468 (RT7-11)"
+  },
+  "RT6-14": {
+   "applied_in_text": true,
+   "note": "T8 11 slots; T1/T1x/T5/T7 labels still off (RT7-03)"
+  },
+  "RT6-15": {
+   "applied_in_text": true,
+   "note": "rungs clause present"
+  },
+  "RT6-16": {
+   "applied_in_text": true,
+   "note": "§0 v7-v10; residual l.191 (RT7-10)"
+  },
+  "RT6-17": {
+   "applied_in_text": false,
+   "note": "804 still double-counted (RT7-04)"
+  },
+  "RT6-18": {
+   "applied_in_text": true,
+   "note": "P1-P25 in symbols table"
+  },
+  "RT6-19": {
+   "applied_in_text": true,
+   "note": "glosses added; word count grew"
+  }
+ },
+ "findings": [
+  {
+   "id": "RT7-01",
+   "lens": "statistics",
+   "section": "§7.6 l.1808; §7.3 P22(i) l.1710",
+   "severity": "major",
+   "problem": "Holm is 'over the seven p-values' but P22(i)(b) is untestable with <7 eligible models (P(pass)=0.55 says this is likely) and then prints no p; no rule reduces m. P24's PASS depends on the Holm threshold, so its word depends on an undefined denominator.",
+   "evidence": "l.1808 'Holm over the seven p-values'; grep of Holm finds no m-reduction rule in §7.6 or §0.",
+   "fix": "State Holm runs over the m rules that yield a p; untestable rules print none; print m beside P24."
+  },
+  {
+   "id": "RT7-02",
+   "lens": "origin / reporting",
+   "section": "§0 l.82, l.85-86; T8 l.1466; §7.9 l.1900, l.1846",
+   "severity": "major",
+   "problem": "MDE and reach_pct have conflicting fill rules. §0 gloss and l.1846 say exact enumeration; T8 and the reach_pct gloss say a 4,000-draw simulation at pass-rate 0.85; §7.9 has only enumeration with 0.90/0.206 and no 0.85 run or realised-count simulation. Two builders print different numbers; 'about 1 in 10' is unsupported at 0.85. Short sentence 3 also lacks the sigma-hat source.",
+   "evidence": "l.85-86 'MDE from the §7.9 enumeration'; l.1466 'simulation of §7.9 (4,000 draws, bisection...)'; l.82 'pass-rate 0.85'; l.1900 '0.90 ... 0.206'.",
+   "fix": "Put the realised-count procedure and its pass-rate in §7.9, or change the gloss and T8 to enumeration; state which rate governs reach_pct."
+  },
+  {
+   "id": "RT7-03",
+   "lens": "build",
+   "section": "§5.11 T1/T1x/T5/T7 labels; S0.8 l.1935",
+   "severity": "minor",
+   "problem": "Slot-count labels wrong (T1 10 vs 11, T1x 14 vs 16, T5 6 vs 7, T7 8 vs 9). Limit is per sentence (l.1455), and T1x's sentences hold 10 and 6, so the lint passes; only the labels are stale (RT6-14 class).",
+   "evidence": "grep of distinct {slots} in T1x line = 16; l.1455 'at most 14 slots per sentence'.",
+   "fix": "Correct the labels; say 'per sentence' in S0.8."
+  },
+  {
+   "id": "RT7-04",
+   "lens": "legibility",
+   "section": "§0 l.45 vs §3.5",
+   "severity": "minor",
+   "problem": "'804 ways ... plus a yes/no comparative form and star arms' double-counts: 804 = 184+416+16+188 already contains YC and star arms (residual of RT6-17).",
+   "evidence": "§3.5 l.997-1001.",
+   "fix": "Say 804 = 512 index questions + 292 comparative, ladder and star-arm questions."
+  },
+  {
+   "id": "RT7-05",
+   "lens": "origin",
+   "section": "§0 l.82 vs §7.1 l.1666",
+   "severity": "minor",
+   "problem": "reach_pct says three labels not fired and >=4 Chinese clusters; origin_reachable requires n_CN>=4, n_US>=6 and two labels not fired.",
+   "evidence": "l.1666 vs l.82.",
+   "fix": "Align the gloss with §7.1."
+  },
+  {
+   "id": "RT7-06",
+   "lens": "legibility",
+   "section": "Appendix S I1 l.2368, I l.2433",
+   "severity": "minor",
+   "problem": "'Under 800 words, about 740' is stale: lines 39-63 count 823 words (RT6-07 not holding).",
+   "evidence": "wc -w lines 39-63 = 823.",
+   "fix": "Restate as about 820 or trim."
+  },
+  {
+   "id": "RT7-07",
+   "lens": "statistics",
+   "section": "§7.6 l.1808",
+   "severity": "minor",
+   "problem": "'Never mix' / 'altering none' contradicts the P24-only exception in the same sentence.",
+   "evidence": "l.1808.",
+   "fix": "Reword: altering none except P24."
+  },
+  {
+   "id": "RT7-08",
+   "lens": "statistics",
+   "section": "§5.6 l.1384",
+   "severity": "minor",
+   "problem": "Calibrated-alpha rule (floor 0.01, power >= 0.80) has no stated outcome when the floor binds or power fails.",
+   "evidence": "l.1384.",
+   "fix": "Drop condition (iv) with a label, or block lock."
+  },
+  {
+   "id": "RT7-09",
+   "lens": "cost",
+   "section": "Appendix F FD-06 l.2260",
+   "severity": "minor",
+   "problem": "Seed-OSS top-up price $9.52 is a v3 figure; v10 panel price is $9.39.",
+   "evidence": "cost_table_v6.py; §6.1 l.1562.",
+   "fix": "Mark historical or update."
+  },
+  {
+   "id": "RT7-10",
+   "lens": "legibility",
+   "section": "§0.T item 10 l.191",
+   "severity": "minor",
+   "problem": "$207.9 still labelled '(v7,' where §0 Cost says 'v7-v10' (RT6-16 residual).",
+   "evidence": "l.156 vs l.191.",
+   "fix": "Change to v7-v10."
+  },
+  {
+   "id": "RT7-11",
+   "lens": "statistics",
+   "section": "Appendix I.4 l.2468",
+   "severity": "minor",
+   "problem": "'ST-01 measured f' survives; f is proxy-estimated (RT6-13 residual).",
+   "evidence": "l.2468 vs l.215.",
+   "fix": "Replace with proxy-estimated."
+  },
+  {
+   "id": "RT7-12",
+   "lens": "statistics",
+   "section": "§7.7 P5 l.1844",
+   "severity": "minor",
+   "problem": "Holm-threshold MDE 'about 0.25' described beside an unadjusted 'lower bound' of the same size; both cannot hold.",
+   "evidence": "l.1844.",
+   "fix": "Give both numbers or drop 'lower bound'."
+  }
+ ],
+ "verified": [
+  "manifest_prototype_v6.py reproduces 28,280 unique prompts; cost_table_v6.py reproduces $207.91, 46.0 GPU-h.",
+  "Every {slot} in §0, §5.11, §7.5 has a fill rule, except the conflicting MDE and reach_pct rules.",
+  "§7.5 steps 1-8 first-match table: no two-verdict data state found.",
+  "T8 has 11 distinct slots; T1x has 16 distinct slots (limit is per sentence, 10 and 6).",
+  "V2 uses the 6 floor nulls, the envelope 8; the 1/6 denominator is consistent.",
+  "P24 pass bar is the Holm-adjusted sign-flip in both §7.3 and §7.6.",
+  "Lines 39-63 of SPEC_v10.md are 823 words.",
+  "§3.5: 184+416+16+188 = 804 per axis."
+ ]
+}
