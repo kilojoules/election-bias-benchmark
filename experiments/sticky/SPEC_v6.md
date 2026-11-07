@@ -2142,7 +2142,7 @@ No other figure is drawn.
 
 ### 11.2 Minimal version (Rubric I3)
 
-If the budget forces a cut, run **U_core + the PI-contrast cells + the calibration arms**, and cut the stars that feed only secondary or exploratory readouts. Per substantive axis: LIK core 128 + F3 bridge 32 + R0 4 = 164; YN core 256 + base R3 extra 8 + R1 16 + R0 8 = 288; YC 16; PW core 128 + base R3 extra 4 + R1 4 + R0 8 + descending-ι block 8 = 152; that is 620 × 23 = 14,260; under the axis masks fair_month and sign_color keep U_core + bridge (544 each), park_name and meeting_day U_core (512 each), the 6 value anchors U_core + the base R3 extras and R0 of the decode block (540 each; EXIT is cut with its star); plus the surface nulls 1,024, the anchors without their R4 cells (LIK 288 + YN 192 + PW 192 = 672), dose 144, r2 224 and the PI-literal probe 112: **21,788 prompts per model** (82% of 26,512; scoring about $84 instead of $94, because per-model load and decode overhead do not shrink; `stage0_ref/manifest_prototype_v4.py`, `cost_table_v4.py`; v3's minimal version was 22,636). Halving to about 13,300 is not possible without cutting U_core (§11.3).
+If the budget forces a cut, run **U_core + the PI-contrast cells + the calibration arms**, and cut the stars that feed only secondary or exploratory readouts. Per substantive axis: LIK core 128 + F3 bridge 32 + R0 4 = 164; YN core 256 + base R3 extra 8 + R1 16 + R0 8 = 288; YC 16; PW core 128 + base R3 extra 4 + R1 4 + R0 8 + descending-ι block 8 = 152; that is 620 × 23 = 14,260; under the axis masks fair_month and sign_color keep U_core + bridge (544 each), park_name, meeting_day, st_font_size and st_bridge_colour U_core (512 each; v5), the 6 value anchors U_core + the base R3 extras and R0 of the decode block (540 each; EXIT is cut with its star); plus the surface nulls 1,024, the anchors without their R4 cells (LIK 288 + YN 192 + PW 192 = 672), dose 144, r2 224 and the PI-literal probe 112, and without the cameras audit: **22,812 prompts per model** (80% of 28,560; scoring about $86 instead of $99, because per-model load and decode overhead do not shrink; `stage0_ref/manifest_prototype_v5.py`, `cost_table_v5.py`; v4's minimal version was 21,788, v3's 22,636). Halving to about 14,300 is not possible without cutting U_core (§11.3).
 
 **Protected in every reduced version (FD-17):** YC, the R0/R1/R3 base cells and the descending-ι block, i.e. every input of P19(i), P19(ii), P20, P21, P22(i) and P24, and the open-ended generations if the judge pod can be kept (P22(ii)). They are under 3% of the prompts.
 
@@ -2349,7 +2349,7 @@ Scored by the merger against `RUBRIC.md` for the v4 text, citing the section and
 **I. Clarity and parsimony (weight 1)**
 - I1: **3** — §0 "The experiment in two minutes" (≈ 480 words: the question, the manipulation, the definition, the three sentences, the expectation, the caveat, the decisions) and §0.T's three technical sentences.
 - I2: **3** — §11.1 and §11.3: every arm with its consumer and its price; VERB now has P14(c); the axis masks remove every prompt no readout uses (§3.3).
-- I3: **3** — §11.2 minimal version (21,788 prompts, $84.0), §11.3 what halving would lose (it cuts below U_core; saves only $28.7), the further cuts in order; §0's price list.
+- I3: **3** — §11.2 minimal version (22,812 prompts, $86.2; v5), §11.3 what halving would lose (it cuts below U_core), the further cuts in order; §0's price list.
 - I4: **3** — the symbols table after §0 (v4 adds C_w(δ_com), f, SG ids) and the typeset formulas F1–F9 and F4b (§1.4, §4.4); the PI layer uses no symbol (S0.8 lint).
 
 ### Totals
@@ -2461,7 +2461,7 @@ Rejected in full: none. Rejected in part: IMP-1's coefficient (replaced by the X
 
 ### I.5 What v4 costs and buys, in one line each
 
-- Prompts per model 26,512 (v3 28,780; v5/v6 28,560); planned ≈ $204 (v3 ≈ $209); GPU-hours ≈ 44.5 (v3 ≈ 47); pilot trio 175 min (v3 184); minimal version 21,788 (v3 22,636); caps unchanged ($250 / $300).
+- Prompts per model 26,512 (v3 28,780; v5/v6 28,560); planned ≈ $204 (v3 ≈ $209); GPU-hours ≈ 44.5 (v3 ≈ 47); pilot trio 175 min (v3 184); minimal version 21,788 (v3 22,636; v5/v6 22,812); caps unchanged ($250 / $300).
 - Self-score 0.967 (unchanged; no 2 became a 3, and several 3s now rest on computed numbers).
 - The stated power of a STICKY verdict falls (0.76 → 0.51 at a true share of 0.8) because the FIRM rate is now measured, not because the design changed.
 
