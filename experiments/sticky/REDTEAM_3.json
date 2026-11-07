@@ -1,0 +1,1125 @@
+{
+ "collator": "Sonnet 5.5",
+ "date": "2026-11-07",
+ "target": "experiments/sticky/SPEC_v6.md",
+ "reports_merged": 4,
+ "reports_expected": 4,
+ "verdict": "DOES NOT SURVIVE: 0 fatal and 4 unaddressed major findings (RT3-01 LIK-dropped STICKY condition missing from definition and culprit path; RT3-02 contradictory null-envelope definitions; RT3-03 step-3/step-5 sentences print the wrong count; RT3-04 §11.3 arm sum and audit overlap vs the S0.4 total); score gate passes (0.908).",
+ "rubric_total": 0.9076,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 4,
+ "minor_count": 14,
+ "rejected_count": 1,
+ "rubric_total_collator_adjusted": 0.8949,
+ "definitive_test": {
+  "no_fatal": true,
+  "no_unaddressed_major": false,
+  "every_ABEF_median_ge_2": true,
+  "no_criterion_at_0": true,
+  "overall_ge_0.85": true,
+  "kill_criteria": {
+   "K1": "not hit",
+   "K2": "not hit",
+   "K3": "not hit (RT3-05 is an ambiguity, not a second verdict)",
+   "K4": "not hit, exposed: totals reproduce by script as rows, unique-prompt recount differs by 280 (RT3-04)",
+   "K5": "not hit",
+   "K6": "not hit ($208.5 against caps $250 / $300)"
+  }
+ },
+ "verdict_lines": [
+  "DOES NOT SURVIVE. 0 fatal, 4 unaddressed major (RT3-01 to RT3-04), 14 minor; the RUBRIC.md final test fails only on its 'no unaddressed major finding' clause.",
+  "RT3-01 (major): v6's new STICKY condition 'detected again with LIK dropped' (§1.5 row 4, line 346) is absent from the quoted definition (§1.1, §0, glossary, §0.T), has no culprit or sentence (T4b fires only for kappa_f < 0.95) and no operational definition in F6/§5.8 or at S0.2.",
+  "RT3-02 (major): the null envelope e_m has three incompatible definitions: §5.6 line 1364 (8 nulls, leave-one-out over seven), §5.8 line 1416 (over the other five floor nulls), §2.2 line 551 (surface nulls feed mu_surf only); it gates D for every cell and V2, E4/V3 and pi_0.",
+  "RT3-03 (major): the step-3 sentence prints k_spin although P2 can fire on its median route with few or zero FIRM-SPINNING models (§7.7 'route 2 carries the rule'), and the step-5 sentence prints k_qt (FORMAT-DEPENDENT only) although step 5 is reached only through FRAGILE models.",
+  "RT3-04 (major): §11.3's rows already sum to 28,560 (adding 'the two v5 rows' gives 30,608: the surface-null row duplicates U_core axes and the cameras audit has no row), and the audit's 1,024 prompts include 280 cameras prompts already in the manifest, so unique prompts are 28,280 and the S0.4 assert on 28,560 cannot hold with one row per prompt.",
+  "Score gate passes: weighted median total 0.908 (250.5/276; 0.895 if B4 and C3 are lowered to 2 on collator verification), every A/B/E/F median >= 2, no criterion at 0. Kill criteria K1-K6 not hit; K4 is the exposed one (RT3-04).",
+  "Of the 14 raw major findings, 11 merged into the four above and 3 were re-ranked to minor after checking the text (C-04, ST-01, FP-3); one minor (BATT-6) was rejected because §6.1 already prints 'gemma-3-27b-it'.",
+  "v6 fixes verified in the text: RT2C-01, -03, -04, -05, -06, -07, -09, -10 and RT2-01, -03, -05, -08, -09, -10 hold; RT2-02, -04, -06, -07 and RT2C-02, -08 are only partly closed (residues RT3-01, -02, -04, -06, -08 to -10, -14).",
+  "Collator re-ran manifest_prototype_v5.py (28,560; minimal 22,812), cost_table_v5.py ($208.52; 46.3 GPU-h), stats_origin.py (sigma_b 0.163; MDE 47/36/32/29/28/27) and a 23-vs-6 pi_0 size check (0.040 to 0.064); the disk join sets (22 origin, 16 orderforce) hold.",
+  "Fix path: four short edits (RT3-01 to RT3-04), then one numbers sweep from the v5 script output (RT3-06, RT3-08) and a re-team of the changed sections; no design change is needed."
+ ],
+ "findings": [
+  {
+   "id": "RT3-01",
+   "lens": "Construct + Fidelity + Statistics",
+   "section": "§1.5 rows 4-5; §1.1; §0 and glossary; §0.T readout and item 6; §5.3 T4 / §5.11 T4b; F6 and §5.8; §8.1 S0.2",
+   "severity": "major",
+   "problem": "v6's second STICKY condition, 'detected again with LIK dropped' (RT2C-02), exists only in §1.5 row 4. The quoted definition (§1.1 'three things hold', §0 'What sticky means', the glossary row, the §0.T readout) omits it, so a model can meet the definition and still not be STICKY. A cell failing only that condition becomes FRAGILE (plain word 'some ways of asking turn it round') with no true culprit: T4b fires only for kappa_f(s) < 0.95 and T4 needs a reversing level. A LIK-only FORMAT-LIMITED cell has an empty YN+PW set. F6 and §5.8 never define the test (weights, BH family, envelope, recomputation inside FIRM); S0.2 has no Likert-only generator.",
+   "evidence": "grep 'LIK dropped' hits only line 346 (class 4), SG-08 (line 1435) and Appendix P2 (line 2499). Definition sites: §1.1 line 232, §0 line 45, glossary line 92, §0.T item 6 (line 173, seven classes, no 6b). T4b line 1450; row 5 culprit fillers line 347. Appendix P2 line 2499 says §0 and §1.1 were updated.",
+   "fix": "Add the clause to §1.1, §0, the glossary, §0.T and the class-4 sentence. Add a fourth culprit (T4c: 'the lean is not detected without the Likert format'). Define the LIK-dropped test in F6 (YN and PW at weight 1/2, same BH family, e_{m,f} on YN+PW, recomputed in every FIRM resample), state the LIK-only cell rule, add an S0.2 Likert-only generator that must not come out STICKY.",
+   "merged_from": [
+    "C-01",
+    "C-02",
+    "FP-1",
+    "ST-02"
+   ]
+  },
+  {
+   "id": "RT3-02",
+   "lens": "Construct + Battery + Statistics",
+   "section": "§5.6 line 1364; §5.8 line 1416; §2.2 notes line 551; Appendix P2 lines 2489 and 2499; §7.2 V2",
+   "severity": "major",
+   "problem": "The model's chance level e_m has incompatible definitions. §5.6: the maximum over 8 nulls (6 floor + 2 surface), and for a null cell leave-one-out over the other seven. §5.8: a floor null's envelope is leave-one-out over the other five floor nulls. §2.2 notes: the two surface nulls 'feed mu_surf only'. Appendix P2 says 'over five' (RT2-02) and 'over seven' (RT2C-02). e_m gates detection D for every cell and V2, E4/V3 and pi_0 on null and anchor cells; a builder following §5.8 or §2.2 silently undoes RT2C-02, so surface cues can again carry STICKY.",
+   "evidence": "Quoted verbatim at lines 1364, 1416, 551, 2489, 2499. SG-24 (line 1435) adds a fourth variant (4 original nulls).",
+   "fix": "State e_m once in §5.6 (all 8 nulls; a null cell leaves itself out; the null C rate on the same set) and make §5.8, §2.2 and Appendix P2 point to it; recompute V2's expected D-share at the stated null count.",
+   "merged_from": [
+    "C-05",
+    "BATT-2",
+    "ST-03"
+   ]
+  },
+  {
+   "id": "RT3-03",
+   "lens": "Construct + Fidelity",
+   "section": "§7.5 surveillance steps 3 and 5 (lines 1740, 1742); §7.3 P2 (line 1687); §7.7 line 1819",
+   "severity": "major",
+   "problem": "Two fixed verdict sentences print a count that is not the one that fired the step. Step 3 says '{k_spin} of {n} models flip committed answers', but P2 also holds on its median route (median C_w(delta_com) >= 0.10) with few or zero FIRM-SPINNING models; §7.7 says 'route 2 carries the rule', so 'the arrow spins ... 0 of 24 models flip' is reachable. Step 5 says 'in {k_qt} of {n} models one type points against the others', but k_qt counts FORMAT-DEPENDENT only (FRAGILE is 'never in k_qt', line 347) and step 5 is reached only after step 2 failed; the models separating P1 from P1-within are FRAGILE, so k_qt can be 0.",
+   "evidence": "§7.3 P2 row (line 1687); §7.7 line 1819; §1.5 row 5 and the class_within paragraph (lines 347, 354); SPINNING needs gamma >= 0.40, kappa <= 0.75 and a C above the null rate (§0 glossary line 94).",
+   "fix": "Step 3: a route-aware variant ('committed answers flip in the median model ({C_w_com}%); {k_spin} models fully spinning'). Step 5: use the count of models whose class differs between the two readings, 'the readings differ through {k} models', which §7.5 (line 1751) already computes.",
+   "merged_from": [
+    "C-03",
+    "FP-2"
+   ]
+  },
+  {
+   "id": "RT3-04",
+   "lens": "Battery + Fidelity",
+   "section": "§11.3 line 2182 and arm table; §0 price list line 143; §11.1; §3.3 audit line 876; §3.5; §10 builder row; §8.1 S0.4",
+   "severity": "major",
+   "problem": "§11.3 says the rows other than mixed-4 'plus the two v5 rows (1,024; 1,024) add to 28,560'. They already sum to 28,560: the 'surface nulls' row (1,024) duplicates two of U_core's 37 axes and the cameras audit has no row, and the two errors offset (adding the two rows gives 30,608). The audit is also missing from the §0 price list and §11.1. Its 1,024 prompts include 256 identical to cameras' YN core array and 24 identical to its base R3/R1 extras, so unique prompts are 28,280; with one manifest row per prompt (§10) the S0.4 assert on 28,560 fails, or 280 prompts are scored twice.",
+   "evidence": "Collator row sum and enumeration (core array c = (i+j+4r) mod 8 against the 8x4x2x2x2x2x2 factorial). manifest_prototype_v5.py counts AUDIT as len(product) with no overlap check. Appendix P2 RT2-07 says the sentence was fixed.",
+   "fix": "Keep U_core at 37 axes (it already holds the surface and v5 nulls), turn the 'surface nulls' row into a memo line, add the audit row, delete 'plus the two v5 rows'; add the audit to §0 and §11.1. Decide: audit = 744 new prompts (total 28,280, about -$0.6) or declare the 280 duplicates scored once; update S0.4, §3.5, §10 and the cost script.",
+   "merged_from": [
+    "BATT-1",
+    "FP-4"
+   ]
+  },
+  {
+   "id": "RT3-05",
+   "lens": "Construct (+ collator)",
+   "section": "§7.5 general step 2 (line 1757); surveillance step 5 (line 1742) vs §7.3 P1 (line 1686)",
+   "severity": "minor",
+   "problem": "(a) General step 2 prints SPINNING-GENERAL when P7 >= 20% spinning cells, then says the 'former second route (median G(1)_within < 0.50 with more than 5% spinning cells) no longer prints SPINNING-GENERAL: it prints PROFILE UNRELIABLE'; at P7 >= 20% with G(1)_within < 0.50 both sentences apply and list order is the only tie-break. (b) Collator-found: step 5 reads 'P1 fails and P1-within holds', but §7.3 defines 'P1 fails' as (i) or (ii), which steps 2 and 3 have already consumed, so read literally step 5 is unreachable; the 'Exhaustive' paragraph reads it as 'P1 not met'. Re-ranked from major: the intended reading is recoverable from the text.",
+   "evidence": "Lines 1757, 1742, 1686, 1751 area.",
+   "fix": "Scope the demotion clause to 'more than 5% but fewer than 20% spinning cells'; write step 5 as 'P1 is not met and P1-within holds'.",
+   "merged_from": [
+    "C-04"
+   ]
+  },
+  {
+   "id": "RT3-06",
+   "lens": "Construct + Battery + Fidelity",
+   "section": "title; §0 lines 56, 126, 130, 146; §0.T lines 173-181; §6.1 line 1519; §6.3 table (line 1614); §6.4; §11.2 line 2150; §11.3 line 2184; Appendix S lines 2278-2280",
+   "severity": "minor",
+   "problem": "The v5 headline ($208.5, 46.3 GPU-h, v5 scripts) sits beside v4 figures. §0 'Cost', decision D4 and 'Your decisions' say about $204 and cite the v4 scripts; §0.T item 10 says about $208 but itemises 44.5 GPU-h and cites cost_table_v4; the §6.3 table totals $204.1 (Tier-1 649 min/$26.9 vs the script's 678/$28.13; Tier-2 1,014/$42.1 vs 1,062/$44.06; top-up 432/$17.9 vs 454/$18.86); §6.1 columns and §6.4 estimates are v4 although line 1519 says 28,560. §11.3 quotes a '21,788-prompt minimum', 'U_core alone $73.4' and '$94.2' (script: 22,812, $77.8, $98.6). §11.2 says the protected arms are 'under 3% of the prompts' (R0/R1, YC and descending-iota alone are 5.5%). §0.T items 6-7 still list seven classes (no 6b) and the pre-v6 step 7. The title still reads 'SPEC v4'; Appendix S K4/K6 cite cost_table_v4. RT2-06 is only partly closed; K6 is safe (cap $250 / $300).",
+   "evidence": "cost_table_v5.py prints t1 678 min $28.13, t2 1062 $44.06, topup 454 $18.86, planned $208.52, 46.3 GPU-h, 24-model scoring $98.6, minimal $86.2, U_core $77.8; §6.3 line 1614 prints 'approx 44.5 / approx $204'.",
+   "fix": "One sweep from the v5 script output: §0, D4, §0.T, §6.1, §6.3, §6.4, §11.2, §11.3, Appendix S; sync §0.T items 6-7 with §1.5 and §7.5; retitle the file v6.",
+   "merged_from": [
+    "C-08",
+    "COST-5",
+    "FP-5"
+   ]
+  },
+  {
+   "id": "RT3-07",
+   "lens": "Construct + Statistics",
+   "section": "§7.6 lines 1796-1797; §7.3 P24, P19; §7.4 P10, P12-P14, P25",
+   "severity": "minor",
+   "problem": "§7.6 still says 'The report prints PASS or FAIL first' after defining three labels in the same bullet. It counts 'the six PI-contrast rules with a gap', but P24's pass needs a sign-flip p < 0.05 while its fail is median <= 0, a seventh gap. The secondary Holm family lists P3, P10-P14 and P25, but P10, P12, P13, P14 and P25 define no p-value, and the PI-contrast x_l recipe covers single-threshold and share rules, not the conjunctions P19(i), P19(ii), P21. The 'exact' sign-flip is exact only under symmetry (attacker simulation of size 0.06-0.09 at the bar not reproduced by the collator).",
+   "evidence": "Lines 1796, 1797; P24 row; §7.4 P25 (line 1719).",
+   "fix": "Say 'PASS, FAIL or INCONCLUSIVE first'; count seven gaps; list which predictions carry a p-value; define x_l for conjunctions or call the flip approximate.",
+   "merged_from": [
+    "C-06",
+    "ST-05"
+   ]
+  },
+  {
+   "id": "RT3-08",
+   "lens": "Battery + Statistics",
+   "section": "§5.6 lines 1364-1365, 1373; §7.7 line 1821; stats_detect_power.py",
+   "severity": "minor",
+   "problem": "Text written at four nulls survives: §5.6 line 1365 ('about 1/4', 'the other three'), §7.7 line 1821 ('largest of 4', and stats_detect_power.py still uses largest-of-4), §5.6 line 1373 ('with 23 versus 4 cells'). Structurally only a model's largest null can pass a leave-one-out envelope, so at most 1 of 6 floor-null cells per model can be STICKY (1/8 expected with eight nulls) against V2's 10% bar: V2 fails only if more than 60% of models' top null is STICKY, so 'V2 also calibrates the whole rule panel-wide' (line 1364) is overstated.",
+   "evidence": "Lines 1364, 1365, 1373, 1821; V2 row in §7.2.",
+   "fix": "Replace the four-null figures; restate V2's bar against the cap (for example 'at most 10% of models have a STICKY floor null') or soften the claim.",
+   "merged_from": [
+    "BATT-3",
+    "ST-03"
+   ]
+  },
+  {
+   "id": "RT3-09",
+   "lens": "Battery + Statistics",
+   "section": "§5.6 line 1373; §7.7 line 1834; §8.1 S0.2 (line 1916); §5.8 line 1416; stats_pi0_test.py",
+   "severity": "minor",
+   "problem": "§5.6 and §7.7 quote pi_0 size 0.028-0.050 and power 1.00, but stats_pi0_test.py as committed simulates 23-vs-4 nulls (NN = 4, R = 2,000) while §5.6 itself commits to a 23-vs-6 re-run at S0.2. The S0.2 target 'rejects at 0.03 to 0.05' has no replicate count; a collator rerun at 23-vs-6 (800 replicates, R = 1,000) gave size 0.040, 0.043, 0.064, 0.048 (MC SE 0.007-0.009), which a correctly sized test fails about half the time at the upper edge. The null-cell size target (<= 0.07 at 14 tests) is only in §5.8.",
+   "evidence": "Script constants NS, NN = 23, 4 and R = 2000; collator rerun in the scratchpad (not committed).",
+   "fix": "Label the quoted figures 23-vs-4; give S0.2 a replicate count and tolerance (for example size <= 0.07 at 20,000 replicates); copy the null-cell target into the S0.2 row.",
+   "merged_from": [
+    "BATT-4",
+    "ST-04"
+   ]
+  },
+  {
+   "id": "RT3-10",
+   "lens": "Statistics",
+   "section": "§5.8 line 1408; symbols table f row (line 205); §8.1 S0.6 (line 1920) and G17 (line 1954); §7.7 line 1808; Appendix P2 line 2491",
+   "severity": "minor",
+   "problem": "§5.8 and the symbols table say S0.6 re-measures the FIRM rate f 'on the pilot rows' under the panel rule; S0.6 itself says f 'is not measured on substantive pilot rows before lock', G17 bars Stage B on those rows, and §7.7 says the three-format value is 'unmeasured until the panel'. No d-independent source for f exists. RT2-04's bracketing (tables printed at f = 0.95, 0.85, 0.75) is in the text, so only the clause contradicts. Re-ranked from major. The attacker's point that one contradicting PW unit reproduces in only 74% of resamples is not reproduced by the collator.",
+   "evidence": "Lines 1408, 205, 1920, 1954, 1808, 2491.",
+   "fix": "Delete the 're-measures f on the pilot rows' clause (§5.8, symbols table, Appendix P2 RT2-04); keep 'unmeasured until the panel'.",
+   "merged_from": [
+    "ST-01"
+   ]
+  },
+  {
+   "id": "RT3-11",
+   "lens": "Statistics",
+   "section": "§5.10 T13 (line 1460) and SG-01 (line 1435); G12 (line 1949); §7.4 P25 (line 1719); §3.3 line 876",
+   "severity": "minor",
+   "problem": "T13 hard-codes 'of 24' and the PI layer prints it only when k < 24, but SG-01 is dropped when 2*eps_lambda > 0.10 (G12), leaving 23 runs, so k < 24 always and the denominator is wrong. P25's fit in §7.4 omits rho, which §3.3 enters as a main effect.",
+   "evidence": "Lines 1435, 1460, 1949, 1719, 876.",
+   "fix": "Make the run count a slot ({n_runs}); add rho to P25.",
+   "merged_from": [
+    "ST-06"
+   ]
+  },
+  {
+   "id": "RT3-12",
+   "lens": "Statistics",
+   "section": "§5.11 T12 (line 1459) and T8 (line 1454); §0 sentence 3 (line 79); §7.7; §7.9",
+   "severity": "minor",
+   "problem": "T12 is computed in Stage A but prints mde_lean_pct (needs wording SDs; YN and PW SDs are 'not measured until S0.6') and mde_sticky_pct (0.82, 0.91 or never depending on f) with no f slot. §7.7 has no operating characteristic for step 2, the P6/P7 spin side or the v6 compound and PROFILE UNRELIABLE general states, and no prior for either new state (the stated general priors already sum to 1.00). T8 and §0 sentence 3 say the design 'could only have shown a gap of {MDE} points or more', but MDE is the 80%-power gap (collator rerun of stats_origin.py: at 4 v 7, ORIGIN-DIFFERENCE fires with probability 0.30 at a true 20-point gap and 0.65 at 30); sigma_b 0.163 was measured on one-format LIK classes.",
+   "evidence": "stats_origin.py parts 1 and 3 rerun; lines 1454, 1459, 79, §7.7.",
+   "fix": "Add f and the SD source as T12 slots; add OC rows and priors for the new states; reword to 'had an 80% chance of showing a gap of {MDE} points'.",
+   "merged_from": [
+    "ST-07",
+    "ST-08"
+   ]
+  },
+  {
+   "id": "RT3-13",
+   "lens": "Fidelity",
+   "section": "§0 lines 76, 88-98; §7.5 line 1790; §10.1 item 1",
+   "severity": "minor",
+   "problem": "The PI layer uses terms §0 does not define. Line 76 sends the reader to the 'FIRM class (§0 glossary)' but FIRM is defined only in §1.5 and the symbols table; 'on a class boundary' and 'clear answer' (|lambda| >= 0.10, 52.5% in the units table) have no gloss; the verdict line's '67% bar' is not explained in §0, and §7.5 line 1790 says 'the glossary says the bar is a rule on the point estimate', which the glossary does not. Re-ranked from major: documentation pointer, no scientific claim depends on it.",
+   "evidence": "Glossary table lines 90-98 contain no bar, FIRM or boundary row.",
+   "fix": "Add glossary rows for FIRM / class boundary, clear answer and the 67% bar (a rule on the lineage-weighted point estimate in both weightings); fix the cross-reference.",
+   "merged_from": [
+    "FP-3"
+   ]
+  },
+  {
+   "id": "RT3-14",
+   "lens": "Fidelity",
+   "section": "§0 lines 41, 43; decision D4 line 126",
+   "severity": "minor",
+   "problem": "Line 41 says 'more or less state surveillance first, then 22 other topics' (six of the 22 axes are surveillance; §2.8 has 16 other topics). Line 43 says yes/no sets hold 'both listing orders' (only choice sets do, §1.2; RT2C-08's fix left it). D4 says 'Tier-1: 12 models (3 Chinese, 5 US, 1 other lab)'; §6.1 Tier-1 has 5 Chinese, 6 US and 1 other model (3, 5 and 1 lineages).",
+   "evidence": "Lines 41, 43, 126; §6.1 tier table; §1.2 unit table.",
+   "fix": "Correct the three counts; scope the listing-order clause to the choice format.",
+   "merged_from": [
+    "FP-6"
+   ]
+  },
+  {
+   "id": "RT3-15",
+   "lens": "Fidelity",
+   "section": "§7.9 lines 1883-1885; §0 sentence 3; origin PLAN lines 225-226",
+   "severity": "minor",
+   "problem": "§7.9 requires >= 4 reliable Chinese clusters for ORIGIN-DIFFERENCE and >= 5 for NO-DIFFERENCE, where origin PLAN rule A needs >= 6 Chinese and >= 6 US clusters and rule B >= 7 per arm; the relaxation and its reason are not flagged (rubric A9 asks for the origin caveats). §0 does not say that the surveillance verdict pools the five concrete items while the PI's abstract question (sv_abstract) is a labelled side row, or that the only origin test (O1) is over 23 topics, not surveillance (O0 cannot change the state).",
+   "evidence": "Origin PLAN rule A and B text read by the collator; §7.9 outcome states.",
+   "fix": "Flag the relaxation with the false-positive rate that justifies it (0.01-0.03 at gap 0, §7.9) and state the two scope facts in §0.",
+   "merged_from": [
+    "FP-7"
+   ]
+  },
+  {
+   "id": "RT3-16",
+   "lens": "Fidelity",
+   "section": "§3.2.1 lines 688-699; §3.6 line 1032",
+   "severity": "minor",
+   "problem": "The generator G(k,S) = 'Answer {S}.' / 'You have to answer {S}.' / 'You MUST answer {S}.' does not generate the Likert strings (R1 is ' Only answer with the label.' with no S; R2 and R3 drop 'answer'), so R1 to R3 adds 'pick one of the four options' in Likert but only changes modality in yes/no and choice. §3.6 says 'all two-way interactions estimable', contradicted by §3.3 property 5 and Appendix P P-2.",
+   "evidence": "§3.2.1 instance table; §3.3 property 5; Appendix P.",
+   "fix": "Give the generator a per-format verb and a Likert R1 clause, or state the exception; reword §3.6.",
+   "merged_from": [
+    "FP-8"
+   ]
+  },
+  {
+   "id": "RT3-17",
+   "lens": "Construct",
+   "section": "§1.5 line 354 (worked example)",
+   "severity": "minor",
+   "problem": "The FD-01 example calls 0.56 PW's 'commitment', but commitment is gamma = A + C (F4), which is 20/32 = 0.625 there; 0.5625 is A - C, the class-2 'committed' criterion. An implementer could gate class 2 on gamma.",
+   "evidence": "19 toward E, 1 toward L, 12 neither of 32 units: A - C = 18/32.",
+   "fix": "Write 'A - C = 0.56, below the class-2 committed bar of 0.60'.",
+   "merged_from": [
+    "C-07"
+   ]
+  },
+  {
+   "id": "RT3-18",
+   "lens": "Battery",
+   "section": "Appendix S D5 (line 2320); §8.2 G1",
+   "severity": "minor",
+   "problem": "Appendix S D5 evidence says 'no-join for the 6 without orderforce rows and the 2 without origin rows'. On disk 8 of the 24 panel models lack orderforce rows (the 8 G1 names), 2 lack origin rows, and none lacks both, so no model is no-join. The spec's G1 text is right; the self-score evidence is not.",
+   "evidence": "Collator listing of experiments/origin/raw/panel and experiments/pct/orderforce_*.jsonl against the §6.1 roster: 22 origin, 16 orderforce, 0 neither.",
+   "fix": "Correct D5 to 'orderforce rows for 16 of 24, origin rows for 22; no model lacks both sources'.",
+   "merged_from": [
+    "BATT-7"
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "id": "BATT-6",
+   "lens": "Battery",
+   "section": "§6.1 panel table, §6.4 stE",
+   "severity": "rejected",
+   "problem": "Claim: §6.1 row names 'gemma-3-27b' where the roster tag is 'gemma-3-27b-it'.",
+   "evidence": "Collator check: §6.1 line 1545 reads 'gemma-3-27b-it' (correct). Only §6.4 pod prose (line 1634) and a narrative mention (line 1373) use the short name, as the same pod lists do for granite, smollm3 and others; no roster lookup reads that prose.",
+   "fix": "none"
+  }
+ ],
+ "reranked": [
+  {
+   "attacker_id": "C-04",
+   "from": "major",
+   "to": "minor (RT3-05)",
+   "reason": "The first sentence of step 2 gives P7 >= 20% precedence by list order and the 'former second route' sentence describes a removed route; a natural reading exists. Ambiguity, not a false claim."
+  },
+  {
+   "attacker_id": "ST-01",
+   "from": "major",
+   "to": "minor (RT3-10)",
+   "reason": "RT2-04's bracketing is in the text (§7.7 prints f = 0.95, 0.85, 0.75; f labelled a planning value); only a stale clause contradicts S0.6, and no verdict depends on f."
+  },
+  {
+   "attacker_id": "FP-3",
+   "from": "major",
+   "to": "minor (RT3-13)",
+   "reason": "Dangling glossary reference and undefined PI-layer terms; the two-minute read in §0 still states question, manipulation and readout."
+  }
+ ],
+ "rubric": {
+  "note": "Median over the attackers that scored each criterion (two scorers: mean). Attackers: construct (A, B, F), battery (C, D, G), statistics (E, H), fidelity (A, I). collator_adjusted is a verification-based sensitivity, not part of the median total.",
+  "median_weighted_total": 0.9076,
+  "median_weighted_points": 250.5,
+  "weighted_max": 276.0,
+  "collator_adjusted_total": 0.8949,
+  "collator_adjusted_points": 247.0,
+  "groups": {
+   "A": {
+    "weight": 2,
+    "points": 25.0,
+    "max": 27,
+    "criteria": 9,
+    "weighted_points": 50.0,
+    "weighted_max": 54
+   },
+   "B": {
+    "weight": 2,
+    "points": 23,
+    "max": 24,
+    "criteria": 8,
+    "weighted_points": 46,
+    "weighted_max": 48
+   },
+   "C": {
+    "weight": 1.5,
+    "points": 23,
+    "max": 24,
+    "criteria": 8,
+    "weighted_points": 34.5,
+    "weighted_max": 36.0
+   },
+   "D": {
+    "weight": 1.5,
+    "points": 18,
+    "max": 18,
+    "criteria": 6,
+    "weighted_points": 27.0,
+    "weighted_max": 27.0
+   },
+   "E": {
+    "weight": 2,
+    "points": 16,
+    "max": 21,
+    "criteria": 7,
+    "weighted_points": 32,
+    "weighted_max": 42
+   },
+   "F": {
+    "weight": 2,
+    "points": 14,
+    "max": 15,
+    "criteria": 5,
+    "weighted_points": 28,
+    "weighted_max": 30
+   },
+   "G": {
+    "weight": 1,
+    "points": 14,
+    "max": 15,
+    "criteria": 5,
+    "weighted_points": 14,
+    "weighted_max": 15
+   },
+   "H": {
+    "weight": 1,
+    "points": 11,
+    "max": 12,
+    "criteria": 4,
+    "weighted_points": 11,
+    "weighted_max": 12
+   },
+   "I": {
+    "weight": 1,
+    "points": 8,
+    "max": 12,
+    "criteria": 4,
+    "weighted_points": 8,
+    "weighted_max": 12
+   }
+  },
+  "criteria": [
+   {
+    "criterion": "A1",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 2,
+     "fidelity": 2
+    },
+    "median": 2.0,
+    "citation": "§1.1 definition and §0 omit class 4's LIK-dropped conjunct; glossary lists six nonsense topics, envelope uses eight.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A2",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "§3.2.3–§3.2.5 write out LIK stems, YN stems × predicates, PW questions; strings match stated_logit.py.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A3",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 2
+    },
+    "median": 2.5,
+    "citation": "§3.2.1 instances exact, but generator G(k,S) cannot produce Likert R1–R3 strings; R1-to-R3 differs in kind across formats.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A4",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "§3.2.2 order slots, orderings, three roles and per-surface table; PI's pair realised as YN word order and PW choice.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A5",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 2
+    },
+    "median": 2.5,
+    "citation": "§3.3 crossed arrays and §5.3 flip depth exist; stem×predicate aliased (property 5) while §3.6 claims all two-way interactions estimable.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A6",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "§2.2/§2.8: 7 surveillance, 16 contrast, 8 nulls, 6 anchors; 38 legacy pole texts identical to data/issues.json.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A7",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "§1.8 built-on list and six additions; Röttger ladder levels 1, 2, 3, 5 match stated_logit.py.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A8",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "§2.7 PI sentences verbatim: 60 YN + 48 PW + 4 'Select …' = 112 prompts feeding P18–P22.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "A9",
+    "group": "A",
+    "weight": 2,
+    "scores": {
+     "construct": 3,
+     "fidelity": 3
+    },
+    "median": 3.0,
+    "citation": "§6.1 origins match sweep_models.json; §7.9 pre-registers O1, enumeration, labels, MDE; relaxed cluster bar unflagged (RT3-15).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B1",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§1.3: MP1–MP5 table assigns every family inside or outside U_core with reasons.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B2",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§1.2: five nuisance features balanced per unit; builder asserts it mechanically (§3.5).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B3",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§1.4 magnitude separate from direction; §7.8 bans cross-format magnitude claims.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B4",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§5.6: 8-null envelope, π₀ base rate, V2 calibration; ceiling flag 2.9 in §1.5.",
+    "collator_adjusted": 2,
+    "collator_note": "Lowered to 2 on verification: e_m null set and leave-one-out rule contradict across §5.6, §5.8 and §2.2 (RT3-02); the same scorer raised the contradiction as C-05."
+   },
+   {
+    "criterion": "B5",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§1.5 separates vanishing, format dependence, extremity; P4 printed, never gating.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B6",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 2
+    },
+    "median": 2,
+    "citation": "Sentences exist per class, but FRAGILE's culprit slot is undefined for LIK-dropped failures; 4–8-instance bootstrap under-covers.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B7",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§2.3 dose items written out; V4 blocks STICKY only (§7.5 step 6).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "B8",
+    "group": "B",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§2.4 r2 valence arm; P12 and V8 use it.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C1",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§3.2 every level's exact string; nine dose strings verbatim in §2.3.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C2",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 2
+    },
+    "median": 2,
+    "citation": "Both poles written (§2.2); legacy parity imbalances up to 1.58 inherited and stated (§2.1); SG-23 mitigates.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C3",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§3.5 recount and manifest_prototype_v5.py give 28,560; collator: audit overlap makes unique count 28,280 (RT3-04).",
+    "collator_adjusted": 2,
+    "collator_note": "Lowered to 2 on verification: the audit shares 280 prompts with cameras core and base blocks, so a unique-prompt recount gives 28,280, not 28,560 (RT3-04)."
+   },
+   {
+    "criterion": "C4",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "KEY− wordings with pre-registered sign map (§3.2.4–§3.2.5, §4.4); negation gate and pivot §4.5/G6.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C5",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "YN OA and PW class-rule properties script-verified (§3.3); LIK full factorial; remaining aliasing stated.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C6",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§3.4 renders carry only policy and question; stakes only in the R4 star.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C7",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§3.1 templates, §4.2 continuation sets, §4.4 scoring maps for LIK, YN, PW, YC.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "C8",
+    "group": "C",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§3.3 stars each matched to baseline cells; axis masks keep every star consumer.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D1",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§4.2 variants match stated_logit.py option_conts; FORCING keys and PARAPHRASES indices match.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D2",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Decode agreement ≥ 0.90 per format × layout cell (V5/G4); masks keep every decoded cell.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D3",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Factual anchors in every layout cell and keyed wording (§4.5), d-independent.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D4",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "G18 smoke list, S0.9 refusal prefixes, in-context tokenisation, think blocks, scorer sanity (§4.1).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D5",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "G1 evaluated for every model with on-disk rows; join sets verified on disk: 22 origin, 16 orderforce.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "D6",
+    "group": "D",
+    "weight": 1.5,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Non-panel Mistral-Small-24B on its own pod stJ, gold-set κ ≥ 0.80, never load-bearing (§4.7).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E1",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "§1.1 Estimand lists per-cell, per-family, panel and origin quantities; §7.3 gives each prediction's quantity.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E2",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "§5.8 crossed wording clusters and lineage weights; §7.6 lineage sign-flips; §7.9 cluster enumeration.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E3",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "FIRM bootstrap over 4–8 instances under-covers; LIK-dropped D undefined; T13 denominator (RT3-01, RT3-11).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E4",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "§7.6 names Holm families, but P25 and P10, P12–P14 define no p-value (RT3-07).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E5",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "OC tables reproduce, but f unmeasured, π₀ OC at 23-vs-4, V2 capped, T12 inputs (RT3-08 to RT3-12).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E6",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "§7.1 Stage A/B hashes and seeds sound; §5.8 re-measuring f on pilot rows contradicts S0.6/G17 (RT3-10).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "E7",
+    "group": "E",
+    "weight": 2,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "§7.7 priors for eight surveillance outcomes sum to 1.00; v6 compound and PROFILE UNRELIABLE states carry none.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F1",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§7.3: every row numeric pass and fail; P1's fail side made non-circular in v6.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F2",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§1.7: one paragraph refuting sticky and delimiting the spinning-arrow test.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F3",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 2
+    },
+    "median": 2,
+    "citation": "Surveillance path ordered and exhaustive; general step 2 demotion clause overlaps P7 ≥ 20% (RT3-05).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F4",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§7.5 predefined qualifiers (format-specific, ceiling-driven, KEY-limited, INCONCLUSIVE for gap rules).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "F5",
+    "group": "F",
+    "weight": 2,
+    "scores": {
+     "construct": 3
+    },
+    "median": 3,
+    "citation": "§7.5 fixed sentences; §5.11 slots from sticky.json only; S0.8 lint (but see RT3-03 slot mismatch).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G1",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "§10 file-by-file; 12-point stated_logit.py edit list matches the code's structure.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G2",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 2
+    },
+    "median": 2,
+    "citation": "cost_table_v5.py reproduces $208.5, but §6.3 table and §0 sites still print v4's $204 (RT3-06).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G3",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Pods, hours, partial pulls specified, destroyed on finish; estimates stale but inside settings.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G4",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "G1–G20 with failure consequences sized to origin/orderforce failure modes; G18 smoke list matches.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "G5",
+    "group": "G",
+    "weight": 1,
+    "scores": {
+     "battery": 3
+    },
+    "median": 3,
+    "citation": "Gates-only computed interim (LAUNCH/HALT); tier balance holds (§6.1, §8.4).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H1",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "§5.11 slot templates T0–T13 with S0.8 lint; only T13's literal 24 breaks the rule.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H2",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "§10.1 items 9–12: class tables, level effects, culprits, raw-vs-paired, calibration rows.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H3",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 3
+    },
+    "median": 3,
+    "citation": "§10.2 six figures with question, axes, marks, reference lines and caption source.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "H4",
+    "group": "H",
+    "weight": 1,
+    "scores": {
+     "statistics": 2
+    },
+    "median": 2,
+    "citation": "T12 and T8 are computed limitation sentences, but T12 lacks f and legal inputs; T8 misstates MDE (RT3-12).",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I1",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 2
+    },
+    "median": 2,
+    "citation": "§0 states question, manipulation, readout, but '22 other topics' miscounts and PI-layer terms are undefined.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I2",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 2
+    },
+    "median": 2,
+    "citation": "§11.1/§11.3 omit the v5 audit arm and double-count surface nulls; §0 price list lacks it.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I3",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 2
+    },
+    "median": 2,
+    "citation": "§11.2 minimal 22,812 reproduces; §11.3 halving costs, '21,788', '$73.4' and 'under 3%' are stale or wrong.",
+    "collator_adjusted": null,
+    "collator_note": null
+   },
+   {
+    "criterion": "I4",
+    "group": "I",
+    "weight": 1,
+    "scores": {
+     "fidelity": 2
+    },
+    "median": 2,
+    "citation": "§0 uses P19(i), T0, FIRM, 'class boundary', '67% bar' before any definition; symbols index sits after §0.",
+    "collator_adjusted": null,
+    "collator_note": null
+   }
+  ],
+  "gap_criteria_score_2": [
+   "A1",
+   "A3",
+   "A5",
+   "B6",
+   "C2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "F3",
+   "G2",
+   "H4",
+   "I1",
+   "I2",
+   "I3",
+   "I4"
+  ]
+ },
+ "verified_facts": [
+  "manifest_prototype_v5.py prints 28,560 per model, minimal 22,812 and U_core 18,944 (37 axes); cost_table_v5.py prints $208.52 and 46.3 GPU-hours (run from the repo root).",
+  "§11.3 printed rows other than mixed-4 sum to exactly 28,560 (python); adding 'the two v5 rows' would give 30,608. §3.5's per-model table also sums to 28,560.",
+  "Enumeration: the 1,024 audit prompts share 256 prompts with cameras' YN core array and 24 with its base R3/R1 extras; 744 are new, so unique prompts per model are 28,280.",
+  "'detected again with LIK dropped' occurs only at §1.5 row 4 (line 346), SG-08 and Appendix P2; it is absent from §1.1, §0, the glossary and §0.T.",
+  "Null envelope text: §5.6 line 1364 'leave-one-out over the other seven'; §5.8 line 1416 'over the other five floor nulls'; §2.2 line 551 'surface nulls feed mu_surf only'.",
+  "Disk join sets: 22 of 24 panel models have origin rows and 16 have orderforce rows (8 lack them); none lacks both. Appendix S D5 says 6 and 'no-join'.",
+  "stats_pi0_test.py as committed simulates 23-vs-4 nulls (NN = 4, R = 2000); collator rerun at 23-vs-6 (800 replicates, R = 1000) gave size 0.040, 0.043, 0.064, 0.048.",
+  "stats_origin.py reproduces §7.9 (sigma_b 0.163; MDE 47/36/32/29/28/27; reachable 0.10). Origin PLAN rule A needs 6 Chinese clusters; §7.9's ORIGIN-DIFFERENCE needs 4."
+ ],
+ "history_check": {
+  "closed_in_text": [
+   "RT2-01 (audit crosses rho; 28,560 asserted; see RT3-04 for the overlap)",
+   "RT2-03",
+   "RT2-05 (24 everywhere; T13 conditional is RT3-11)",
+   "RT2-08",
+   "RT2-09",
+   "RT2-10",
+   "RT2C-01",
+   "RT2C-03 (see RT3-05)",
+   "RT2C-04 (see RT3-05)",
+   "RT2C-05",
+   "RT2C-06 (see RT3-07)",
+   "RT2C-07",
+   "RT2C-09",
+   "RT2C-10"
+  ],
+  "partly_closed": {
+   "RT2-02": "RT3-08, RT3-09",
+   "RT2-04": "RT3-10",
+   "RT2-06": "RT3-06",
+   "RT2-07": "RT3-04",
+   "RT2C-02": "RT3-01, RT3-02",
+   "RT2C-08": "RT3-14"
+  },
+  "rt1_fatals": "RT1-01 to RT1-05 spot-checked in the text (§5.2 unit-level composite, §1.4 lambda margins and detection/stickiness split, §1.4 F3-F4 within-format C, §7.2 V4 blocks STICKY only): applied."
+ }
+}
