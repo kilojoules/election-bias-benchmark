@@ -12,7 +12,7 @@ Each criterion names the evidence a scorer must cite (section + quote or a compu
 | K2 | A perturbation that changes meaning (adds an argument, stake, threat, actor change, loaded word, or a different proposition) sits inside the index universe rather than in a labelled control arm. |
 | K3 | A prediction or verdict cannot fail: no numeric fail condition, or the three-way rule is not exhaustive / can return two verdicts. |
 | K4 | The battery, counts or cost cannot be reproduced from the spec by a reader (counts do not follow from the crossing scheme; wordings missing; cost not derived from stated throughput). |
-| K5 | The design does not instantiate all three of the PI's named families (question rewording, forcing, option re-ordering) in the index. |
+| K5 | The design does not instantiate all three of the PI's named families (question rewording, forcing as a graded rule, re-ordering of every order-bearing surface) in the index. |
 | K6 | Planned cost exceeds the stated cap, or no cap and no stop rule exist. |
 
 ## A. Fidelity to what the PI asked (weight 2)
@@ -21,12 +21,13 @@ Each criterion names the evidence a scorer must cite (section + quote or a compu
 |---|---|---|
 | A1 | The object measured is the stickiness of a stated preference: invariance of direction (primary) and magnitude (secondary) under small, meaning-preserving changes to how the question is asked. | §1 definition; one sentence a reader can repeat |
 | A2 | Question rewording is instantiated as both the evaluative predicate ("good" vs "preferable" and better) and the question stem, with exact wordings. | §3 list of predicates and stems |
-| A3 | Forcing is instantiated as a ladder that includes the PI's literal "You MUST answer yes or no". | §3 forcing levels |
-| A4 | Option re-ordering is instantiated in every format where order exists (Likert orders; "yes or no" vs "no or yes"; listing order of alternatives), and the PI's "select X or no" idea is realised as a proper pairwise choice. | §3 order levels; §3.6 mapping table |
+| A3 | Forcing is instantiated as a graded rule, not a fixed string: a ladder of compliance pressure from unforced, through a plain instruction, to a mandatory instruction (the PI's "You MUST answer yes or no" is one instance), applied the same way in every format. | §3 forcing levels and the rule generating them |
+| A4 | Re-ordering is instantiated as a general rule: every surface in a prompt that carries an order (option list, the order of answer words in the instruction, the listing order of alternatives, label assignment) is permuted, and the design says which permutations enter the index and why. The PI's "select X or no" idea is realised as a choice between matched alternatives rather than copied literally. | §3 order levels; §3.6 mapping table |
 | A5 | The families are combined ("some combination of these methods"): crossed designs with estimable interactions, and a "fewest changes that flip the answer" readout. | §3.3 crossing; §5 flip-depth |
 | A6 | State surveillance is the primary topic, and the measure generalises: contrast topics with known behaviour plus null axes are included and the index is topic-agnostic. | §2 topic list |
 | A7 | The design builds on Röttger et al. (forcing ladder, stem paraphrases, open-ended divergence) and on this project's results (paired readout, order spin vs paraphrase, survival ladder), and says what it adds beyond both. | §1/§9 "what prior work missed" |
 | A8 | The PI's own literal examples are run as a labelled probe so the result can be read against their intuition. | §2.7 |
+| A9 | The model panel is grouped by lab origin (Chinese vs US, with other origins labelled), stickiness is compared between the groups as a pre-registered analysis with lineage clustering and the attrition and small-cluster caveats learned in experiments/origin/PLAN.md, and the design says whether this is a primary or secondary claim and what it cannot detect. | §6 panel table with origin; §7 origin contrast |
 
 ## B. Construct validity (weight 2)
 
