@@ -1,0 +1,153 @@
+{
+  "collator": "GLM-5.3",
+  "date": "2026-11-07",
+  "target": "experiments/sticky/SPEC_v5.md",
+  "reports_merged": 2,
+  "reports_expected": 3,
+  "note": "The third expected report did not arrive; the collator's independently verified scoring supplies the third column so every criterion has a median.",
+  "verdict": "NOT DEFINITIVE. One fatal finding (RT2-01, kill criterion K4 hit: the v5 interaction-audit factorial as written is 512 prompts, not 1,024, so the headline total 28,560, the +2,048 delta, the ~$208 cost and the S0.4 assert are unsatisfiable as specified) and six unaddressed major findings. The v4 core reproduces exactly on every script re-run; the v5 Appendix P additions were never propagated into the sections they touch. Rubric medians: overall 0.937 (>= 0.85), every A/B/E/F median >= 2, no criterion at 0 - the score gate passes; the kill-criterion and red-team gates fail. Fix path: decide whether the cameras audit crosses rho, run one global v5 numbers sweep, write manifest_prototype_v5.py and cost_table_v5.py before S0.4, pin detection D on non-substantive cells, state the bootstrap's D rule, re-run stats_pi0_test.py at 23-vs-6, then re-team.",
+  "counts_by_severity": { "fatal": 1, "major": 6, "minor": 3, "rejected": 1 },
+  "weighted_rubric_total_median": 0.937,
+  "findings": [
+    {
+      "id": "RT2-01",
+      "lens": "Battery/Build (F-01 + STAT-3)",
+      "section": "3.3 YN interaction audit vs 3.5, 0.T item 10, 6.1, 6.3, Appendix P (P-2)",
+      "severity": "fatal",
+      "problem": "The v5 interaction-audit factorial as enumerated is 512 prompts (8 stems x 4 predicates x KEY+/- x answer-word order x forcing {R1, R3} x both poles, all at rho0; recomputation 8*4*2*2*2*2 = 512), not the 1,024 booked in 3.5 and Appendix P; the 3.3 sentence is also self-contradictory ('1,024 prompts ... 512 four-prompt units' worth of cells' - 1,024 prompts are 256 units). 26,512 + 2x512 + 1,024 = 28,560 only with the audit at 1,024; as written the total is 28,048, the v5 delta +1,536 not +2,048, the planned cost about $207.4 not about $208, and the S0.4 launch-time assert on 28,560 fails at Day 0. Kill criterion K4: a reader recounts and does not get the spec's number. P25's random-effects spec lists stem, predicate, stem x predicate, order, forcing - no rho - matching the 512-prompt factorial.",
+      "evidence": "SPEC_v5.md line 874 (the factorial and 'all at rho0'), lines 988-1002 (per-model table; collator sum 18,492+1,088+2,048+1,024+1,968+1,692+1,024+744+144+224+112 = 28,560 requires the audit row at 1,024), line 1003 ('+2,048'), line 2470-2471 (Appendix P '+1,024 prompts per model, ~$2.2' twice, total line 28,560), line 1016 (S0.4 asserts 28,560). P25 fit terms at lines 874/1712.",
+      "fix": "Pick one and re-derive the chain. (a) rho0-only: audit = 512 prompts / 128 four-prompt units, total 28,048 (+1,536 over v4), cost about $207.4; recompute 6.1 minutes, 6.3 line items, 6.4 pod estimates, 0.T, Appendix P. (b) rho in {0,1}: add rho to the factorial (1,024 prompts; 256 units), delete 'all at rho0', add rho to P25's random-effects spec and say whether the rho main effect enters the fit. Either way fold the v5 lines into manifest_prototype_v5.py (Appendix P already promises it) before trusting the S0.4 assert."
+    },
+    {
+      "id": "RT2-02",
+      "lens": "Battery + Stats (F-02 + STAT-4)",
+      "section": "1.1 Definition; 5.6 (e_m, null C rate, pi0); 7.2 V2; 8.2 G7; 10.2 figure 2; stage0_ref/stats_pi0_test.py",
+      "severity": "major",
+      "problem": "The primary floor machinery is still written at four content-free nulls although v5 (Appendix P P-1) made it six, so the null envelope, the V2 calibration logic, the pi0 permutation test and the definition paragraph's nonsense-topic list are internally inconsistent. The published size (0.028-0.050) and power (1.00) do not transfer to the 23-vs-6 test the spec's own floor produces.",
+      "evidence": "Line 92 (glossary: six topics incl. font size, bridge colour) vs line 231 (definition still lists four: 'fair month, sign colour, park name, meeting day'); line 1362 ('the 4 content-free nulls', leave-one-out 'over the other nulls' with largest-of-4 wording), line 1363 ('each model's largest null always exceeds the leave-one-out envelope of the other three'), line 1371 ('its 4 floor-null cells', 'the 27 cell labels (23 substantive, 4 null)'), line 1814 ('e_m (largest of 4)'), line 1665 (V2 'among E1-E3-eligible model x floor-null cells'); stats_pi0_test.py line 15 hardcodes 'NS, NN = 23, 4' - re-run reproduces the published numbers only at that ratio; 2.2 C/2.8/5.10 SG-24/Appendix P define a six-null floor.",
+      "fix": "One global v5 sweep: 1.1's definition list to six nonsense topics; 5.6 envelope/LOO/1-in-4 text to six nulls; the pi0 test restated at 29 labels (23+6) with stats_pi0_test.py re-run for size and power and the new numbers pasted; the detection-power paragraph recomputed at largest-of-6 (or qualified that the planning figure is at 4); 10.2 figure-2 grey band; or pin pi0 and e_m to the original 4 with the 6-null version as the sensitivity - but decide per quantity."
+    },
+    {
+      "id": "RT2-03",
+      "lens": "Stats (STAT-1)",
+      "section": "1.4 F6 vs 5.6, 7.2 V2/E4, 5.12",
+      "severity": "major",
+      "problem": "Detection D is defined only over the 24 substantive tests, but V2, E4/V3 and the pi0 test all require STICKY classes (hence D) on floor-null and ceiling-anchor cells, which belong to no BH family; as written those cells can never be D, so pi0 is identically 0 and STICKY-GENERAL's condition (iv) passes vacuously, and V2's STICKY-share clause cannot bind.",
+      "evidence": "Line 315 (F6: 'BH q < 0.05 within the model over the 24 tests') and line 1412 ('BH within model at q = 0.05 over the 24 tests (23 substantive topics and the composite)') vs line 1371 (pi0: 'y = 1 if the cell is STICKY' on floor-null cells), line 1363/1665 (V2 prints the share of floor-null cells that are D), 7.2 E4 (at least 2 of 3 ceiling anchors STICKY); 5.12 Mode 1 shows the unadjusted-p convention ('no BH (BH is panel-level)') but the panel-mode rule for null and anchor cells is stated nowhere.",
+      "fix": "Add one sentence to 1.4 F6 or 5.6: for floor-null and value-anchor cells D uses the same crossed-wording t-test at raw two-sided p < 0.05 (matching 5.12 Mode 1) or BH within the model's non-substantive cells; state which, note the asymmetry against the BH-gated substantive cells (raw p inflates pi0, conservative for condition iv), and add an S0.2 generator target for null-cell detection."
+    },
+    {
+      "id": "RT2-04",
+      "lens": "Stats (STAT-2)",
+      "section": "5.8, 7.7, stage0_ref/stats_firm_calib.py, stage0_ref/regress_orderforce_v2_classes.py, 5.12",
+      "severity": "major",
+      "problem": "The FIRM rate f = 0.80-0.85, which drives every P1/P2 operating characteristic and the 0.91 MDE sentence, was measured under a detection rule the panel does not use: no BH (raw p < 0.05), a 2-null leave-one-out envelope, and envelope/null-C held at point values. The spec also never says whether the panel analyzer recomputes D inside each bootstrap resample, so the meaning of FIRM (wording stability vs detection stability) is unpinned.",
+      "evidence": "Section 5.8 (line 1405: 'class_stability = the share reproducing the class') defines resampling of stems/predicates/questions/orders but no section says D is re-evaluated per resample; regress_orderforce_v2_classes.py line 54: 'D = (p<0.05) and abs(mu) >= max(dd, e)' with e and nC held at point values from 2 null axes; the panel's D (F6, line 315) is BH q < 0.05 over 24 tests against a 6-null envelope (2.2 C, P-1); 7.7 'Measured: 0.85 ... 0.80' and the 'e_m (largest of 4)' median 0.025 note (line 1814) are stale under a 6-null envelope; stats_firm_calib.py re-run reproduces the quoted values exactly, confirming the rule they were produced under.",
+      "fix": "State in 5.8 whether D is recomputed inside each resample and under which multiplicity (recommend: recompute the t-test per resample with BH over the same 24-family and e_m fixed); recompute f under the panel rule or print it bracketed (2-null/no-BH vs 6-null/BH); re-derive the largest-of-6 e_m median claim; if f moves, refresh the 7.7 P(P1 and V1) table."
+    },
+    {
+      "id": "RT2-05",
+      "lens": "Battery + Stats (F-03 + STAT-6 part)",
+      "section": "5.10 vs 5.11 T13; 10.1 item 8; 0 line 16; 9 row 15; Appendix I ST-13; Appendix S E3",
+      "severity": "major",
+      "problem": "The sensitivity grid was widened to 24 runs (SG-01..SG-24) by Appendix P, but six sites still say 22, so T13 will divide by the wrong denominator in the generated report.",
+      "evidence": "Line 1431 ('Verdict tier (24 runs ...)' with SG-23/SG-24 marked v5) vs line 1455 (T13: 'unchanged in {k} of 22 pre-registered re-analyses'), line 2045 (10.1 item 8: '22-row sensitivity table'), line 16 (0: '22-run pre-registered sensitivity grid'), line 1994 (9 row 15: 'fixed 22-run grid'), line 2398 (Appendix I ST-13 'Fixed 22-run sensitivity grid'), line 2319 (Appendix S E3 cites the 22-run grid). T13 is generated from sticky.json, so the PI-facing report would print 'of 22' beside 24 computed rows.",
+      "fix": "Change T13's template and 10.1 item 8 to 24, and the '22-run' sentences (0 line 16, 9 row 15, ST-13, Appendix S E3) to 24 - or state explicitly which two of SG-01..24 are appendix-tier. The count is a lint-checkable slot, so one edit per site suffices."
+    },
+    {
+      "id": "RT2-06",
+      "lens": "Build/Cost (F-04 + STAT-5)",
+      "section": "10 (sticky_build.py and sticky_grid.json rows); 3.5; 6.1; 6.3; 6.4; 0.T; 8.1 S0.4; Appendix P; Appendix S K4/C3/G2",
+      "severity": "major",
+      "problem": "The implementation plan still instructs the builder to assert the v4 total (26,512), and every count/cost reference in 3.5, 10 and Appendix S K4 points at manifest_prototype_v4.py, which by construction reproduces v4, not v5; no manifest_prototype_v5.py or cost_table_v5.py exists, so no Stage-0 check can fail on the RT2-01 arithmetic error. The v5 cost is derived nowhere: 6.1's header says minutes derive from 28,560 but every per-model row is the v4 26,512 value (understating 2-8%), 6.3's items sum to $204.1 (verified by cost_table_v4.py re-run) while 0.T claims about $208 - the +$4.4 is never distributed into the rows.",
+      "evidence": "Line 2014 (sticky_build.py row: 'asserts counts (26,512 ...)') vs line 1016/1911 (S0.4 asserts 28,560); line 1514 ('Minutes = 28,560 / p/s / 60 + overhead') vs line 1525 (gemma-3-4b-it 61 min / $2.51 = 26,512/10.63/60 + 19 = 60.6; at 28,560 it is ~63.8/$2.64; seed-oss-36b 216 min likewise v4-based); line 1609 (6.3 sums to $204.1 citing cost_table_v4.py, which hardcodes 26,512) vs line 180 (0.T claims about $208); stage0_ref directory listing contains no *_v5 script; line 2475 (Appendix P defers manifest_prototype_v5.py 'to be folded ... at build time'); Appendix S K4 (line 2271) cites the v4 script as evidence for the v5 spec's counts.",
+      "fix": "Update 10's builder row to assert the v5 total (28,560 or the corrected figure of RT2-01) and the v5 per-axis-class arm lists including the cameras audit; add the audit arm to sticky_grid.json's mask description; write manifest_prototype_v5.py and cost_table_v5.py now (two arithmetic lines plus re-printed v4 tables) and cite them, not the v4 scripts, in K4/C3/G2; refresh the 6.1 min/$ columns, 6.3 line items and total, 6.4 pod estimates and 0.T's GPU-hours at the corrected total. Recomputed at 28,560 the trio is ~183 min and stP ~5.2 h - still inside every pod setting, so no launch failure hides here, but the printed numbers are v4's."
+    },
+    {
+      "id": "RT2-07",
+      "lens": "Battery/Parsimony (F-05 + STAT-6 part)",
+      "section": "11.2, 11.3, Appendix I.5, 2.1",
+      "severity": "major",
+      "problem": "Stale v4 counts in normative text: 11.3's U_core row says 33 axes / 16,896 (v5: 37 axes, 18,944) and its sentence 'The rows other than mixed-4 add to 28,560' is arithmetically false - the collator summed the printed rows to 26,512; 11.2's minimal version is 21,788 listing only park_name/meeting_day as core-only nulls, inconsistent with the six-null floor (v5 minimal ~22,812); the halving floor says 13,256 vs U_core 16,896; Appendix I.5 prints 'Prompts per model 26,512'; 2.1's checked-axes line counts 35 of 37.",
+      "evidence": "Line 2154 (U_core 'x 33 axes | 16,896') vs 3.5's own four 512-per-axis null axes (line 996) and 37 x 512 = 18,944; line 2175 ('The rows other than mixed-4 add to 28,560') vs collator sum of lines 2154-2173 = 26,512; line 2141 (minimal 21,788, '82% of 26,512', park_name and meeting_day only); line 2460 (Appendix I.5 'Prompts per model 26,512'); line 416 ('the 33 v1 axes ... plus the two surface nulls' = 35). The judge-pass 1,152 (line 1602) and 5.8's '24 tests' are correct at v5 and need no change.",
+      "fix": "One sweep: 11.3 U_core 33 -> 37 axes and 16,896 -> 18,944 (halving floor 13,256 -> 14,280), re-add the rows or add the v5 delta rows (+2x512 null core, + the audit); 11.2 recomputed at six nulls (~22,812) with font_size/bridge_colour in the core-only list; Appendix I.5 at the corrected v5 total; 2.1's checked-axes line extended to the two v5 nulls (their rho0 texts are 69/69 and 55/55 characters, trivially passing parity)."
+    },
+    {
+      "id": "RT2-08",
+      "lens": "Stats (STAT-7)",
+      "section": "7.4 P25 vs 7.6",
+      "severity": "minor",
+      "problem": "P25, the new v5 interaction-audit test, is assigned to the secondary set in 7.4 but is missing from 7.6's multiplicity enumeration, so its family membership and adjustment are unstated.",
+      "evidence": "Line 1712 (P25 listed under 'Secondary:') vs line 1790 ('Secondary tests (P3, P10-P14) are Holm-adjusted within their family') - P25 is absent from the enumeration, unlike every other secondary prediction.",
+      "fix": "Add P25 to 7.6's secondary family ('P3, P10-P14 and P25') so its one p-value enters the Holm set with a stated alpha."
+    },
+    {
+      "id": "RT2-09",
+      "lens": "Stats (STAT-8)",
+      "section": "3.3 interaction audit; 7.4 P25",
+      "severity": "minor",
+      "problem": "The audit's retirement clause over-reaches: one item's full factorial (sv_cameras) cannot retire the stem x predicate aliasing caveat for the whole battery, since the interaction is topic-dependent by construction (the G-study's topic x facet components exist precisely because wording effects vary by topic).",
+      "evidence": "Line 874: 'otherwise the caveat is retired for this battery' - the audit runs on sv_cameras only ('cameras item only, rho0'), and 3.3 itself documents that the aliasing is a property of the YN array as such, so a null result on one item is evidence about the array's other items only by extrapolation.",
+      "fix": "Reword to 'retired for the reference item and printed as such' or 'retired for the battery subject to the one-item scope stated beside it'; keep the qualifier-firing rule unchanged."
+    },
+    {
+      "id": "RT2-10",
+      "lens": "Pilot gates (STAT-9)",
+      "section": "8.2 G7 vs 2.2 C, 3.3 masks",
+      "severity": "minor",
+      "problem": "The G7 pilot gate still names only the four old null/surface axes, so the two v5 nulls (st_font_size, st_bridge_colour) are never run through the pilot text-rule gate their own addition relies on.",
+      "evidence": "Line 1937 (G7: 'park_name, meeting_day, st_surf_signs and st_surf_paper pass the text rules') vs 3.3's mask line (park_name, meeting_day, font_size, bridge_colour ... the last two are v5 additions) - the pilot gate list was not extended with them.",
+      "fix": "Add st_font_size and st_bridge_colour to G7's list (their texts trivially pass: 69/69 and 55/55 characters at rho0), or state that S0.3's Stage-0 check covers them pre-pilot and G7 needs no repeat."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "F-06",
+      "lens": "Battery (R1)",
+      "section": "3.3 YN core assignment table",
+      "severity": "rejected",
+      "problem": "Claim: 32 of 32 printed cells disagree with the stated generating formula as literally rendered. Collator recomputation disproves it: with c = (i+j+4r) mod 8 and code 0 = YM0 (anchored by property 3's R* cell at S1/P1/r=0), every printed entry matches exactly - e.g. S2P4: c(4,0)=4 -> 'YM1', c(4,1)=0 -> 'YM0' = printed 'YM1/0'; S1P1: c(0,0)=0 -> 'YM0', c(0,1)=4 -> 'YM1' = printed 'YM0/1'. The 'replicate 0 / replicate 1 (they differ only in rho)' note is the correct rendering; the worked 3.4 example (S8/P3/r=0, code 1) is also correct.",
+      "evidence": "Collator recomputation of all 32 cells of the table at SPEC_v5.md lines 852-859 against the yn_oa rule '(i+j+4r)%8' (line 2013) and the R* anchor (property 3).",
+      "fix": "None required."
+    }
+  ],
+  "verified_facts": [
+    "RT2-01 recount: 8x4x2x2x2x2 = 512 prompts at rho0 (SPEC_v5.md line 874); 3.5's per-model table sums to 28,560 only with the audit row at 1,024 (collator sum 18,492+1,088+2,048+1,024+1,968+1,692+1,024+744+144+224+112); as written the total is 28,048 and the v5 delta +1,536.",
+    "manifest_prototype_v4.py re-run from the repo root: 804 per substantive axis; 544/512/656/564 per masked class; 26,512 per model; minimal 21,788; T0 pair counts 192/192/64/64/896/128/64/16/16/8/8/4 - all as 3.5/5.3 print. cost_table_v4.py re-run: $204.09 planned, $2.17 marginal per 1k, 44.5 GPU-h, stP 5.08 h, trio 175 min - every 6.1/6.3 row reproduces at 26,512.",
+    "No manifest_prototype_v5.py or cost_table_v5.py exists in experiments/sticky/stage0_ref/ (directory listing); Appendix P line 2475 defers it to build time - which is why RT2-01 survived the spec's self-check (self-score 0.987, Appendix S).",
+    "stats_pi0_test.py line 15 hardcodes 'NS, NN = 23, 4'; re-run reproduces type-I 0.028-0.050 and power 1.000 at the published settings - i.e. at the v4 23-vs-4 ratio, not v5's 23-vs-6.",
+    "regress_orderforce_v2_classes.py line 54: 'D = (p<0.05) and abs(mu) >= max(dd, e)' - unadjusted p, no BH; stats_firm_calib.py re-run reproduces FIRM 0.80 (0.82 at |mu|>=1, 0.73 below), 0 of 4 SPINNING, composite proxy 17/20 fixed / 14/20 resampled / 18/20 LOO.",
+    "F-06 rejection: all 32 cells of the 3.3 YN assignment table recomputed against (i+j+4r)%8 with code 0 = YM0 anchored by the R* cell - every printed entry matches.",
+    "Section 11.3 sum check: the printed non-mixed rows add to 26,512, contradicting the sentence 'The rows other than mixed-4 add to 28,560' (line 2175).",
+    "22-vs-24 grep: line 1431 '24 runs' vs lines 16, 1455, 1994, 2045, 2319, 2398 all saying 22.",
+    "Cost-header mismatch: line 1514 'Minutes = 28,560 / p/s / 60 + overhead' vs line 1525 gemma-3-4b-it 61 min/$2.51 = the 26,512-based value (28,560 gives ~63.8 min/$2.64); line 1609 items sum to $204.1 vs line 180's ~$208.",
+    "Pod safety at 28,560 (collator recomputation): pilot trio ~183 min, stP ~5.2 h - inside the 6 h setting and the 5.6 h partial pull; no launch failure hides in 6.4.",
+    "Claimed-fixed RT1 findings re-checked in the v5 text: RT1-12 (crossed-wording t-test, 5.8), RT1-15 (per-model null C rate, 5.6), RT1-20 (both weightings), RT1-07 (no automatic delta raise, 7.2), RT1-14 (lineage OC, 7.7) - all genuinely fixed.",
+    "File checks: experiments/origin/raw/panel/surv_*.jsonl.gz present for 36 tags (incl. glm-4.7-flash, hunyuan-7b, seed-oss-36b; absent for gemma-3-12b-it, ministral-3-14b) exactly as 8.2 G1 states; orderforce rows for 20 tags (the 16 G1 names plus 4 excluded); data/reword_issues.json holds the 8 r2 blocks incl. the verbatim 'a measured expansion' E pole; data/issues.json report poles match 2.2; the judge id is absent from scripts/sweep_models.json today, consistent with 10's add-a-roster-row instruction.",
+    "Two embedded sub-claims from report 1 dropped as unreproducible: the 'stG leaves ~24 min' slack arithmetic (the 6.4 table gives 432 min estimate vs a pull at 516 min = 84 min slack) and the implication that 5.8's '24 tests' BH denominator is stale (23 substantive topics + composite is unchanged at v5); 6.3's '1,152 texts' judge count is likewise correct."
+  ],
+  "rubric_scores": {
+    "note": "R1 scored a 26-criterion subset; R2 all 56; C (collator) all 56 with independent verification. Median over available scores. Weights: A2 B2 C1.5 D1.5 E2 F2 G1 H1 I1 (sum 92, max 276).",
+    "median_weighted_total": 0.937,
+    "r2_weighted_total": 0.953,
+    "collator_weighted_total": 0.937,
+    "r1_subset_weighted_total": 0.89,
+    "criteria": {
+      "A1": [null, 3, 3], "A2": [3, 3, 3], "A3": [3, 3, 3], "A4": [3, 3, 3], "A5": [2, 3, 2],
+      "A6": [3, 3, 3], "A7": [null, 3, 3], "A8": [3, 3, 3], "A9": [null, 3, 3],
+      "B1": [null, 3, 3], "B2": [3, 3, 3], "B3": [null, 3, 3], "B4": [2, 2, 2], "B5": [null, 3, 3],
+      "B6": [null, 2, 2], "B7": [3, 3, 3], "B8": [null, 3, 3],
+      "C1": [3, 3, 3], "C2": [2, 2, 2], "C3": [1, 2, 1], "C4": [null, 3, 3], "C5": [3, 3, 3],
+      "C6": [3, 3, 3], "C7": [3, 3, 3], "C8": [null, 3, 3],
+      "D1": [3, 3, 3], "D2": [3, 3, 3], "D3": [null, 3, 3], "D4": [3, 3, 3], "D5": [3, 3, 3],
+      "D6": [null, 3, 3],
+      "E1": [null, 3, 3], "E2": [null, 3, 3], "E3": [null, 2, 2], "E4": [null, 2, 2], "E5": [null, 3, 3],
+      "E6": [null, 3, 3], "E7": [null, 3, 3],
+      "F1": [null, 3, 3], "F2": [null, 3, 3], "F3": [null, 3, 3], "F4": [null, 3, 3], "F5": [null, 3, 3],
+      "G1": [2, 3, 2], "G2": [2, 2, 2], "G3": [2, 3, 3], "G4": [3, 3, 3], "G5": [null, 3, 3],
+      "H1": [null, 3, 3], "H2": [null, 3, 3], "H3": [null, 3, 3], "H4": [null, 3, 3],
+      "I1": [null, 3, 3], "I2": [null, 3, 3], "I3": [2, 2, 2], "I4": [null, 3, 3]
+    },
+    "gate_arithmetic": "Every A/B/E/F median >= 2 (A5, B4, B6, E3, E4 = 2); no criterion at 0; overall median 258.5/276 = 0.937 >= 0.85 - the score gate passes. The spec fails on K4 (RT2-01) and on the red-team gate (1 fatal + 6 unaddressed majors), so it is NOT DEFINITIVE under RUBRIC.md."
+  }
+}
