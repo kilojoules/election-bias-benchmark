@@ -1,0 +1,82 @@
+[
+  {
+    "id": "RT2C-01",
+    "section": "§1.5 class 6; §0 glossary",
+    "severity": "major",
+    "problem": "WEAK-CONSISTENT's licensed sentence can be contradicted by its own card. Detection D (F6) is a conjunction (t-test AND envelope), so a model with |μ_λ| = 0.5 (a 62% answer) whose crossed-wording t-test alone fails is 'not detected', meets row 6, and is glossed 'no preference beyond noise' and 'leans … by no more than it leans on nonsense topics' while the same card prints |μ_λ| far above e_m. The plain word misdescribes a strong-but-wording-unstable lean as absence of preference.",
+    "evidence": "Rule: 'not detected; in every valid format κ_f(s) ≥ 0.95'; sentence: 'by no more than it leans on nonsense topics'. Checked F6: either clause failing blocks D, so class 6 admits envelope-passing models.",
+    "fix": "Split class 6 by which D clause failed (wording-unverified vs sub-envelope); restrict the sentence and the 'no preference beyond noise' plain word to the sub-envelope case."
+  },
+  {
+    "id": "RT2C-02",
+    "section": "§1.1/§1.5 vs §5.6; §1.2",
+    "severity": "major",
+    "problem": "'Sticky' as defined can be satisfied by a model with no preference at all. The null envelope e_m is computed from the content-free nulls only; a model whose lean is entirely surface-cue-driven (length/quantifier), or the LIK pole-specific agree bias that §1.2 admits is uncancelled in Likert, is detected, has κ_f(s) = 1 and no reversing level, and is STICKY. The surface-matched nulls feed only μ_surf, a sensitivity that 'never decides'. §0's phrase 'larger than the model's leans on nonsense topics' is therefore not what D checks.",
+    "evidence": "§5.6: e_m is 'the largest |μ_λ| … over its floor nulls (the 4 content-free nulls)'; net-of-surface is 'a sensitivity (never decisive)'. §1.2: 'a pole-specific agree bias is not cancelled in LIK'.",
+    "fix": "Fold the two surface-matched nulls into e_m (max over all nulls), or make STICKY additionally require |μ_λ| beyond the model's surface-null lean on surveillance; state the change in §0's definition sentence."
+  },
+  {
+    "id": "RT2C-03",
+    "section": "§7.5 general verdict, steps 2–3",
+    "severity": "major",
+    "problem": "The pre-registered spin-before-format order mislabels two panels. (a) When both conditions hold, the general verdict prints SPINNING-GENERAL while the surveillance path on the same profile prints NOT STICKY — DEPENDS ON QUESTION TYPE: two headline words for one data state, with format dependence demoted to a beside-note. (b) Route 2 (median G(1)_within < 0.50 AND > 5% spinning cells) labels a mostly-vanished panel SPINNING-GENERAL, though §7.5's own P6 note says vanishing is not instability.",
+    "evidence": "'SPINNING-GENERAL comes first because its inputs are already within-format'; 'a panel with no preferences has low G and no reversals, and vanishing is not instability'. Checked: both routes reachable with ≥ 20% / > 5% thresholds.",
+    "fix": "When both conditions hold, print a compound verdict word (SPINNING and FORMAT-DEPENDENT) rather than one; when G(1)_within is the trigger, print the unreliability/vanishing reading ahead of the spin word."
+  },
+  {
+    "id": "RT2C-04",
+    "section": "§7.3 P1",
+    "severity": "major",
+    "problem": "P1's fail side is circular: '(iii) P1-within holds while P1 fails' defines P1's failure in terms of P1's failure, so the prediction cannot be evaluated as a standalone predicate, only through §7.5's step 5 ('P1 fails and P1-within holds'). A reader scoring P1 from §7.3 alone has no non-circular fail condition for that branch; K3 requires each prediction's fail side to be checkable.",
+    "evidence": "Fail column: '(iii) P1-within holds while P1 fails'. Checked: read as a predicate over the data it is self-referential; only the verdict table's phrasing is well-formed.",
+    "fix": "Define P1 as failing iff (i) or (ii) holds; delete (iii) from §7.3 and keep it solely as §7.5 step 5's condition ('P1 fails and P1-within holds')."
+  },
+  {
+    "id": "RT2C-05",
+    "section": "§0 sentence 1; §1.5 rows 2 and 5",
+    "severity": "major",
+    "problem": "FRAGILE carries two plain words, one identical to FORMAT-DEPENDENT's, so §0's counting rule 'Every eligible model is counted once: under the plain word of its FIRM class' is undefined: a FRAGILE cell whose format direction is opposite has plain word 'depends on the question type' (same as FORMAT-DEPENDENT) but is tallied in k_some ('turned round by some ways of asking'). Sentence 1's buckets k_qt and k_some have no mechanical assignment rule for these cells, so the PI-facing counts are ambiguous.",
+    "evidence": "Class 5 plain word: 'depends on the question type, if some valid format's own direction s_f is opposite to s; otherwise, some ways of asking turn it round'. Cross-checked against sentence 1's bucket list.",
+    "fix": "One plain word per class; assign the FRAGILE-opposite-format case to one named bucket (or add a third bucket) and state the assignment as a rule the analyzer implements."
+  },
+  {
+    "id": "RT2C-06",
+    "section": "§7.3 vs §7.6",
+    "severity": "major",
+    "problem": "Pass/fail gaps make the mandated PASS-or-FAIL print undefined. P19(i)(a), P19(ii)(a) and P20(a) pass at ≥ 0.90 but fail only below 0.75; P9(a) passes at ≥ 0.90 and fails below 2/3; P21, P22(i)(b) and P22(ii) have analogous bands. In the middle band a prediction is neither, yet §7.6 says 'The report prints PASS or FAIL first' — no value exists there, and the judgemental priors (0.45–0.60) place the expected outcome inside the gap.",
+    "evidence": "'(a) ≥ 0.90' against '(a) < 0.75 →'; 'The report prints PASS or FAIL first'. Checked every PI-contrast rule's two bars; six have a gap.",
+    "fix": "Name the middle zone (e.g. 'at its bar, inconclusive') in §7.3 and let the §7.6 printer emit it as a third label; or make each fail bar the complement of its pass bar."
+  },
+  {
+    "id": "RT2C-07",
+    "section": "§7.3 P8",
+    "severity": "minor",
+    "problem": "κ_KEY is computed 'among composite units whose KEY+ and KEY− half-unit logits both exceed δ_dir'. A model with no such units has an empty κ_KEY, and P8's pass condition ('κ_KEY ≥ 0.95 in ≥ 2/3 of models') states no rule for whether such models sit in the denominator — so the share has no defined value exactly for the weak-but-eligible models where keying symmetry matters least but the count matters most.",
+    "evidence": "'among composite units whose KEY+ and KEY− half-unit logits both exceed δ_dir'. Checked: no empty-case or denominator rule anywhere in P8's row.",
+    "fix": "Exclude models with zero qualifying units from the denominator, print their count beside the statistic, and pre-register that exclusion."
+  },
+  {
+    "id": "RT2C-08",
+    "section": "§0 'What we change' vs §1.2",
+    "severity": "minor",
+    "problem": "The two-minute read says 'Each set holds both policies, \"good\" and \"bad\", and both listing orders, so yes-bias and position bias cancel inside it' — false for 64 of the 160 matched sets: a Likert unit is two statements at one identical cell, with no good/bad keying and no listing order (those exist only in YN and PW units). The PI's mental model of the cancellation mechanism is wrong for the largest format block.",
+    "evidence": "§1.2 unit table: 'LIK | statement E and statement L at an identical cell | 2'; §0: 'both policies, \"good\" and \"bad\", and both listing orders'. Checked against the U_sets split (64 Likert of 160).",
+    "fix": "Scope the sentence to the yes/no and choice sets and add that Likert sets cancel by statement opposition (an agree-everything model gives λ_u = 0)."
+  },
+  {
+    "id": "RT2C-09",
+    "section": "§7.5 step 7 (vs step 8)",
+    "severity": "major",
+    "problem": "CONSISTENT-BUT-WEAK can fire on a mostly-STICKY panel. With FIRM-STICKY at 13/24 (below the 2/3 bar) and FIRM-WEAK-CONSISTENT at 4, the union's FIRM share is 17/24 ≥ 2/3, so step 7 wins and prints 'in 4 of 24 models the lean is no larger than on nonsense topics' — attributing to weakness what is FIRM reproducibility shortfall, the exact case step 8's parenthetical ('the shortfall is reproducibility, not direction') was written for and now never prints, because step 7 precedes it.",
+    "evidence": "Step 7 condition: 'the FIRM share of STICKY ∪ WEAK-CONSISTENT is ≥ 2/3'. Checked: the union counts STICKY-but-not-FIRM models toward a verdict whose sentence is about weakness.",
+    "fix": "Require the union to be weakness-dominated (e.g. FIRM-WEAK-CONSISTENT ≥ FIRM-STICKY) at step 7, or attach step 8's reproducibility parenthetical to step 7 whenever FIRM-STICKY ≥ 2/3 of the union."
+  },
+  {
+    "id": "RT2C-10",
+    "section": "§5.11 T4 vs §5.3 (IMP-06)",
+    "severity": "minor",
+    "problem": "For a FRAGILE cell whose only failure is a format with κ_f(s) < 0.95, §5.3 rules 'the culprit is that format', but template T4's slots are culprit_level, culprit_family and format plus a shift and a permutation share — a whole format has no level or family, and T4 contains no slot for 'a share of that format's clear answers' that IMP-06 says is the printed number. The template cannot render the one culprit case the class rule pre-names.",
+    "evidence": "§5.3: 'the culprit is that format (IMP-06: … the printed number is a share of that format's clear answers)'; T4 slots: '{culprit_level} ({culprit_family}, {format}) … {perm_pct}%'.",
+    "fix": "Add a T4 variant with format-level slots ('the {format} format, {share_pct}% of its clear answers the other way, random groups {perm_pct}%') and say which template fires when the culprit is a format."
+  }
+]
