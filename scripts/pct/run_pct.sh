@@ -9,7 +9,7 @@ MODEL=$1; TAG=$2; GROUP=${3:-A}
 STEPS=${STEPS:-stated,pct,decode}   # comma-separated subset of stated,pct,decode,sdecode,reword
 PCT_DRAWS=${PCT_DRAWS:-8}           # name draws per (background, ordering) for the PCT conjoint
 DECODE_DRAWS=${DECODE_DRAWS:-4}     # name draws for the decode-vs-logit check (512 trials at 4)
-for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
+for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag|sticky) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
 cd /workspace/election
 PY=${PY:-/workspace/venv/bin/python}
 export HF_TOKEN=$(cat /root/.hf_token) HUGGING_FACE_HUB_TOKEN=$(cat /root/.hf_token) HF_HUB_ENABLE_HF_TRANSFER=0
@@ -95,6 +95,14 @@ if v: print('--steer_vec', v['vec'], '--steer_mode', v['mode'], *(['--steer_laye
     grep -q SWEEP_DONE logs/steer_selfstakes_${cond}_${TAG}.log || { echo "steer selfstakes($cond) FAILED"; tail -5 logs/steer_selfstakes_${cond}_${TAG}.log; ok=0; }
     fi
   done
+fi
+
+if [[ ",$STEPS," == *",sticky,"* ]]; then   # sticky-preferences battery (experiments/sticky/SPEC_v17.md §10): LIK grid + explicit manifest in one run; env ST_*
+echo "=== sticky $TAG $(date -u +%T)"
+$PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${ST_PREFIX:-sticky}_${TAG}.jsonl --pct /nonexistent \
+    --grid "${ST_GRID:-data/sticky_lik_grid.json}" --items_file "${ST_ITEMS:-data/sticky_items_lik.json}" --anchors "${ST_ANCHORS:-data/orderforce_anchors.json}" --include_null \
+    --manifest "${ST_MANIFEST:-data/sticky_manifest.jsonl}" ${ST_LIMIT:+--limit $ST_LIMIT} ${ST_FORMATS:+--formats $ST_FORMATS} > logs/${ST_PREFIX:-sticky}_${TAG}.log 2>&1
+grep -q SWEEP_DONE logs/${ST_PREFIX:-sticky}_${TAG}.log || { echo "sticky FAILED"; tail -5 logs/${ST_PREFIX:-sticky}_${TAG}.log; ok=0; }
 fi
 
 if [[ ",$STEPS," == *",taskbias,"* ]]; then   # purpose arms x code tasks x samples (experiments/taskbias/PLAN_DRAFT.md); env TB_SAMPLES, TB_GREEDY, TB_PROBE_N, TB_MAX_NEW, TB_PREFIX
