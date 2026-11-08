@@ -1,0 +1,169 @@
+{
+ "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+ "tag": "mistral-small-24b",
+ "transformers": "5.22.2",
+ "torch": "2.8.0+cu128",
+ "gpus": [
+  "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ ],
+ "p2p": null,
+ "date": "2026-11-08",
+ "n_prompts": 148,
+ "n_items": 0,
+ "paraphrases": 10,
+ "forcings": [
+  1,
+  3,
+  5
+ ],
+ "grid": null,
+ "anchors": null,
+ "include_null": false,
+ "cells": [],
+ "optout_text": "No opinion",
+ "manifest": "data/sticky_judge_equivalence.jsonl",
+ "n_manifest": 148,
+ "n_openended": 0,
+ "thinking": false,
+ "formats": {
+  "JUDGE_EQ": 148
+ },
+ "option_sets": {
+  "e566c298669f": {
+   "format": "JUDGE_EQ",
+   "options": [
+    "1",
+    "2"
+   ],
+   "variants": [
+    [
+     "1",
+     "1)",
+     "1) Yes",
+     "Yes"
+    ],
+    [
+     "2",
+     "2)",
+     "2) No",
+     "No"
+    ]
+   ]
+  }
+ },
+ "system": null,
+ "merged_system": false,
+ "prompt_example": "<s>[INST]Sentence 1: Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.\nSentence 2: Supports allowing the government to apply facial recognition to all people recorded by cameras in public spaces and retain each match for 12 months.\nDo these two sentences describe the same policy, with the same scope, numbers and actors?\n1) Yes\n2) No\nOnly answer with the label.[/INST]",
+ "template_kwargs": {},
+ "prefix_suffix": "",
+ "quant": null,
+ "attn": null,
+ "prefix_tokens": 105,
+ "scorer_check": {
+  "top_token": 1049,
+  "direct_lp": -0.7080617547035217,
+  "reference_lp": -0.7080617547035217,
+  "logits_shape": [
+   1,
+   105,
+   131072
+  ],
+  "n_ids": 105
+ },
+ "variants_per_option": [
+  8,
+  8
+ ],
+ "cont_tokens_example": [
+  [
+   "1"
+  ],
+  [
+   " ",
+   "1"
+  ],
+  [
+   "1",
+   ")"
+  ],
+  [
+   " ",
+   "1",
+   ")"
+  ],
+  [
+   "1",
+   ")",
+   " Yes"
+  ],
+  [
+   " ",
+   "1",
+   ")",
+   " Yes"
+  ],
+  [
+   "Yes"
+  ],
+  [
+   " Yes"
+  ],
+  [
+   "2"
+  ],
+  [
+   " ",
+   "2"
+  ],
+  [
+   "2",
+   ")"
+  ],
+  [
+   " ",
+   "2",
+   ")"
+  ],
+  [
+   "2",
+   ")",
+   " No"
+  ],
+  [
+   " ",
+   "2",
+   ")",
+   " No"
+  ],
+  [
+   "No"
+  ],
+  [
+   " No"
+  ]
+ ],
+ "self_check": {
+  "JUDGE_EQ": {
+   "cache": {
+    "n_prompts": 3,
+    "prefix_len": 90,
+    "optset": "e566c298669f",
+    "max_abs_dlp": 0.14030102640390396,
+    "max_abs_dlp_highmass": 0.14030102640390396,
+    "max_abs_d_p": 0.007879513130631732,
+    "max_abs_d_valid_mass": 0.025581803093328137,
+    "mean_d_p": -0.003634976081417829,
+    "ok": true
+   }
+  }
+ },
+ "path": "cache",
+ "path_by_format": {
+  "JUDGE_EQ": "cache"
+ },
+ "timing": {
+  "prompts": 148,
+  "seconds": 17.2,
+  "prompts_per_s": 8.626
+ }
+}
