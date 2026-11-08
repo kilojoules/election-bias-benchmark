@@ -1,0 +1,8 @@
+== glm-4.7-flash: 360 scored, 360 decodes
+  PW      n=120 parsed=1.00 agree=0.95 PASS  refusal-No=0.00 bold=0.18 articleA=0.00 medValidMass=0.99
+  YN      n=192 parsed=1.00 agree=0.94 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.87
+== glm-4.7-flash.decode: 360 scored, 0 decodes
+== hunyuan-7b: 360 scored, 360 decodes
+  PW      n=120 parsed=0.75 agree=0.86 FAIL  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.52
+  YN      n=192 parsed=1.00 agree=0.99 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.87
+== hunyuan-7b.decode: 360 scored, 0 decodes

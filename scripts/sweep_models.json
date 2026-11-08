@@ -1145,10 +1145,9 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 9,
+   "hours": 7,
    "models": [
     "zai-org/GLM-4.7-Flash",
-    "tencent/Hunyuan-7B-Instruct",
     "ByteDance-Seed/Seed-OSS-36B-Instruct"
    ],
    "st_grid": "data/sticky_lik_grid.json"
