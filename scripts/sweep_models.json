@@ -1188,6 +1188,25 @@
    "st_manifest": "data/sticky_manifest_smoke.jsonl",
    "note": "G18 decode smoke: decode-subset cells only",
    "st_grid": ""
+  },
+  "stPb": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 5,
+   "models": [
+    "google/gemma-3-4b-it",
+    "meta-llama/Llama-3.1-8B-Instruct"
+   ],
+   "st_manifest": "data/sticky_manifest_pilot.jsonl",
+   "note": "the two gated models of the pre-registered pilot trio, launched once the HF token was refreshed",
+   "st_grid": "data/sticky_lik_grid.json"
   }
  },
  "models": [
