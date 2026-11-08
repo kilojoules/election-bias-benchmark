@@ -1,0 +1,178 @@
+{
+ "verdict": "DOES NOT SURVIVE: 0 fatal but 2 unaddressed major (RT11-01 bare {k} still has conflicting fill rules in \u00a75.10 T13/T7/V6/\u00a77.5; RT11-02 claim-sentence slots have no fill rule); rubric 0.99 passes.",
+ "rubric_total": 0.99,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 2,
+ "minor_count": 6,
+ "rt10_dispositions": {
+  "RT10-02": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-03": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-05": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-06": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-07": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-08": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-09": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-19": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-20": {
+   "applied_in_text": true,
+   "note": "verified in body"
+  },
+  "RT10-01": {
+   "applied_in_text": false,
+   "note": "k_unchanged added in \u00a75.11 but l.1448 duplicate and T7/V6/\u00a77.5 still use {k} (RT11-01)"
+  },
+  "RT10-04": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-10": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-11": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-12": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-13": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-14": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-15": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-16": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-17": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-18": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  },
+  "RT10-21": {
+   "applied_in_text": true,
+   "note": "verified by attackers; RT10-14 residual in 4(iii) logged as RT11-03; RT10-18 residual in RT11-07"
+  }
+ },
+ "findings": [
+  {
+   "id": "RT11-01",
+   "lens": "construct/battery/stats",
+   "section": "\u00a75.10 T13 l.1448; \u00a75.11 T7 l.1465; \u00a70 l.82; \u00a77.2 V6 l.1689; \u00a77.5 l.1764",
+   "severity": "major",
+   "problem": "RT10-01 only partly applied: bare {k} has conflicting fill rules. \u00a70 binds k to k_sticky only, yet the stale \u00a75.10 T13 duplicate, T7, the V6 label and the \u00a77.5 within-format count all print other quantities as {k}.",
+   "evidence": "Verified in text: l.1448 'unchanged in {k} of {n_runs}'; l.1465 T7 '{k} of {n} models'; l.82 'k = k_sticky and nothing else'; l.1472 T13 uses k_unchanged.",
+   "fix": "Delete l.1448 template (point to \u00a75.11 T13); rename T7 slot to k_topic, V6 to k_axes, \u00a77.5 count to k_diff; declare each key."
+  },
+  {
+   "id": "RT11-02",
+   "lens": "verdict",
+   "section": "\u00a77.5 technical claim sentence l.1801",
+   "severity": "major",
+   "problem": "Slots {P22i_answer},{P22i_agree},{RF_yn},{agree},{agree_min},{C_w} have no stated fill rule or JSON key.",
+   "evidence": "grep shows P22i_answer and RF_yn only at l.1801; no key list names them.",
+   "fix": "Add one mapping sentence: P22i_answer=u_k, P22i_agree=u_agree, RF_yn=rf_ynorder, agree=agree_med, agree_min=median kappa_min, C_w=median C_w(delta_dir), as pi_layer keys."
+  },
+  {
+   "id": "RT11-03",
+   "lens": "verdict",
+   "section": "\u00a77.5 steps 2,4(iii); \u00a77.6",
+   "severity": "minor",
+   "problem": "Weighting for the P7 spin bar and step 4(iii) cell-share not restated locally; ST14-02 claimed major.",
+   "evidence": "l.1745 already says every share and median is weighted per \u00a75.8 and each threshold is met in both weightings; only 4(iii) per-model-first order is unstated.",
+   "fix": "Add one clause to 4(iii) naming the order and that x of n are counts."
+  },
+  {
+   "id": "RT11-04",
+   "lens": "construct",
+   "section": "\u00a71.5 class 3 l.356",
+   "severity": "minor",
+   "problem": "{c_pct} has no stated fill rule.",
+   "evidence": "grep c_pct only l.356.",
+   "fix": "Add c_pct = 100(1-kappa) at delta_com, format-weighted."
+  },
+  {
+   "id": "RT11-05",
+   "lens": "construct",
+   "section": "\u00a70 l.84 vs \u00a77.3 l.1711",
+   "severity": "minor",
+   "problem": "u_agree defined against model-level R3 direction in \u00a70 and against matched R3 cells in P22(i)(b).",
+   "evidence": "Both lines read.",
+   "fix": "Reword \u00a70 to matched R3 cell."
+  },
+  {
+   "id": "RT11-06",
+   "lens": "verdict",
+   "section": "\u00a77.5 steps 4,7 l.1754,1757",
+   "severity": "minor",
+   "problem": "Pole-tie branch not extended to steps 4 and 7.",
+   "evidence": "Tie rule scoped to sentence 1 at l.82.",
+   "fix": "Add tie clause to \u00a77.5."
+  },
+  {
+   "id": "RT11-07",
+   "lens": "stats",
+   "section": "\u00a77.7, \u00a77.3, \u00a77.6, \u00a77.2, \u00a77.9",
+   "severity": "minor",
+   "problem": "Cluster of small statistical wording/model gaps: V1 attrition ignores E4; P2 route-2 'median' vs 'more than half'; aggregator unnamed vs lineage-median sign-flip; V6 affected-axis undefined; reach_pct omits release-year SMD.",
+   "evidence": "Reported by ST14-03..07, plausible, not individually escalated.",
+   "fix": "Label figures E1-E3 only; unify P2 wording; name aggregator; define V6 axis; print reach as at most about 10%."
+  },
+  {
+   "id": "RT11-08",
+   "lens": "clarity",
+   "section": "\u00a70, \u00a76.3, App S, \u00a711",
+   "severity": "minor",
+   "problem": "Stale labels: cost range 'v7-v12' (l.156,191,1613), App S I1 '900 words' (~990), 'Four words' heading, long sentence-3 lacks the at-most-one rule, \u00a711 column 'resolution in v2', D6 bundles two choices.",
+   "evidence": "V14-02/03, F-01..05.",
+   "fix": "Restate versions and counts; retitle; copy the rule; rename column; split D6."
+  }
+ ],
+ "verified": [
+  "RT10-02,03,05,06,07,08,09,19,20,21 present in body text",
+  "manifest_prototype_v6.py reproduces 28,280 prompts",
+  "cost_table_v6.py reproduces $207.91 and 46.0 GPU-h",
+  "stats_origin.py part 4b reproduces 0.71/0.34/0.10",
+  "Priors sum to 1.00 (both sets)",
+  "Panel counts 10cn/11us/3 other, 17 lineages reconcile",
+  "l.1745 states both-weightings rule for all shares and medians",
+  "Per-axis 804 and 160 matched sets recount"
+ ]
+}
