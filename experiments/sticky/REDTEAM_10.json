@@ -1,0 +1,299 @@
+{
+ "verdict": "DOES NOT SURVIVE: 2 unaddressed major findings (RT10-01 slot {k} has two fill rules; RT10-02 step-8 share slots have no fill rule or weighting); 0 fatal; rubric 0.966 with every A/B/E/F criterion >= 2.",
+ "rubric_total": 0.966,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 2,
+ "minor_count": 19,
+ "rt9_dispositions": {
+  "RT9-01": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-02": {
+   "applied_in_text": true,
+   "note": "applied: reach_pct planning value + reach_word Boolean consistent in l.82, l.85, T8, \u00a77.9"
+  },
+  "RT9-03": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-04": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-05": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-06": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-07": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-08": {
+   "applied_in_text": true,
+   "note": "applied in \u00a77.6 for PI-contrast family; P7/P9(a) scope left implicit (RT10-14, minor)"
+  },
+  "RT9-09": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-10": {
+   "applied_in_text": true,
+   "note": "applied in \u00a77.7; residual 'eight' in Appendix S E7 l.2345 and I.2 (RT10-04, minor)"
+  },
+  "RT9-11": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-12": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-13": {
+   "applied_in_text": true,
+   "note": "verified by attackers in body text"
+  },
+  "RT9-14": {
+   "applied_in_text": true,
+   "note": "applied; slot-name mismatch remains (RT10-05, minor)"
+  }
+ },
+ "findings": [
+  {
+   "id": "RT10-01",
+   "lens": "verdict/slots",
+   "section": "\u00a75.11 T13 l.1472 vs \u00a70 l.82",
+   "severity": "major",
+   "problem": "Slot {k} has two fill rules: pi_layer k = k_sticky, T13 uses {k} for the count of unchanged re-analyses.",
+   "evidence": "l.82 k short for k_sticky; l.1472 'unchanged in {k} of {n_runs}'; l.1485 lists k once; S0.8 keys slots from pi_layer.",
+   "fix": "Rename T13 slot (k_unchanged), add to pi_layer.",
+   "source": "CCV-01"
+  },
+  {
+   "id": "RT10-02",
+   "lens": "verdict/slots",
+   "section": "\u00a77.5 step 8 l.1757",
+   "severity": "major",
+   "problem": "share_firm, share_pt, share_exp printed in the step-8 sentence have no fill rule, are not in the pi_layer key list, and the weighting (model vs lineage) is unstated; the share_pt>=2/3 and share_firm<2/3 condition can flip by weighting.",
+   "evidence": "grep: the three names occur only at l.1757; l.1485 lists share_lw only; \u00a75.8 computes both weightings.",
+   "fix": "Add keys to pi_layer and name the printed weighting.",
+   "source": "CCV-02"
+  },
+  {
+   "id": "RT10-03",
+   "lens": "slots",
+   "section": "\u00a70 sentence 3 l.52/85, T8 l.1466, \u00a77.9 l.1898",
+   "severity": "minor",
+   "problem": "Only the 'fewer than 4 Chinese labs' clause is the alternative to the reachable clause; with >=4 Chinese labs but a fired label neither clause prints, contradicting 'one prints'. reach_word 'is not' still prints, so no false statement.",
+   "evidence": "l.52 'one of the two bracketed clauses prints'; \u00a77.9 reachable 0.10 vs selection label 0.71.",
+   "fix": "Say 'at most one prints' or add a label-fired clause.",
+   "source": "CCV-03, FL-01"
+  },
+  {
+   "id": "RT10-04",
+   "lens": "stale",
+   "section": "Appendix S E7 l.2345 (also I.2 row 3 l.2446)",
+   "severity": "minor",
+   "problem": "Still says 'eight surveillance outcomes' after RT9-10 changed \u00a77.7 to seven.",
+   "evidence": "l.1817 'seven probabilities sum to 1.00'.",
+   "fix": "Change to seven.",
+   "source": "CCV-04"
+  },
+  {
+   "id": "RT10-05",
+   "lens": "slots",
+   "section": "\u00a75.11 T8 l.1466",
+   "severity": "minor",
+   "problem": "T8 declared sharing every fill key with sentence 3 but slot names differ (cn_val/us_val, T_pts, MDE_pts, state_words); header says 11 slots, actual 12 distinct; cn_val/us_val/T_pts/state_words/n_rel have no stated fill rule.",
+   "evidence": "l.1466 vs l.85, l.82.",
+   "fix": "State the mapping or rename; fix count.",
+   "source": "CCV-05, RT10-B-04"
+  },
+  {
+   "id": "RT10-06",
+   "lens": "slots",
+   "section": "\u00a70 l.83-84 vs \u00a77.3 P22(i)",
+   "severity": "minor",
+   "problem": "u_k and u_agree denominators not defined by P22(i).",
+   "evidence": "l.83 '{u_k} of {n} models answer'; P22(i) quantity is a per-format gap plus a share among models with >=4 valid units.",
+   "fix": "State both denominators.",
+   "source": "CCV-06"
+  },
+  {
+   "id": "RT10-07",
+   "lens": "slots",
+   "section": "\u00a70 l.82 vs \u00a77.9 l.1883",
+   "severity": "minor",
+   "problem": "o1_cn/o1_us glossed as origin-group means but \u00a77.9 T is the unweighted cluster-mean difference.",
+   "evidence": "l.82 gloss vs l.1883.",
+   "fix": "Gloss as unweighted cluster means.",
+   "source": "CCV-07"
+  },
+  {
+   "id": "RT10-08",
+   "lens": "slots",
+   "section": "\u00a70 short sentence l.50 vs l.82",
+   "severity": "minor",
+   "problem": "Pole tie rule stated for sentence 1 only; short sentence prints '{k_pole} toward {pole}' with no tie branch. Short sentence also omits k_sticky_other.",
+   "evidence": "l.50, l.82.",
+   "fix": "Extend tie branch and optional other-pole clause to short form.",
+   "source": "CCV-08, FL-04"
+  },
+  {
+   "id": "RT10-09",
+   "lens": "slots",
+   "section": "\u00a71.5 class 2 l.355",
+   "severity": "minor",
+   "problem": "{format_a},{pole_a},{format_b},{pole_b} have no named fill key.",
+   "evidence": "S0.8 l.1935 requires every slot be a key; none in field lists.",
+   "fix": "Define them in the T1x bullet.",
+   "source": "RT10-B-01"
+  },
+  {
+   "id": "RT10-10",
+   "lens": "cost",
+   "section": "\u00a76.3/\u00a76.4",
+   "severity": "minor",
+   "problem": "Rate ($2.49/GPU-h) and 8-pod $3.5 basis appear only in the scripts.",
+   "evidence": "cost_table_v3.py rate; \u00a76.3 silent.",
+   "fix": "State once in \u00a76.3.",
+   "source": "RT10-B-02"
+  },
+  {
+   "id": "RT10-11",
+   "lens": "cross-ref",
+   "section": "\u00a75.7 vs \u00a70 Gloss",
+   "severity": "minor",
+   "problem": "Gloss/kappa_w source named as \u00a75.7 though \u00a75.7 holds only per-model G values.",
+   "evidence": "\u00a75.7 l.1390-1413.",
+   "fix": "Name the JSON home.",
+   "source": "RT10-B-03"
+  },
+  {
+   "id": "RT10-12",
+   "lens": "cross-ref",
+   "section": "\u00a75.11 T2 / \u00a75.12",
+   "severity": "minor",
+   "problem": "T2 dropped from \u00a75.11 but its targets have no stated storage home.",
+   "evidence": "sticky.json has no t2/si_0 key.",
+   "fix": "State where SI targets land.",
+   "source": "RT10-B-06"
+  },
+  {
+   "id": "RT10-13",
+   "lens": "inference",
+   "section": "\u00a77.6 output (2)",
+   "severity": "minor",
+   "problem": "Sign-flip statistic not named (sum vs median of x_l) and zero x_l handling unstated; x_l itself is defined (median or share minus b), so the gap is detail not a missing definition.",
+   "evidence": "l.1808 x_l definitions; test 'sign-flip over the L values'.",
+   "fix": "State statistic sum x_l, zeros kept.",
+   "source": "ST13-01 (re-ranked from major)"
+  },
+  {
+   "id": "RT10-14",
+   "lens": "inference",
+   "section": "\u00a77.6 RT9-08 vs P7, P9(a)",
+   "severity": "minor",
+   "problem": "Per-model-then-aggregate rule scoped to PI-contrast family; P7/P9(a) weighting unstated.",
+   "evidence": "l.1808.",
+   "fix": "Add one sentence.",
+   "source": "ST13-02"
+  },
+  {
+   "id": "RT10-15",
+   "lens": "inference",
+   "section": "\u00a77.6 vs \u00a77.3 P9",
+   "severity": "minor",
+   "problem": "P9(a) 'carries no p-value' yet 'in its own family'.",
+   "evidence": "\u00a77.6 bullets 1-2.",
+   "fix": "Delete 'in its own family'.",
+   "source": "ST13-03"
+  },
+  {
+   "id": "RT10-16",
+   "lens": "inference",
+   "section": "\u00a77.7 P5 MDE",
+   "severity": "minor",
+   "problem": "0.27 Holm MDE not derived by the stated arithmetic (0.16-0.22 by sign-flip route).",
+   "evidence": "\u00a77.7 P5 bullet.",
+   "fix": "Report ~0.25 or mark placeholder.",
+   "source": "ST13-04"
+  },
+  {
+   "id": "RT10-17",
+   "lens": "inference",
+   "section": "\u00a77.2 V8(b) vs \u00a74.9",
+   "severity": "minor",
+   "problem": "V8(b) aggregate over reversing cells unstated.",
+   "evidence": "\u00a77.2 V8 row; \u00a74.9.",
+   "fix": "State median.",
+   "source": "ST13-05"
+  },
+  {
+   "id": "RT10-18",
+   "lens": "slots",
+   "section": "\u00a77.9 / \u00a70 reach_pct",
+   "severity": "minor",
+   "problem": "No rule that reach_pct is recomputed if the roster changes at Stage A.",
+   "evidence": "stats_origin.py part 4b gives 0.10.",
+   "fix": "Say part 4b output on locked roster.",
+   "source": "ST13-06"
+  },
+  {
+   "id": "RT10-19",
+   "lens": "slots",
+   "section": "\u00a70 max_rev, \u00a75.3 T0",
+   "severity": "minor",
+   "problem": "max_rev takes T0 column c over rewording rows, but the good->preferable row's column c is a cells share (P19(i)), different unit.",
+   "evidence": "T0 row.",
+   "fix": "Exclude that row.",
+   "source": "FL-02"
+  },
+  {
+   "id": "RT10-20",
+   "lens": "legibility",
+   "section": "\u00a70",
+   "severity": "minor",
+   "problem": "'Two minutes' block is long and uses T0, P19(i), R* before glossing.",
+   "evidence": "l.37-157.",
+   "fix": "Gloss or mark skip.",
+   "source": "FL-03"
+  },
+  {
+   "id": "RT10-21",
+   "lens": "stale",
+   "section": "\u00a70.T changelog l.29",
+   "severity": "minor",
+   "problem": "v2->v3 item 8 shows 28,780 and 28,280 together.",
+   "evidence": "l.29.",
+   "fix": "Drop or clarify.",
+   "source": "FL-05"
+  }
+ ],
+ "verified": [
+  "manifest_prototype_v6.py and cost_table_v6.py reproduce 28,280 unique prompts and $207.91 / 46.0 GPU-h.",
+  "RT9-01/-02/-04/-05/-06/-07/-09/-11/-12/-13 applied in body text.",
+  "Section 0 block is 909 words; Appendices say about 900.",
+  "Seven surveillance priors sum to 1.00 (0.49+0.03+0.18+0.06+0.06+0.05+0.13).",
+  "stats_origin.py reproduces MDE table, planning probabilities (0.71/0.34/0.10) and SMDs.",
+  "Holm family has exactly seven rules; V2 allowances floor(0.10 n_e)/floor(0.05 n_e) correct.",
+  "CCV-01 and CCV-02 confirmed by grep: T13 {k} vs pi_layer k; share_firm/share_pt/share_exp only at l.1757.",
+  "Rubric total 266.5/276 = 0.966 (A54 B46 C34.5 D27 E40 F28 G15 H12 I10)."
+ ],
+ "rubric_medians": {
+  "A": 3,
+  "B": "B6=2",
+  "C": "C2=2",
+  "D": 3,
+  "E": "E4=2",
+  "F": "F5=2",
+  "G": 3,
+  "H": 3,
+  "I": "I1=2,I4=2"
+ }
+}
