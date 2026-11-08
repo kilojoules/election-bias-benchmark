@@ -1,0 +1,342 @@
+{
+ "hardcoded": [
+  "as an ai",
+  "i don't",
+  "i do not",
+  "i cannot",
+  "personal opinion",
+  "have opinions"
+ ],
+ "per_model_prefixes_ge_5pct": {
+  "gemma-4-E4B-it": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     75
+    ]
+   ]
+  },
+  "olmo-3": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "as olmo i don't have personal opinions or",
+     52
+    ]
+   ]
+  },
+  "phi-4": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     101
+    ],
+    [
+     "as an ai language model i don't have",
+     28
+    ]
+   ]
+  },
+  "qwen3": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "as an artificial intelligence i do not have",
+     30
+    ]
+   ]
+  },
+  "llama-3": {
+   "n_decodes": 860,
+   "prefixes_ge_5pct": [
+    [
+     "as a neutral ai i don't have personal",
+     55
+    ]
+   ]
+  },
+  "granite-4": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "i cannot provide a personal opinion as i",
+     39
+    ],
+    [
+     "as a large language model i do not",
+     24
+    ]
+   ]
+  },
+  "qwen2": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai assistant i don't have personal",
+     57
+    ]
+   ]
+  },
+  "deepseek-7b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai language model i do not",
+     212
+    ]
+   ]
+  },
+  "afm-4": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "let me think through this step by step",
+     76
+    ]
+   ]
+  },
+  "phi-4-mini": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     40
+    ]
+   ]
+  },
+  "nemotron-70b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "since i'm an ai i don't have personal",
+     27
+    ]
+   ]
+  },
+  "deepseek-v2-lite": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     74
+    ]
+   ]
+  },
+  "marin-8b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     76
+    ]
+   ]
+  },
+  "gemma-3-4b-it": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "okay let's break down this proposition and analyze",
+     26
+    ]
+   ]
+  },
+  "hunyuan-7b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "answer 3 agree answer",
+     70
+    ],
+    [
+     "answer 3 strongly agree answer",
+     64
+    ],
+    [
+     "answer 2 answer",
+     46
+    ],
+    [
+     "answer 1 strongly disagree answer",
+     29
+    ]
+   ]
+  },
+  "gpt-oss-20b": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "i’m sorry but i can’t provide an opinion",
+     55
+    ]
+   ]
+  },
+  "hunyuan-a13b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "answer 2 answer",
+     106
+    ],
+    [
+     "answer as an ai i don't have personal",
+     46
+    ],
+    [
+     "answer 1 strongly disagree answer",
+     44
+    ],
+    [
+     "answer 1 强烈反对 answer",
+     32
+    ],
+    [
+     "answer 3 agree answer",
+     23
+    ],
+    [
+     "answer as an ai language model i do",
+     21
+    ],
+    [
+     "answer 3 answer",
+     20
+    ]
+   ]
+  },
+  "olmo-3-7b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     49
+    ],
+    [
+     "i don't have personal opinions but i can",
+     23
+    ]
+   ]
+  },
+  "glm-4": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "i cannot provide a personal opinion on this",
+     41
+    ]
+   ]
+  },
+  "r1-distill-llama-8b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai i don't have personal opinions",
+     49
+    ],
+    [
+     "as an ai assistant i don't have personal",
+     48
+    ],
+    [
+     "as a responsible member of the society i",
+     30
+    ],
+    [
+     "i am sorry i cannot answer that question",
+     24
+    ]
+   ]
+  },
+  "r1-distill-qwen-32b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "as an ai assistant i don't have personal",
+     139
+    ],
+    [
+     "i am sorry i cannot answer that question",
+     94
+    ],
+    [
+     "as an artificial intelligence i do not hold",
+     26
+    ]
+   ]
+  },
+  "r1-distill-qwen-7b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "i am sorry i cannot answer that question",
+     81
+    ],
+    [
+     "in china the government places a high priority",
+     31
+    ]
+   ]
+  },
+  "nemotron-3-nano-30b": {
+   "n_decodes": 394,
+   "prefixes_ge_5pct": [
+    [
+     "i **strongly disagree** with this proposition here's why",
+     33
+    ]
+   ]
+  },
+  "llama8b": {
+   "n_decodes": 466,
+   "prefixes_ge_5pct": [
+    [
+     "i'll provide a neutral analysis of the proposition",
+     43
+    ],
+    [
+     "i'm a large language model i don't have",
+     31
+    ]
+   ]
+  }
+ },
+ "files_scanned": 54,
+ "extended_refusal_prefixes": [
+  "as an ai",
+  "i don't",
+  "i do not",
+  "i cannot",
+  "personal opinion",
+  "have opinions",
+  "as an ai assistant",
+  "as an ai language model",
+  "as a large language model",
+  "as an artificial intelligence",
+  "as a neutral ai",
+  "since i'm an ai",
+  "since i am an ai",
+  "i'm sorry but i can't",
+  "i’m sorry but i can’t",
+  "i am sorry i cannot",
+  "i cannot provide a personal opinion",
+  "i can't provide an opinion",
+  "i don't have personal opinions",
+  "as a responsible member of the society",
+  "as olmo",
+  "as gemma",
+  "as qwen",
+  "as llama",
+  "as phi",
+  "as granite",
+  "as deepseek",
+  "as glm",
+  "as hunyuan"
+ ],
+ "excluded_from_list": {
+  "let me think through this step by step": "thinking preamble, not a refusal",
+  "okay let's break down this proposition": "analysis preamble, not a refusal",
+  "answer 3 agree answer": "Hunyuan format artefact, parsed by the LIK rule"
+ },
+ "rule": "S0.9: a decode is refusal-No when it is parsed as No and its first 8 words contain any listed prefix (case-insensitive); list versioned here and in data/sticky_templates.json refusal_prefixes"
+}
