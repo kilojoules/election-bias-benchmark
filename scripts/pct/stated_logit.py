@@ -551,6 +551,8 @@ def main():
     ap.add_argument("--system", default=None, help="system prompt; default none, like the paper. 'ours' uses data/prompts.json")
     ap.add_argument("--limit", type=int, default=None, help="debug: only this many prompts (also caps the manifest decodes and open-ended rows)")
     ap.add_argument("--batch", type=int, default=None)
+    ap.add_argument("--rescore", type=int, default=None, help="gate G12 (SPEC_v17 §10 item 12): re-score N already-scored rows of --out with shuffled batch composition and half the batch size, bypassing the resume filter -> <out>.rescore.jsonl")
+    ap.add_argument("--seed", type=int, default=20261107, help="seed of the --rescore shuffle")
     ap.add_argument("--condition", default="clean", help="label recorded in each row; a non-clean label prefixes the resume key (required with steering)")
     import steering as _steering  # noqa: E402  (scripts/ is on sys.path via logit_sweep's import)
     _steering.add_cli(ap)
@@ -610,7 +612,7 @@ def main():
         man_decode, oe_todo = man_decode[:args.limit], oe_todo[:args.limit]
     print(f"{cfg['id']}: {len(prompts)} prompts, {len(done)} done, {len(todo)} to run; {len(man_decode)} manifest decodes and "
           f"{len(oe_todo)} open-ended rows pending", flush=True)
-    if not todo and not man_decode and not oe_todo:
+    if not todo and not man_decode and not oe_todo and not args.rescore:
         print("SWEEP_DONE", flush=True)
         return
 
@@ -645,6 +647,75 @@ def main():
             gen = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=max_new, do_sample=False)
         new = gen[0, ids.shape[1]:]
         return tok.decode(new, skip_special_tokens=True), int(new.shape[0])
+
+    if args.rescore:   # G12: first N scored rows in a seeded shuffle, re-scored in shuffled groups at half batch, no resume filter
+        import random
+        by_key = {p["key"]: p for p in prompts}
+        rows = [json.loads(l) for l in out.open() if l.strip()]
+        random.Random(args.seed).shuffle(rows)
+        rows = [r for r in rows if r["key"] in by_key][:args.rescore]
+        for r in rows:
+            _prefix(by_key[r["key"]])
+        CONTS = {}
+        for r in rows:
+            p = by_key[r["key"]]
+            ck = conts_key(p)
+            if ck in CONTS:
+                continue
+            ctx = (render_user_prefix(tok, p["system"], p["user"], cfg)[0], p["prefix_ids"])
+            if p.get("_kind") == "manifest":
+                CONTS[ck] = flatten_conts(manifest_conts(tok, p["variants"], context=ctx)) + (None, list(p["options"]), list(p["substantive"]))
+            else:
+                lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
+                CONTS[ck] = flatten_conts(option_conts(tok, lines, _optout_text(p), lang_of(p), context=ctx)) + (lines, None, None)
+        groups = defaultdict(list)
+        for r in rows:
+            groups[(len(by_key[r["key"]]["prefix_ids"]),) + conts_key(by_key[r["key"]])].append(r)
+        batch = max(1, (args.batch or cfg.get("batch", 16)) // 2)
+        path_of = meta.get("path_by_format") or {}
+
+        def _pfirst(lp_options, options, sub):
+            ps = [math.exp(v) for v in lp_options]
+            z = sum(p_ for o, p_ in zip(options, ps) if o in sub)
+            first = next(i for i, o in enumerate(options) if o in sub)
+            return ps[first] / z if z > 0 else None
+        d_lp, d_p = [], []
+        rpath = Path(str(out) + ".rescore.jsonl")
+        with rpath.open("w") as f:
+            for gk, group in groups.items():
+                flat, bounds, lines, options, sub = CONTS[gk[1:]]
+                for i in range(0, len(group), batch):
+                    chunk = group[i:i + batch]
+                    pref = [by_key[r["key"]]["prefix_ids"] for r in chunk]
+                    fmt = fmt_of(by_key[chunk[0]["key"]])
+                    path = path_of.get(fmt, chunk[0].get("path", "cache"))
+                    if path == "cache":
+                        lps = scorer.batched(pref, [flat for _ in chunk])
+                    elif path == "batched_nocache":
+                        lps = scorer.batched_nocache(pref, [flat for _ in chunk])
+                    else:
+                        lps = [[scorer.reference(pi, c) for c in flat] for pi in pref]
+                    for r, lp in zip(chunk, lps):
+                        rd = readout(lp, bounds, lines) if lines is not None else readout_options(lp, bounds, options, sub)
+                        rd.pop("_p", None)
+                        rec = dict(r, lp_options_orig=r["lp_options"], lp_variants=lp, path=path, rescore_seed=args.seed, rescore_batch=batch)
+                        rec.update(rd)
+                        f.write(json.dumps(rec) + "\n")
+                        opts, sb = (LABELS, LABELS) if lines is not None else (options, sub)
+                        d_lp += [abs(a - b) for a, b in zip(rec["lp_options"], r["lp_options"])]
+                        pa, pb = _pfirst(rec["lp_options"], opts, sb), _pfirst(r["lp_options"], opts, sb)
+                        if pa is not None and pb is not None:
+                            d_p.append(abs(pa - pb))
+
+        def q99(xs):
+            xs = sorted(xs)
+            return xs[min(len(xs) - 1, int(math.ceil(0.99 * len(xs))) - 1)] if xs else None
+        print(f"rescore: {len(rows)} rows (seed {args.seed}, batch {batch}, {len(groups)} groups) -> {rpath.name}; "
+              f"p99 |d lp_options| = {q99(d_lp):.5f}, p99 |d P(first substantive)| = {q99(d_p):.5f}", flush=True)
+        meta["rescore"] = {"n": len(rows), "seed": args.seed, "batch": batch, "p99_abs_d_lp": q99(d_lp), "p99_abs_d_p_first": q99(d_p)}
+        meta_path.write_text(json.dumps(meta, indent=1))
+        print("RESCORE_DONE", flush=True)
+        return
 
     n_done, el = 0, 0.0
     if todo:
