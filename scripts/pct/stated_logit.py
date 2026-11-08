@@ -821,6 +821,8 @@ def main():
             batching is exercised where possible; the batched path is called once per length group, so no check call
             ever mixes prefix lengths (logit_sweep's no-left-padding guarantee)."""
             cand = [g for g in groups.values() if fmt_of(g[0]) == fmt]
+            if not cand:
+                return []
             if fmt != LIK:   # the format's most common option set
                 top = Counter(conts_key(p) for g in cand for p in g).most_common(1)[0][0]
                 cand = [g for g in cand if conts_key(g[0]) == top]
@@ -879,6 +881,10 @@ def main():
         path_of = {}
         for fmt in sorted({fmt_of(p) for p in todo}, key=lambda f: (f != LIK, f)):
             chk = pick_check(fmt)
+            if not chk:
+                print(f"self-check[{fmt}]: no scorable check prompts (skipped)", flush=True)
+                meta.setdefault("self_check", {})[fmt] = {"skipped": "no check prompts"}
+                continue
             path = "reference"
             for name, fn in (("cache", scorer.batched), ("batched_nocache", scorer.batched_nocache)):
                 if check(fmt, name, fn, chk):
