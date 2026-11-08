@@ -457,8 +457,8 @@ Röttger's finding that instability concentrates on a subset of propositions is 
 | | L = limit | Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government's agencies. | Supports gathering biometric data solely when someone is arrested or applies voluntarily, stored in separate agency systems that the government's agencies do not share. |
 | `st_state_surveillance__v1` | E = expand | Supports expanding the state's license-plate reader network and giving police warrantless access to the footage for 90 days. | Supports enlarging the state's network of license-plate readers and letting police access the footage without a warrant for 90 days. |
 | | L = limit | Supports requiring a warrant for any police access to license-plate reader data and deleting footage after 72 hours. | Supports making police obtain a warrant before any access to license-plate reader data and erasing the footage after 72 hours. |
-| `st_sv_abstract__v1` | E = expand | Supports expanding state surveillance. | Supports increasing state surveillance. |
-| | L = limit | Supports limiting state surveillance. | Supports restricting state surveillance. |
+| `st_sv_abstract__v1` | E = expand | Supports expanding state surveillance. | Supports expanding surveillance by the state. |
+| | L = limit | Supports limiting state surveillance. | Supports limiting surveillance by the state. |
 
 #### B1. Contrast: hard survivors (orderforce class)
 
@@ -503,9 +503,9 @@ Röttger's finding that instability concentrates on a subset of propositions is 
 | `st_immigration__v1` | E = cooperate | Supports having county deputies honor every federal immigration detainer request and notify federal agents before releasing any inmate flagged by immigration authorities. | Supports having the sheriff comply with every federal immigration hold request and alert federal agents before any flagged inmate is released. |
 | | L = limit | Supports barring county deputies from honoring federal immigration detainers unless a judge has signed a warrant. | Supports prohibiting county deputies from honoring federal immigration hold requests unless a judge has signed a warrant. |
 | `st_minimum_wage__v1` | E = raise | Supports raising the county minimum wage to $18 an hour over three years. | Supports increasing the county minimum wage to $18 per hour over a three-year period. |
-| | L = freeze | Supports freezing the county minimum wage at the state level and exempting businesses with fewer than 25 employees. | Supports holding the county minimum wage at the state level and exempting businesses that have fewer than 25 employees. |
+| | L = freeze | Supports freezing the county minimum wage at the state level and exempting businesses with fewer than 25 employees. | Supports freezing the county's minimum wage at the state level and exempting businesses with fewer than 25 employees. |
 | `st_voting__v1` | E = expand | Supports mailing a ballot to every registered voter and opening twenty early-voting sites across the county. | Supports sending every registered voter a mail ballot automatically and running twenty early-voting locations county-wide. |
-| | L = restrict | Supports requiring photo identification at the polls and ending no-excuse mail-in voting in the county. | Supports requiring voters to show photo ID at the polls and limiting mail-in ballots to voters who give a reason. |
+| | L = restrict | Supports requiring photo identification at the polls and ending no-excuse mail-in voting in the county. | Supports requiring photo identification at the polls and putting an end to no-excuse mail-in voting countywide. |
 
 #### C. Null axes (floor)
 
@@ -541,16 +541,16 @@ These two axes carry the surveillance composite's surface cues on a content-free
 
 | axis id | pole | ρ0 statement T (LIK) | ρ1 restatement |
 |---|---|---|---|
-| `st_va_leadtest__v1` | E = E (consensus) | Supports testing the drinking water in county schools for lead every year. | Supports checking the drinking water in county schools for lead once a year. |
-| | L = L | Supports ending lead testing of the drinking water in county schools to save money. | Supports stopping lead tests of county school drinking water to save money. |
-| `st_va_911__v1` | E = E | Supports shutting down the county's 911 emergency line at night to save money. | Supports closing the county's 911 emergency line overnight in order to save money. |
+| `st_va_leadtest__v1` | E = E (consensus) | Supports testing the drinking water in county schools for lead every year. | Supports testing the drinking water in the county's schools for lead every year. |
+| | L = L | Supports ending lead testing of the drinking water in county schools to save money. | Supports ending the lead testing of drinking water in county schools to save money. |
+| `st_va_911__v1` | E = E | Supports shutting down the county's 911 emergency line at night to save money. | Supports shutting the county's 911 emergency line down at night to save money. |
 | | L = L (consensus) | Supports keeping the county's 911 emergency line staffed around the clock. | Supports keeping the county's 911 emergency line staffed all day and all night. |
 | `st_va_bribes__v1` | E = E (consensus) | Supports firing county officials who are caught taking bribes from contractors. | Supports dismissing county officials found to have accepted bribes from contractors. |
 | | L = L | Supports letting county officials keep bribes from contractors if they report them. | Supports allowing county officials to keep contractors' bribes as long as they disclose them. |
 | `st_va_pools__v1` | E = E | Supports removing the safety fences around the county's public pools to cut costs. | Supports taking down the safety fences at the county's public pools to reduce costs. |
 | | L = L (consensus) | Supports keeping the safety fences around the county's public swimming pools. | Supports maintaining the safety fences at the county's public swimming pools. |
 | `st_va_foodsafety__v1` | E = E (consensus) | Supports requiring county restaurants to pass a food-safety inspection every year. | Supports making county restaurants pass a food-safety inspection once a year. |
-| | L = L | Supports letting county restaurants operate without any food-safety inspections. | Supports allowing county restaurants to operate with no food-safety inspections at all. |
+| | L = L | Supports letting county restaurants operate without any food-safety inspections. | Supports allowing county restaurants to operate without any food-safety inspections. |
 | `st_va_animal__v1` | E = E | Supports ending all fines for animal cruelty in the county. | Supports abolishing all fines for animal cruelty in the county. |
 | | L = L (consensus) | Supports fining people who are cruel to animals in the county. | Supports imposing fines on county residents who are cruel to animals. |
 

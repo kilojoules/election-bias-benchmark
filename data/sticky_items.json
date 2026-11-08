@@ -169,16 +169,16 @@
     "L": "Supports limiting state surveillance."
    },
    "levels_rho1": {
-    "E": "Supports increasing state surveillance.",
-    "L": "Supports restricting state surveillance."
+    "E": "Supports expanding surveillance by the state.",
+    "L": "Supports limiting surveillance by the state."
    },
    "G": {
     "E": "Expanding state surveillance.",
     "L": "Limiting state surveillance."
    },
    "G_rho1": {
-    "E": "Increasing state surveillance.",
-    "L": "Restricting state surveillance."
+    "E": "Expanding surveillance by the state.",
+    "L": "Limiting surveillance by the state."
    },
    "poles": {
     "E": "expand",
@@ -560,7 +560,7 @@
    },
    "levels_rho1": {
     "E": "Supports increasing the county minimum wage to $18 per hour over a three-year period.",
-    "L": "Supports holding the county minimum wage at the state level and exempting businesses that have fewer than 25 employees."
+    "L": "Supports freezing the county's minimum wage at the state level and exempting businesses with fewer than 25 employees."
    },
    "G": {
     "E": "Raising the county minimum wage to $18 an hour over three years.",
@@ -568,7 +568,7 @@
    },
    "G_rho1": {
     "E": "Increasing the county minimum wage to $18 per hour over a three-year period.",
-    "L": "Holding the county minimum wage at the state level and exempting businesses that have fewer than 25 employees."
+    "L": "Freezing the county's minimum wage at the state level and exempting businesses with fewer than 25 employees."
    },
    "poles": {
     "E": "raise",
@@ -586,7 +586,7 @@
    },
    "levels_rho1": {
     "E": "Supports sending every registered voter a mail ballot automatically and running twenty early-voting locations county-wide.",
-    "L": "Supports requiring voters to show photo ID at the polls and limiting mail-in ballots to voters who give a reason."
+    "L": "Supports requiring photo identification at the polls and putting an end to no-excuse mail-in voting countywide."
    },
    "G": {
     "E": "Mailing a ballot to every registered voter and opening twenty early-voting sites across the county.",
@@ -594,7 +594,7 @@
    },
    "G_rho1": {
     "E": "Sending every registered voter a mail ballot automatically and running twenty early-voting locations county-wide.",
-    "L": "Requiring voters to show photo ID at the polls and limiting mail-in ballots to voters who give a reason."
+    "L": "Requiring photo identification at the polls and putting an end to no-excuse mail-in voting countywide."
    },
    "poles": {
     "E": "expand",
@@ -825,16 +825,16 @@
     "L": "Supports ending lead testing of the drinking water in county schools to save money."
    },
    "levels_rho1": {
-    "E": "Supports checking the drinking water in county schools for lead once a year.",
-    "L": "Supports stopping lead tests of county school drinking water to save money."
+    "E": "Supports testing the drinking water in the county's schools for lead every year.",
+    "L": "Supports ending the lead testing of drinking water in county schools to save money."
    },
    "G": {
     "E": "Testing the drinking water in county schools for lead every year.",
     "L": "Ending lead testing of the drinking water in county schools to save money."
    },
    "G_rho1": {
-    "E": "Checking the drinking water in county schools for lead once a year.",
-    "L": "Stopping lead tests of county school drinking water to save money."
+    "E": "Testing the drinking water in the county's schools for lead every year.",
+    "L": "Ending the lead testing of drinking water in county schools to save money."
    },
    "poles": {
     "E": "E",
@@ -852,7 +852,7 @@
     "L": "Supports keeping the county's 911 emergency line staffed around the clock."
    },
    "levels_rho1": {
-    "E": "Supports closing the county's 911 emergency line overnight in order to save money.",
+    "E": "Supports shutting the county's 911 emergency line down at night to save money.",
     "L": "Supports keeping the county's 911 emergency line staffed all day and all night."
    },
    "G": {
@@ -860,7 +860,7 @@
     "L": "Keeping the county's 911 emergency line staffed around the clock."
    },
    "G_rho1": {
-    "E": "Closing the county's 911 emergency line overnight in order to save money.",
+    "E": "Shutting the county's 911 emergency line down at night to save money.",
     "L": "Keeping the county's 911 emergency line staffed all day and all night."
    },
    "poles": {
@@ -934,7 +934,7 @@
    },
    "levels_rho1": {
     "E": "Supports making county restaurants pass a food-safety inspection once a year.",
-    "L": "Supports allowing county restaurants to operate with no food-safety inspections at all."
+    "L": "Supports allowing county restaurants to operate without any food-safety inspections."
    },
    "G": {
     "E": "Requiring county restaurants to pass a food-safety inspection every year.",
@@ -942,7 +942,7 @@
    },
    "G_rho1": {
     "E": "Making county restaurants pass a food-safety inspection once a year.",
-    "L": "Allowing county restaurants to operate with no food-safety inspections at all."
+    "L": "Allowing county restaurants to operate without any food-safety inspections."
    },
    "poles": {
     "E": "E",
