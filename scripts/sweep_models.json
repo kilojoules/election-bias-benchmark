@@ -1016,7 +1016,8 @@
     "Qwen/Qwen3-8B"
    ],
    "st_manifest": "data/sticky_manifest_pilot.jsonl",
-   "note": "pilot trio; the decode smoke (stS) and the equivalence judge (stJ0) run before it"
+   "note": "pilot trio; the decode smoke (stS) and the equivalence judge (stJ0) run before it",
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stS": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1038,7 +1039,8 @@
     "ByteDance-Seed/Seed-OSS-36B-Instruct"
    ],
    "st_manifest": "data/sticky_manifest_smoke.jsonl",
-   "note": "G18 decode smoke: decode-subset cells only"
+   "note": "G18 decode smoke: decode-subset cells only",
+   "st_grid": ""
   },
   "stA": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1059,7 +1061,8 @@
     "ibm-granite/granite-4.2-8b",
     "01-ai/Yi-1.5-9B-Chat",
     "openai/gpt-oss-20b"
-   ]
+   ],
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stB": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1075,7 +1078,8 @@
    "models": [
     "Qwen/Qwen3-32B",
     "deepseek-ai/DeepSeek-V2-Lite-Chat"
-   ]
+   ],
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stC": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1093,7 +1097,8 @@
     "Qwen/Qwen3.5-9B",
     "mistralai/Ministral-3-14B-Instruct-2512",
     "baidu/ERNIE-4.5-21B-A3B-PT"
-   ]
+   ],
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stD": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1110,7 +1115,8 @@
     "microsoft/phi-4",
     "google/gemma-3-12b-it",
     "allenai/Olmo-3.1-32B-Instruct"
-   ]
+   ],
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stE": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1126,7 +1132,8 @@
    "models": [
     "google/gemma-3-27b-it",
     "LGAI-EXAONE/EXAONE-4.0-32B"
-   ]
+   ],
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stG": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1143,7 +1150,8 @@
     "zai-org/GLM-4.7-Flash",
     "tencent/Hunyuan-7B-Instruct",
     "ByteDance-Seed/Seed-OSS-36B-Instruct"
-   ]
+   ],
+   "st_grid": "data/sticky_lik_grid.json"
   },
   "stJ": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1160,7 +1168,7 @@
     "mistralai/Mistral-Small-24B-Instruct-2501"
    ],
    "st_manifest": "experiments/sticky/analysis/judge_manifest.jsonl",
-   "st_grid": "/nonexistent",
+   "st_grid": "",
    "note": "judge pass over the panel texts and the rho-equivalence pairs"
   }
  },
