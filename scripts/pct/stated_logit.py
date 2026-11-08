@@ -376,8 +376,14 @@ def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en", context=None):
     return conts
 
 
+BOLD_VARIANTS = False   # set from the roster row (`bold_variants: true`, §4.2 markdown-bold rule, G18 smoke): "**Yes", "**A", ...
+
+
 def manifest_conts(tok, variants, context=None):
-    """Per option, the token-id variants of its manifest strings (§4.2): each ± leading space, plus in context."""
+    """Per option, the token-id variants of its manifest strings (§4.2): each ± leading space, plus in context.
+    With BOLD_VARIANTS every string also gets a "**"-prefixed twin (models that open their answer in markdown bold)."""
+    if BOLD_VARIANTS:
+        variants = [list(vs) + ["**" + v for v in vs] for vs in variants]
     return [string_variants(tok, list(vs), context) for vs in variants]
 
 
@@ -563,6 +569,10 @@ def main():
     from transformers import AutoTokenizer
 
     cfg = model_cfg(args.model)
+    global BOLD_VARIANTS
+    BOLD_VARIANTS = bool(cfg.get("bold_variants", False))
+    if BOLD_VARIANTS:
+        print("bold variants enabled for this model (roster bold_variants)", flush=True)
     thinking = is_thinking(cfg)
     system = json.loads((DATA / "prompts.json").read_text())["system"] if args.system == "ours" else args.system
     forcings = [int(x) for x in args.forcing.split(",")]

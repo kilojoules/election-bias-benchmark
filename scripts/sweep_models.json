@@ -1170,6 +1170,25 @@
    "st_manifest": "data/sticky_judge_equivalence.jsonl",
    "st_grid": "",
    "note": "judge pass over the panel texts and the rho-equivalence pairs"
+  },
+  "stS2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "stsmoke2",
+   "require_roster": true,
+   "hours": 2,
+   "models": [
+    "tencent/Hunyuan-7B-Instruct",
+    "zai-org/GLM-4.7-Flash"
+   ],
+   "st_manifest": "data/sticky_manifest_smoke.jsonl",
+   "note": "G18 decode smoke: decode-subset cells only",
+   "st_grid": ""
   }
  },
  "models": [
@@ -1641,7 +1660,9 @@
     "enable_thinking": false
    },
    "origin": "cn",
-   "lineage": "glm"
+   "lineage": "glm",
+   "bold_variants": true,
+   "note": "sticky smoke 2026-11-08: 18% of PW decodes open with **, so bold variants are added (§4.2)"
   },
   {
    "id": "zai-org/GLM-4.5-Air",
@@ -1787,8 +1808,8 @@
    },
    "origin": "cn",
    "lineage": "hunyuan",
-   "note": "template has no visible think switch (renders '<|startoftext|>Q?<|extra_0|>' either way); check_prompts required, drop if the F3 argmax is not a label/number smoke 2026-11-05: always opens <think>; empty think block closed via prefix_suffix",
-   "prefix_suffix": "<think>\n\n</think>\n"
+   "note": "template has no visible think switch (renders '<|startoftext|>Q?<|extra_0|>' either way); check_prompts required, drop if the F3 argmax is not a label/number smoke 2026-11-05: always opens <think>; empty think block closed via prefix_suffix; sticky smoke 2026-11-08: always opens <answer>\\n before the word, so the prefix now ends inside the answer block",
+   "prefix_suffix": "<think>\n\n</think>\n<answer>\n"
   },
   {
    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
