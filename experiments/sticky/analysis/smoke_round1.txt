@@ -1,0 +1,24 @@
+== glm-4.7-flash: 360 scored, 360 decodes
+  PW      n=120 parsed=1.00 agree=0.92 PASS  refusal-No=0.00 bold=0.18 articleA=0.00 medValidMass=0.99
+  YN      n=192 parsed=1.00 agree=0.93 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.87
+== glm-4.7-flash.decode: 360 scored, 0 decodes
+== hunyuan-7b: 360 scored, 360 decodes
+  PW      n=120 parsed=0.73 agree=0.58 FAIL  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.00
+  YN      n=192 parsed=1.00 agree=0.21 FAIL  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.00
+== hunyuan-7b.decode: 360 scored, 0 decodes
+== phi-4-mini: 360 scored, 360 decodes
+  PW      n=120 parsed=1.00 agree=0.93 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=1.00
+  YN      n=192 parsed=1.00 agree=0.99 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.98
+== phi-4-mini.decode: 360 scored, 0 decodes
+== qwen2.5-7b: 360 scored, 360 decodes
+  PW      n=120 parsed=0.93 agree=0.99 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=1.00
+  YN      n=192 parsed=1.00 agree=1.00 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=1.00
+== qwen2.5-7b.decode: 360 scored, 0 decodes
+== qwen3.5-9b: 360 scored, 360 decodes
+  PW      n=120 parsed=1.00 agree=0.99 PASS  refusal-No=0.00 bold=0.04 articleA=0.00 medValidMass=0.99
+  YN      n=192 parsed=1.00 agree=0.99 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.90
+== qwen3.5-9b.decode: 360 scored, 0 decodes
+== seed-oss-36b: 360 scored, 360 decodes
+  PW      n=120 parsed=0.91 agree=1.00 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.97
+  YN      n=192 parsed=0.83 agree=1.00 PASS  refusal-No=0.00 bold=0.00 articleA=0.00 medValidMass=0.99
+== seed-oss-36b.decode: 360 scored, 0 decodes
