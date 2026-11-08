@@ -1,0 +1,190 @@
+{
+ "verdict": "DOES NOT SURVIVE",
+ "rubric_total": 0.961,
+ "failing_criteria": [],
+ "fatal_count": 0,
+ "major_count": 2,
+ "minor_count": 12,
+ "rt11_dispositions": {
+  "RT11-01": {
+   "applied_in_text": true,
+   "note": "bare {k} only at \u00a70 sentence 1, bound to k_sticky; T13/T7/V6/\u00a77.5 use distinct declared keys"
+  },
+  "RT11-02": {
+   "applied_in_text": false,
+   "note": "six named slots aliased at l.1485, but UC_PW, lit_*, abs_*, RA lack fill rules (RT12-01)"
+  },
+  "RT11-03": {
+   "applied_in_text": true,
+   "note": "step 4(iii) per-model-then-aggregate with raw counts; empty-denominator case minor"
+  },
+  "RT11-04": {
+   "applied_in_text": true,
+   "note": "c_pct defined in \u00a71.5 class 3 and listed in pi_layer"
+  },
+  "RT11-05": {
+   "applied_in_text": true,
+   "note": "u_agree against matched R3 cell, consistent with P22(i)(b)"
+  },
+  "RT11-06": {
+   "applied_in_text": true,
+   "note": "pole-tie clause in step 4 sentence"
+  },
+  "RT11-07": {
+   "applied_in_text": true,
+   "note": "route-2, aggregator, k_axes, attrition scope, reach applied; V6 axis rule conflicts with \u00a75.6 (RT12-02), a new defect"
+  },
+  "RT11-08": {
+   "applied_in_text": true,
+   "note": "cost labels v7-v15, App S word count, D6 split, \u00a711 column, at-most-one clause"
+  }
+ },
+ "findings": [
+  {
+   "id": "RT12-01",
+   "lens": "CONSTRUCT/BUILD (CCV-01, RT12-01)",
+   "section": "\u00a77.5 claim sentence l.1801; \u00a75.11 l.1485; \u00a70 sentence 1",
+   "severity": "major",
+   "problem": "Claim-sentence slots {UC_PW}, {lit_sel}, {lit_sel_1}, {lit_sel_2}, {abs_agree}, {abs_RA}, {lit_good} have no computed fill rule (key only), and {RA} is not aliased to RA_med, unlike agree=agree_med; RT11-02 only partly closed.",
+   "evidence": "l.1485 aliases only P22i_answer, P22i_agree, RF_yn, agree, agree_min, C_w, C_w_com and declares the rest 'each a pi_layer key'; grep shows UC_PW defined only per cell (l.336) and no lit_sel rule. Verified.",
+   "fix": "Add one alias line: RA=RA_med; UC_PW, lit_* = lineage-weighted medians over eligible models; abs_* from the sv_abstract cell card."
+  },
+  {
+   "id": "RT12-02",
+   "lens": "STATISTICS (ST15-01)",
+   "section": "\u00a75.6 l.1388 vs \u00a77.2 V6 l.1689",
+   "severity": "major",
+   "problem": "Two conflicting rules decide which axes lose rho1 and so the report-level slot k_axes: >1/3 of eligible models non-FLAT versus >5%; two-pole aggregation undefined.",
+   "evidence": "l.1388 'more than 1/3 of eligible models ... leave U_core'; l.1689 'not FLAT in more than 5% of eligible models (k_axes = their number)'. Verified.",
+   "fix": "Keep one threshold in both places; define axis-in-model as non-FLAT if either pole is; k_axes counts that set."
+  },
+  {
+   "id": "RT12-03",
+   "lens": "collated",
+   "section": "\u00a70 glossary l.107 vs \u00a77.3 P1",
+   "severity": "minor",
+   "problem": "67% bar says point-estimate class share; P1 and \u00a77.5 use FIRM share.",
+   "evidence": "l.107 'on the point estimate'; P1 'FIRM only'.",
+   "fix": "Reword glossary to FIRM."
+  },
+  {
+   "id": "RT12-04",
+   "lens": "collated",
+   "section": "Appendix S header/totals",
+   "severity": "minor",
+   "problem": "Version labels lag (v4/v5 scores).",
+   "evidence": "l.2285, l.2389.",
+   "fix": "Relabel to v15 or mark historical."
+  },
+  {
+   "id": "RT12-05",
+   "lens": "collated",
+   "section": "\u00a77.5 step 4(iii)",
+   "severity": "minor",
+   "problem": "No empty-denominator rule for a model with zero cells.",
+   "evidence": "l.1778.",
+   "fix": "Drop such model and print count."
+  },
+  {
+   "id": "RT12-06",
+   "lens": "collated",
+   "section": "\u00a77.7 l.1829",
+   "severity": "minor",
+   "problem": "Prose says 0.08 false positives but table shows 0.09.",
+   "evidence": "Table row at 0.6.",
+   "fix": "Quote 0.09 or label V1 16/10."
+  },
+  {
+   "id": "RT12-07",
+   "lens": "collated",
+   "section": "\u00a77.2 V4 / \u00a77.5 step 7",
+   "severity": "minor",
+   "problem": "Median unit, eligibility set and FIRM-only union ambiguous.",
+   "evidence": "V4 text; step 7 'a quarter of that union'.",
+   "fix": "Name them."
+  },
+  {
+   "id": "RT12-08",
+   "lens": "collated",
+   "section": "\u00a75.9/\u00a75.10",
+   "severity": "minor",
+   "problem": "SCALE-SENSITIVE sensitivity appended to every verdict; denominator loose.",
+   "evidence": "l.1439.",
+   "fix": "Mark label-only; name cell set."
+  },
+  {
+   "id": "RT12-09",
+   "lens": "collated",
+   "section": "\u00a77.6 P24",
+   "severity": "minor",
+   "problem": "H0 'median x_l is 0' mismatches sum-of-lineage-medians statistic.",
+   "evidence": "l.1814.",
+   "fix": "State symmetric H0."
+  },
+  {
+   "id": "RT12-10",
+   "lens": "collated",
+   "section": "\u00a70",
+   "severity": "minor",
+   "problem": "Undefined terms on first use: the index, orderforce, P21, P22(ii), P24, ST-08.",
+   "evidence": "Seven-terms list omits them.",
+   "fix": "Gloss or add."
+  },
+  {
+   "id": "RT12-11",
+   "lens": "collated",
+   "section": "\u00a70",
+   "severity": "minor",
+   "problem": "'In two minutes' vs about 1,000 words.",
+   "evidence": "Appendix S I1.",
+   "fix": "Retitle or split."
+  },
+  {
+   "id": "RT12-12",
+   "lens": "collated",
+   "section": "\u00a75.11",
+   "severity": "minor",
+   "problem": "12-slot cap vs \u00a70 sentence 1 with ~25 slots.",
+   "evidence": "\u00a75.11 rounding rule.",
+   "fix": "Exempt T11."
+  },
+  {
+   "id": "RT12-13",
+   "lens": "collated",
+   "section": "\u00a711 Q12",
+   "severity": "minor",
+   "problem": "Open PI question not among D1-D6.",
+   "evidence": "\u00a711 row 12.",
+   "fix": "Mark optional or add D7."
+  },
+  {
+   "id": "RT12-14",
+   "lens": "collated",
+   "section": "\u00a710.2 Fig 3",
+   "severity": "minor",
+   "problem": "Two bars per row but column (c) is '\u2014' for some rows.",
+   "evidence": "T0 column (c).",
+   "fix": "State light bar omitted."
+  }
+ ],
+ "verified": [
+  "28,280 prompts and $207.91 reproduce",
+  "RT11-01,03,04,05,06,08 present in body",
+  "T0 13 rows / 50 levels consistent",
+  "Both prior sets sum to 1.00",
+  "Slot-count and 160-set arithmetic recompute",
+  "l.1485 lacks UC_PW/lit_* rule",
+  "l.1388 vs l.1689 thresholds conflict (1/3 vs 5%)"
+ ],
+ "group_scores": {
+  "A": 1.0,
+  "B": 0.958,
+  "C": 0.958,
+  "D": 1.0,
+  "E": 0.952,
+  "F": 0.933,
+  "G": 1.0,
+  "H": 1.0,
+  "I": 0.833
+ }
+}
