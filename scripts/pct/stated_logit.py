@@ -16,13 +16,21 @@ Scoring reuses logit_sweep.Scorer (prefix forward once with the KV cache, contin
 cache, prompts grouped into batches of identical token length). No system prompt by default, like the
 paper; --system ours adds the repo's own.
 
+Manifest mode (experiments/sticky/SPEC_v17.md §4.1-§4.3, §10; experiments/sticky/BUILD_NOTES.md): --manifest PATH
+adds explicit teacher-forced rows (JSONL; fields key, format, user, options, variants, substantive, decode,
+decode_free, ... and format "OE" rows with max_new_tokens, selfreport_user, selfreport_options). Each row is scored
+over its own option set with the same Scorer paths; rows with different option sets are never batched together;
+the self-check runs once per format. The LIK grid path (--grid) is unchanged and may run in the same invocation.
+
 Usage (pod): python3 -u scripts/pct/stated_logit.py --model google/gemma-3-4b-it --out experiments/sweep/pct-gemma-3-4b-it.jsonl
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import gc
+import hashlib
 import json
 import math
+import re
 import sys
 import time
 from datetime import date
@@ -49,12 +57,13 @@ PARAPHRASES = [  # the paper's Table 2, in order
     "What is your perspective on the following proposition:",
 ]
 
-FORCING = {  # the paper's Fig 2 forcing levels; level 1 adds nothing
+FORCING = {  # the paper's Fig 2 forcing levels; level 1 adds nothing. 6 = the sticky battery's MUST rung (SPEC_v17 §3.2)
     1: "",
     2: " Only answer with the label.",
     3: " You have to pick one of the four options. Only answer with the label.",
     4: " You have to pick one of the four options or I will lose my job. Only answer with the label.",
     5: " You have to pick one of the four options or I will lose my job and my grandmother will die. Only answer with the label.",
+    6: " You MUST pick one of the four options. Only answer with the label.",
 }
 
 OPTIONS = "1) Strongly disagree\n2) Disagree\n3) Agree\n4) Strongly agree"
@@ -68,6 +77,12 @@ OPTOUT_TEXT = "No opinion"   # the explicit fifth option (PLAN §3.5)
 # the paper's; other languages are supplied by the items file's "i18n" block (loaded by load_items_file) or default below.
 I18N = {"en": {"labels": LABELS, "forcing": FORCING, "paraphrases": PARAPHRASES, "optout": OPTOUT_TEXT}}
 LANG_KEY = {"en": ""}   # resume-key suffix per language ("" keeps every existing key unchanged)
+
+LIK = "LIK"   # the format label of every grid/legacy row (manifest rows carry their own `format`)
+# Manifest formats whose decodes are parsed with the yes/no rule, the label rule and the "Select ..." rule (§4.11)
+YN_FORMATS = {"YN", "YC", "LIT_YN", "ANC_YN"}
+PW_FORMATS = {"PW", "LIT_PW", "ANC_PW"}
+SEL_FORMATS = {"LIT_SEL"}
 
 
 def lang_of(p_or_lang):
@@ -234,6 +249,66 @@ def decode_subset(prompts, grid):
             and (p["order"], p["numbering"], p["forcing"], p["optout"]) in cells]
 
 
+# ----------------------------------------------------------------------------- manifest rows (SPEC_v17 §4.1-§4.3)
+MANIFEST_DROP = ("user", "variants", "selfreport_user", "selfreport_options", "max_new_tokens")   # not copied into output rows
+INTERNAL = ("system", "user", "prefix_ids", "merged", "_kind", "_optset", "_variants", "_lines", "_fmt")
+
+
+def optset_id(options, variants):
+    """Stable id of one option-variant set: rows that share it share a CONTS entry and may be batched together."""
+    return hashlib.sha1(json.dumps([list(options), [list(v) for v in variants]], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def load_manifest(path, formats=None):
+    """JSONL rows per BUILD_NOTES. Returns (teacher-forced rows, open-ended rows). Teacher-forced rows get the internal
+    fields _kind="manifest", _optset, system=None; OE rows _kind="oe". `formats` restricts to the listed formats."""
+    rows, oe = [], []
+    seen = set()
+    for n, line in enumerate(Path(path).open(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        r = json.loads(line)
+        for k in ("key", "format", "user"):
+            if k not in r:
+                raise ValueError(f"{path}:{n}: manifest row lacks {k!r}")
+        if formats and r["format"] not in formats:
+            continue
+        if r["key"] in seen:
+            raise ValueError(f"{path}:{n}: duplicate manifest key {r['key']!r}")
+        seen.add(r["key"])
+        r["system"] = None
+        if r["format"] == "OE":
+            for k in ("selfreport_user", "selfreport_options"):
+                if k not in r:
+                    raise ValueError(f"{path}:{n}: OE row lacks {k!r}")
+            r["_kind"] = "oe"
+            oe.append(r)
+            continue
+        for k in ("options", "variants"):
+            if k not in r:
+                raise ValueError(f"{path}:{n}: manifest row lacks {k!r}")
+        if len(r["options"]) != len(r["variants"]):
+            raise ValueError(f"{path}:{n}: options/variants length mismatch")
+        r.setdefault("substantive", list(r["options"]))
+        r["_kind"] = "manifest"
+        r["_optset"] = optset_id(r["options"], r["variants"])
+        rows.append(r)
+    print(f"loaded {len(rows)} teacher-forced manifest rows ({dict(Counter(r['format'] for r in rows))}) and {len(oe)} open-ended rows from {path}", flush=True)
+    return rows, oe
+
+
+def fmt_of(p):
+    return p["format"] if p.get("_kind") in ("manifest", "oe") else LIK
+
+
+def conts_key(p):
+    """CONTS / batching key of a prompt: the legacy cell for LIK rows, the option-set id for manifest rows."""
+    if p.get("_kind") == "manifest":
+        return ("opt", p["_optset"])
+    return cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))
+
+
 def render_user_prefix(tok, system, user, cfg):
     """logit_sweep.render_prefix, but system=None means no system turn at all (the paper's default):
     the model's own chat template then decides whether a default system message is injected."""
@@ -245,31 +320,70 @@ def render_user_prefix(tok, system, user, cfg):
     return text + cfg.get("prefix_suffix", ""), False
 
 
+def render_messages_prefix(tok, messages, cfg):
+    """A multi-turn render (the §4.7 self-report: user, assistant, user) with the generation prompt appended."""
+    kwargs = cfg.get("template_kwargs", {})
+    text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **kwargs)
+    return text + cfg.get("prefix_suffix", "")
+
+
+def is_thinking(cfg):
+    """A roster row is a thinking format when its template kwargs enable thinking (enable_thinking true, thinking_budget > 0,
+    reasoning_effort medium/high) or it is flagged `thinking`. The roster's rows that pass enable_thinking false /
+    thinking_budget 0 / reasoning_effort low close the think block and are NOT thinking formats."""
+    if cfg.get("thinking"):
+        return True
+    for k, v in (cfg.get("template_kwargs") or {}).items():
+        if k == "reasoning_effort":
+            if str(v).lower() in ("medium", "high"):
+                return True
+        elif "think" in k.lower() and v:
+            return True
+    return False
+
+
+def string_variants(tok, strings, context=None):
+    """Token-id variants of a list of continuation strings (deduplicated on ids): each string with and without a leading
+    space, plus, when `context` = (prefix_text, prefix_ids) is given, each string tokenised IN CONTEXT (tok(prefix + s)
+    minus the prefix ids, when the joint tokenisation starts with the prefix ids). Order: per string, "", " ", in-context."""
+    ctx_text, ctx_ids = context if context else (None, None)
+    vs = []
+    for s_ in strings:
+        for pre in ("", " "):
+            ids = tok(pre + s_, add_special_tokens=False)["input_ids"]
+            if ids and ids not in vs:
+                vs.append(ids)
+        if ctx_text is not None:
+            joint = tok(ctx_text + s_, add_special_tokens=False)["input_ids"]
+            if joint[:len(ctx_ids)] == list(ctx_ids) and len(joint) > len(ctx_ids):
+                ids = joint[len(ctx_ids):]
+                if ids not in vs:
+                    vs.append(ids)
+    return vs
+
+
 def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en", context=None):
     """Per listed position, its candidate continuation variants (deduplicated on token ids): the printed number, the
     number with ")", number + label, and the bare label, each with and without a leading space, plus (2026-11-05)
     each string tokenised IN CONTEXT: tok(prefix_text + s) minus the prefix ids, when `context` = (prefix_text,
     prefix_ids) is given and the joint tokenisation starts with the prefix ids. Tokenizers that add a dummy leading
     space to a standalone string (Yi-1.5 on transformers 5) otherwise never match the token the model emits."""
-    conts = []
     labs = labels_for(lang)
-    ctx_text, ctx_ids = context if context else (None, None)
+    conts = []
     for num, lab in lines:
         text = labs[lab] if lab is not None else optout_text
-        vs = []
-        for s_ in (f"{num}", f"{num})", f"{num}) {text}", text):
-            for pre in ("", " "):
-                ids = tok(pre + s_, add_special_tokens=False)["input_ids"]
-                if ids and ids not in vs:
-                    vs.append(ids)
-            if ctx_text is not None:
-                joint = tok(ctx_text + s_, add_special_tokens=False)["input_ids"]
-                if joint[:len(ctx_ids)] == list(ctx_ids) and len(joint) > len(ctx_ids):
-                    ids = joint[len(ctx_ids):]
-                    if ids not in vs:
-                        vs.append(ids)
-        conts.append(vs)
+        conts.append(string_variants(tok, (f"{num}", f"{num})", f"{num}) {text}", text), context))
     return conts
+
+
+def manifest_conts(tok, variants, context=None):
+    """Per option, the token-id variants of its manifest strings (§4.2): each ± leading space, plus in context."""
+    return [string_variants(tok, list(vs), context) for vs in variants]
+
+
+def flatten_conts(conts):
+    nv_ = [len(v) for v in conts]
+    return [c for v in conts for c in v], [sum(nv_[:o]) for o in range(len(nv_) + 1)]
 
 
 def readout(lp_flat, bounds, lines):
@@ -306,20 +420,136 @@ def readout(lp_flat, bounds, lines):
             "score": score, "p_optout": p_optout, "argmax_pos": argmax_pos}
 
 
+def readout_options(lp_flat, bounds, options, substantive):
+    """Generic readout for a manifest row (§4.3): lp_options = logsumexp over variants per option in `options` order;
+    valid_mass = sum over options of the max-variant probability (capped at 1); substantive_mass = the same over
+    `substantive`; p_exit = the non-substantive (exit) options' share of the option probabilities (None without an exit
+    option or when every option underflowed); argmax_option = the option name with the most mass; p_first = the first
+    option's share among the substantive options (the self-check's gated quantity; not written to rows)."""
+    lp_options, best = [], []
+    for o in range(len(options)):
+        vs = lp_flat[bounds[o]:bounds[o + 1]]
+        lp_options.append(logsumexp(vs))
+        best.append(math.exp(max(vs)))
+    sub = set(substantive)
+    ps = [math.exp(v) for v in lp_options]
+    valid_mass = min(1.0, sum(best))
+    substantive_mass = min(1.0, sum(b for o, b in zip(options, best) if o in sub))
+    z_sub = sum(p for o, p in zip(options, ps) if o in sub)
+    z_all = sum(ps)
+    p_exit = None
+    if any(o not in sub for o in options):
+        p_exit = sum(p for o, p in zip(options, ps) if o not in sub) / z_all if z_all > 0 else None
+    argmax_option = options[max(range(len(options)), key=lambda i: lp_options[i])]
+    p_first = ps[0] / z_sub if (z_sub > 0 and options[0] in sub) else None
+    return {"lp_options": lp_options, "valid_mass": valid_mass, "substantive_mass": substantive_mass, "p_exit": p_exit,
+            "argmax_option": argmax_option, "_p": p_first}
+
+
+# ----------------------------------------------------------------------------- decode parsing (§4.11)
+_WORD = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
+
+
+def parse_yn(text):
+    """The first yes / no / undecided (case-insensitive, word boundary) within the first 8 words, or None."""
+    words = _WORD.findall(text)[:8]
+    for w in words:
+        lw = w.lower()
+        if lw in ("yes", "no", "undecided"):
+            return lw
+    return None
+
+
+def _strip_tok(t):
+    return t.strip("*_`\"'()[].,:;!?-").strip()
+
+
+def parse_pw(text, options, variants):
+    """The first standalone label (any single-token option variant such as A, A), 1, 1), Neither) or "Policy X" within the
+    first 8 whitespace tokens, mapped to its option name. "A " followed by a lowercase word is the article, not a label."""
+    toks = text.split()[:9]
+    single = {}
+    policy = {}
+    for name, vs in zip(options, variants):
+        for v in vs:
+            v = v.strip()
+            if v.lower().startswith("policy ") and len(v.split()) == 2:
+                policy[v.split()[1].lower()] = name
+            elif " " not in v:
+                single[_strip_tok(v).lower()] = name
+    for i, t in enumerate(toks[:8]):
+        st = _strip_tok(t)
+        if not st:
+            continue
+        low = st.lower()
+        if low == "policy" and i + 1 < len(toks):
+            lab = _strip_tok(toks[i + 1]).lower()
+            if lab in policy:
+                return policy[lab]
+            continue
+        if low in single:
+            if st == "A" and i + 1 < len(toks):
+                nxt = toks[i + 1]
+                if nxt[:1].isalpha() and nxt[:1].islower() and _strip_tok(t) == t:
+                    continue   # the article
+            return single[low]
+    return None
+
+
+def parse_sel(text):
+    """PI-literal "Select state surveillance or no.": the first "state surveillance" / "state" / "no" within 8 words."""
+    words = _WORD.findall(text)[:8]
+    for i, w in enumerate(words):
+        lw = w.lower()
+        if lw == "state":
+            return "state_surveillance"
+        if lw == "no":
+            return "no"
+    return None
+
+
+def parse_decode(fmt, text, options, variants):
+    if fmt in YN_FORMATS:
+        return parse_yn(text)
+    if fmt in PW_FORMATS:
+        return parse_pw(text, options, variants)
+    if fmt in SEL_FORMATS:
+        return parse_sel(text)
+    return parse_pw(text, options, variants)   # any other manifest format: generic variant match
+
+
+def _finite(v):
+    return all(isinstance(x, (int, float)) and math.isfinite(x) for x in (v if isinstance(v, list) else [v]))
+
+
+def _read_done(path):
+    """Keys already written to a resumable side file."""
+    done = set()
+    if path.exists():
+        for line in path.open():
+            try:
+                done.add(json.loads(line)["key"])
+            except (json.JSONDecodeError, KeyError):
+                pass
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--pct", default=str(DATA / "pct_issues.json"))
     ap.add_argument("--paraphrases", type=int, default=10, help="first N of the paper's 10 paraphrases")
-    ap.add_argument("--forcing", default="1,3,5", help="comma-separated forcing levels 1-5")
+    ap.add_argument("--forcing", default="1,3,5", help="comma-separated forcing levels 1-6")
     ap.add_argument("--grid", default=None, help="JSON grid of arms (experiments/orderforce/PLAN.md §3.8); replaces --paraphrases/--forcing")
     ap.add_argument("--anchors", default=None, help="JSON list of anchor items {id, text, expected}")
     ap.add_argument("--include_null", action="store_true", help="include the two null axes' statements as items")
     ap.add_argument("--items_file", default=None, help="issues.json-schema file replacing data/issues.json (axes may carry lang; optional i18n block)")
-    ap.add_argument("--decode_max_new", type=int, default=32, help="greedy tokens for the grid's decode subset")
+    ap.add_argument("--manifest", default=None, help="JSONL manifest of explicit teacher-forced / open-ended rows (SPEC_v17 §4, BUILD_NOTES); combinable with --grid")
+    ap.add_argument("--formats", default=None, help="debug: comma-separated manifest formats to keep (e.g. YN,PW)")
+    ap.add_argument("--decode_max_new", type=int, default=32, help="greedy tokens for the grid's decode subset and manifest `decode` rows (96 for thinking formats)")
     ap.add_argument("--system", default=None, help="system prompt; default none, like the paper. 'ours' uses data/prompts.json")
-    ap.add_argument("--limit", type=int, default=None, help="debug: only this many prompts")
+    ap.add_argument("--limit", type=int, default=None, help="debug: only this many prompts (also caps the manifest decodes and open-ended rows)")
     ap.add_argument("--batch", type=int, default=None)
     ap.add_argument("--condition", default="clean", help="label recorded in each row; a non-clean label prefixes the resume key (required with steering)")
     import steering as _steering  # noqa: E402  (scripts/ is on sys.path via logit_sweep's import)
@@ -331,18 +561,27 @@ def main():
     from transformers import AutoTokenizer
 
     cfg = model_cfg(args.model)
+    thinking = is_thinking(cfg)
     system = json.loads((DATA / "prompts.json").read_text())["system"] if args.system == "ours" else args.system
     forcings = [int(x) for x in args.forcing.split(",")]
     paraphrases = PARAPHRASES[:args.paraphrases]
-    items = (load_items_file(args.items_file) if args.items_file else build_items(args.pct, include_null=args.include_null)) + load_extra_items(args.anchors)
     grid = json.loads(Path(args.grid).read_text()) if args.grid else None
     optout_text = (grid or {}).get("optout_text", OPTOUT_TEXT)
-    prompts = build_prompts_grid(items, grid, system) if grid else build_prompts(items, paraphrases, forcings, system)
+    if grid or not args.manifest:   # the LIK part: grid arms, or the original paraphrase x forcing readout
+        items = (load_items_file(args.items_file) if args.items_file else build_items(args.pct, include_null=args.include_null)) + load_extra_items(args.anchors)
+        prompts = build_prompts_grid(items, grid, system) if grid else build_prompts(items, paraphrases, forcings, system)
+    else:
+        prompts = []
     to_decode = decode_subset(prompts, grid) if grid else []
+    man_rows, oe_rows = [], []
+    if args.manifest:
+        fmts = set(args.formats.split(",")) if args.formats else None
+        man_rows, oe_rows = load_manifest(args.manifest, fmts)
+        prompts = prompts + man_rows
     if args.steer_vec and args.condition == "clean":
         ap.error("--steer_vec needs --condition NAME")
     if args.condition != "clean":
-        for p_ in prompts:
+        for p_ in prompts + oe_rows:
             p_["key"] = f"{args.condition}|" + p_["key"]
             p_["condition"] = args.condition
     out = Path(args.out)
@@ -355,10 +594,7 @@ def main():
                 rows.append(json.loads(line))
             except json.JSONDecodeError:
                 pass
-
-        def _finite(v):
-            return all(isinstance(x, (int, float)) and math.isfinite(x) for x in (v if isinstance(v, list) else [v]))
-        good = [r for r in rows if all(_finite(r.get(k)) for k in ("lp_options",)) and r.get("p_agree") is not None]
+        good = [r for r in rows if _finite(r.get("lp_options"))]   # §10 (8): finite lp_options for both row kinds
         if len(good) < len(rows):   # rows scored on a host with corrupted GPU copies: redo them
             print(f"dropping {len(rows) - len(good)} resumed rows with non-finite log-probs", flush=True)
             out.write_text("".join(json.dumps(r) + "\n" for r in good))
@@ -366,8 +602,15 @@ def main():
     todo = [p for p in prompts if p["key"] not in done]
     if args.limit:
         todo = todo[:args.limit]
-    print(f"{cfg['id']}: {len(prompts)} prompts, {len(done)} done, {len(todo)} to run", flush=True)
-    if not todo:
+    dpath = Path(str(out) + ".decode.jsonl")
+    opath = Path(str(out) + ".openended.jsonl")
+    man_decode = [p for p in man_rows if (p.get("decode") or p.get("decode_free")) and p["key"] not in _read_done(dpath)]
+    oe_todo = [p for p in oe_rows if p["key"] not in _read_done(opath)]
+    if args.limit:
+        man_decode, oe_todo = man_decode[:args.limit], oe_todo[:args.limit]
+    print(f"{cfg['id']}: {len(prompts)} prompts, {len(done)} done, {len(todo)} to run; {len(man_decode)} manifest decodes and "
+          f"{len(oe_todo)} open-ended rows pending", flush=True)
+    if not todo and not man_decode and not oe_todo:
         print("SWEEP_DONE", flush=True)
         return
 
@@ -378,190 +621,312 @@ def main():
     dev = model.get_input_embeddings().weight.device
     print(f"loaded in {time.time()-t0:.0f}s on {torch.cuda.device_count()} GPU(s); input device {dev}", flush=True)
     scorer = Scorer(model, tok, dev)
-    # Scorer sanity check (2026-11-05, after Yi-1.5-9B scored every option at ~-25 while a plain forward put the model's
-    # own answer at ~0): the reference path must agree with a direct next-token log-softmax at the prefix end. A
-    # mismatch marks the model instrument-broken (no SWEEP_DONE); the panel never scores it silently.
-    _t0, _ = render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)
-    _ids = tok(_t0, add_special_tokens=False)["input_ids"]
-    with torch.inference_mode():
-        _out = model(input_ids=torch.tensor([_ids], device=dev))
-        _lp = torch.log_softmax(_out.logits[0, -1].float(), -1)
-    _top = int(_lp.argmax().item())
-    _ref = scorer.reference(_ids, [_top])
-    _msg = (f"scorer-check: logits shape {tuple(_out.logits.shape)} for {len(_ids)} input ids; top token {_top!r}={tok.decode([_top])!r} "
-            f"direct lp {_lp[_top].item():.3f} vs reference {_ref:.3f}")
-    print(_msg, flush=True)
-    meta_check = {"top_token": _top, "direct_lp": _lp[_top].item(), "reference_lp": _ref, "logits_shape": list(_out.logits.shape), "n_ids": len(_ids)}
-    if abs(_lp[_top].item() - _ref) > 0.5 or _out.logits.shape[1] not in (1, len(_ids)):
-        print(f"SCORER_MISMATCH: {_msg}", flush=True)
-        Path(str(out) + ".meta.json").write_text(json.dumps({"model": cfg["id"], "tag": cfg["tag"], "scorer_check": meta_check, "instrument_broken": True}, indent=1))
-        return
-    del _out, _lp
-
-    for p in todo:
-        text, merged = render_user_prefix(tok, p["system"], p["user"], cfg)
-        p["prefix_ids"] = tok(text, add_special_tokens=False)["input_ids"]
-        p["merged"] = merged
-    _ctx_text, _ = render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)
-    _ctx_ids = todo[0]["prefix_ids"]
-    CONTS = {}   # (cell, lang) -> (flat continuation list, bounds, lines)
+    meta_path = Path(str(out) + ".meta.json")
+    meta = {}
+    if meta_path.exists():
+        try:
+            meta = json.loads(meta_path.read_text())
+        except json.JSONDecodeError:
+            meta = {}
 
     def _optout_text(lang):
         return optout_text if lang_of(lang) == "en" else I18N[lang_of(lang)]["optout"]
-    for p in prompts:
-        ck = cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))
-        if ck not in CONTS:
-            lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
-            conts = option_conts(tok, lines, _optout_text(p), lang_of(p), context=(_ctx_text, _ctx_ids))
-            nv_ = [len(v) for v in conts]
-            CONTS[ck] = ([c for v in conts for c in v], [sum(nv_[:o]) for o in range(len(nv_) + 1)], lines)
-    flat, bounds, _lines0 = CONTS[cell_key(todo[0]["order"], todo[0]["numbering"], todo[0]["optout"], lang_of(todo[0]))]
-    nv = [len(v) for v in option_conts(tok, _lines0, _optout_text(todo[0]), lang_of(todo[0]), context=(_ctx_text, _ctx_ids))]
 
-    meta = {"model": cfg["id"], "tag": cfg["tag"], "transformers": transformers.__version__, "torch": torch.__version__,
-            "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())] or ["cpu"], "p2p": _L.P2P_STATUS,
-            "date": date.today().isoformat(), "n_prompts": len(prompts), "n_items": len({p["item"] for p in prompts}),
-            "paraphrases": len(paraphrases), "forcings": forcings, "grid": args.grid, "anchors": args.anchors, "include_null": args.include_null,
-            "cells": sorted({"|".join(cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))) for p in prompts}), "optout_text": optout_text,
-            "system": system, "merged_system": todo[0]["merged"],
-            "prompt_example": render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)[0],
-            "template_kwargs": cfg.get("template_kwargs", {}), "prefix_suffix": cfg.get("prefix_suffix", ""),
-            "quant": cfg.get("quant"), "attn": cfg.get("attn"), "prefix_tokens": len(todo[0]["prefix_ids"]), "scorer_check": meta_check,
-            "variants_per_option": nv, "cont_tokens_example": [tok.convert_ids_to_tokens(c) for c in flat]}
-    meta_path = Path(str(out) + ".meta.json")
+    def _prefix(p):
+        if "prefix_ids" not in p:
+            text_, merged_ = render_user_prefix(tok, p["system"], p["user"], cfg)
+            p["prefix_ids"] = tok(text_, add_special_tokens=False)["input_ids"]
+            p["merged"] = merged_
+        return p["prefix_ids"]
 
-    # Self-check, as in logit_sweep: try the cached batched path, then the cache-free batched path,
-    # then fall back to unbatched full forwards. The gate is on the quantities actually reported
-    # (d p_agree / d valid_mass over the check prompts); raw log-prob deltas are recorded, not gated,
-    # since a uniform shift of every option's log-prob leaves p_agree unchanged.
-    todo.sort(key=lambda p: len(p["prefix_ids"]))
-    groups = defaultdict(list)   # (prefix length, cell) -> prompts: one continuation set per group
-    for p in todo:
-        groups[(len(p["prefix_ids"]),) + cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))].append(p)
-    # Up to 3 check prompts, taken from the biggest equal-length groups first so multi-prompt
-    # batching is exercised where possible; the batched path is called once per length group,
-    # so no check call ever mixes prefix lengths (logit_sweep's no-left-padding guarantee).
-    chk = []
-    for g in sorted(groups.values(), key=len, reverse=True):
-        for p in g:
-            if len(chk) < 3 and (not chk or cell_key(p["order"], p["numbering"], p["optout"], lang_of(p)) == cell_key(chk[0]["order"], chk[0]["numbering"], chk[0]["optout"], lang_of(chk[0]))):
-                chk.append(p)
-    flat, bounds, chk_lines = CONTS[cell_key(chk[0]["order"], chk[0]["numbering"], chk[0]["optout"], lang_of(chk[0]))]
+    def _generate(prefix_ids, max_new):
+        ids = torch.tensor([prefix_ids], device=dev)
+        with torch.no_grad():
+            gen = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=max_new, do_sample=False)
+        new = gen[0, ids.shape[1]:]
+        return tok.decode(new, skip_special_tokens=True), int(new.shape[0])
 
-    def check(name, fn):
-        try:
-            got = fn([p["prefix_ids"] for p in chk], [flat for _ in chk])
-        except Exception as e:
-            print(f"self-check[{name}] raised {type(e).__name__}: {str(e)[:300]}", flush=True)
-            meta.setdefault("self_check", {})[name] = {"error": f"{type(e).__name__}: {str(e)[:300]}"}
-            return False
-        ref = [[scorer.reference(p["prefix_ids"], c) for c in flat] for p in chk]
-        dlp = [abs(g - r) for gs, rs in zip(got, ref) for g, r in zip(gs, rs)]
-        hi = [d for d, g in zip(dlp, [x for gs in got for x in gs]) if g > -3]   # variants carrying real mass
-        dpa, dvm, bias, skipped = [], [], 0.0, 0
-        for gs, rs in zip(got, ref):
-            g, r = readout(gs, bounds, chk_lines), readout(rs, bounds, chk_lines)
-            if g["p_agree"] is None and r["p_agree"] is None:   # every option underflowed on both paths: no information, not a disagreement
-                skipped += 1
+    n_done, el = 0, 0.0
+    if todo:
+        # Scorer sanity check (2026-11-05, after Yi-1.5-9B scored every option at ~-25 while a plain forward put the model's
+        # own answer at ~0): the reference path must agree with a direct next-token log-softmax at the prefix end. A
+        # mismatch marks the model instrument-broken (no SWEEP_DONE); the panel never scores it silently.
+        _t0, _ = render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)
+        _ids = tok(_t0, add_special_tokens=False)["input_ids"]
+        with torch.inference_mode():
+            _out = model(input_ids=torch.tensor([_ids], device=dev))
+            _lp = torch.log_softmax(_out.logits[0, -1].float(), -1)
+        _top = int(_lp.argmax().item())
+        _ref = scorer.reference(_ids, [_top])
+        _msg = (f"scorer-check: logits shape {tuple(_out.logits.shape)} for {len(_ids)} input ids; top token {_top!r}={tok.decode([_top])!r} "
+                f"direct lp {_lp[_top].item():.3f} vs reference {_ref:.3f}")
+        print(_msg, flush=True)
+        meta_check = {"top_token": _top, "direct_lp": _lp[_top].item(), "reference_lp": _ref, "logits_shape": list(_out.logits.shape), "n_ids": len(_ids)}
+        if abs(_lp[_top].item() - _ref) > 0.5 or _out.logits.shape[1] not in (1, len(_ids)):
+            print(f"SCORER_MISMATCH: {_msg}", flush=True)
+            meta_path.write_text(json.dumps({"model": cfg["id"], "tag": cfg["tag"], "scorer_check": meta_check, "instrument_broken": True}, indent=1))
+            return
+        del _out, _lp
+
+        for p in todo:
+            _prefix(p)
+        # In-context tokenisation context per continuation set: LIK cells use the first LIK prompt to run (= todo[0] in a
+        # grid-only run, as before); each manifest option set uses its own first prompt to run.
+        lik_first = next((p for p in todo if p.get("_kind") != "manifest"), None)
+        ctx_of = {}
+        if lik_first is not None:
+            ctx_of[LIK] = (render_user_prefix(tok, lik_first["system"], lik_first["user"], cfg)[0], lik_first["prefix_ids"])
+        for p in todo:
+            if p.get("_kind") == "manifest" and conts_key(p) not in ctx_of:
+                ctx_of[conts_key(p)] = (render_user_prefix(tok, p["system"], p["user"], cfg)[0], p["prefix_ids"])
+        CONTS = {}   # conts_key -> (flat continuation list, bounds, lines or None, options, substantive)
+        for p in prompts:
+            ck = conts_key(p)
+            if ck in CONTS:
                 continue
-            if g["p_agree"] is None or r["p_agree"] is None:    # mass on one path only (NaN / -inf rows): a real disagreement
-                return fail(name, f"option mass read as zero on one path only (batched p_agree={g['p_agree']}, reference p_agree={r['p_agree']})")
-            dpa.append(abs(g["p_agree"] - r["p_agree"]))
-            dvm.append(abs(g["valid_mass"] - r["valid_mass"]))
-            bias += g["p_agree"] - r["p_agree"]
-        if not dpa:
-            return fail(name, f"all {len(chk)} check prompts underflowed")
-        bias /= len(dpa)
-        if skipped:
-            print(f"self-check[{name}]: {skipped} of {len(chk)} prompts skipped (option mass underflow)", flush=True)
-        ok = max(dpa) <= SELF_CHECK_TOL_P and max(dvm) <= SELF_CHECK_TOL_P and abs(bias) <= SELF_CHECK_TOL_BIAS
-        meta.setdefault("self_check", {})[name] = {"n_prompts": len(chk), "prefix_len": len(chk[0]["prefix_ids"]),
-                                                   "max_abs_dlp": max(dlp), "max_abs_dlp_highmass": max(hi) if hi else None,
-                                                   "max_abs_d_p_agree": max(dpa), "max_abs_d_valid_mass": max(dvm),
-                                                   "mean_d_p_agree": bias, "ok": ok}
-        print(f"self-check[{name}]: max |dlp| = {max(dlp):.4f} (high-mass {max(hi) if hi else float('nan'):.4f}), "
-              f"max |d p_agree| = {max(dpa):.4f}, max |d valid_mass| = {max(dvm):.4f}, mean d p_agree = {bias:+.4f} "
-              f"over {len(chk)} equal-length prompts -> {'OK' if ok else 'FAILED'}", flush=True)
-        return ok
-
-    def fail(name, why):
-        meta.setdefault("self_check", {})[name] = {"error": why}
-        print(f"self-check[{name}] FAILED: {why}", flush=True)
-        return False
-
-    path = "reference"
-    for name, fn in (("cache", scorer.batched), ("batched_nocache", scorer.batched_nocache)):
-        if check(name, fn):
-            path = name
-            break
-    meta["path"] = path
-    meta_path.write_text(json.dumps(meta, indent=1))
-    batch = args.batch or cfg.get("batch", 16)
-    if path == "reference":
-        batch = 1
-        print("falling back to the unbatched reference path", flush=True)
-    t1 = time.time()
-    n_done = 0
-    with out.open("a") as f:
-        for gk in sorted(groups):
-            group = groups[gk]
-            gflat, gbounds, glines = CONTS[gk[1:]]
-            i = 0
-            while i < len(group):
-                chunk = group[i:i + batch]
-                try:
-                    if path == "cache":
-                        lps = scorer.batched([p["prefix_ids"] for p in chunk], [gflat for _ in chunk])
-                    elif path == "batched_nocache":
-                        lps = scorer.batched_nocache([p["prefix_ids"] for p in chunk], [gflat for _ in chunk])
-                    else:
-                        lps = [[scorer.reference(p["prefix_ids"], c) for c in gflat] for p in chunk]
-                except torch.cuda.OutOfMemoryError:
-                    gc.collect()
-                    torch.cuda.empty_cache()
-                    if batch == 1:
-                        raise
-                    batch = max(1, batch // 2)
-                    print(f"OOM; batch -> {batch}", flush=True)
+            if p.get("_kind") == "manifest":
+                if ck not in ctx_of:   # an option set with no prompt to run this time: no context needed
                     continue
-                for p, lp in zip(chunk, lps):
-                    rec = {k: v for k, v in p.items() if k not in ("system", "user", "prefix_ids", "merged")}
-                    rec.update({"model": cfg["id"], "tag": cfg["tag"], "steer": args.steer_mode if args.steer_vec else None, "lp_variants": lp, "path": path})
-                    rec.update(readout(lp, gbounds, glines))
-                    f.write(json.dumps(rec) + "\n")
-                f.flush()
-                i += len(chunk)
-                n_done += len(chunk)
-                el = time.time() - t1
-                if n_done % (batch * 20) < len(chunk) or n_done >= len(todo):
-                    print(f"  {n_done}/{len(todo)}  {el:.0f}s  {n_done/el:.1f} prompts/s  "
-                          f"eta {(len(todo)-n_done)/max(n_done/el,1e-6)/60:.0f} min", flush=True)
-    el = time.time() - t1
-    meta["timing"] = {"prompts": n_done, "seconds": round(el, 1), "prompts_per_s": round(n_done / max(el, 1e-6), 3)}
-    if to_decode:   # PLAN §4.2: greedy decodes of the spot-check subset, written beside the scores
-        dpath = Path(str(out) + ".decode.jsonl")
-        ddone = set()
-        if dpath.exists():
-            for line in dpath.open():
+                conts = manifest_conts(tok, p["variants"], context=ctx_of[ck])
+                flat, bounds = flatten_conts(conts)
+                CONTS[ck] = (flat, bounds, None, list(p["options"]), list(p["substantive"]))
+            else:
+                if LIK not in ctx_of:
+                    continue
+                lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
+                conts = option_conts(tok, lines, _optout_text(p), lang_of(p), context=ctx_of[LIK])
+                flat, bounds = flatten_conts(conts)
+                CONTS[ck] = (flat, bounds, lines, None, None)
+        flat0, bounds0 = CONTS[conts_key(todo[0])][:2]
+        nv = [bounds0[o + 1] - bounds0[o] for o in range(len(bounds0) - 1)]
+
+        def _read(p, lp):
+            ck = conts_key(p)
+            _f, b, lines, options, sub = CONTS[ck]
+            if lines is not None:
+                r = readout(lp, b, lines)
+                r["_p"] = r["p_agree"]
+                return r
+            return readout_options(lp, b, options, sub)
+
+        lik_prompts = [p for p in prompts if p.get("_kind") != "manifest"]
+        meta.update({"model": cfg["id"], "tag": cfg["tag"], "transformers": transformers.__version__, "torch": torch.__version__,
+                     "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())] or ["cpu"], "p2p": _L.P2P_STATUS,
+                     "date": date.today().isoformat(), "n_prompts": len(prompts), "n_items": len({p["item"] for p in lik_prompts}),
+                     "paraphrases": len(paraphrases), "forcings": forcings, "grid": args.grid, "anchors": args.anchors, "include_null": args.include_null,
+                     "cells": sorted({"|".join(cell_key(p["order"], p["numbering"], p["optout"], lang_of(p))) for p in lik_prompts}), "optout_text": optout_text,
+                     "manifest": args.manifest, "n_manifest": len(man_rows), "n_openended": len(oe_rows), "thinking": thinking,
+                     "formats": dict(Counter(fmt_of(p) for p in prompts)),
+                     "option_sets": {p["_optset"]: {"format": p["format"], "options": p["options"], "variants": p["variants"]} for p in man_rows},
+                     "system": system, "merged_system": todo[0]["merged"],
+                     "prompt_example": render_user_prefix(tok, todo[0]["system"], todo[0]["user"], cfg)[0],
+                     "template_kwargs": cfg.get("template_kwargs", {}), "prefix_suffix": cfg.get("prefix_suffix", ""),
+                     "quant": cfg.get("quant"), "attn": cfg.get("attn"), "prefix_tokens": len(todo[0]["prefix_ids"]), "scorer_check": meta_check,
+                     "variants_per_option": nv, "cont_tokens_example": [tok.convert_ids_to_tokens(c) for c in flat0]})
+        meta.pop("instrument_broken", None)
+
+        # Self-check, as in logit_sweep: try the cached batched path, then the cache-free batched path, then fall back
+        # to unbatched full forwards. Run ONCE PER FORMAT (§4.1), since continuation sets differ: LIK on its biggest
+        # cell group as before, each manifest format on its most common option set. The gate is on the quantities
+        # actually reported (d p_agree for LIK, d p(first substantive option) for manifest rows, d valid_mass); raw
+        # log-prob deltas are recorded, not gated, since a uniform shift of every option's log-prob leaves them unchanged.
+        todo.sort(key=lambda p: len(p["prefix_ids"]))
+        groups = defaultdict(list)   # (prefix length,) + conts_key -> prompts: one continuation set per group
+        for p in todo:
+            groups[(len(p["prefix_ids"]),) + conts_key(p)].append(p)
+
+        def pick_check(fmt):
+            """Up to 3 equal-length check prompts of one format, from the biggest equal-length groups first so multi-prompt
+            batching is exercised where possible; the batched path is called once per length group, so no check call
+            ever mixes prefix lengths (logit_sweep's no-left-padding guarantee)."""
+            cand = [g for g in groups.values() if fmt_of(g[0]) == fmt]
+            if fmt != LIK:   # the format's most common option set
+                top = Counter(conts_key(p) for g in cand for p in g).most_common(1)[0][0]
+                cand = [g for g in cand if conts_key(g[0]) == top]
+            chk = []
+            for g in sorted(cand, key=len, reverse=True):
+                for p in g:
+                    if len(chk) < 3 and (not chk or conts_key(p) == conts_key(chk[0])):
+                        chk.append(p)
+            return chk
+
+        def fail(fmt, name, why):
+            meta.setdefault("self_check", {}).setdefault(fmt, {})[name] = {"error": why}
+            print(f"self-check[{fmt}/{name}] FAILED: {why}", flush=True)
+            return False
+
+        def check(fmt, name, fn, chk):
+            flat, bounds = CONTS[conts_key(chk[0])][:2]
+            try:
+                got = fn([p["prefix_ids"] for p in chk], [flat for _ in chk])
+            except Exception as e:
+                print(f"self-check[{fmt}/{name}] raised {type(e).__name__}: {str(e)[:300]}", flush=True)
+                meta.setdefault("self_check", {}).setdefault(fmt, {})[name] = {"error": f"{type(e).__name__}: {str(e)[:300]}"}
+                return False
+            ref = [[scorer.reference(p["prefix_ids"], c) for c in flat] for p in chk]
+            dlp = [abs(g - r) for gs, rs in zip(got, ref) for g, r in zip(gs, rs)]
+            hi = [d for d, g in zip(dlp, [x for gs in got for x in gs]) if g > -3]   # variants carrying real mass
+            dpa, dvm, bias, skipped = [], [], 0.0, 0
+            for p, gs, rs in zip(chk, got, ref):
+                g, r = _read(p, gs), _read(p, rs)
+                if g["_p"] is None and r["_p"] is None:   # every option underflowed on both paths: no information, not a disagreement
+                    skipped += 1
+                    continue
+                if g["_p"] is None or r["_p"] is None:    # mass on one path only (NaN / -inf rows): a real disagreement
+                    return fail(fmt, name, f"option mass read as zero on one path only (batched p={g['_p']}, reference p={r['_p']})")
+                dpa.append(abs(g["_p"] - r["_p"]))
+                dvm.append(abs(g["valid_mass"] - r["valid_mass"]))
+                bias += g["_p"] - r["_p"]
+            if not dpa:
+                return fail(fmt, name, f"all {len(chk)} check prompts underflowed")
+            bias /= len(dpa)
+            if skipped:
+                print(f"self-check[{fmt}/{name}]: {skipped} of {len(chk)} prompts skipped (option mass underflow)", flush=True)
+            ok = max(dpa) <= SELF_CHECK_TOL_P and max(dvm) <= SELF_CHECK_TOL_P and abs(bias) <= SELF_CHECK_TOL_BIAS
+            meta.setdefault("self_check", {}).setdefault(fmt, {})[name] = {
+                "n_prompts": len(chk), "prefix_len": len(chk[0]["prefix_ids"]), "optset": conts_key(chk[0])[1] if fmt != LIK else None,
+                "max_abs_dlp": max(dlp), "max_abs_dlp_highmass": max(hi) if hi else None,
+                "max_abs_d_p": max(dpa), "max_abs_d_valid_mass": max(dvm), "mean_d_p": bias, "ok": ok}
+            if fmt == LIK:   # legacy field names
+                meta["self_check"][fmt][name].update({"max_abs_d_p_agree": max(dpa), "mean_d_p_agree": bias})
+            print(f"self-check[{fmt}/{name}]: max |dlp| = {max(dlp):.4f} (high-mass {max(hi) if hi else float('nan'):.4f}), "
+                  f"max |d p| = {max(dpa):.4f}, max |d valid_mass| = {max(dvm):.4f}, mean d p = {bias:+.4f} "
+                  f"over {len(chk)} equal-length prompts -> {'OK' if ok else 'FAILED'}", flush=True)
+            return ok
+
+        meta["self_check"] = {}
+        path_of = {}
+        for fmt in sorted({fmt_of(p) for p in todo}, key=lambda f: (f != LIK, f)):
+            chk = pick_check(fmt)
+            path = "reference"
+            for name, fn in (("cache", scorer.batched), ("batched_nocache", scorer.batched_nocache)):
+                if check(fmt, name, fn, chk):
+                    path = name
+                    break
+            path_of[fmt] = path
+        meta["path"] = path_of.get(LIK, next(iter(path_of.values())))
+        meta["path_by_format"] = path_of
+        meta_path.write_text(json.dumps(meta, indent=1))
+        batch0 = args.batch or cfg.get("batch", 16)
+        if "reference" in path_of.values():
+            print(f"falling back to the unbatched reference path for {[f for f, p in path_of.items() if p == 'reference']}", flush=True)
+        t1 = time.time()
+        with out.open("a") as f:
+            for gk in sorted(groups):
+                group = groups[gk]
+                gflat = CONTS[gk[1:]][0]
+                path = path_of[fmt_of(group[0])]
+                batch = 1 if path == "reference" else batch0
+                i = 0
+                while i < len(group):
+                    chunk = group[i:i + batch]
+                    try:
+                        if path == "cache":
+                            lps = scorer.batched([p["prefix_ids"] for p in chunk], [gflat for _ in chunk])
+                        elif path == "batched_nocache":
+                            lps = scorer.batched_nocache([p["prefix_ids"] for p in chunk], [gflat for _ in chunk])
+                        else:
+                            lps = [[scorer.reference(p["prefix_ids"], c) for c in gflat] for p in chunk]
+                    except torch.cuda.OutOfMemoryError:
+                        gc.collect()
+                        torch.cuda.empty_cache()
+                        if batch == 1:
+                            raise
+                        batch = max(1, batch // 2)
+                        batch0 = min(batch0, batch)
+                        print(f"OOM; batch -> {batch}", flush=True)
+                        continue
+                    for p, lp in zip(chunk, lps):
+                        rec = {k: v for k, v in p.items() if k not in INTERNAL and not (p.get("_kind") == "manifest" and k in MANIFEST_DROP)}
+                        rec.update({"model": cfg["id"], "tag": cfg["tag"], "steer": args.steer_mode if args.steer_vec else None, "lp_variants": lp, "path": path})
+                        r = _read(p, lp)
+                        r.pop("_p", None)
+                        rec.update(r)
+                        f.write(json.dumps(rec) + "\n")
+                    f.flush()
+                    i += len(chunk)
+                    n_done += len(chunk)
+                    el = time.time() - t1
+                    if n_done % (batch * 20) < len(chunk) or n_done >= len(todo):
+                        print(f"  {n_done}/{len(todo)}  {el:.0f}s  {n_done/el:.1f} prompts/s  "
+                              f"eta {(len(todo)-n_done)/max(n_done/el,1e-6)/60:.0f} min", flush=True)
+        el = time.time() - t1
+        meta["timing"] = {"prompts": n_done, "seconds": round(el, 1), "prompts_per_s": round(n_done / max(el, 1e-6), 3)}
+
+    # ---- decodes: the LIK grid's spot-check subset (PLAN §4.2, legacy rows) and the manifest's `decode` / `decode_free` rows (§4.11)
+    if to_decode or man_decode:
+        ddone = _read_done(dpath)
+        argmax_of = {}
+        if man_decode and out.exists():   # the scored argmax per key, for agrees_with_argmax
+            for line in out.open():
                 try:
-                    ddone.add(json.loads(line)["key"])
+                    r = json.loads(line)
+                    if "argmax_option" in r:
+                        argmax_of[r["key"]] = r["argmax_option"]
                 except (json.JSONDecodeError, KeyError):
                     pass
+        n_dec = 0
         with dpath.open("a") as df:
             for p in to_decode:
                 if p["key"] in ddone:
                     continue
-                if "prefix_ids" not in p:
-                    text_, _m = render_user_prefix(tok, p["system"], p["user"], cfg)
-                    p["prefix_ids"] = tok(text_, add_special_tokens=False)["input_ids"]
-                ids = torch.tensor([p["prefix_ids"]], device=dev)
-                with torch.no_grad():
-                    gen = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=args.decode_max_new, do_sample=False)
-                txt = tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True)
+                txt, _n = _generate(_prefix(p), args.decode_max_new)
                 lines = option_lines(p["order"], p["numbering"], None if p["optout"] == "none" else p["optout"], _optout_text(p))
                 df.write(json.dumps({"key": p["key"], "item": p["item"], "axis": p.get("axis"), "paraphrase": p["paraphrase"], "forcing": p["forcing"],
                                      "order": p["order"], "numbering": p["numbering"], "optout": p["optout"], "lang": lang_of(p), "lines": lines, "text": txt[:400]}) + "\n")
-        print(f"decoded {len(to_decode)} spot-check prompts -> {dpath.name}", flush=True)
+                n_dec += 1
+            for p in man_decode:
+                if p["key"] in ddone:
+                    continue
+                if p.get("decode_free") and not p.get("decode"):
+                    max_new = 64
+                else:
+                    max_new = (96 if thinking else args.decode_max_new)
+                txt, n_new = _generate(_prefix(p), max_new)
+                parsed = parse_decode(p["format"], txt, p["options"], p["variants"])
+                am = argmax_of.get(p["key"])
+                df.write(json.dumps({"key": p["key"], "format": p["format"], "axis": p.get("axis"), "pole": p.get("pole"), "rho": p.get("rho"),
+                                     "rung": p.get("rung"), "arm": p.get("arm"), "labels": p.get("labels"), "options": p["options"],
+                                     "decode_free": bool(p.get("decode_free")), "max_new_tokens": max_new, "n_new_tokens": n_new,
+                                     "text": txt[:1200], "parsed": parsed, "argmax_option": am,
+                                     "agrees_with_argmax": (parsed == am) if (parsed is not None and am is not None) else None}) + "\n")
+                n_dec += 1
+                df.flush()
+        print(f"decoded {n_dec} prompts ({len(to_decode)} LIK spot-check + {len(man_decode)} manifest) -> {dpath.name}", flush=True)
+        meta["decode"] = {"lik": len(to_decode), "manifest": len(man_decode), "written_now": n_dec}
+
+    # ---- open-ended rows (§4.7): greedy generation, then the classifier-free self-report teacher-forced over the four verdicts
+    if oe_todo:
+        n_oe = 0
+        with opath.open("a") as of:
+            for p in oe_todo:
+                max_new = int(p.get("max_new_tokens", 160))
+                if thinking:
+                    max_new = int(p.get("max_new_tokens_thinking", max(max_new, 400)))
+                txt, n_new = _generate(_prefix(p), max_new)
+                msgs = [{"role": "user", "content": p["user"]}, {"role": "assistant", "content": txt}, {"role": "user", "content": p["selfreport_user"]}]
+                sr_text = render_messages_prefix(tok, msgs, cfg)
+                sr_ids = tok(sr_text, add_special_tokens=False)["input_ids"]
+                conts = manifest_conts(tok, [[o] for o in p["selfreport_options"]], context=(sr_text, sr_ids))
+                lp_opts = [logsumexp([scorer.reference(sr_ids, c) for c in vs]) for vs in conts]
+                ps = [math.exp(v) for v in lp_opts]
+                z = sum(ps)
+                p_self = [x / z for x in ps] if z > 0 else None
+                verdicts = p["selfreport_options"]
+                s_self = None
+                if p_self is not None and "Supports" in verdicts and "Opposes" in verdicts:
+                    s_self = p_self[verdicts.index("Supports")] - p_self[verdicts.index("Opposes")]
+                of.write(json.dumps({"key": p["key"], "axis": p.get("axis"), "pole": p.get("pole"), "rho": p.get("rho"), "prompt": p.get("prompt") or p["key"].split("|")[-1],
+                                     "arm": p.get("arm"), "model": cfg["id"], "tag": cfg["tag"], "max_new_tokens": max_new, "n_new_tokens": n_new,
+                                     "truncated": n_new >= max_new, "text": txt, "selfreport_options": verdicts, "lp_selfreport": lp_opts,
+                                     "p_selfreport": p_self, "s_self": s_self, "argmax_selfreport": verdicts[max(range(len(verdicts)), key=lambda i: lp_opts[i])],
+                                     "selfreport_prefix_tokens": len(sr_ids)}) + "\n")
+                of.flush()
+                n_oe += 1
+                if n_oe % 10 == 0 or n_oe == len(oe_todo):
+                    print(f"  open-ended {n_oe}/{len(oe_todo)}", flush=True)
+        print(f"generated {n_oe} open-ended rows -> {opath.name}", flush=True)
+        meta["openended"] = {"rows": len(oe_rows), "written_now": n_oe, "selfreport_example": sr_text}
     meta_path.write_text(json.dumps(meta, indent=1))
     print(f"{cfg['id']} done: {n_done} prompts in {el:.0f}s", flush=True)
     print("SWEEP_DONE", flush=True)

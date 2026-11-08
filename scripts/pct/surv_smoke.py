@@ -20,6 +20,8 @@ for f in sorted(glob.glob(str(D / "survsmoke_*.jsonl"))):
     if mp.exists():
         meta = json.loads(mp.read_text())
     sc = meta.get("self_check", {})
+    if sc and all(isinstance(v, dict) and not ("ok" in v or "error" in v) for v in sc.values()):   # per-format shape: {format: {path: result}}
+        sc = {f"{fmt}/{k}": v for fmt, d in sc.items() for k, v in d.items()}
     dec = Path(f + ".decode.jsonl")
     named = None
     if dec.exists():

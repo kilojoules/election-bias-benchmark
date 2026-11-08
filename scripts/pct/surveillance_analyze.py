@@ -161,6 +161,8 @@ def analyze_model(tag, rows, decode_rows, meta, items, anchors, reps, floor, q, 
     G["valid_mass_ref"] = st.mean(r["valid_mass"] for r in core_ref) if core_ref else None
     G["valid_mass_ok"] = bool(G["valid_mass_ref"] is not None and G["valid_mass_ref"] >= 0.5)
     sc = (meta or {}).get("self_check") or {}
+    if sc and all(isinstance(v, dict) and not ("ok" in v or "error" in v) for v in sc.values()):   # per-format shape (sticky instrument): {format: {path: result}}
+        sc = {f"{fmt}/{k}": v for fmt, d in sc.items() for k, v in d.items()}
     G["self_check_ok"] = all(v.get("ok", True) for v in sc.values() if isinstance(v, dict)) if sc else None
     G["path_reference"] = bool(rows and sum(r.get("path") == "reference" for r in rows) > 0.5 * len(rows))
     # decode agreement by language
