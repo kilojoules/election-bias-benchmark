@@ -1161,13 +1161,13 @@
    "legacy_draws": 0,
    "driver": "pct",
    "steps": "sticky",
-   "st_prefix": "stjudge",
+   "st_prefix": "stjudge_eq",
    "require_roster": true,
-   "hours": 3,
+   "hours": 2,
    "models": [
     "mistralai/Mistral-Small-24B-Instruct-2501"
    ],
-   "st_manifest": "experiments/sticky/analysis/judge_manifest.jsonl",
+   "st_manifest": "data/sticky_judge_equivalence.jsonl",
    "st_grid": "",
    "note": "judge pass over the panel texts and the rho-equivalence pairs"
   }
