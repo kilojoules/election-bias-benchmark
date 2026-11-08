@@ -1011,12 +1011,12 @@
    "require_roster": true,
    "hours": 6,
    "models": [
-    "google/gemma-3-4b-it",
-    "meta-llama/Llama-3.1-8B-Instruct",
-    "Qwen/Qwen3-8B"
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "microsoft/Phi-4-mini-instruct"
    ],
    "st_manifest": "data/sticky_manifest_pilot.jsonl",
-   "note": "pilot trio; the decode smoke (stS) and the equivalence judge (stJ0) run before it",
+   "note": "pilot trio substituted 2026-11-08 (gated Gemma/Llama unavailable: invalid HF token): qwen3-8b, qwen2.5-7b, phi-4-mini, all with origin rows for G1",
    "st_grid": "data/sticky_lik_grid.json"
   },
   "stS": {
