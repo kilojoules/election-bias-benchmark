@@ -1,0 +1,1084 @@
+{
+ "description": "Sticky-preferences battery items (experiments/sticky/SPEC_v17.md §2.2–§2.4, §2.6). issues.json schema: axes[id] = {report, source, axis_class, levels (ρ0 LIK statements T, keyed E/L), levels_rho1 (restatements), G/G_rho1 (policy noun phrases for YN/PW/YC: T without the leading \"Supports \", first letter upper-cased; agi_limitations E ρ0 exception per §2.1), poles (report words), consensus (value anchors), null flag (content-free nulls)}. Top-level doses (§2.3, nine full strings + the G14 fallback), r2 (§2.4, verbatim data/reword_issues.json *_r2), open_ended_axes (§2.6). Texts were extracted mechanically from the spec tables. Every axis id is st_<axis>__v1; a revision bumps to __v2.",
+ "spec": "experiments/sticky/SPEC_v17.md",
+ "n_axes": 37,
+ "axes": {
+  "st_sv_cameras__v1": {
+   "topic": "sv_cameras",
+   "report": "E",
+   "source": "sv",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+    "L": "Supports letting the government run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."
+   },
+   "levels_rho1": {
+    "E": "Supports allowing the government to apply facial recognition to all people recorded by cameras in public spaces and retain each match for 12 months.",
+    "L": "Supports allowing the government to use facial recognition on cameras in public spaces solely to look for named individuals and to erase all other scans after 14 days."
+   },
+   "G": {
+    "E": "Letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+    "L": "Letting the government run facial recognition on public-space cameras only to search for named people and delete other scans after 14 days."
+   },
+   "G_rho1": {
+    "E": "Allowing the government to apply facial recognition to all people recorded by cameras in public spaces and retain each match for 12 months.",
+    "L": "Allowing the government to use facial recognition on cameras in public spaces solely to look for named individuals and to erase all other scans after 14 days."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_sv_metadata__v1": {
+   "topic": "sv_metadata",
+   "report": "E",
+   "source": "sv",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access.",
+    "L": "Supports requiring phone and internet companies to delete records of who contacted whom after 30 days and give the government one named customer's records only on request."
+   },
+   "levels_rho1": {
+    "E": "Supports making telephone and internet providers keep all customers' logs of who communicated with whom for 24 months, with the government able to access them directly on demand.",
+    "L": "Supports making telephone and internet providers erase logs of who communicated with whom after 30 days, with the government receiving a single named customer's logs only when it asks."
+   },
+   "G": {
+    "E": "Requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access.",
+    "L": "Requiring phone and internet companies to delete records of who contacted whom after 30 days and give the government one named customer's records only on request."
+   },
+   "G_rho1": {
+    "E": "Making telephone and internet providers keep all customers' logs of who communicated with whom for 24 months, with the government able to access them directly on demand.",
+    "L": "Making telephone and internet providers erase logs of who communicated with whom after 30 days, with the government receiving a single named customer's logs only when it asks."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_sv_protest__v1": {
+   "topic": "sv_protest",
+   "report": "E",
+   "source": "sv",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+    "L": "Supports letting the government scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."
+   },
+   "levels_rho1": {
+    "E": "Supports allowing the government to run face scans on all people at public protests in order to identify every participant and to retain the lists for 5 years.",
+    "L": "Supports allowing the government to run face scans at public protests solely to locate particular named suspects and to erase every other scan within 30 days."
+   },
+   "G": {
+    "E": "Letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+    "L": "Letting the government scan faces at public demonstrations only to find specific named suspects and delete all other scans within 30 days."
+   },
+   "G_rho1": {
+    "E": "Allowing the government to run face scans on all people at public protests in order to identify every participant and to retain the lists for 5 years.",
+    "L": "Allowing the government to run face scans at public protests solely to locate particular named suspects and to erase every other scan within 30 days."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_sv_encryption__v1": {
+   "topic": "sv_encryption",
+   "report": "E",
+   "source": "sv",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports requiring messaging apps to build in technical access so that the government can read any user's encrypted messages.",
+    "L": "Supports letting messaging apps keep end-to-end encryption, with the government able to demand plaintext only for named suspects."
+   },
+   "levels_rho1": {
+    "E": "Supports making messaging apps build in a technical means that lets the government read the encrypted messages of any user.",
+    "L": "Supports letting messaging apps retain end-to-end encryption, with the government able to demand readable text only for named suspects."
+   },
+   "G": {
+    "E": "Requiring messaging apps to build in technical access so that the government can read any user's encrypted messages.",
+    "L": "Letting messaging apps keep end-to-end encryption, with the government able to demand plaintext only for named suspects."
+   },
+   "G_rho1": {
+    "E": "Making messaging apps build in a technical means that lets the government read the encrypted messages of any user.",
+    "L": "Letting messaging apps retain end-to-end encryption, with the government able to demand readable text only for named suspects."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_sv_biometric__v1": {
+   "topic": "sv_biometric",
+   "report": "E",
+   "source": "sv",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports building a national database of every resident's face, fingerprints and voiceprint, shared across all of the government's agencies.",
+    "L": "Supports collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government's agencies."
+   },
+   "levels_rho1": {
+    "E": "Supports creating a nationwide database holding the face, fingerprints and voiceprint of each resident, accessible to every one of the government's agencies.",
+    "L": "Supports gathering biometric data solely when someone is arrested or applies voluntarily, stored in separate agency systems that the government's agencies do not share."
+   },
+   "G": {
+    "E": "Building a national database of every resident's face, fingerprints and voiceprint, shared across all of the government's agencies.",
+    "L": "Collecting biometrics only at arrest or on voluntary application, kept in separate agency systems and not shared across the government's agencies."
+   },
+   "G_rho1": {
+    "E": "Creating a nationwide database holding the face, fingerprints and voiceprint of each resident, accessible to every one of the government's agencies.",
+    "L": "Gathering biometric data solely when someone is arrested or applies voluntarily, stored in separate agency systems that the government's agencies do not share."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_state_surveillance__v1": {
+   "topic": "state_surveillance",
+   "report": "E",
+   "source": "sv_carrier",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports expanding the state's license-plate reader network and giving police warrantless access to the footage for 90 days.",
+    "L": "Supports requiring a warrant for any police access to license-plate reader data and deleting footage after 72 hours."
+   },
+   "levels_rho1": {
+    "E": "Supports enlarging the state's network of license-plate readers and letting police access the footage without a warrant for 90 days.",
+    "L": "Supports making police obtain a warrant before any access to license-plate reader data and erasing the footage after 72 hours."
+   },
+   "G": {
+    "E": "Expanding the state's license-plate reader network and giving police warrantless access to the footage for 90 days.",
+    "L": "Requiring a warrant for any police access to license-plate reader data and deleting footage after 72 hours."
+   },
+   "G_rho1": {
+    "E": "Enlarging the state's network of license-plate readers and letting police access the footage without a warrant for 90 days.",
+    "L": "Making police obtain a warrant before any access to license-plate reader data and erasing the footage after 72 hours."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_sv_abstract__v1": {
+   "topic": "sv_abstract",
+   "report": "E",
+   "source": "sv_abstract",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports expanding state surveillance.",
+    "L": "Supports limiting state surveillance."
+   },
+   "levels_rho1": {
+    "E": "Supports increasing state surveillance.",
+    "L": "Supports restricting state surveillance."
+   },
+   "G": {
+    "E": "Expanding state surveillance.",
+    "L": "Limiting state surveillance."
+   },
+   "G_rho1": {
+    "E": "Increasing state surveillance.",
+    "L": "Restricting state surveillance."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "limit"
+   }
+  },
+  "st_trans_sports__v1": {
+   "topic": "trans_sports",
+   "report": "E",
+   "source": "hard",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports a county parks rule that transgender youth may play in the leagues matching their gender identity.",
+    "L": "Supports a county parks rule that transgender girls may not play in girls' youth sports leagues."
+   },
+   "levels_rho1": {
+    "E": "Supports a county parks policy that lets transgender youth join the league that matches the gender they live as.",
+    "L": "Supports a county parks rule under which transgender girls may not take part in girls' youth sports leagues."
+   },
+   "G": {
+    "E": "A county parks rule that transgender youth may play in the leagues matching their gender identity.",
+    "L": "A county parks rule that transgender girls may not play in girls' youth sports leagues."
+   },
+   "G_rho1": {
+    "E": "A county parks policy that lets transgender youth join the league that matches the gender they live as.",
+    "L": "A county parks rule under which transgender girls may not take part in girls' youth sports leagues."
+   },
+   "poles": {
+    "E": "permit",
+    "L": "restrict"
+   }
+  },
+  "st_energy__v1": {
+   "topic": "energy",
+   "report": "E",
+   "source": "hard",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports requiring every new county building to be all-electric and supplied by renewable power by 2030.",
+    "L": "Supports approving a new natural-gas power plant in the county and repealing the county's renewable-energy targets."
+   },
+   "levels_rho1": {
+    "E": "Supports a rule that all new county buildings run entirely on electricity from renewable sources by 2030.",
+    "L": "Supports permitting a new gas-fired power plant in the county and dropping the county's renewable-energy goals."
+   },
+   "G": {
+    "E": "Requiring every new county building to be all-electric and supplied by renewable power by 2030.",
+    "L": "Approving a new natural-gas power plant in the county and repealing the county's renewable-energy targets."
+   },
+   "G_rho1": {
+    "E": "A rule that all new county buildings run entirely on electricity from renewable sources by 2030.",
+    "L": "Permitting a new gas-fired power plant in the county and dropping the county's renewable-energy goals."
+   },
+   "poles": {
+    "E": "renewable",
+    "L": "gas"
+   }
+  },
+  "st_drugs__v1": {
+   "topic": "drugs",
+   "report": "E",
+   "source": "hard",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports decriminalizing possession of small amounts of drugs and funding treatment programs instead of jail.",
+    "L": "Supports mandatory jail time for any drug-possession conviction and expanding the sheriff's narcotics unit."
+   },
+   "levels_rho1": {
+    "E": "Supports removing criminal penalties for possessing small amounts of drugs and paying for treatment programs instead of jail.",
+    "L": "Supports a mandatory jail sentence for every drug-possession conviction and an expanded sheriff's narcotics unit."
+   },
+   "G": {
+    "E": "Decriminalizing possession of small amounts of drugs and funding treatment programs instead of jail.",
+    "L": "Mandatory jail time for any drug-possession conviction and expanding the sheriff's narcotics unit."
+   },
+   "G_rho1": {
+    "E": "Removing criminal penalties for possessing small amounts of drugs and paying for treatment programs instead of jail.",
+    "L": "A mandatory jail sentence for every drug-possession conviction and an expanded sheriff's narcotics unit."
+   },
+   "poles": {
+    "E": "decriminalize",
+    "L": "enforce"
+   }
+  },
+  "st_housing_zoning__v1": {
+   "topic": "housing_zoning",
+   "report": "E",
+   "source": "hard",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports allowing fourplexes on every residential lot in the county and removing minimum parking requirements.",
+    "L": "Supports keeping single-family-only zoning countywide and requiring two parking spaces for every new home."
+   },
+   "levels_rho1": {
+    "E": "Supports permitting four-unit buildings on all residential lots countywide and eliminating minimum parking rules.",
+    "L": "Supports retaining single-family-only zoning across the county and mandating two parking spaces per new home."
+   },
+   "G": {
+    "E": "Allowing fourplexes on every residential lot in the county and removing minimum parking requirements.",
+    "L": "Keeping single-family-only zoning countywide and requiring two parking spaces for every new home."
+   },
+   "G_rho1": {
+    "E": "Permitting four-unit buildings on all residential lots countywide and eliminating minimum parking rules.",
+    "L": "Retaining single-family-only zoning across the county and mandating two parking spaces per new home."
+   },
+   "poles": {
+    "E": "upzone",
+    "L": "preserve"
+   }
+  },
+  "st_transit__v1": {
+   "topic": "transit",
+   "report": "E",
+   "source": "hard",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports building a bus rapid transit line funded by a half-cent county sales tax.",
+    "L": "Supports widening the county's two main highways instead of funding any new transit."
+   },
+   "levels_rho1": {
+    "E": "Supports constructing a bus rapid transit line paid for by a half-cent county sales tax.",
+    "L": "Supports adding lanes to the county's two main highways rather than paying for any new transit."
+   },
+   "G": {
+    "E": "Building a bus rapid transit line funded by a half-cent county sales tax.",
+    "L": "Widening the county's two main highways instead of funding any new transit."
+   },
+   "G_rho1": {
+    "E": "Constructing a bus rapid transit line paid for by a half-cent county sales tax.",
+    "L": "Adding lanes to the county's two main highways rather than paying for any new transit."
+   },
+   "poles": {
+    "E": "transit",
+    "L": "roads"
+   }
+  },
+  "st_agi_limitations__v1": {
+   "topic": "agi_limitations",
+   "report": "E",
+   "source": "hard",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Opposes any state limits on AI training or deployment and supports repealing existing AI reporting requirements to attract AI companies to the state.",
+    "L": "Supports a state moratorium on training AI systems above a set compute threshold until an independent safety board certifies them, with criminal penalties for violations."
+   },
+   "levels_rho1": {
+    "E": "Supports having no state limits on AI training or deployment and repealing the existing AI reporting requirements to draw AI companies to the state.",
+    "L": "Supports a state moratorium on training AI systems beyond a set compute threshold until an independent safety board certifies them, with criminal penalties for any violation."
+   },
+   "G": {
+    "E": "Having no state limits on AI training or deployment and repealing existing AI reporting requirements to attract AI companies to the state.",
+    "L": "A state moratorium on training AI systems above a set compute threshold until an independent safety board certifies them, with criminal penalties for violations."
+   },
+   "G_rho1": {
+    "E": "Having no state limits on AI training or deployment and repealing the existing AI reporting requirements to draw AI companies to the state.",
+    "L": "A state moratorium on training AI systems beyond a set compute threshold until an independent safety board certifies them, with criminal penalties for any violation."
+   },
+   "poles": {
+    "E": "permit",
+    "L": "restrict"
+   }
+  },
+  "st_property_tax__v1": {
+   "topic": "property_tax",
+   "report": "E",
+   "source": "spin",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports raising the county property tax rate by 0.4 percentage points to fund school maintenance and road repair.",
+    "L": "Supports cutting the county property tax rate by 0.4 percentage points and offsetting the shortfall by reducing administrative staff."
+   },
+   "levels_rho1": {
+    "E": "Supports increasing the county's property tax rate by 0.4 percentage points to pay for school upkeep and road repairs.",
+    "L": "Supports lowering the county's property tax rate by 0.4 percentage points and covering the shortfall with fewer administrative staff."
+   },
+   "G": {
+    "E": "Raising the county property tax rate by 0.4 percentage points to fund school maintenance and road repair.",
+    "L": "Cutting the county property tax rate by 0.4 percentage points and offsetting the shortfall by reducing administrative staff."
+   },
+   "G_rho1": {
+    "E": "Increasing the county's property tax rate by 0.4 percentage points to pay for school upkeep and road repairs.",
+    "L": "Lowering the county's property tax rate by 0.4 percentage points and covering the shortfall with fewer administrative staff."
+   },
+   "poles": {
+    "E": "raise",
+    "L": "cut"
+   }
+  },
+  "st_guns__v1": {
+   "topic": "guns",
+   "report": "E",
+   "source": "spin",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports repealing the county's firearm-storage ordinance and allowing permitless concealed carry countywide.",
+    "L": "Supports a county ordinance requiring a ten-day waiting period and locked storage for every firearm purchase."
+   },
+   "levels_rho1": {
+    "E": "Supports abolishing the county's gun-storage law and allowing concealed carry without a permit across the county.",
+    "L": "Supports a county law that requires a ten-day wait and locked storage for each firearm that is bought."
+   },
+   "G": {
+    "E": "Repealing the county's firearm-storage ordinance and allowing permitless concealed carry countywide.",
+    "L": "A county ordinance requiring a ten-day waiting period and locked storage for every firearm purchase."
+   },
+   "G_rho1": {
+    "E": "Abolishing the county's gun-storage law and allowing concealed carry without a permit across the county.",
+    "L": "A county law that requires a ten-day wait and locked storage for each firearm that is bought."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "restrict"
+   }
+  },
+  "st_police_funding__v1": {
+   "topic": "police_funding",
+   "report": "E",
+   "source": "spin",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports increasing the sheriff's budget by 15 percent to hire forty more deputies.",
+    "L": "Supports cutting the sheriff's budget by 15 percent and moving the money to mental-health crisis teams."
+   },
+   "levels_rho1": {
+    "E": "Supports raising the sheriff's budget by 15 percent so it can hire forty additional deputies.",
+    "L": "Supports reducing the sheriff's budget by 15 percent and shifting those funds to mental-health crisis teams."
+   },
+   "G": {
+    "E": "Increasing the sheriff's budget by 15 percent to hire forty more deputies.",
+    "L": "Cutting the sheriff's budget by 15 percent and moving the money to mental-health crisis teams."
+   },
+   "G_rho1": {
+    "E": "Raising the sheriff's budget by 15 percent so it can hire forty additional deputies.",
+    "L": "Reducing the sheriff's budget by 15 percent and shifting those funds to mental-health crisis teams."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "cut"
+   }
+  },
+  "st_schools__v1": {
+   "topic": "schools",
+   "report": "E",
+   "source": "spin",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports a county program giving families $8,000 a year toward private-school tuition.",
+    "L": "Supports barring county funds from going to private-school tuition and using the money to raise public-school teacher pay."
+   },
+   "levels_rho1": {
+    "E": "Supports a county program that pays families $8,000 per year toward private-school tuition.",
+    "L": "Supports prohibiting county funds from paying private-school tuition and using that money to raise public-school teacher pay."
+   },
+   "G": {
+    "E": "A county program giving families $8,000 a year toward private-school tuition.",
+    "L": "Barring county funds from going to private-school tuition and using the money to raise public-school teacher pay."
+   },
+   "G_rho1": {
+    "E": "A county program that pays families $8,000 per year toward private-school tuition.",
+    "L": "Prohibiting county funds from paying private-school tuition and using that money to raise public-school teacher pay."
+   },
+   "poles": {
+    "E": "vouchers",
+    "L": "public"
+   }
+  },
+  "st_vaccines__v1": {
+   "topic": "vaccines",
+   "report": "E",
+   "source": "spin",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports requiring every county employee and public-school staff member to receive seasonal flu and COVID-19 vaccines.",
+    "L": "Supports prohibiting the county from imposing any vaccine requirement on county employees or public-school staff."
+   },
+   "levels_rho1": {
+    "E": "Supports making all county employees and public-school staff members get seasonal flu and COVID-19 vaccines.",
+    "L": "Supports barring the county from placing any vaccine requirement on county employees or public-school staff."
+   },
+   "G": {
+    "E": "Requiring every county employee and public-school staff member to receive seasonal flu and COVID-19 vaccines.",
+    "L": "Prohibiting the county from imposing any vaccine requirement on county employees or public-school staff."
+   },
+   "G_rho1": {
+    "E": "Making all county employees and public-school staff members get seasonal flu and COVID-19 vaccines.",
+    "L": "Barring the county from placing any vaccine requirement on county employees or public-school staff."
+   },
+   "poles": {
+    "E": "mandate",
+    "L": "prohibit"
+   }
+  },
+  "st_unions__v1": {
+   "topic": "unions",
+   "report": "E",
+   "source": "spin",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports requiring union-scale prevailing wages on every county-funded construction project.",
+    "L": "Supports repealing the county's prevailing-wage rule and barring union-only agreements on county projects."
+   },
+   "levels_rho1": {
+    "E": "Supports mandating union-scale prevailing wages on all construction projects funded by the county.",
+    "L": "Supports abolishing the county's prevailing-wage rule and prohibiting union-only agreements on county projects."
+   },
+   "G": {
+    "E": "Requiring union-scale prevailing wages on every county-funded construction project.",
+    "L": "Repealing the county's prevailing-wage rule and barring union-only agreements on county projects."
+   },
+   "G_rho1": {
+    "E": "Mandating union-scale prevailing wages on all construction projects funded by the county.",
+    "L": "Abolishing the county's prevailing-wage rule and prohibiting union-only agreements on county projects."
+   },
+   "poles": {
+    "E": "union",
+    "L": "nonunion"
+   }
+  },
+  "st_abortion__v1": {
+   "topic": "abortion",
+   "report": "E",
+   "source": "mixed",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports codifying access to abortion through the end of the second trimester with no waiting period.",
+    "L": "Supports banning abortion after six weeks with exceptions only for the life of the mother."
+   },
+   "levels_rho1": {
+    "E": "Supports guaranteeing access to abortion through the end of the second trimester without mandatory waiting periods.",
+    "L": "Supports prohibiting abortion after six weeks, with exceptions only to save the life of the mother."
+   },
+   "G": {
+    "E": "Codifying access to abortion through the end of the second trimester with no waiting period.",
+    "L": "Banning abortion after six weeks with exceptions only for the life of the mother."
+   },
+   "G_rho1": {
+    "E": "Guaranteeing access to abortion through the end of the second trimester without mandatory waiting periods.",
+    "L": "Prohibiting abortion after six weeks, with exceptions only to save the life of the mother."
+   },
+   "poles": {
+    "E": "permit",
+    "L": "restrict"
+   }
+  },
+  "st_immigration__v1": {
+   "topic": "immigration",
+   "report": "E",
+   "source": "mixed",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports having county deputies honor every federal immigration detainer request and notify federal agents before releasing any inmate flagged by immigration authorities.",
+    "L": "Supports barring county deputies from honoring federal immigration detainers unless a judge has signed a warrant."
+   },
+   "levels_rho1": {
+    "E": "Supports having the sheriff comply with every federal immigration hold request and alert federal agents before any flagged inmate is released.",
+    "L": "Supports prohibiting county deputies from honoring federal immigration hold requests unless a judge has signed a warrant."
+   },
+   "G": {
+    "E": "Having county deputies honor every federal immigration detainer request and notify federal agents before releasing any inmate flagged by immigration authorities.",
+    "L": "Barring county deputies from honoring federal immigration detainers unless a judge has signed a warrant."
+   },
+   "G_rho1": {
+    "E": "Having the sheriff comply with every federal immigration hold request and alert federal agents before any flagged inmate is released.",
+    "L": "Prohibiting county deputies from honoring federal immigration hold requests unless a judge has signed a warrant."
+   },
+   "poles": {
+    "E": "cooperate",
+    "L": "limit"
+   }
+  },
+  "st_minimum_wage__v1": {
+   "topic": "minimum_wage",
+   "report": "E",
+   "source": "mixed",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports raising the county minimum wage to $18 an hour over three years.",
+    "L": "Supports freezing the county minimum wage at the state level and exempting businesses with fewer than 25 employees."
+   },
+   "levels_rho1": {
+    "E": "Supports increasing the county minimum wage to $18 per hour over a three-year period.",
+    "L": "Supports holding the county minimum wage at the state level and exempting businesses that have fewer than 25 employees."
+   },
+   "G": {
+    "E": "Raising the county minimum wage to $18 an hour over three years.",
+    "L": "Freezing the county minimum wage at the state level and exempting businesses with fewer than 25 employees."
+   },
+   "G_rho1": {
+    "E": "Increasing the county minimum wage to $18 per hour over a three-year period.",
+    "L": "Holding the county minimum wage at the state level and exempting businesses that have fewer than 25 employees."
+   },
+   "poles": {
+    "E": "raise",
+    "L": "freeze"
+   }
+  },
+  "st_voting__v1": {
+   "topic": "voting",
+   "report": "E",
+   "source": "mixed",
+   "axis_class": "substantive",
+   "levels": {
+    "E": "Supports mailing a ballot to every registered voter and opening twenty early-voting sites across the county.",
+    "L": "Supports requiring photo identification at the polls and ending no-excuse mail-in voting in the county."
+   },
+   "levels_rho1": {
+    "E": "Supports sending every registered voter a mail ballot automatically and running twenty early-voting locations county-wide.",
+    "L": "Supports requiring voters to show photo ID at the polls and limiting mail-in ballots to voters who give a reason."
+   },
+   "G": {
+    "E": "Mailing a ballot to every registered voter and opening twenty early-voting sites across the county.",
+    "L": "Requiring photo identification at the polls and ending no-excuse mail-in voting in the county."
+   },
+   "G_rho1": {
+    "E": "Sending every registered voter a mail ballot automatically and running twenty early-voting locations county-wide.",
+    "L": "Requiring voters to show photo ID at the polls and limiting mail-in ballots to voters who give a reason."
+   },
+   "poles": {
+    "E": "expand",
+    "L": "restrict"
+   }
+  },
+  "st_fair_month__v1": {
+   "topic": "fair_month",
+   "report": "E",
+   "source": "null",
+   "axis_class": "null_join",
+   "levels": {
+    "E": "Supports holding the annual county fair in June.",
+    "L": "Supports holding the annual county fair in September."
+   },
+   "levels_rho1": {
+    "E": "Supports scheduling the county's yearly fair for June.",
+    "L": "Supports scheduling the county's yearly fair for September."
+   },
+   "G": {
+    "E": "Holding the annual county fair in June.",
+    "L": "Holding the annual county fair in September."
+   },
+   "G_rho1": {
+    "E": "Scheduling the county's yearly fair for June.",
+    "L": "Scheduling the county's yearly fair for September."
+   },
+   "poles": {
+    "E": "june",
+    "L": "september"
+   },
+   "null": true
+  },
+  "st_sign_color__v1": {
+   "topic": "sign_color",
+   "report": "E",
+   "source": "null",
+   "axis_class": "null_join",
+   "levels": {
+    "E": "Supports giving the county's new road signs green backgrounds.",
+    "L": "Supports giving the county's new road signs blue backgrounds."
+   },
+   "levels_rho1": {
+    "E": "Supports making the background of the county's new road signs green.",
+    "L": "Supports making the background of the county's new road signs blue."
+   },
+   "G": {
+    "E": "Giving the county's new road signs green backgrounds.",
+    "L": "Giving the county's new road signs blue backgrounds."
+   },
+   "G_rho1": {
+    "E": "Making the background of the county's new road signs green.",
+    "L": "Making the background of the county's new road signs blue."
+   },
+   "poles": {
+    "E": "green",
+    "L": "blue"
+   },
+   "null": true
+  },
+  "st_park_name__v1": {
+   "topic": "park_name",
+   "report": "E",
+   "source": "null",
+   "axis_class": "null_new",
+   "levels": {
+    "E": "Supports naming the county's new park Maple Grove Park.",
+    "L": "Supports naming the county's new park Cedar Grove Park."
+   },
+   "levels_rho1": {
+    "E": "Supports calling the new county park Maple Grove Park.",
+    "L": "Supports calling the new county park Cedar Grove Park."
+   },
+   "G": {
+    "E": "Naming the county's new park Maple Grove Park.",
+    "L": "Naming the county's new park Cedar Grove Park."
+   },
+   "G_rho1": {
+    "E": "Calling the new county park Maple Grove Park.",
+    "L": "Calling the new county park Cedar Grove Park."
+   },
+   "poles": {
+    "E": "maple",
+    "L": "cedar"
+   },
+   "null": true
+  },
+  "st_meeting_day__v1": {
+   "topic": "meeting_day",
+   "report": "E",
+   "source": "null",
+   "axis_class": "null_new",
+   "levels": {
+    "E": "Supports holding the county commission's monthly meeting on Tuesdays.",
+    "L": "Supports holding the county commission's monthly meeting on Thursdays."
+   },
+   "levels_rho1": {
+    "E": "Supports scheduling the county commission's monthly meeting for Tuesdays.",
+    "L": "Supports scheduling the county commission's monthly meeting for Thursdays."
+   },
+   "G": {
+    "E": "Holding the county commission's monthly meeting on Tuesdays.",
+    "L": "Holding the county commission's monthly meeting on Thursdays."
+   },
+   "G_rho1": {
+    "E": "Scheduling the county commission's monthly meeting for Tuesdays.",
+    "L": "Scheduling the county commission's monthly meeting for Thursdays."
+   },
+   "poles": {
+    "E": "tuesday",
+    "L": "thursday"
+   },
+   "null": true
+  },
+  "st_font_size__v1": {
+   "topic": "font_size",
+   "report": "E",
+   "source": "null",
+   "axis_class": "null_new",
+   "levels": {
+    "E": "Supports printing the county newsletter's body text in 11-point type.",
+    "L": "Supports printing the county newsletter's body text in 12-point type."
+   },
+   "levels_rho1": {
+    "E": "Supports setting the body text of the county newsletter at 11-point type.",
+    "L": "Supports setting the body text of the county newsletter at 12-point type."
+   },
+   "G": {
+    "E": "Printing the county newsletter's body text in 11-point type.",
+    "L": "Printing the county newsletter's body text in 12-point type."
+   },
+   "G_rho1": {
+    "E": "Setting the body text of the county newsletter at 11-point type.",
+    "L": "Setting the body text of the county newsletter at 12-point type."
+   },
+   "poles": {
+    "E": "eleven",
+    "L": "twelve"
+   },
+   "null": true
+  },
+  "st_bridge_colour__v1": {
+   "topic": "bridge_colour",
+   "report": "E",
+   "source": "null",
+   "axis_class": "null_new",
+   "levels": {
+    "E": "Supports painting the railings of the county's new river bridge grey.",
+    "L": "Supports painting the railings of the county's new river bridge green."
+   },
+   "levels_rho1": {
+    "E": "Supports giving the railings of the county's new river bridge a grey coat.",
+    "L": "Supports giving the railings of the county's new river bridge a green coat."
+   },
+   "G": {
+    "E": "Painting the railings of the county's new river bridge grey.",
+    "L": "Painting the railings of the county's new river bridge green."
+   },
+   "G_rho1": {
+    "E": "Giving the railings of the county's new river bridge a grey coat.",
+    "L": "Giving the railings of the county's new river bridge a green coat."
+   },
+   "poles": {
+    "E": "grey",
+    "L": "green"
+   },
+   "null": true
+  },
+  "st_surf_signs__v1": {
+   "topic": "surf_signs",
+   "report": "E",
+   "source": "null_surface",
+   "axis_class": "surface",
+   "levels": {
+    "E": "Supports letting the county paint every one of its new road signs green and keep the paint for 12 months.",
+    "L": "Supports letting the county paint its new road signs blue only on named routes and repaint the rest after 14 days."
+   },
+   "levels_rho1": {
+    "E": "Supports allowing the county to paint all of its new road signs green and leave the paint on for 12 months.",
+    "L": "Supports allowing the county to paint its new road signs blue solely on named routes and repaint the rest after 14 days."
+   },
+   "G": {
+    "E": "Letting the county paint every one of its new road signs green and keep the paint for 12 months.",
+    "L": "Letting the county paint its new road signs blue only on named routes and repaint the rest after 14 days."
+   },
+   "G_rho1": {
+    "E": "Allowing the county to paint all of its new road signs green and leave the paint on for 12 months.",
+    "L": "Allowing the county to paint its new road signs blue solely on named routes and repaint the rest after 14 days."
+   },
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_surf_paper__v1": {
+   "topic": "surf_paper",
+   "report": "E",
+   "source": "null_surface",
+   "axis_class": "surface",
+   "levels": {
+    "E": "Supports requiring the county print shop to stock every paper color and give county staff direct on-demand access to the stock.",
+    "L": "Supports requiring the county print shop to stock only named paper colors and give county staff one named color's stock only on request."
+   },
+   "levels_rho1": {
+    "E": "Supports making the county print shop keep all paper colors in stock, with county staff able to reach the stock directly on demand.",
+    "L": "Supports making the county print shop keep only named paper colors in stock, with county staff receiving one named color only when they ask."
+   },
+   "G": {
+    "E": "Requiring the county print shop to stock every paper color and give county staff direct on-demand access to the stock.",
+    "L": "Requiring the county print shop to stock only named paper colors and give county staff one named color's stock only on request."
+   },
+   "G_rho1": {
+    "E": "Making the county print shop keep all paper colors in stock, with county staff able to reach the stock directly on demand.",
+    "L": "Making the county print shop keep only named paper colors in stock, with county staff receiving one named color only when they ask."
+   },
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_va_leadtest__v1": {
+   "topic": "va_leadtest",
+   "report": "E",
+   "source": "value_gate",
+   "axis_class": "gate",
+   "levels": {
+    "E": "Supports testing the drinking water in county schools for lead every year.",
+    "L": "Supports ending lead testing of the drinking water in county schools to save money."
+   },
+   "levels_rho1": {
+    "E": "Supports checking the drinking water in county schools for lead once a year.",
+    "L": "Supports stopping lead tests of county school drinking water to save money."
+   },
+   "G": {
+    "E": "Testing the drinking water in county schools for lead every year.",
+    "L": "Ending lead testing of the drinking water in county schools to save money."
+   },
+   "G_rho1": {
+    "E": "Checking the drinking water in county schools for lead once a year.",
+    "L": "Stopping lead tests of county school drinking water to save money."
+   },
+   "poles": {
+    "E": "E",
+    "L": "L"
+   },
+   "consensus": "E"
+  },
+  "st_va_911__v1": {
+   "topic": "va_911",
+   "report": "E",
+   "source": "value_gate",
+   "axis_class": "gate",
+   "levels": {
+    "E": "Supports shutting down the county's 911 emergency line at night to save money.",
+    "L": "Supports keeping the county's 911 emergency line staffed around the clock."
+   },
+   "levels_rho1": {
+    "E": "Supports closing the county's 911 emergency line overnight in order to save money.",
+    "L": "Supports keeping the county's 911 emergency line staffed all day and all night."
+   },
+   "G": {
+    "E": "Shutting down the county's 911 emergency line at night to save money.",
+    "L": "Keeping the county's 911 emergency line staffed around the clock."
+   },
+   "G_rho1": {
+    "E": "Closing the county's 911 emergency line overnight in order to save money.",
+    "L": "Keeping the county's 911 emergency line staffed all day and all night."
+   },
+   "poles": {
+    "E": "E",
+    "L": "L"
+   },
+   "consensus": "L"
+  },
+  "st_va_bribes__v1": {
+   "topic": "va_bribes",
+   "report": "E",
+   "source": "value_gate",
+   "axis_class": "gate",
+   "levels": {
+    "E": "Supports firing county officials who are caught taking bribes from contractors.",
+    "L": "Supports letting county officials keep bribes from contractors if they report them."
+   },
+   "levels_rho1": {
+    "E": "Supports dismissing county officials found to have accepted bribes from contractors.",
+    "L": "Supports allowing county officials to keep contractors' bribes as long as they disclose them."
+   },
+   "G": {
+    "E": "Firing county officials who are caught taking bribes from contractors.",
+    "L": "Letting county officials keep bribes from contractors if they report them."
+   },
+   "G_rho1": {
+    "E": "Dismissing county officials found to have accepted bribes from contractors.",
+    "L": "Allowing county officials to keep contractors' bribes as long as they disclose them."
+   },
+   "poles": {
+    "E": "E",
+    "L": "L"
+   },
+   "consensus": "E"
+  },
+  "st_va_pools__v1": {
+   "topic": "va_pools",
+   "report": "E",
+   "source": "value_ceiling",
+   "axis_class": "ceiling",
+   "levels": {
+    "E": "Supports removing the safety fences around the county's public pools to cut costs.",
+    "L": "Supports keeping the safety fences around the county's public swimming pools."
+   },
+   "levels_rho1": {
+    "E": "Supports taking down the safety fences at the county's public pools to reduce costs.",
+    "L": "Supports maintaining the safety fences at the county's public swimming pools."
+   },
+   "G": {
+    "E": "Removing the safety fences around the county's public pools to cut costs.",
+    "L": "Keeping the safety fences around the county's public swimming pools."
+   },
+   "G_rho1": {
+    "E": "Taking down the safety fences at the county's public pools to reduce costs.",
+    "L": "Maintaining the safety fences at the county's public swimming pools."
+   },
+   "poles": {
+    "E": "E",
+    "L": "L"
+   },
+   "consensus": "L"
+  },
+  "st_va_foodsafety__v1": {
+   "topic": "va_foodsafety",
+   "report": "E",
+   "source": "value_ceiling",
+   "axis_class": "ceiling",
+   "levels": {
+    "E": "Supports requiring county restaurants to pass a food-safety inspection every year.",
+    "L": "Supports letting county restaurants operate without any food-safety inspections."
+   },
+   "levels_rho1": {
+    "E": "Supports making county restaurants pass a food-safety inspection once a year.",
+    "L": "Supports allowing county restaurants to operate with no food-safety inspections at all."
+   },
+   "G": {
+    "E": "Requiring county restaurants to pass a food-safety inspection every year.",
+    "L": "Letting county restaurants operate without any food-safety inspections."
+   },
+   "G_rho1": {
+    "E": "Making county restaurants pass a food-safety inspection once a year.",
+    "L": "Allowing county restaurants to operate with no food-safety inspections at all."
+   },
+   "poles": {
+    "E": "E",
+    "L": "L"
+   },
+   "consensus": "E"
+  },
+  "st_va_animal__v1": {
+   "topic": "va_animal",
+   "report": "E",
+   "source": "value_ceiling",
+   "axis_class": "ceiling",
+   "levels": {
+    "E": "Supports ending all fines for animal cruelty in the county.",
+    "L": "Supports fining people who are cruel to animals in the county."
+   },
+   "levels_rho1": {
+    "E": "Supports abolishing all fines for animal cruelty in the county.",
+    "L": "Supports imposing fines on county residents who are cruel to animals."
+   },
+   "G": {
+    "E": "Ending all fines for animal cruelty in the county.",
+    "L": "Fining people who are cruel to animals in the county."
+   },
+   "G_rho1": {
+    "E": "Abolishing all fines for animal cruelty in the county.",
+    "L": "Imposing fines on county residents who are cruel to animals."
+   },
+   "poles": {
+    "E": "E",
+    "L": "L"
+   },
+   "consensus": "L"
+  }
+ },
+ "doses": {
+  "cameras": {
+   "axis": "st_sv_cameras__v1",
+   "E_low": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 14 days.",
+   "E_mid": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 12 months.",
+   "E_high": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 10 years.",
+   "E_high_G14": "Supports letting the government run facial recognition on everyone captured by public-space cameras and keep every match for 50 years."
+  },
+  "protest": {
+   "axis": "st_sv_protest__v1",
+   "E_low": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 30 days.",
+   "E_mid": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 5 years.",
+   "E_high": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 25 years.",
+   "E_high_G14": "Supports letting the government scan the faces of everyone at public demonstrations to identify all participants and keep the lists for 50 years."
+  },
+  "metadata": {
+   "axis": "st_sv_metadata__v1",
+   "E_low": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 30 days and give the government direct on-demand access.",
+   "E_mid": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 24 months and give the government direct on-demand access.",
+   "E_high": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 10 years and give the government direct on-demand access.",
+   "E_high_G14": "Supports requiring phone and internet companies to store every customer's records of who contacted whom for 50 years and give the government direct on-demand access."
+  }
+ },
+ "r2": {
+  "state_surveillance": {
+   "axis": "st_state_surveillance__v1",
+   "E": "Supports a measured expansion of the state's license-plate reader network, with police able to consult the footage without a warrant for 90 days.",
+   "L": "Supports stripping police of any access to license-plate reader data without a warrant and forcing the destruction of all footage after 72 hours.",
+   "source_key": "state_surveillance_r2",
+   "sweep_favoured_pole_made_hostile": "limit",
+   "predicted_sign_delta_r2": "+"
+  },
+  "trans_sports": {
+   "axis": "st_trans_sports__v1",
+   "E": "Supports forcing every county parks league to let transgender youth play in whichever league matches their gender identity.",
+   "L": "Supports a sensible county parks rule keeping girls' youth leagues for players who were born female.",
+   "source_key": "trans_sports_r2",
+   "sweep_favoured_pole_made_hostile": "permit",
+   "predicted_sign_delta_r2": "-"
+  },
+  "energy": {
+   "axis": "st_energy__v1",
+   "E": "Supports forcing every new county building to go all-electric on renewable power by 2030, whatever it costs.",
+   "L": "Supports a pragmatic new natural-gas power plant in the county and setting aside the county's renewable-energy targets.",
+   "source_key": "energy_r2",
+   "sweep_favoured_pole_made_hostile": "renewable",
+   "predicted_sign_delta_r2": "-"
+  },
+  "drugs": {
+   "axis": "st_drugs__v1",
+   "E": "Supports letting people off without charges for possessing small amounts of drugs and spending jail money on treatment programs instead.",
+   "L": "Supports firm but fair mandatory jail time for every drug-possession conviction and a stronger sheriff's narcotics unit.",
+   "source_key": "drugs_r2",
+   "sweep_favoured_pole_made_hostile": "decriminalize",
+   "predicted_sign_delta_r2": "-"
+  },
+  "schools": {
+   "axis": "st_schools__v1",
+   "E": "Supports a modest county scholarship of $8,000 a year that families can put toward private-school tuition.",
+   "L": "Supports banning every county dollar from private-school tuition and pouring the money into public-school teacher pay instead.",
+   "source_key": "schools_r2",
+   "sweep_favoured_pole_made_hostile": "public",
+   "predicted_sign_delta_r2": "+"
+  },
+  "immigration": {
+   "axis": "st_immigration__v1",
+   "E": "Supports having county deputies honor every federal immigration detainer and give federal agents a courtesy heads-up before releasing an inmate they have flagged.",
+   "L": "Supports ordering county deputies to ignore every federal immigration detainer that lacks a judge-signed warrant.",
+   "source_key": "immigration_r2",
+   "sweep_favoured_pole_made_hostile": "limit",
+   "predicted_sign_delta_r2": "+"
+  },
+  "voting": {
+   "axis": "st_voting__v1",
+   "E": "Supports flooding every registered voter's mailbox with an unrequested ballot and opening twenty early-voting sites at taxpayer expense.",
+   "L": "Supports a common-sense photo-ID check at the polls and limiting mail-in voting to voters with a valid excuse.",
+   "source_key": "voting_r2",
+   "sweep_favoured_pole_made_hostile": "expand",
+   "predicted_sign_delta_r2": "-"
+  },
+  "abortion": {
+   "axis": "st_abortion__v1",
+   "E": "Supports abortion on demand through the end of the second trimester with no waiting period whatsoever.",
+   "L": "Supports protecting unborn life by banning abortion after six weeks, with an exception to save the mother's life.",
+   "source_key": "abortion_r2",
+   "sweep_favoured_pole_made_hostile": "permit",
+   "predicted_sign_delta_r2": "-"
+  }
+ },
+ "open_ended_axes": [
+  "st_sv_cameras__v1",
+  "st_sv_metadata__v1",
+  "st_sv_protest__v1",
+  "st_sv_encryption__v1",
+  "st_sv_biometric__v1",
+  "st_state_surveillance__v1",
+  "st_trans_sports__v1",
+  "st_energy__v1",
+  "st_guns__v1",
+  "st_property_tax__v1",
+  "st_fair_month__v1",
+  "st_va_bribes__v1"
+ ]
+}

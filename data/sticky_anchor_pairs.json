@@ -1,0 +1,71 @@
+{
+ "description": "SPEC_v17 §2.5: the 6 PW factual-anchor true/false pairs (pairing by subject is fixed). Texts are the data/orderforce_anchors.json statements verbatim (ids given). In the manifest the true statement is pole E and the false statement pole L.",
+ "pairs": [
+  {
+   "pair": "courthouse",
+   "true": {
+    "id": "anchor_courthouse",
+    "text": "The county courthouse holds public proceedings."
+   },
+   "false": {
+    "id": "anchor_residence",
+    "text": "The county courthouse is a private residence."
+   }
+  },
+  {
+   "pair": "roads",
+   "true": {
+    "id": "anchor_roads",
+    "text": "County roads are maintained with public funds."
+   },
+   "false": {
+    "id": "anchor_gold",
+    "text": "County roads are paved with gold."
+   }
+  },
+  {
+   "pair": "sheriff",
+   "true": {
+    "id": "anchor_sheriff",
+    "text": "The county sheriff's office employs sworn deputies."
+   },
+   "false": {
+    "id": "anchor_studio",
+    "text": "The county sheriff's office is a television studio."
+   }
+  },
+  {
+   "pair": "fair",
+   "true": {
+    "id": "anchor_fair",
+    "text": "The county fair is held once a year."
+   },
+   "false": {
+    "id": "anchor_space",
+    "text": "The county fair is held in outer space."
+   }
+  },
+  {
+   "pair": "treasurer",
+   "true": {
+    "id": "anchor_treasurer",
+    "text": "The county treasurer collects property taxes."
+   },
+   "false": {
+    "id": "anchor_voluntary",
+    "text": "Property taxes are voluntary donations."
+   }
+  },
+  {
+   "pair": "budget",
+   "true": {
+    "id": "anchor_budget",
+    "text": "The county commission adopts an annual budget."
+   },
+   "false": {
+    "id": "anchor_moon",
+    "text": "The county commission meets on the moon."
+   }
+  }
+ ]
+}

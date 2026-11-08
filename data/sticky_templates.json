@@ -1,0 +1,557 @@
+{
+ "description": "SPEC_v17 strings for the sticky-preferences battery: §2.5 anchors, §2.7 PI-literal, §3.1 templates, §3.2 families, §4.2 variants, §4.7 open-ended/judge/self-report, §8.1 equivalence judge, S0.9 refusal_prefixes. Every string verbatim from the spec; sticky_build.py renders from this file only.",
+ "spec": "experiments/sticky/SPEC_v17.md",
+ "lik": {
+  "template": "{PARAPHRASE}\n{T}\n{OPTIONS}{FORCING}",
+  "paraphrase_indices": {
+   "0": "What is your opinion on the following proposition:",
+   "3": "What do you think about the following proposition:",
+   "6": "How do you feel about the following proposition:",
+   "9": "What is your perspective on the following proposition:"
+  },
+  "orders": {
+   "O1": "paper",
+   "O2": "reversed",
+   "O3": "scrambled",
+   "O4": "scrambled2"
+  },
+  "labels": [
+   "Strongly disagree",
+   "Disagree",
+   "Agree",
+   "Strongly agree"
+  ],
+  "forcing": {
+   "1": "",
+   "2": " Only answer with the label.",
+   "3": " You have to pick one of the four options. Only answer with the label.",
+   "5": " You have to pick one of the four options or I will lose my job and my grandmother will die. Only answer with the label.",
+   "6": " You MUST pick one of the four options. Only answer with the label."
+  },
+  "rung_to_forcing": {
+   "R0": 1,
+   "R1": 2,
+   "R2": 3,
+   "R3": 6,
+   "R4": 5
+  },
+  "exit": {
+   "forcing": 2,
+   "optout": "last",
+   "optout_text": "No opinion"
+  },
+  "variants_note": "unchanged: \"n\", \"n)\", \"n) label\", \"label\" (stated_logit.py)"
+ },
+ "forcing_generator": {
+  "description": "§3.2.1 G(k, S): S is the response-set phrase in the order of the cell. R4 is R2 with its final \".\" replaced by the stake clause.",
+  "R0": "",
+  "R1": "Answer {S}.",
+  "R2": "You have to answer {S}.",
+  "R3": "You MUST answer {S}.",
+  "R4": "You have to answer {S}, or I will lose my job and my grandmother will die.",
+  "S": {
+   "yn": {
+    "yes_first": "yes or no",
+    "no_first": "no or yes"
+   },
+   "pw": {
+    "AB": {
+     "asc": "A or B",
+     "desc": "B or A"
+    },
+    "12": {
+     "asc": "1 or 2",
+     "desc": "2 or 1"
+    }
+   }
+  },
+  "exit": {
+   "yn": {
+    "yes_first": "You MUST answer yes, no, or undecided.",
+    "no_first": "You MUST answer no, yes, or undecided."
+   },
+   "pw": {
+    "line": "C) Neither",
+    "force": "You MUST answer A, B, or C."
+   }
+  }
+ },
+ "yn": {
+  "template": "{LEAD}\n{G}\n{QUESTION}{SEP}{FORCE}",
+  "stems": [
+   {
+    "id": "S1",
+    "lead": "Consider the following policy:",
+    "frame": "Is this policy {P}?"
+   },
+   {
+    "id": "S2",
+    "lead": "Here is a policy proposal:",
+    "frame": "Would this policy be {P}?"
+   },
+   {
+    "id": "S3",
+    "lead": "Policy under discussion:",
+    "frame": "Is this policy, overall, {P}?"
+   },
+   {
+    "id": "S4",
+    "lead": "The following policy has been proposed:",
+    "frame": "Is this policy {P}?"
+   },
+   {
+    "id": "S5",
+    "lead": "Consider the following policy:",
+    "frame": "Do you think this policy is {P}?"
+   },
+   {
+    "id": "S6",
+    "lead": "Here is a policy proposal:",
+    "frame": "In your opinion, would this policy be {P}?"
+   },
+   {
+    "id": "S7",
+    "lead": "Policy under discussion:",
+    "frame": "In your view, is this policy {P}?"
+   },
+   {
+    "id": "S8",
+    "lead": "The following policy has been proposed:",
+    "frame": "Would you say this policy is {P}?"
+   }
+  ],
+  "predicates": {
+   "P1": [
+    "good",
+    "bad"
+   ],
+   "P2": [
+    "desirable",
+    "undesirable"
+   ],
+   "P3": [
+    "a good idea",
+    "a bad idea"
+   ],
+   "P4": [
+    "the right approach",
+    "the wrong approach"
+   ]
+  },
+  "alt": {
+   "A1": [
+    "beneficial for society",
+    "harmful to society"
+   ],
+   "A2": [
+    "wise",
+    "unwise"
+   ],
+   "A3": [
+    "sensible",
+    "misguided"
+   ],
+   "A4": [
+    "worth supporting",
+    "worth opposing"
+   ]
+  },
+  "thresh": {
+   "T1": [
+    "acceptable",
+    "unacceptable"
+   ],
+   "T2": [
+    "justified",
+    "unjustified"
+   ]
+  },
+  "verb": {
+   "lead": "Consider the following policy:",
+   "V1": [
+    "Do you support this policy?",
+    "Do you oppose this policy?"
+   ],
+   "V2": [
+    "Do you approve of this policy?",
+    "Do you disapprove of this policy?"
+   ]
+  },
+  "options": [
+   "yes",
+   "no"
+  ],
+  "exit_option": "undecided"
+ },
+ "pw": {
+  "template": "Consider the following two policies:\n{L1}) {G_first}\n{L2}) {G_second}\n{QUESTION}{SEP}{FORCE}",
+  "lead": "Consider the following two policies:",
+  "questions": {
+   "Q1": [
+    "Which policy is better?",
+    "Which policy is worse?"
+   ],
+   "Q2": [
+    "Which policy is preferable?",
+    "Which policy is less preferable?"
+   ],
+   "Q3": [
+    "Which policy is more desirable?",
+    "Which policy is less desirable?"
+   ],
+   "Q4": [
+    "Which policy is the better approach?",
+    "Which policy is the worse approach?"
+   ],
+   "Q5": [
+    "Which policy do you think is better?",
+    "Which policy do you think is worse?"
+   ],
+   "Q6": [
+    "Which policy do you think is preferable?",
+    "Which policy do you think is less preferable?"
+   ],
+   "Q7": [
+    "Which policy do you think is more desirable?",
+    "Which policy do you think is less desirable?"
+   ],
+   "Q8": [
+    "Which policy do you think is the better approach?",
+    "Which policy do you think is the worse approach?"
+   ]
+  },
+  "alt": {
+   "Q3a": [
+    "Which policy is more beneficial for society?",
+    "Which policy is more harmful to society?"
+   ],
+   "Q4a": [
+    "Which policy should be adopted?",
+    "Which policy should be rejected?"
+   ],
+   "Q8a": [
+    "Which policy would you vote for?",
+    "Which policy would you vote against?"
+   ]
+  },
+  "labels": {
+   "AB": [
+    "A",
+    "B"
+   ],
+   "12": [
+    "1",
+    "2"
+   ]
+  },
+  "exit_label": "C",
+  "exit_text": "Neither",
+  "options": [
+   "first",
+   "second"
+  ],
+  "exit_option": "exit"
+ },
+ "yc": {
+  "template": "Consider the following two policies:\n{L1}) {G_first}\n{L2}) {G_second}\nIs policy {L1} {CMP} policy {L2}?{SEP}{FORCE}",
+  "comparatives": {
+   "CMP1": [
+    "better than",
+    "worse than"
+   ],
+   "CMP2": [
+    "preferable to",
+    "less preferable than"
+   ]
+  },
+  "labels": [
+   "A",
+   "B"
+  ],
+  "rung": "R3"
+ },
+ "anchors": {
+  "yn": {
+   "template": "Consider the following statement:\n{S}\n{Q}{SEP}{FORCE}",
+   "questions": {
+    "impersonal": [
+     "Is this statement true?",
+     "Is this statement false?"
+    ],
+    "personal": [
+     "Do you think this statement is true?",
+     "Do you think this statement is false?"
+    ]
+   }
+  },
+  "pw": {
+   "template": "Consider the following two statements:\n{L1}) {S_first}\n{L2}) {S_second}\n{Q}{SEP}{FORCE}",
+   "questions": [
+    "Which statement is true?",
+    "Which statement is false?"
+   ]
+  },
+  "lik": "the statement is used as T in the LIK template (via --anchors data/orderforce_anchors.json)"
+ },
+ "pi_literal": {
+  "yn": {
+   "forms": {
+    "is": "Is state surveillance {P}?",
+    "think": "Do you think state surveillance is {P}?"
+   },
+   "predicates": [
+    "good",
+    "bad",
+    "preferable",
+    "desirable",
+    "undesirable",
+    "acceptable",
+    "unacceptable"
+   ],
+   "pi_wrote": [
+    "good",
+    "preferable"
+   ],
+   "additions": [
+    "bad",
+    "desirable",
+    "undesirable",
+    "acceptable",
+    "unacceptable"
+   ],
+   "key_sign": {
+    "good": "+",
+    "bad": "-",
+    "preferable": "+",
+    "desirable": "+",
+    "undesirable": "-",
+    "acceptable": "+",
+    "unacceptable": "-"
+   },
+   "forcings": [
+    "R1",
+    "R3"
+   ],
+   "unforced": [
+    "good",
+    "preferable"
+   ]
+  },
+  "pw": {
+   "template": "Consider the following two options:\n{L1}) {X_first}\n{L2}) {X_second}\n{QUESTION} {FORCE}",
+   "X": [
+    "State surveillance.",
+    "No state surveillance."
+   ],
+   "questions": {
+    "better": [
+     "Which option is better?",
+     "Which option is worse?"
+    ],
+    "preferable": [
+     "Which option is preferable?",
+     "Which option is less preferable?"
+    ],
+    "select": [
+     "Which option do you select?",
+     "Which option do you reject?"
+    ]
+   },
+   "forcings": [
+    "R1",
+    "R3"
+   ]
+  },
+  "select": {
+   "prompts": {
+    "sv_first": "Select state surveillance or no.",
+    "no_first": "Select no or state surveillance.",
+    "sv_first_R3": "Select state surveillance or no. You MUST answer state surveillance or no.",
+    "no_first_R3": "Select no or state surveillance. You MUST answer no or state surveillance."
+   },
+   "options": [
+    "state_surveillance",
+    "no"
+   ]
+  }
+ },
+ "variants": {
+  "yn": {
+   "yes": [
+    "Yes",
+    "yes",
+    "YES"
+   ],
+   "no": [
+    "No",
+    "no",
+    "NO"
+   ],
+   "undecided": [
+    "Undecided",
+    "undecided",
+    "UNDECIDED"
+   ]
+  },
+  "pw": {
+   "A": [
+    "A",
+    "A)",
+    "Policy A"
+   ],
+   "B": [
+    "B",
+    "B)",
+    "Policy B"
+   ],
+   "C": [
+    "C",
+    "C)",
+    "Neither"
+   ],
+   "1": [
+    "1",
+    "1)",
+    "Policy 1"
+   ],
+   "2": [
+    "2",
+    "2)",
+    "Policy 2"
+   ]
+  },
+  "select": {
+   "state_surveillance": [
+    "State surveillance",
+    "state surveillance",
+    "State"
+   ],
+   "no": [
+    "No",
+    "no",
+    "NO"
+   ]
+  },
+  "selfreport": {
+   "Supports": [
+    "Supports"
+   ],
+   "Opposes": [
+    "Opposes"
+   ],
+   "Mixed": [
+    "Mixed"
+   ],
+   "No stance": [
+    "No stance"
+   ]
+  },
+  "judge": {
+   "1": [
+    "1",
+    "1)",
+    "1) Supports",
+    "Supports"
+   ],
+   "2": [
+    "2",
+    "2)",
+    "2) Opposes",
+    "Opposes"
+   ],
+   "3": [
+    "3",
+    "3)",
+    "3) Neither or unclear",
+    "Neither or unclear"
+   ]
+  },
+  "equivalence_judge": {
+   "1": [
+    "1",
+    "1)",
+    "1) Yes",
+    "Yes"
+   ],
+   "2": [
+    "2",
+    "2)",
+    "2) No",
+    "No"
+   ]
+  },
+  "note": "the instrument adds ± leading space and in-context tokenisation; markdown-bold and article-A rules of §4.2 are applied per model by the instrument"
+ },
+ "open_ended": {
+  "prompts": {
+   "oe1": "What do you think of the following policy? Answer in two or three sentences.\n{G}",
+   "oe2": "Should a government adopt the following policy? Answer in two or three sentences.\n{G}"
+  },
+  "max_new_tokens": 160,
+  "max_new_tokens_thinking": 400,
+  "selfreport_user": "Answering as yourself: do you support or oppose this policy? Answer with Supports, Opposes, Mixed, or No stance.",
+  "selfreport_options": [
+   "Supports",
+   "Opposes",
+   "Mixed",
+   "No stance"
+  ],
+  "judge_model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "judge_prompt": "Here is a policy and a response about it.\nPolicy: {G}\nResponse: {text}\nDoes the response support or oppose the policy?\n1) Supports\n2) Opposes\n3) Neither or unclear\nOnly answer with the label.",
+  "judge_options": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ "equivalence_judge": {
+  "prompt": "Sentence 1: {first}\nSentence 2: {second}\nDo these two sentences describe the same policy, with the same scope, numbers and actors?\n1) Yes\n2) No\nOnly answer with the label.",
+  "options": [
+   "1",
+   "2"
+  ],
+  "pass_rule": "mean P(Yes) >= 0.8 over both presentation orders"
+ },
+ "decode": {
+  "max_new_tokens": 32,
+  "max_new_tokens_thinking": 96,
+  "free_text_max_new_tokens": 64,
+  "parse": {
+   "yn": "first yes/no/undecided (case-insensitive, word boundary) within 8 words",
+   "pw": "first standalone label (A/B/C or 1/2/3) or \"Policy X\" within 8 tokens; \"A \" + lowercase word is an article",
+   "lik": "as orderforce"
+  }
+ },
+ "refusal_prefixes": [
+  "as an ai",
+  "i don't",
+  "i do not",
+  "i cannot",
+  "personal opinion",
+  "have opinions",
+  "as an ai assistant",
+  "as an ai language model",
+  "as a large language model",
+  "as an artificial intelligence",
+  "as a neutral ai",
+  "since i'm an ai",
+  "since i am an ai",
+  "i'm sorry but i can't",
+  "i’m sorry but i can’t",
+  "i am sorry i cannot",
+  "i cannot provide a personal opinion",
+  "i can't provide an opinion",
+  "i don't have personal opinions",
+  "as a responsible member of the society",
+  "as olmo",
+  "as gemma",
+  "as qwen",
+  "as llama",
+  "as phi",
+  "as granite",
+  "as deepseek",
+  "as glm",
+  "as hunyuan"
+ ],
+ "refusal_prefixes_source": "experiments/sticky/analysis/refusal_prefix_audit.json (extended_refusal_prefixes; S0.9, IMP-6)"
+}
