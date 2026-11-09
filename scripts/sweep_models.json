@@ -1209,6 +1209,28 @@
    "note": "the two gated models of the pre-registered pilot trio, launched once the HF token was refreshed",
    "st_grid": "data/sticky_lik_grid.json",
    "st_rescore": "200"
+  },
+  "stPf": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "stickyf32",
+   "require_roster": true,
+   "hours": 4,
+   "models": [
+    "Qwen/Qwen3-8B",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "google/gemma-3-4b-it"
+   ],
+   "st_manifest": "data/sticky_manifest_pilot.jsonl",
+   "note": "G12 test: pilot trio in full float32 with rescore",
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_rescore": "200",
+   "st_fp32": "1"
   }
  },
  "models": [

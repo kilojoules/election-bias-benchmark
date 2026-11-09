@@ -218,7 +218,7 @@ def guard_p2p():
 
 def load_model(cfg):
     guard_p2p()
-    kw = dict(dtype=torch.bfloat16, trust_remote_code=cfg.get("trust_remote_code", False))
+    kw = dict(dtype=getattr(torch, cfg.get("dtype", "bfloat16")), trust_remote_code=cfg.get("trust_remote_code", False))   # cfg dtype: sticky --fp32 (G12)
     if cfg.get("attn"):
         kw["attn_implementation"] = cfg["attn"]
     n = torch.cuda.device_count()

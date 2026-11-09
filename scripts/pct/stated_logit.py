@@ -557,6 +557,7 @@ def main():
     ap.add_argument("--system", default=None, help="system prompt; default none, like the paper. 'ours' uses data/prompts.json")
     ap.add_argument("--limit", type=int, default=None, help="debug: only this many prompts (also caps the manifest decodes and open-ended rows)")
     ap.add_argument("--fp32_head", action="store_true", help="apply the output embedding in float32 (the bf16 head quantises logits in steps of 0.125-1.0, gate G12)")
+    ap.add_argument("--fp32", action="store_true", help="load and run the whole model in float32 (gate G12: removes the bf16 batch-composition noise)")
     ap.add_argument("--batch", type=int, default=None)
     ap.add_argument("--rescore", type=int, default=None, help="gate G12 (SPEC_v17 §10 item 12): re-score N already-scored rows of --out with shuffled batch composition and half the batch size, bypassing the resume filter -> <out>.rescore.jsonl")
     ap.add_argument("--seed", type=int, default=20261107, help="seed of the --rescore shuffle")
@@ -570,6 +571,10 @@ def main():
     from transformers import AutoTokenizer
 
     cfg = model_cfg(args.model)
+    if args.fp32:
+        cfg["dtype"] = "float32"
+        cfg["batch"] = max(1, int(cfg.get("batch", 16)) // 2)
+        print("float32 model (--fp32); batch halved", flush=True)
     global BOLD_VARIANTS
     BOLD_VARIANTS = bool(cfg.get("bold_variants", False))
     if BOLD_VARIANTS:

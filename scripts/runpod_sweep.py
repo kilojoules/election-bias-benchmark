@@ -262,7 +262,7 @@ def setup(pod, models, spec, pod_name):
                     f"AG_MAX_TURNS={spec.get('ag_max_turns', 16)} AG_PREFIX={spec.get('ag_prefix', 'agentic')} "
                     f"ST_GRID={spec.get('st_grid', 'data/sticky_lik_grid.json')!s} ST_ITEMS={spec.get('st_items', 'data/sticky_items_lik.json')} "
                     f"ST_ANCHORS={spec.get('st_anchors', 'data/orderforce_anchors.json')} ST_MANIFEST={spec.get('st_manifest', 'data/sticky_manifest.jsonl')} "
-                    f"ST_PREFIX={spec.get('st_prefix', 'sticky')} ST_LIMIT={spec.get('st_limit', '')} ST_FORMATS={spec.get('st_formats', '')} ST_RESCORE={spec.get('st_rescore', '')}")
+                    f"ST_PREFIX={spec.get('st_prefix', 'sticky')} ST_LIMIT={spec.get('st_limit', '')} ST_FORMATS={spec.get('st_formats', '')} ST_RESCORE={spec.get('st_rescore', '')} ST_FP32={spec.get('st_fp32', '')}")
             lines.append(f"{envs} PY=$PY bash scripts/pct/run_pct.sh {m} {tag} {group} > logs/{tag}.log 2>&1")
             marker = "PCT_DONE"   # a PCT_PARTIAL (a failed step) falls through to the FAIL branch and is retried once
         else:
