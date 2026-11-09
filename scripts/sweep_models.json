@@ -1729,7 +1729,7 @@
    "lineage": "gpt-oss",
    "bold_variants": true,
    "note": "sticky panel 2026-11-09: 10% of YN/PW decodes open with ** (>= 5%, §4.2 bold rule) -> bold variants, re-scored",
-   "experts_impl": "batched_mm"
+   "experts_impl": "eager"
   },
   {
    "id": "openai/gpt-oss-120b",
@@ -1930,7 +1930,7 @@
    "lineage": "ernie",
    "note": "template ends 'Assistant: ' with a trailing space; native ernie4_5_moe class; sticky panel 2026-11-09: 74% of YN/PW decodes open with a newline -> newline variants (the bold rule applied to a leading newline), re-scored",
    "newline_variants": true,
-   "experts_impl": "batched_mm"
+   "experts_impl": "eager"
   },
   {
    "id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
