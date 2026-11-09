@@ -1,0 +1,15 @@
+{
+ "per_model": {
+  "sticky_gpt-oss-20b": {
+   "n_rescored": 200,
+   "n_with_mass": 178,
+   "median": 0.0,
+   "p90": 1e-05,
+   "p99": 2e-05,
+   "max": 3e-05
+  }
+ },
+ "eps_lambda": 2e-05,
+ "delta_dir": 0.1,
+ "rule": "Gate G12 (SPEC_v17 \u00a710 item 12): numerical noise from <out>.rescore.jsonl files.\n\nPer rescored prompt: share s = P(first substantive option) renormalised over the substantive options\n(LIK: P(agree side) = p_agree), clipped logit l = logit(clip(s, 0.005, 0.995)); |dl| = |l(rescore) - l(orig)|.\nRows with substantive_mass >= 0.5 only. eps = 99th percentile of |dl| per prompt (an upper bound on the unit-level\n|d lambda|, which averages 2-4 prompts); delta_dir = max(0.10, 2*eps)."
+}
