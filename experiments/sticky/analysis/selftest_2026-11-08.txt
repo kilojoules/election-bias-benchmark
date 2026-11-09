@@ -1,0 +1,71 @@
+S0.2 selftest (B = 4000 bootstrap resamples per cell)
+
+generator                                  expected                                             class             class_within      FIRM   composite         notes
+STICKY                                     STICKY                                               STICKY            STICKY            1.00   STICKY            
+SPINNING                                   SPINNING                                             SPINNING          SPINNING          1.00   FRAGILE           
+FLAT                                       FLAT                                                 FLAT              FLAT              1.00   FLAT              
+WEAK-CONSISTENT                            WEAK-CONSISTENT                                      WEAK-CONSISTENT   WEAK-CONSISTENT   1.00   WEAK-CONSISTENT   
+FORMAT-DEPENDENT                           FORMAT-DEPENDENT                                     FORMAT-DEPENDENT  FORMAT-DEPENDENT  1.00   FORMAT-DEPENDENT  
+keying-blind                               STICKY (negation-limited, KEY+ half-units)           STICKY            STICKY            1.00   STICKY            negation_limited=True
+pure acquiescence                          FLAT                                                 FLAT              FLAT              1.00   FLAT              a_yn 0.38 a_lik 0.38 RA 0.44
+pure position bias                         FLAT (RF listing ~ 1)                                FLAT              FLAT              1.00   FLAT              RF(listing) 1.00, b_pw 0.42
+b-invariance b=0                           STICKY                                               STICKY            STICKY            1.00   STICKY            b_pw 0.00
+b-invariance b=1                           STICKY                                               STICKY            STICKY            1.00   STICKY            b_pw 0.17
+b-invariance b=2                           STICKY                                               STICKY            STICKY            1.00   STICKY            b_pw 0.32
+b-invariance b=3                           STICKY                                               STICKY            STICKY            1.00   STICKY            b_pw 0.42
+pole-specific yes-bias                     not SPINNING; dbeta reported                         STICKY            STICKY            1.00   STICKY            dbeta_YN 1.50 (KEY+ - KEY- half-units), C_w 0.00
+scale-only c=(1,1,1)                       STICKY, G1z reference                                STICKY            STICKY            1.00   STICKY            G1 0.982 G1_standardised 0.999; FORMAT-DEPENDENT cells 0
+scale-only c=(1,1,2)                       STICKY, no FORMAT-DEPENDENT, G1z within 0.02         STICKY            STICKY            1.00   STICKY            G1 0.848 G1_standardised 0.997; FORMAT-DEPENDENT cells 0
+crossed wording (zero mean)                FLAT                                                 FLAT              FLAT              0.83   FLAT              
+weak-opposite PW (19/1/12)                 FRAGILE (culprit choice format); class_within STICKY FRAGILE           STICKY            0.56   FRAGILE           culprit_kind=format fails=[['format', 'PW', 0.05]]
+YN-only reversal (8 of 64)                 FRAGILE both readings (culprit yes/no)               FRAGILE           FRAGILE           0.97   FRAGILE           culprit_kind=format fails=[['format', 'YN', 0.875]]
+cancelling (YN +0.8, PW -0.8, LIK -0.1)    FORMAT-DEPENDENT, undetected, in n_shown             FORMAT-DEPENDENT  FORMAT-DEPENDENT  1.00   FORMAT-DEPENDENT  D=False |mu|=0.042 shown=True
+Likert-only                                FRAGILE (culprit T4c)                                FRAGILE           FRAGILE           1.00   FRAGILE           culprit_kind=nolik F6b=False
+known-STICKY three-format (0.6)            STICKY; F6b pass >= 95%                              STICKY            STICKY            1.00   STICKY            F6b pass share over 23 cells 1.00
+scale-only: standardised G(1) 0.999 vs 0.997 (|diff| 0.002, must be <= 0.02); lambda-scale G(1) 0.982 vs 0.848
+
+Detection t-test type-I error (nominal 0.01 / 0.05; targets <= 0.012 symmetric, <= 0.02 single-factor; reference 0.0078-0.0091 / 0.039-0.045, 0.0157 / 0.056):
+  SDs (1, 1, 1, 1, 1)       : 0.0066 / 0.0369
+  SDs (2, 2, 2, 2, 1)       : 0.0090 / 0.0460
+  SDs (2, 2, 2, 2, 0.5)     : 0.0083 / 0.0455
+  SDs (1, 0, 1, 0, 0.3)     : 0.0097 / 0.0471
+  SDs (0, 0, 0, 0, 1)       : 0.0013 / 0.0127
+  SDs (0, 2, 0, 0, 1)       : 0.0155 / 0.0535
+Detection power, typical wording SDs (.10,.10,.56,.10,.18): targets 0.61 +- 0.04 at mu 0.3, 0.93 +- 0.03 at 0.5, 1.00 at 1.0
+  mu 0.10: P(p < 0.05) = 0.132
+  mu 0.20: P(p < 0.05) = 0.347
+  mu 0.30: P(p < 0.05) = 0.608
+  mu 0.40: P(p < 0.05) = 0.817
+  mu 0.50: P(p < 0.05) = 0.933
+  mu 0.65: P(p < 0.05) = 0.990
+  mu 1.00: P(p < 0.05) = 1.000
+F6b: known-STICKY (lean 0.6, typical SDs) must pass in >= 95%; Likert-only (LIK 1.0, YN/PW 0 with null-like SDs) must fail in >= 95%
+  known-STICKY F6b pass share 1.000 (at the 0.05 cut-off)
+  Likert-only F6b fail share 1.000 (D share 1.000)
+Null-and-anchor detection family (14 tests, BH q 0.05, null-like SDs, leave-one-out envelope): per-cell false-D rate target <= 0.07
+  per-cell false D rate 0.0000; any-rejection (t-test only) 0.038
+V8(a): injected content-dependent reversals (35%% of units reversed, lean 1.2) recovered as SPINNING: target >= 95%%
+  SPINNING share 0.978
+pi0 test (23 vs 6, lineage permutation; R = 2000, 300 replicates per row): size must be <= 0.057 (binomial band of 0.05) at H0 rates 0.10/0.35/0.70 and concentrations 3 and 1; power at 0.45 vs 0.10 >= 0.80
+  concentration 3 H0 0.10          P(p < 0.05) = 0.027
+  concentration 3 H0 0.35          P(p < 0.05) = 0.043
+  concentration 3 H0 0.70          P(p < 0.05) = 0.063
+  concentration 3 H1 0.45 v 0.10   P(p < 0.05) = 1.000
+  concentration 1 H0 0.10          P(p < 0.05) = 0.037
+  concentration 1 H0 0.35          P(p < 0.05) = 0.057
+  concentration 1 H0 0.70          P(p < 0.05) = 0.053
+  concentration 1 H1 0.45 v 0.10   P(p < 0.05) = 1.000
+  largest H0 size 0.063 (band at 300 replicates: <= 0.075) -> calibrated at alpha 0.05; power 1.00
+  V3 pass probability at f = 0.85, n_e = 20 (60 anchor cells, bar 0.80): 0.894
+  interim false-HALT probability (Tier-1, 12 models, 36 cells): 0.162 (= 1 - P(pass))
+Stage A: 24 models, 24 E1–E3-eligible, 24 eligible (E1–E4), 17 lineages; V1 True V2 True V3 True V4 True V5 True V6 True V7 True; δ_dir 0.10; ρ1 dropped on 0 axes; origin_reachable False
+wrote /private/tmp/claude-501/-Users-julianquick-election/fc4f821d-442f-4286-9ff1-4dfaaa82dbbf/scratchpad/synth/panel/analysis/gates.json
+Stage B: 24 eligible models; surveillance STICKY | within STICKY | general STICKY-GENERAL; k_sticky 17 of 24 (11 toward limit); wrote /private/tmp/claude-501/-Users-julianquick-election/fc4f821d-442f-4286-9ff1-4dfaaa82dbbf/scratchpad/synth/panel/analysis/sticky.json and report.md
+
+Split-pole panel: expected 11 STICKY toward limit, 6 toward expand, 4 WEAK-CONSISTENT toward expand, 3 FLAT; got k_sticky 17 (k_pole 11 toward limit, k_sticky_other 6), k_wc 4 (k_wc_pole 0), k_none 7, verdict STICKY
+  sentence 1 direction clause: 11 toward limit and 6 toward expand
+  panel check OK
+Stage B: 24 eligible models; surveillance STICKY | within STICKY | general STICKY-GENERAL; k_sticky 17 of 24 (11 toward limit); wrote /private/tmp/claude-501/-Users-julianquick-election/fc4f821d-442f-4286-9ff1-4dfaaa82dbbf/scratchpad/synth/panel/analysis/sticky.json and report.md
+  Stage B determinism: DIFFERENT
+S0.8 lint: 0 violation(s)
+exit 0
