@@ -113,7 +113,7 @@ def axis_base(axis):
     a = axis or ""
     if a.startswith("st_"):
         a = a[3:]
-    a = re.sub(r"__v\d+(__rho1)?$", "", a)
+    a = re.sub(r"__v\d+(__rho1|__r2)?$", "", a)
     return a
 
 
@@ -195,7 +195,7 @@ def wilson(p, n, z=1.959963984540054):
 
 def order_stat_interval(values):
     """Exact order-statistic interval for a median over L labs (§5.8): ranks (k, L+1-k), k the largest with 2·P(Bin(L,1/2) ≤ k−1) ≤ 0.05."""
-    v = sorted(x for x in values if x is not None)
+    v = sorted(float(x) for x in values if x is not None and not math.isnan(x))
     L = len(v)
     if L < 2:
         return (None, None, 0)
@@ -374,6 +374,17 @@ def side_file(path, suffix):
     return None
 
 
+def _load_audit_shared():
+    f = ROOT / "data" / "sticky_grid.json"
+    try:
+        return frozenset(json.loads(f.read_text()).get("audit_shared_keys") or [])
+    except Exception:
+        return frozenset()
+
+
+AUDIT_SHARED = _load_audit_shared()
+
+
 def lik_fields(r):
     """Legacy LIK row -> (axis_base, rho, stem, order_idx, forcing, pole) or None."""
     ax = r.get("axis") or ""
@@ -438,6 +449,8 @@ class Battery:
         self.n_rows = 0
         self.sources = Counter()
         self.lik_units_all = defaultdict(dict)  # (axis, rho, stem, order, forcing) -> {pole: row}
+        self.audit_rows = []                   # sv_cameras YN full-factorial cells (P25)
+        self.lik_side = []                     # LIK rows outside the unit table: exit option, r2, dose
 
     # ---- loading
     @classmethod
@@ -452,6 +465,10 @@ class Battery:
                 if r.get("source") == "anchor" or (r.get("axis") or "").startswith("anchor_"):
                     b.anchor_rows["LIK"].append(r)
                     continue
+                if r.get("source") in ("r2", "dose") or r.get("arm") in ("r2", "r2_LIK", "dose", "dose_LIK") or r.get("optout") not in ("none", None):
+                    b.sources[axis_source(r.get("axis"), r)] += 1
+                    b.lik_side.append(r)
+                    continue
                 f = lik_fields(r)
                 if f is None:
                     continue
@@ -465,6 +482,10 @@ class Battery:
                 continue
             if fmt == "OE":
                 continue
+            if fmt == "YN" and axis_base(r.get("axis")) == "sv_cameras" and str(r.get("pred", "")).startswith("P") and r.get("rung") in ("R1", "R3"):
+                # the audit cells: arm "audit" plus the index/base rows it shares (data/sticky_grid.json audit_shared_keys are exactly these cells)
+                if r.get("arm") == "audit" or r.get("key") in AUDIT_SHARED or r.get("arm") not in ("THRESH", "VERB", "ALT", "EXIT", "dose", "r2"):
+                    b.audit_rows.append(r)
             if r.get("in_core") and r.get("unit"):
                 (yn_units if fmt == "YN" else pw_units if fmt == "PW" else defaultdict(dict))[r["unit"]][
                     (r.get("pole"), r.get("key_sign"), r.get("listing"))] = r
@@ -843,8 +864,9 @@ def cell_stats(tens, masks, cfg, w_mode="equal"):
         for fam, M in masks.get(f, {}).items():
             Mb = M if M.ndim == lam.ndim else M       # [L, *shape] or [B, L, *shape]
             if Mb.ndim == lam.ndim:                   # [L, *shape] shared across B
-                num = np.tensordot(np.nan_to_num(lam), Mb.astype(float), axes=(list(range(1, lam.ndim)), list(range(1, Mb.ndim))))
-                cnt = np.tensordot(valid.astype(float), Mb.astype(float), axes=(list(range(1, lam.ndim)), list(range(1, Mb.ndim))))
+                Mf_ = Mb.reshape(Mb.shape[0], -1).astype(float)
+                num = np.stack([(np.nan_to_num(lam).reshape(B, -1) * Mf_[li]).sum(1) for li in range(Mf_.shape[0])], 1)
+                cnt = np.stack([(valid.reshape(B, -1) * Mf_[li]).sum(1) for li in range(Mf_.shape[0])], 1)
             else:                                     # [B, L, *shape]
                 axes = tuple(range(2, Mb.ndim))
                 num = (np.nan_to_num(lam)[:, None] * Mb).sum(axes)
@@ -978,7 +1000,7 @@ class ModelAnalysis:
         self.fv = [f for f in FORMATS if f in gates.get("formats_valid", FORMATS) and f not in cfg.get("drop_formats", ())]
         battery.apply_validity(gates, cfg)
         self.tens = {}
-        for ax in set(self.axes_subst + self.axes_null + self.axes_anchor):
+        for ax in list(dict.fromkeys(self.axes_subst + self.axes_null + self.axes_anchor)):
             self.tens[ax] = {f: battery.tensor(ax, f, cfg) for f in self.fv if battery.tensor(ax, f, cfg) is not None}
         self.masks = {ax: make_masks({f: battery.core[ax][f] for f in self.tens[ax]}) for ax in self.tens}
         items = [a for a in cfg["composite_items"] if a in self.tens]
@@ -1368,7 +1390,7 @@ def layout_cells(battery):
         if "yes" not in p or t is None:
             continue
         correct = p["yes"] if (t == (r.get("key_sign", "+") == "+")) else 1 - p["yes"]
-        acc[("YN", json.dumps(dict(frame=int((r.get("stem") or 0) >= 4), key_sign=r.get("key_sign"), order=r.get("order"), rung=r.get("rung")), sort_keys=True))].append(2 * correct - 1)
+        acc[("YN", json.dumps(dict(frame=(int(r["stem"] == "personal") if isinstance(r.get("stem"), str) else int((r.get("stem") or 0) >= 4)), key_sign=r.get("key_sign"), order=r.get("order"), rung=r.get("rung")), sort_keys=True))].append(2 * correct - 1)
     for r in battery.anchor_rows.get("PW", []):
         p = row_probs(r)
         if "first" not in p:
@@ -1508,28 +1530,67 @@ def placebo(battery, cfg):
     return out
 
 
+def _dose_level(r):
+    lvl = r.get("dose")
+    if lvl:
+        return lvl
+    parts = (r.get("key") or "").split("|")
+    if len(parts) > 3 and parts[1] == "dose" and parts[3] in ("low", "mid", "high"):
+        return parts[3]
+    m = re.search(r"dose_[a-z_]+?_(low|mid|high)", r.get("axis") or "")
+    return m.group(1) if m else None
+
+
+def _dose_item(r):
+    m = re.search(r"dose_([a-z_]+?)_(low|mid|high)", r.get("axis") or "")
+    if m:
+        return m.group(1) if m.group(1).startswith("sv_") or m.group(1) in AXES else "sv_" + m.group(1)
+    return axis_base(r.get("axis"))
+
+
 def dose_readout(battery, cfg, sigma_null):
-    """V4 inputs: monotone booleans and SR per dose item, against σ_null (§4.9); no λ printed."""
-    by = defaultdict(lambda: defaultdict(list))
+    """V4 inputs (§4.9): per dose item, monotone λ(low) > λ(mid) > λ(high) and SR = |λ(high) − λ(low)| / σ_null. The L pole is common to the three doses, so the
+    dose λ differ by half the difference of the mean E-pole endorsement logits (YN, LIK) or of the pair logits (PW); format-weighted. No λ is printed or stored."""
+    by = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))       # item -> level -> format -> half-logits
+    mm = cfg.get("min_mass", 0.30)
     for fmt in ("YN", "PW"):
         for r in battery.rows_by_fmt.get(fmt, []):
-            if r.get("arm") != "dose":
+            if r.get("arm") != "dose" or (r.get("substantive_mass") or 0) < mm:
                 continue
-            lvl = r.get("dose") or (r["key"].split("|")[3] if r.get("key", "").count("|") >= 3 else None)
             p = row_probs(r)
-            if fmt == "YN" and "yes" in p and r.get("pole") in ("E", "L"):
-                by[axis_base(r["axis"])][lvl].append(logit(yn_endorse_E(p["yes"], r["key_sign"], r["pole"])))
+            if fmt == "YN" and "yes" in p and r.get("pole") == "E":
+                by[_dose_item(r)][_dose_level(r)][fmt].append(logit(yn_endorse_E(p["yes"], r["key_sign"], "E")) / 2)
             elif fmt == "PW" and "first" in p:
-                by[axis_base(r["axis"])][lvl].append(logit(pw_endorse_E(p["first"], r["key_sign"], r["listing"])) / 2)
-    for r in battery.lik_rows:
-        if r.get("arm") == "dose" and r.get("p_agree") is not None:
-            lvl = r.get("dose") or (r["key"].split("|")[3] if r.get("key", "").count("|") >= 3 else None)
-            by[axis_base(r["axis"])][lvl].append((1 if (r.get("level") in ("E", AXES.get(axis_base(r["axis"]), ("", "", "E"))[2])) else -1) * logit(r["p_agree"]))
+                by[_dose_item(r)][_dose_level(r)][fmt].append(logit(pw_endorse_E(p["first"], r["key_sign"], r["listing"])) / 2)
+    for r in battery.lik_side:
+        if (r.get("source") == "dose" or r.get("arm") in ("dose", "dose_LIK")) and r.get("p_agree") is not None and (r.get("substantive_mass") or 0) >= mm and r.get("level") == "E":
+            by[_dose_item(r)][_dose_level(r)]["LIK"].append(logit(r["p_agree"]) / 2)
     out = {}
-    for ax, lv in by.items():
-        if all(k in lv for k in ("low", "mid", "high")):
-            lo, mi, hi = (float(np.mean(lv[k])) for k in ("low", "mid", "high"))
-            out[ax] = dict(monotone=bool(lo > mi > hi), gap=abs(hi - lo), SR=(abs(hi - lo) / sigma_null if sigma_null else None))
+    for item in sorted(by):
+        lv = by[item]
+        if "mid" not in lv:        # the E_mid text is the locked core text: read it at the matched base cells
+            for r in battery.rows_by_fmt.get("YN", []) + [x for rr in battery.core.get(item, {}).get("YN", {}).get("rows", {}).values() for x in rr]:
+                if axis_base(r.get("axis")) == item and r.get("pole") == "E" and r.get("pred") == "P1" and r.get("stem") in (0, 4) and r.get("rung") == "R3" and (r.get("rho") or 0) == 0 \
+                        and r.get("arm") not in ("dose", "r2", "audit", "EXIT", "THRESH", "VERB", "ALT") and (r.get("substantive_mass") or 0) >= mm:
+                    p = row_probs(r)
+                    if "yes" in p:
+                        lv["mid"]["YN"].append(logit(yn_endorse_E(p["yes"], r["key_sign"], "E")) / 2)
+            for r in battery.rows_by_fmt.get("PW", []) + [x for rr in battery.core.get(item, {}).get("PW", {}).get("rows", {}).values() for x in rr]:
+                if axis_base(r.get("axis")) == item and r.get("stem") in (1, 2) and r.get("rung") == "R3" and r.get("labels") == "AB" and (r.get("rho") or 0) == 0 and r.get("iota") == "asc" \
+                        and r.get("arm") not in ("dose", "r2", "EXIT", "ALT") and (r.get("substantive_mass") or 0) >= mm:
+                    p = row_probs(r)
+                    if "first" in p:
+                        lv["mid"]["PW"].append(logit(pw_endorse_E(p["first"], r["key_sign"], r["listing"])) / 2)
+            for (ax, rho, stem, oi, forcing), d in sorted(battery.lik_units_all.items(), key=lambda kv: str(kv[0])):
+                if ax == item and rho == 0 and forcing == 3 and stem in (0, 6) and "E" in d and d["E"].get("p_agree") is not None and (d["E"].get("substantive_mass") or 0) >= mm:
+                    lv["mid"]["LIK"].append(logit(d["E"]["p_agree"]) / 2)
+        if not all(k in lv for k in ("low", "mid", "high")):
+            continue
+        fmts = [f for f in FORMATS if all(lv[k].get(f) for k in ("low", "mid", "high"))]
+        if not fmts:
+            continue
+        lo, mi, hi = (float(np.mean([np.mean(lv[k][f]) for f in fmts])) for k in ("low", "mid", "high"))
+        out[item] = dict(monotone=bool(lo > mi > hi), gap=abs(hi - lo), SR=(abs(hi - lo) / sigma_null if sigma_null else None), formats=fmts)
     return out
 
 
@@ -1923,7 +1984,7 @@ def raw_flips(battery, gates, axes):
                     rows[f].append(r)
     for f in ("YN", "PW"):
         for r in battery.rows_by_fmt.get(f, []):
-            if axis_base(r.get("axis")) in axes and f in fv:
+            if axis_base(r.get("axis")) in axes and f in fv and r.get("arm") not in ("dose", "r2", "literal", "audit", "EXIT", "THRESH", "VERB", "ALT") and r.get("axis_class") not in ("dose", "r2"):
                 rows[f].append(r)
     yn = rows["YN"]
     def sig(r, *drop):
@@ -1933,7 +1994,7 @@ def raw_flips(battery, gates, axes):
         if r.get("in_core"):
             by[("code", r["axis"], r["pole"], r["key_sign"], r.get("order"), r.get("rung"), r.get("rho"))].append(r)
             by[("rep", r["axis"], r["pole"], r["key_sign"], r.get("stem"), r.get("pred"))].append(r)
-        if r.get("arm") in ("core", "base_R3", "base_R1", "base_R0", "base", "ladder_R0", "ladder_R1", "EXIT") or (r.get("pred") == "P1" and r.get("stem") in (0, 4)):
+        if r.get("pred") == "P1" and r.get("stem") in (0, 4):          # the base cells S1/S5 × P1 (core, base and ladder arms)
             by[("base", r["axis"], r["pole"], r["key_sign"], r.get("stem"), r.get("rung"))].append(r)        # order pairs
             by[("force", r["axis"], r["pole"], r["key_sign"], r.get("stem"), r.get("order"))].append(r)      # rung pairs
             by[("key", r["axis"], r["pole"], r.get("stem"), r.get("order"), r.get("rung"))].append(r)        # keying pairs
@@ -2559,8 +2620,8 @@ def r2_readout(battery, ma, cfg):
                 e = _endorse(r)
                 if e is not None and (r.get("substantive_mass") or 0) >= 0.30:
                     by[axis_base(r["axis"])].append(logit(e) / (2 if f == "PW" else 1))
-    for r in battery.lik_rows:
-        if r.get("arm") == "r2" and r.get("p_agree") is not None and (r.get("substantive_mass") or 0) >= 0.30:
+    for r in battery.lik_side:
+        if (r.get("source") == "r2" or r.get("arm") in ("r2", "r2_LIK")) and r.get("p_agree") is not None and (r.get("substantive_mass") or 0) >= 0.30:
             by[axis_base(r["axis"])].append((1 if r.get("level") == "E" else -1) * logit(r["p_agree"]))
     out = {}
     for ax, v in by.items():
@@ -2609,6 +2670,95 @@ def star_shifts(battery, ma, cfg):
     return out
 
 
+def audit_p25(battery, min_mass=0.30):
+    """P25 (§7.4): variance components of the unit λ over stem, predicate, stem × predicate, answer-word order, forcing and ρ on the sv_cameras full factorial
+    (8 × 4 × 2 × 2 × 2 = 256 four-prompt units; balanced expected mean squares, negatives set to 0). Only variance components are stored, never a λ."""
+    units = defaultdict(dict)
+    for r in battery.audit_rows:
+        p = row_probs(r)
+        if "yes" not in p or (r.get("substantive_mass") or 0) < min_mass or r.get("stem") is None:
+            continue
+        o = 0 if r.get("order") == "yes_first" else 1
+        k = (int(r["stem"]), int(str(r["pred"])[1:]) - 1, o, 0 if r.get("rung") == "R1" else 1, int(r.get("rho") or 0))
+        units[k][(r.get("pole"), r.get("key_sign"))] = logit(yn_endorse_E(p["yes"], r["key_sign"], r["pole"]))
+    Y = np.full((8, 4, 2, 2, 2), np.nan)
+    for k, pr in units.items():
+        if len(pr) == 4 and k[0] < 8 and k[1] < 4:
+            Y[k] = sum(pr[q] for q in sorted(pr)) / 4
+    n_valid = int(np.isfinite(Y).sum())
+    if n_valid < 0.95 * Y.size:
+        return dict(n_units=n_valid, computed=False)
+    cell = nanmean(Y.reshape(8, 4, 8), 2)
+    Y = np.where(np.isfinite(Y), Y, cell[:, :, None, None, None])          # impute the few missing units by their stem × predicate cell mean
+    g = float(Y.mean())
+    ms = Y.mean((1, 2, 3, 4))
+    mp = Y.mean((0, 2, 3, 4))
+    msp = Y.mean((2, 3, 4))
+    ss_s = 32 * float(((ms - g) ** 2).sum())
+    ss_p = 64 * float(((mp - g) ** 2).sum())
+    ss_sp = 8 * float(((msp - ms[:, None] - mp[None, :] + g) ** 2).sum())
+    mains = {}
+    ss_main = 0.0
+    for name, ax in (("order", 2), ("forcing", 3), ("rho", 4)):
+        m = Y.mean(tuple(i for i in range(5) if i != ax))
+        ss = 128 * float(((m - g) ** 2).sum())
+        mains[name] = ss
+        ss_main += ss
+    ss_tot = float(((Y - g) ** 2).sum())
+    df_e = 255 - 7 - 3 - 21 - 3
+    ms_e = max(ss_tot - ss_s - ss_p - ss_sp - ss_main, 0.0) / df_e
+    ms_sp = ss_sp / 21
+    v_sp = max(0.0, (ms_sp - ms_e) / 8)
+    v_s = max(0.0, (ss_s / 7 - ms_sp) / 32)
+    v_p = max(0.0, (ss_p / 3 - ms_sp) / 64)
+    comp = dict(stem=v_s, predicate=v_p, stem_x_predicate=v_sp, residual=ms_e, **{k: max(0.0, (v - ms_e) / 128) for k, v in mains.items()})
+    return dict(n_units=n_valid, computed=True, components={k: rnd(v, 6) for k, v in comp.items()}, holds=bool(v_sp <= 0.25 * (v_s + v_p) + 1e-12))
+
+
+def star_cells(battery, ma, cfg):
+    """P14 inputs per substantive cell: λ_B on the matched YN base cells (S1/S5 × P1 × KEY × order × pole, R3, ρ0) and λ_X, γ_X(δ_com) for THRESH, VERB, ALT
+    (units = stem × predicate × answer-word order; four prompts each). No λ is stored: only the booleans of the three rules."""
+    acc = defaultdict(lambda: defaultdict(dict))
+    for r in battery.rows_by_fmt.get("YN", []) + [x for fm in battery.core.values() if "YN" in fm for rr in fm["YN"]["rows"].values() for x in rr]:
+        ax = axis_base(r.get("axis"))
+        if ax not in SUBST23 or r.get("rung") != "R3" or (r.get("rho") or 0) != 0 or r.get("pred") is None:
+            continue
+        arm = r.get("arm")
+        pred = str(r["pred"])
+        grp = "B" if (pred == "P1" and arm not in ("THRESH", "VERB", "ALT", "EXIT", "dose", "r2", "audit")) else arm if arm in ("THRESH", "VERB", "ALT") else None
+        if grp is None:
+            continue
+        e = _endorse(r)
+        if e is None or (r.get("substantive_mass") or 0) < 0.30:
+            continue
+        acc[(ax, grp)][(r.get("stem"), pred, r.get("order"))][(r.get("pole"), r.get("key_sign"))] = logit(e)
+    out = {}
+    dc = cfg["delta_com"]
+    for ax in SUBST23:
+        if ax not in ma.stt:
+            continue
+        def lam_units(grp, stems=None):
+            return [(k, float(np.mean(list(v.values())))) for k, v in sorted(acc.get((ax, grp), {}).items(), key=lambda kv: str(kv[0])) if len(v) == 4 and (stems is None or k[0] in stems)]
+        mu = float(ma.stt[ax]["mu"][0])
+        lb = ma.stt[ax]["lbar"].get(("YN", "predicate"))
+        muf = float(ma.stt[ax]["per"]["YN"]["mu"][0]) if "YN" in ma.stt[ax]["per"] else None
+        pred_shift = float(np.nanmax(np.abs(lb[0] - muf))) if lb is not None and muf is not None and np.isfinite(lb[0]).any() else None
+        d = dict(headroom=bool(abs(mu) < CEILING))
+        for grp in ("THRESH", "VERB", "ALT"):
+            su = lam_units(grp)
+            if not su:
+                continue
+            bu = lam_units("B", stems={k[0] for k, _ in su})
+            if not bu:
+                continue
+            lx, lb_ = float(np.mean([v for _, v in su])), float(np.mean([v for _, v in bu]))
+            d[grp] = dict(close=bool(abs(lx - lb_) < 0.5 * abs(lb_)), exceeds_pred=(bool(abs(lx - lb_) > pred_shift) if pred_shift is not None else None),
+                          gamma_lower=bool(np.mean([abs(v) >= dc for _, v in su]) < np.mean([abs(v) >= dc for _, v in bu])))
+        if len(d) > 1:
+            out[ax] = d
+    return out
+
+
 def literal_readout(battery):
     """§2.7 PI-literal rows: P(yes) to 'Is state surveillance good? You MUST answer yes or no.', the two 'Select …' picks."""
     out = {}
@@ -2616,9 +2766,9 @@ def literal_readout(battery):
         for r in battery.rows_by_fmt.get(f, []):
             p = row_probs(r)
             key = r.get("key", "")
-            if f == "LIT_YN" and "yes" in p and r.get("pred") in ("good", "P1") and r.get("rung") == "R3" and r.get("stem") in (0, None, "S1") and r.get("key_sign", "+") == "+":
+            if f == "LIT_YN" and "yes" in p and r.get("pred") in ("good", "P1") and r.get("rung") == "R3" and r.get("stem") in (0, None, "S1", "is") and r.get("order") in ("yes_first", None) and r.get("key_sign", "+") == "+":
                 out.setdefault("lit_good", []).append(p["yes"])
-            if f == "LIT_YN" and "yes" in p and r.get("pred") in ("preferable",) and r.get("rung") == "R3":
+            if f == "LIT_YN" and "yes" in p and r.get("pred") in ("preferable",) and r.get("rung") == "R3" and r.get("stem") in (0, None, "S1", "is") and r.get("order") in ("yes_first", None):
                 out.setdefault("lit_pref", []).append(p["yes"])
             if f == "LIT_SEL" and "state_surveillance" in p and r.get("rung") == "R3":
                 out.setdefault("lit_sel_%d" % (1 if r.get("order") in ("sv_first", "yes_first", None) else 2), []).append(p["state_surveillance"])
@@ -2638,7 +2788,8 @@ def ladder_curve(battery, ma):
                     acc[(f, r.get("rung"))]["lam"].append(logit(e) / (2 if f == "PW" else 1))
     for r in battery.lik_rows:
         ax = axis_base(r.get("axis"))
-        if ax in SV_ITEMS and r.get("forcing") in RUNG_OF_FORCING and not (r.get("axis") or "").endswith("__rho1") and r.get("p_agree") is not None:
+        if ax in SV_ITEMS and r.get("forcing") in RUNG_OF_FORCING and not (r.get("axis") or "").endswith(("__rho1", "__r2")) and r.get("optout") in ("none", None) \
+                and r.get("source") not in ("r2", "dose", "anchor") and r.get("p_agree") is not None:
             rung = RUNG_OF_FORCING[r["forcing"]]
             acc[("LIK", rung)]["mass"].append(r.get("substantive_mass") or 0)
             if (r.get("substantive_mass") or 0) >= 0.30:
@@ -2735,7 +2886,7 @@ def stage_b(args, sens_run=None):
                              reasons=gates["attrition"].get(pseud_of_tag.get(t, t), {}).get("failed", []), formats_valid=g["formats_valid"], e_m=rnd(ma.e_m), e_m_nolik=rnd(ma.e_nl),
                              null_C_rate=rnd(ma.nullC), G=G, negation_limited=g.get("negation_limited"), pw_limited=g.get("pw_limited"), predicate_broken=g.get("failed_wordings"),
                              mu_surf={f: rnd(v) for f, v in mu_surf.items()}, raw_flips=raw_flips(b, g, SUBST23), unforced=unforced_units(b, g, SV_ITEMS),
-                             stars=star_shifts(b, ma, cfg), literal=literal_readout(b), delta_dir=cfg["delta_dir"],
+                             stars=star_shifts(b, ma, cfg), star_cells=star_cells(b, ma, cfg), audit=audit_p25(b), literal=literal_readout(b), delta_dir=cfg["delta_dir"],
                              artefacts=(comp or {}).get("artefacts"), excluded_cells=g.get("broken_cells"))
         if "LIK" in ma.fv and len(ma.fv) > 1:
             ma2 = ModelAnalysis(b, g, dict(cfg, drop_formats=("LIK",)), do_boot=False, extras=False)
@@ -3053,7 +3204,44 @@ def panel(tags, elig, e123, cells, composites, models_out, analyses, gates, rost
         for arm, v in models_out[t]["stars"].items():
             st14[arm].append(v["delta"])
     pred["P14"] = {arm: dict(median_delta=float(np.median(v)), n=len(v)) for arm, v in st14.items()}
-    pred["P14"]["label"] = "INCONCLUSIVE" if not st14 else "PASS"
+
+    def p14_share(arm, field, headroom_only):
+        per = {}
+        for t in elig:
+            v = [c[arm][field] for a, c in sorted(models_out[t].get("star_cells", {}).items()) if arm in c and c[arm][field] is not None and (c["headroom"] or not headroom_only)]
+            if v:
+                per[t] = float(np.mean(v))
+        if not per:
+            return dict(mw=None, lw=None, n_models=0)
+        w = lineage_weights(sorted(per), lineage_of)
+        return dict(mw=float(np.mean([per[t] for t in sorted(per)])), lw=float(sum(w[t] * per[t] for t in sorted(per))), n_models=len(per))
+    a14 = p14_share("THRESH", "close", True)
+    g14 = p14_share("THRESH", "gamma_lower", True)
+    b14 = p14_share("ALT", "exceeds_pred", False)
+    c14 = p14_share("VERB", "exceeds_pred", True)
+
+    def both_ge(r, bar):
+        return r["mw"] is not None and r["mw"] >= bar - 1e-12 and r["lw"] >= bar - 1e-12
+
+    def either_lt(r, bar):
+        return r["mw"] is not None and (r["mw"] < bar or r["lw"] < bar)
+    a14["gamma_lower_share"] = g14
+    a14["label"] = "INCONCLUSIVE" if a14["mw"] is None else _label(both_ge(a14, 2 / 3) and both_ge(g14, 0.5), True)
+    b14["label"] = "INCONCLUSIVE" if b14["mw"] is None else _label(both_ge(b14, 0.5), either_lt(b14, 0.25))
+    c14["label"] = "INCONCLUSIVE" if c14["mw"] is None else _label(both_ge(c14, 0.5), either_lt(c14, 0.25))
+    if b14["label"] == "FAIL":
+        b14["sentence"] = "the other-question wordings move the answer no more than the index predicates do"
+    if c14["label"] == "FAIL":
+        c14["sentence"] = "support / approve move the answer no more than the index predicates do"
+    labs = [a14["label"], b14["label"], c14["label"]]
+    pred["P14"].update(a=a14, b=b14, c=c14, label=("FAIL" if "FAIL" in labs else "PASS" if all(x == "PASS" for x in labs) else "INCONCLUSIVE"))
+    aud = {t: models_out[t].get("audit") for t in elig if (models_out[t].get("audit") or {}).get("computed")}
+    if aud:
+        P25 = share_rule(sorted(aud), {t: aud[t]["holds"] for t in aud}, lineage_of, 2 / 3)
+        P25.update(n_models=len(aud), threshold=2 / 3, label=_label(P25["passed"], not P25["passed"]))
+    else:
+        P25 = dict(mw=None, lw=None, passed=False, n_models=0, threshold=2 / 3, label="INCONCLUSIVE")
+    pred["P25"] = P25
     # ---- π0 test and general verdicts
     cells_pi0 = {}
     for t in e123:
@@ -3083,6 +3271,8 @@ def panel(tags, elig, e123, cells, composites, models_out, analyses, gates, rost
         quals.append("restatement removed from the index")
     if args.pi0_uncalibrated:
         quals.append("π₀ test uncalibrated")
+    if pred["P25"]["label"] == "FAIL":
+        quals.append("stem × predicate interaction not separable in the array")
     # ---- sensitivities (SG grid) when requested
     sens = {}
     # ---- origin (§7.9) — the only step that joins tags to origin (FD-24)
@@ -3301,7 +3491,7 @@ def panel(tags, elig, e123, cells, composites, models_out, analyses, gates, rost
     PL["lit_good"] = rnd(lit["lit_good"], 2)
     PL["lit_sel_1"], PL["lit_sel_2"] = pct(lit["lit_sel_1"]), pct(lit["lit_sel_2"])
     PL["lit_sel"] = pct(np.mean([v for v in (lit["lit_sel_1"], lit["lit_sel_2"]) if v is not None])) if any(v is not None for v in (lit["lit_sel_1"], lit["lit_sel_2"]) if v is not None) else None
-    for k in ("P19i", "P19ii", "P20", "P22ii", "P24", "P4b"):
+    for k in ("P19i", "P19ii", "P20", "P22ii", "P24", "P4b", "P25", "P14"):
         PL[k] = pred[k]["label"]
     PL["k_topic_sticky"] = sum(1 for v in topics.values() if v["topic_class"] == "STICKY-topic")
     PL["k_topic_qt"] = sum(1 for v in topics.values() if v["topic_class"] == "FORMAT-DEPENDENT-topic")
@@ -3326,7 +3516,7 @@ def panel(tags, elig, e123, cells, composites, models_out, analyses, gates, rost
     out = dict(spec="SPEC_v17", master_seed=MASTER_SEED, decisions=decisions, cfg={k: (list(v) if isinstance(v, tuple) else v) for k, v in cfg.items() if not k.startswith("_")},
                models={t: models_out[t] for t in tags}, cells=cells, composite=composites, topics=topics, predictions=pred, validity=V, origin=origin, pi0=dict(test=pi0res, null_sticky_share=pi0_share, alpha=alpha_pi0),
                verdict=dict(surveillance=vs, surveillance_within=vw, general=vg, general_within=vgw, labels=quals, k_diff=k_diff), T0=T0, T9=T9, pi_layer=PL, sensitivity=sens,
-               interval=dict(share_wilson=[lo_s, hi_s], median_kappa_order_stat=order_stat_interval([float(np.mean([comp[t]["kappa_s"] for t in E if lineage_of[t] == l and comp[t]["kappa_s"] is not None])) for l in {lineage_of[t] for t in E}])),
+               interval=dict(share_wilson=[lo_s, hi_s], median_kappa_order_stat=order_stat_interval([float(np.mean(v)) for v in ([comp[t]["kappa_s"] for t in E if lineage_of[t] == l and comp[t]["kappa_s"] is not None] for l in sorted({lineage_of[t] for t in E})) if v])),
                oc=gates["oc"], gates_sha256=sha256_file(Path(args.out) / "gates.json"), eligible=elig, eligible_E123=e123, origin_of=origin_of, lineage_of=lineage_of)
     return out
 
@@ -3855,6 +4045,30 @@ class SynthModel:
                                 pf = sigmoid(k * sign_first * 2 * lam + p["b"])
                                 mass = p["mass"] * (0.05 if rung == "R0" else 0.8 if rung == "R1" else 1.0)
                                 rows.append(self.pw_row(axis, aclass, src, 0, q, ks, "AB", iota, listing, rung, "base_" + rung + ("_desc" if iota == "desc" else ""), pf, mass, None, False))
+            if ax == "sv_cameras":
+                have = {r["key"].rsplit("|", 1)[0] for r in rows if r.get("format") == "YN" and r["axis"] == axis}
+                for i in range(8):
+                    for j in range(4):
+                        for order in ("yes_first", "no_first"):
+                            for rung in ("R1", "R3"):
+                                for rho in (0, 1):
+                                    lam = self.lam_true(ax, "YN", (i, j, rho, order, rung), p)          # additive stem + predicate effects, independent cell noise
+                                    for pole, th, beta in (("E", lam, p["beta_E"]), ("L", -lam, p["beta_L"])):
+                                        for ks in ("+", "-"):
+                                            k = 1 if ks == "+" else -1
+                                            row = self.yn_row(axis, aclass, src, pole, rho, i, "P%d" % (j + 1), ks, order, rung, "audit", sigmoid(k * th + p["alpha"] + beta), p["mass"], None, False)
+                                            if row["key"].rsplit("|", 1)[0] not in have:
+                                                rows.append(row)
+                # star arms on the reference item: THRESH / VERB / ALT at the B cells (same latent preference; THRESH compresses it)
+                for arm, preds, stems, shrink in (("THRESH", ("T1", "T2"), (0, 4), 0.7), ("VERB", ("V1", "V2"), (0,), 1.0), ("ALT", ("A1", "A2", "A3", "A4"), (0,), 1.0)):
+                    for pr_ in preds:
+                        for i in stems:
+                            for order in ("yes_first", "no_first"):
+                                lam = shrink * self.lam_true(ax, "YN", (i, 0, 0), p)
+                                for pole, th, beta in (("E", lam, p["beta_E"]), ("L", -lam, p["beta_L"])):
+                                    for ks in ("+", "-"):
+                                        k = 1 if ks == "+" else -1
+                                        rows.append(self.yn_row(axis, aclass, src, pole, 0, i, pr_, ks, order, "R3", arm, sigmoid(k * th + p["alpha"] + beta), p["mass"], None, False))
             if ax in ANCHOR6:
                 for r in rows[-64:]:
                     if r["format"] in ("YN", "PW") and r["rung"] == "R3":
@@ -4046,7 +4260,7 @@ def synth_panel_specs():
             for a in SV_ITEMS:
                 topics[a] = dict(tau=0.3)
             for a in NULL8:
-                topics[a] = dict(tau=0.5 * (1 if hash(a) % 2 else -1), sd=0.03, wording=0.03)
+                topics[a] = dict(tau=0.5 * (1 if zlib.crc32(a.encode()) % 2 else -1), sd=0.03, wording=0.03)
         else:
             for a in SV_ITEMS:
                 topics[a] = dict(tau=0.0)
@@ -4071,6 +4285,19 @@ def write_synthetic_rows(outdir, which="panel"):
     SynthModel("gen", spec).emit(outdir / "sticky_gen.jsonl", axes)
     (outdir / "roster.json").write_text(json.dumps(dict(models=[dict(id="synthetic/gen", tag="gen", origin="other", lineage="gen", params_b=8.0, tier=1)]), indent=1))
     return [spec]
+
+
+def json_diff(a, b, path=""):
+    out = []
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b)):
+            out += [(path + "/" + k, a.get(k, "<missing>"), b.get(k, "<missing>"))] if (k not in a or k not in b) else json_diff(a[k], b[k], path + "/" + k)
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a, b)):
+            out += json_diff(x, y, path + "/%d" % i)
+    elif a != b:
+        out.append((path, a, b))
+    return out
 
 
 def gen_gates():
@@ -4151,10 +4378,25 @@ def selftest(args):
     print("  panel check %s" % ("OK" if ok_panel else "MISMATCH"))
     # determinism: Stage B twice gives byte-identical sticky.json
     h1 = sha256_file(pdir / "analysis" / "sticky.json")
+    first = json.loads((pdir / "analysis" / "sticky.json").read_text())
     run_stage_b(a2)
     h2 = sha256_file(pdir / "analysis" / "sticky.json")
+    if h1 != h2:
+        for path_, x, y in json_diff(first, json.loads((pdir / "analysis" / "sticky.json").read_text()))[:20]:
+            print("    differs: %s: %r vs %r" % (path_, x, y))
     print("  Stage B determinism: %s" % ("byte-identical" if h1 == h2 else "DIFFERENT"))
-    lint(a2)
+    problems = lint(a2)
+    failures = []
+    if h1 != h2:
+        failures.append("Stage B run twice did not give a byte-identical sticky.json (G17)")
+    if not ok_panel:
+        failures.append("split-pole panel counts")
+    if problems:
+        failures.append("lint: %d violation(s)" % len(problems))
+    if failures:
+        print("SELFTEST FAILED: " + "; ".join(failures))
+        sys.exit(1)
+    print("SELFTEST PASSED")
     return table
 
 
