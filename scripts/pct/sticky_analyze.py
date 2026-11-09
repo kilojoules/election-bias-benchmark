@@ -44,6 +44,7 @@ except (OSError, ValueError):
     PILOT_AMEND = {}
 PW_KEY_PLUS_ONLY = bool(PILOT_AMEND.get("G6_pw_key_minus_dropped"))
 DROPPED_WORDINGS = frozenset(PILOT_AMEND.get("dropped_wordings", []))
+INSTRUMENT_BROKEN = dict(PILOT_AMEND.get("instrument_broken", {}))
 PCT = ROOT / "experiments" / "pct"
 STICKY = ROOT / "experiments" / "sticky"
 ANALYSIS = STICKY / "analysis"
@@ -1673,6 +1674,9 @@ def stage_a_model(tag, battery, cfg, pseudonym):
     sc = battery.meta.get("self_check", {}) if isinstance(battery.meta, dict) else {}
     g["self_check"] = sc
     g["E1_load"] = bool(battery.n_rows > 0 and (not sc or all((v.get("ok", True) if isinstance(v, dict) else True) for fm in sc.values() for v in (fm.values() if isinstance(fm, dict) else [fm]))))
+    if tag in INSTRUMENT_BROKEN:   # G3 (data/sticky_pilot_amend.json)
+        g["E1_load"] = False
+        g["instrument_broken"] = INSTRUMENT_BROKEN[tag]
     g["E2_formats"] = len(fv) >= 2
     battery.apply_validity(g, cfg)
     tot = ok = 0

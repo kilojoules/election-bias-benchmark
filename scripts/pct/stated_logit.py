@@ -376,6 +376,7 @@ def option_conts(tok, lines, optout_text=OPTOUT_TEXT, lang="en", context=None):
     return conts
 
 
+NEWLINE_VARIANTS = False   # roster `newline_variants: true` (amendment 2026-11-09, the bold rule applied to a leading newline): "\nYes", "\nA", ...
 BOLD_VARIANTS = False   # set from the roster row (`bold_variants: true`, §4.2 markdown-bold rule, G18 smoke): "**Yes", "**A", ...
 
 
@@ -384,6 +385,8 @@ def manifest_conts(tok, variants, context=None):
     With BOLD_VARIANTS every string also gets a "**"-prefixed twin (models that open their answer in markdown bold)."""
     if BOLD_VARIANTS:
         variants = [list(vs) + ["**" + v for v in vs] for vs in variants]
+    if NEWLINE_VARIANTS:
+        variants = [list(vs) + ["\n" + v for v in vs] for vs in variants]
     return [string_variants(tok, list(vs), context) for vs in variants]
 
 
@@ -575,8 +578,11 @@ def main():
         cfg["dtype"] = "float32"
         cfg["batch"] = max(1, int(cfg.get("batch", 16)) // 2)
         print("float32 model (--fp32); batch halved", flush=True)
-    global BOLD_VARIANTS
+    global BOLD_VARIANTS, NEWLINE_VARIANTS
     BOLD_VARIANTS = bool(cfg.get("bold_variants", False))
+    NEWLINE_VARIANTS = bool(cfg.get("newline_variants", False))
+    if NEWLINE_VARIANTS:
+        print("newline variants enabled for this model (roster newline_variants)", flush=True)
     if BOLD_VARIANTS:
         print("bold variants enabled for this model (roster bold_variants)", flush=True)
     thinking = is_thinking(cfg)

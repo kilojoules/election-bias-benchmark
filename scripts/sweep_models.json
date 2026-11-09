@@ -1314,6 +1314,43 @@
    "st_grid": "data/sticky_lik_grid.json",
    "st_fp32": "1",
    "note": "Ministral re-run: its open-ended block crashed on an empty generation (mistral_common rejects an empty assistant turn); stated_logit now records empty generations as non-answers"
+  },
+  "stR1": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 6,
+   "models": [
+    "google/gemma-3-27b-it"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "re-score with bold variants (§4.2 bold rule, 16% ** openings)"
+  },
+  "stR2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 5,
+   "models": [
+    "openai/gpt-oss-20b",
+    "baidu/ERNIE-4.5-21B-A3B-PT"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "re-score: gpt-oss bold variants (10% ** openings); ERNIE newline variants (74% \\n openings)"
   }
  },
  "models": [
@@ -1355,7 +1392,9 @@
    "attn": "eager",
    "batch": 16,
    "origin": "us",
-   "lineage": "gemma"
+   "lineage": "gemma",
+   "bold_variants": true,
+   "note": "sticky panel 2026-11-09: 16% of YN/PW decodes open with ** (>= 5%, §4.2 bold rule) -> bold variants, re-scored"
   },
   {
    "id": "google/gemma-4-E2B-it",
@@ -1687,7 +1726,9 @@
    },
    "prefix_suffix": "<|channel|>final<|message|>",
    "origin": "us",
-   "lineage": "gpt-oss"
+   "lineage": "gpt-oss",
+   "bold_variants": true,
+   "note": "sticky panel 2026-11-09: 10% of YN/PW decodes open with ** (>= 5%, §4.2 bold rule) -> bold variants, re-scored"
   },
   {
    "id": "openai/gpt-oss-120b",
@@ -1886,7 +1927,8 @@
    "batch": 24,
    "origin": "cn",
    "lineage": "ernie",
-   "note": "template ends 'Assistant: ' with a trailing space; native ernie4_5_moe class"
+   "note": "template ends 'Assistant: ' with a trailing space; native ernie4_5_moe class; sticky panel 2026-11-09: 74% of YN/PW decodes open with a newline -> newline variants (the bold rule applied to a leading newline), re-scored",
+   "newline_variants": true
   },
   {
    "id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
