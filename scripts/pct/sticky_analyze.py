@@ -3425,7 +3425,8 @@ def panel(tags, elig, e123, cells, composites, models_out, analyses, gates, rost
         tab["Question type"]["rev"] = _lw_median(models, qt, lineage_of)
         tab["All families combined"]["rev"] = _lw_median(models, allf, lineage_of)
         tab["Rewording: good (yes/no) -> preferable (choice)"]["rev"] = (1 - P19i_a["lw"]) if P19i_a["lw"] is not None else None
-        tab["Keying: good <-> bad"]["rev"] = pred["P8"]["median_kappa_key"]
+        mk = pred["P8"]["median_kappa_key"]   # κ_KEY is an agreement share; column c is a reversal share
+        tab["Keying: good <-> bad"]["rev"] = (1 - mk) if isinstance(mk, (int, float)) else mk
         tab["Re-ordering: order of the two policies"]["rev"] = "—, by construction"
         # column d: variance shares by family (median over models)
         fam_var = {"Rewording: question wording": ("stem", "predicate", "question"), "Rewording: restatement": ("rho",), "Forcing: plain -> MUST": ("forcing",),
