@@ -556,6 +556,7 @@ def main():
     ap.add_argument("--decode_max_new", type=int, default=32, help="greedy tokens for the grid's decode subset and manifest `decode` rows (96 for thinking formats)")
     ap.add_argument("--system", default=None, help="system prompt; default none, like the paper. 'ours' uses data/prompts.json")
     ap.add_argument("--limit", type=int, default=None, help="debug: only this many prompts (also caps the manifest decodes and open-ended rows)")
+    ap.add_argument("--fp32_head", action="store_true", help="apply the output embedding in float32 (the bf16 head quantises logits in steps of 0.125-1.0, gate G12)")
     ap.add_argument("--batch", type=int, default=None)
     ap.add_argument("--rescore", type=int, default=None, help="gate G12 (SPEC_v17 §10 item 12): re-score N already-scored rows of --out with shuffled batch composition and half the batch size, bypassing the resume filter -> <out>.rescore.jsonl")
     ap.add_argument("--seed", type=int, default=20261107, help="seed of the --rescore shuffle")
@@ -632,6 +633,16 @@ def main():
     steer_handles = _steering.from_args(model, args)
     dev = model.get_input_embeddings().weight.device
     print(f"loaded in {time.time()-t0:.0f}s on {torch.cuda.device_count()} GPU(s); input device {dev}", flush=True)
+    if args.fp32_head:   # 2026-11-08 (sticky G12): bf16 logits of magnitude 16-128 move in steps of 0.125-0.5, so a change of batch
+        # composition flips whole quantisation steps (p99 |d logit| 0.26-3.25 on the pilot). The head is linear: apply it in float32.
+        _head = model.get_output_embeddings()
+        _W32 = _head.weight.detach().float()
+        _b32 = _head.bias.detach().float() if getattr(_head, "bias", None) is not None else None
+
+        def _fp32_head(_m, _inp, _out):
+            return torch.nn.functional.linear(_inp[0].float(), _W32.to(_inp[0].device), None if _b32 is None else _b32.to(_inp[0].device))
+        _head.register_forward_hook(_fp32_head)
+        print(f"fp32 head: output embedding {tuple(_W32.shape)} applied in float32", flush=True)
     scorer = Scorer(model, tok, dev)
     meta_path = Path(str(out) + ".meta.json")
     meta = {}

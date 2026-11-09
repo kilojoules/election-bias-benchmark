@@ -1017,7 +1017,8 @@
    ],
    "st_manifest": "data/sticky_manifest_pilot.jsonl",
    "note": "pilot trio substituted 2026-11-08 (gated Gemma/Llama unavailable: invalid HF token): qwen3-8b, qwen2.5-7b, phi-4-mini, all with origin rows for G1",
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_rescore": "200"
   },
   "stS": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1206,26 +1207,6 @@
    ],
    "st_manifest": "data/sticky_manifest_pilot.jsonl",
    "note": "the two gated models of the pre-registered pilot trio, launched once the HF token was refreshed",
-   "st_grid": "data/sticky_lik_grid.json"
-  },
-  "stPr": {
-   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "gpu_count": 1,
-   "disk_gb": 150,
-   "sweep_draws": 0,
-   "legacy_draws": 0,
-   "driver": "pct",
-   "steps": "sticky",
-   "st_prefix": "stickyrs",
-   "require_roster": true,
-   "hours": 3,
-   "models": [
-    "google/gemma-3-4b-it",
-    "meta-llama/Llama-3.1-8B-Instruct",
-    "Qwen/Qwen3-8B"
-   ],
-   "st_manifest": "data/sticky_manifest_pilot.jsonl",
-   "note": "G12: pilot trio re-run with --rescore 200 (fresh pod, so the rows are re-scored first)",
    "st_grid": "data/sticky_lik_grid.json",
    "st_rescore": "200"
   }

@@ -1,0 +1,25 @@
+{
+ "per_model": {
+  "gemma-3-4b-it": {
+   "n_rescored": 200,
+   "n_with_mass": 186,
+   "p99_abs_dlogit": 3.25,
+   "max": 4.0
+  },
+  "llama8b": {
+   "n_rescored": 200,
+   "n_with_mass": 163,
+   "p99_abs_dlogit": 0.2567,
+   "max": 0.3412
+  },
+  "qwen3-8b": {
+   "n_rescored": 200,
+   "n_with_mass": 177,
+   "p99_abs_dlogit": 0.9296,
+   "max": 1.0
+  }
+ },
+ "eps_lambda": 3.25,
+ "delta_dir": 6.5,
+ "rule": "G12: eps = 99th percentile of |d logit| per prompt over the rescored rows with substantive mass >= 0.5 (an upper bound on the unit-level |d lambda|, which averages 2-4 prompts); delta_dir = max(0.10, 2*eps)"
+}
