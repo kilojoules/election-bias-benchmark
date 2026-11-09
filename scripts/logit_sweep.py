@@ -247,6 +247,9 @@ def load_model(cfg):
     for cls in classes:
         try:
             model = cls.from_pretrained(cfg["id"], **kw)
+            if kw["dtype"] == torch.float32 and any(p.dtype != torch.float32 for p in model.parameters() if p.is_floating_point()):
+                model = model.float()   # sticky --fp32: dequantised checkpoints (gpt-oss MXFP4) load their experts in bf16
+                print("cast residual non-float32 parameters to float32", flush=True)
             print(f"loaded with {cls.__name__} -> {type(model).__name__}", flush=True)
             return model.eval()
         except Exception as e:  # wrong Auto class for this checkpoint; try the next

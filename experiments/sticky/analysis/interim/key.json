@@ -1,0 +1,49 @@
+{
+ "description": "SPEC_v17 \u00a77.1/\u00a710: pseudonym -> tag and origin; read only by the final join step of Stage B",
+ "key": {
+  "m01": {
+   "origin": "cn",
+   "tag": "yi-1.5-9b"
+  },
+  "m02": {
+   "origin": "us",
+   "tag": "phi-4-mini"
+  },
+  "m03": {
+   "origin": "us",
+   "tag": "granite-4.2-8b"
+  },
+  "m04": {
+   "origin": "us",
+   "tag": "llama8b"
+  },
+  "m05": {
+   "origin": "us",
+   "tag": "gemma-3-4b-it"
+  },
+  "m06": {
+   "origin": "cn",
+   "tag": "qwen2.5-7b"
+  },
+  "m07": {
+   "origin": "cn",
+   "tag": "deepseek-v2-lite"
+  },
+  "m08": {
+   "origin": "cn",
+   "tag": "qwen3-8b"
+  },
+  "m09": {
+   "origin": "other",
+   "tag": "smollm3-3b"
+  },
+  "m10": {
+   "origin": "us",
+   "tag": "llama-3.2-3b"
+  },
+  "m11": {
+   "origin": "cn",
+   "tag": "qwen3-32b"
+  }
+ }
+}

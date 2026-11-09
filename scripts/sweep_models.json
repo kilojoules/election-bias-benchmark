@@ -1079,8 +1079,7 @@
    "hours": 10,
    "models": [
     "Qwen/Qwen3-32B",
-    "deepseek-ai/DeepSeek-V2-Lite-Chat",
-    "openai/gpt-oss-20b"
+    "deepseek-ai/DeepSeek-V2-Lite-Chat"
    ],
    "st_grid": "data/sticky_lik_grid.json",
    "st_fp32": "1",
@@ -1278,6 +1277,25 @@
    "st_grid": "data/sticky_lik_grid.json",
    "st_fp32": "1",
    "note": "Tier-2, full float32 (G12 amendment 2026-11-08); 2 GPUs: float32 weights of 20-36B models exceed one 96 GB card"
+  },
+  "stB2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "openai/gpt-oss-20b"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-1 gpt-oss-20b re-run in full float32 after the loader cast fix (its MXFP4-dequantised experts had stayed bf16 on stB); rescore 200 for G12 on a large MoE",
+   "st_rescore": "200"
   }
  },
  "models": [
