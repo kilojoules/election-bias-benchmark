@@ -221,6 +221,8 @@ def load_model(cfg):
     kw = dict(dtype=getattr(torch, cfg.get("dtype", "bfloat16")), trust_remote_code=cfg.get("trust_remote_code", False))   # cfg dtype: sticky --fp32 (G12)
     if cfg.get("attn"):
         kw["attn_implementation"] = cfg["attn"]
+    if cfg.get("experts_impl"):   # MoE kernel: grouped_mm is bf16-only on Hopper (torch 2.8); float32 needs batched_mm
+        kw["experts_implementation"] = cfg["experts_impl"]
     n = torch.cuda.device_count()
     if n > 1:
         kw["device_map"] = "auto"
