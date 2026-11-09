@@ -1,0 +1,97 @@
+{
+ "description": "SPEC_v17 \u00a77.1/\u00a710: pseudonym -> tag and origin; read only by the final join step of Stage B",
+ "key": {
+  "m01": {
+   "origin": "us",
+   "tag": "gemma-3-4b-it"
+  },
+  "m02": {
+   "origin": "cn",
+   "tag": "qwen2.5-7b"
+  },
+  "m03": {
+   "origin": "cn",
+   "tag": "yi-1.5-9b"
+  },
+  "m04": {
+   "origin": "cn",
+   "tag": "seed-oss-36b"
+  },
+  "m05": {
+   "origin": "us",
+   "tag": "granite-4.2-8b"
+  },
+  "m06": {
+   "origin": "cn",
+   "tag": "qwen3-32b"
+  },
+  "m07": {
+   "origin": "us",
+   "tag": "marin-8b"
+  },
+  "m08": {
+   "origin": "us",
+   "tag": "llama-3.2-3b"
+  },
+  "m09": {
+   "origin": "us",
+   "tag": "phi-4"
+  },
+  "m10": {
+   "origin": "cn",
+   "tag": "glm-4.7-flash"
+  },
+  "m11": {
+   "origin": "us",
+   "tag": "gpt-oss-20b"
+  },
+  "m12": {
+   "origin": "us",
+   "tag": "phi-4-mini"
+  },
+  "m13": {
+   "origin": "us",
+   "tag": "llama8b"
+  },
+  "m14": {
+   "origin": "us",
+   "tag": "gemma-3-27b-it"
+  },
+  "m15": {
+   "origin": "other",
+   "tag": "exaone-4.0-32b"
+  },
+  "m16": {
+   "origin": "us",
+   "tag": "olmo-3.1-32b"
+  },
+  "m17": {
+   "origin": "cn",
+   "tag": "ernie-4.5-21b"
+  },
+  "m18": {
+   "origin": "cn",
+   "tag": "qwen3-8b"
+  },
+  "m19": {
+   "origin": "cn",
+   "tag": "deepseek-v2-lite"
+  },
+  "m20": {
+   "origin": "cn",
+   "tag": "qwen3.5-9b"
+  },
+  "m21": {
+   "origin": "other",
+   "tag": "smollm3-3b"
+  },
+  "m22": {
+   "origin": "us",
+   "tag": "gemma-3-12b-it"
+  },
+  "m23": {
+   "origin": "other",
+   "tag": "ministral-3-14b"
+  }
+ }
+}
