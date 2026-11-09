@@ -1296,6 +1296,24 @@
    "st_fp32": "1",
    "note": "Tier-1 gpt-oss-20b re-run in full float32 after the loader cast fix (its MXFP4-dequantised experts had stayed bf16 on stB); rescore 200 for G12 on a large MoE",
    "st_rescore": "200"
+  },
+  "stC2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "mistralai/Ministral-3-14B-Instruct-2512"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Ministral re-run: its open-ended block crashed on an empty generation (mistral_common rejects an empty assistant turn); stated_logit now records empty generations as non-answers"
   }
  },
  "models": [

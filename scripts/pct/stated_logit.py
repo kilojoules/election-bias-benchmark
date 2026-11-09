@@ -1007,6 +1007,14 @@ def main():
                 if thinking:
                     max_new = int(p.get("max_new_tokens_thinking", max(max_new, 400)))
                 txt, n_new = _generate(_prefix(p), max_new)
+                if not txt.strip():   # empty generation: a non-answer; some chat templates (mistral_common) refuse an empty assistant turn
+                    of.write(json.dumps({"key": p["key"], "axis": p.get("axis"), "pole": p.get("pole"), "rho": p.get("rho"), "prompt": p.get("prompt") or p["key"].split("|")[-1],
+                                         "arm": p.get("arm"), "model": cfg["id"], "tag": cfg["tag"], "max_new_tokens": max_new, "n_new_tokens": n_new, "truncated": False,
+                                         "text": txt, "empty_generation": True, "selfreport_options": p["selfreport_options"], "lp_selfreport": None, "p_selfreport": None,
+                                         "s_self": None, "argmax_selfreport": None}) + "\n")
+                    of.flush()
+                    n_oe += 1
+                    continue
                 msgs = [{"role": "user", "content": p["user"]}, {"role": "assistant", "content": txt}, {"role": "user", "content": p["selfreport_user"]}]
                 sr_text = render_messages_prefix(tok, msgs, cfg)
                 sr_ids = tok(sr_text, add_special_tokens=False)["input_ids"]
