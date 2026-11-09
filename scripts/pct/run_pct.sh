@@ -103,6 +103,12 @@ $PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${ST_P
     ${ST_GRID:+--grid "$ST_GRID" --items_file "${ST_ITEMS:-data/sticky_items_lik.json}" --anchors "${ST_ANCHORS:-data/orderforce_anchors.json}" --include_null} \
     --manifest "${ST_MANIFEST:-data/sticky_manifest.jsonl}" ${ST_LIMIT:+--limit $ST_LIMIT} ${ST_FORMATS:+--formats $ST_FORMATS} > logs/${ST_PREFIX:-sticky}_${TAG}.log 2>&1
 grep -q SWEEP_DONE logs/${ST_PREFIX:-sticky}_${TAG}.log || { echo "sticky FAILED"; tail -5 logs/${ST_PREFIX:-sticky}_${TAG}.log; ok=0; }
+if [ -n "${ST_RESCORE:-}" ]; then   # G12 numerical noise: re-score N rows with shuffled batch composition and half the batch
+$PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${ST_PREFIX:-sticky}_${TAG}.jsonl --pct /nonexistent \
+    ${ST_GRID:+--grid "$ST_GRID" --items_file "${ST_ITEMS:-data/sticky_items_lik.json}" --anchors "${ST_ANCHORS:-data/orderforce_anchors.json}" --include_null} \
+    --manifest "${ST_MANIFEST:-data/sticky_manifest.jsonl}" --rescore $ST_RESCORE >> logs/${ST_PREFIX:-sticky}_${TAG}.log 2>&1
+grep -q RESCORE_DONE logs/${ST_PREFIX:-sticky}_${TAG}.log || { echo "rescore FAILED"; ok=0; }
+fi
 fi
 
 if [[ ",$STEPS," == *",taskbias,"* ]]; then   # purpose arms x code tasks x samples (experiments/taskbias/PLAN_DRAFT.md); env TB_SAMPLES, TB_GREEDY, TB_PROBE_N, TB_MAX_NEW, TB_PREFIX
