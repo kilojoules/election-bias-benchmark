@@ -38,6 +38,12 @@ from scipy import stats as sps
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent.parent
+try:   # pilot responses applied before lock (§8.2; data/sticky_pilot_amend.json)
+    PILOT_AMEND = json.loads((ROOT / "data" / "sticky_pilot_amend.json").read_text())
+except (OSError, ValueError):
+    PILOT_AMEND = {}
+PW_KEY_PLUS_ONLY = bool(PILOT_AMEND.get("G6_pw_key_minus_dropped"))
+DROPPED_WORDINGS = frozenset(PILOT_AMEND.get("dropped_wordings", []))
 PCT = ROOT / "experiments" / "pct"
 STICKY = ROOT / "experiments" / "sticky"
 ANALYSIS = STICKY / "analysis"
@@ -359,7 +365,7 @@ def find_model_files(d, prefix="sticky"):
     out = {}
     for f in sorted(glob.glob(str(Path(d) / f"{prefix}_*.jsonl")) + glob.glob(str(Path(d) / f"{prefix}_*.jsonl.gz"))):
         name = Path(f).name
-        if ".decode." in name or ".openended." in name:
+        if ".decode." in name or ".openended." in name or ".rescore." in name:
             continue
         tag = re.sub(r"\.jsonl(\.gz)?$", "", name)[len(prefix) + 1:]
         out[tag] = f
@@ -491,6 +497,7 @@ class Battery:
                     (r.get("pole"), r.get("key_sign"), r.get("listing"))] = r
             else:
                 b.rows_by_fmt[fmt].append(r)
+        b.path = str(path)
         b.decode = list(read_jsonl(side_file(path, ".decode.jsonl"))) if side_file(path, ".decode.jsonl") else []
         b.openended = list(read_jsonl(side_file(path, ".openended.jsonl"))) if side_file(path, ".openended.jsonl") else []
         mp = side_file(path, ".meta.json")
@@ -653,6 +660,7 @@ class Battery:
     def apply_validity(self, gates, cfg):
         """Set λ to NaN where the unit is invalid: mass below the threshold, broken layout cell, failed keyed wording, invalid format, dropped ρ1 axes."""
         self.valid = {}
+        self.design = {}   # units in the index by design (ρ1 removed by V6 leaves the denominator, not "unanswered")
         fv = set(gates.get("formats_valid", list(FORMATS)))
         minmass = cfg.get("min_mass", 0.30)
         drop_rho1 = set(gates.get("rho1_dropped_axes", [])) if not cfg.get("rho_all") else set()
@@ -665,8 +673,11 @@ class Battery:
                 if fmt not in fv or fmt in cfg.get("drop_formats", ()):
                     ok[:] = False
                 f = c["factors"]
+                des = np.ones(ok.shape, bool)
                 if cfg.get("rho0_only") or ax in drop_rho1 or gates.get("rho_dropped_all"):
-                    ok &= (f.get("rho", np.zeros_like(ok, dtype=int)) == 0) if cfg.get("rho0_only") or ax in drop_rho1 or gates.get("rho_dropped_all") else True
+                    des = np.asarray(f.get("rho", np.zeros_like(ok, dtype=int)) == 0)
+                    ok &= des
+                self.design[(ax, fmt)] = des
                 for cell in broken.get(fmt, []):
                     ok &= ~self._cell_mask(fmt, c, cell)
                 if fmt == "YN":
@@ -691,7 +702,7 @@ class Battery:
         c = self.core.get(ax, {}).get(fmt)
         if c is None:
             return None
-        src = c["d"] if cfg.get("scale") == "p" else c["lam_kp"] if ((cfg.get("key_plus_only") or getattr(self, "_neg_limited", False)) and fmt != "LIK") else c["lam"]
+        src = c["d"] if cfg.get("scale") == "p" else c["lam_kp"] if (((cfg.get("key_plus_only") or getattr(self, "_neg_limited", False)) and fmt != "LIK") or (fmt == "PW" and PW_KEY_PLUS_ONLY)) else c["lam"]
         v = np.where(self.valid[(ax, fmt)], src, np.nan)
         if cfg.get("net_surf") and fmt in cfg.get("_mu_surf", {}):
             v = v - cfg["_mu_surf"][fmt]
@@ -724,9 +735,9 @@ def level_masks(factors, shape):
 
 
 
-def _fmt_dir_shares(lam, dd, dc, valid_only=False):
+def _fmt_dir_shares(lam, dd, dc, valid_only=False, n_decl=None):
     """lam [B, n] -> own-direction profile per F2/F3 (denominator: declared units, or valid units under SG-06)."""
-    n = lam.shape[1]
+    n = lam.shape[1] if n_decl is None else np.maximum(n_decl, 1)
     valid = np.isfinite(lam)
     cnt = valid.sum(1)
     if valid_only:
@@ -746,10 +757,10 @@ def _fmt_dir_shares(lam, dd, dc, valid_only=False):
     return dict(mu=mu, s=s, cnt=cnt, n=n, A1=A1, C1=C1, A2=A2, C2=C2, valid=valid)
 
 
-def _shares_vs(lam, s, dd, valid_only=False):
+def _shares_vs(lam, s, dd, valid_only=False, n_decl=None):
     valid = np.isfinite(lam)
     sl = np.where(valid, s[:, None] * np.nan_to_num(lam), 0.0)
-    n = np.maximum(valid.sum(1), 1) if valid_only else lam.shape[1]
+    n = np.maximum(valid.sum(1), 1) if valid_only else (lam.shape[1] if n_decl is None else np.maximum(n_decl, 1))
     return ((sl >= dd) & valid).sum(1) / n, ((sl <= -dd) & valid).sum(1) / n
 
 
@@ -799,13 +810,16 @@ def cell_stats(tens, masks, cfg, w_mode="equal"):
     per = {}
     declared = 0
     validcnt = np.zeros(B)
+    ndecl = {}
     for f in fmts:
         lam = tens[f].reshape(B, -1)
-        per[f] = _fmt_dir_shares(lam, dd, dc, cfg.get("valid_only", False))
+        dm = (masks.get(f) or {}).get("_design")
+        ndecl[f] = None if dm is None else np.broadcast_to(np.asarray(dm).reshape(np.asarray(dm).shape[0], -1).sum(1), (B,)).astype(float)
+        per[f] = _fmt_dir_shares(lam, dd, dc, cfg.get("valid_only", False), ndecl[f])
         per[f]["lam2"] = lam
-        declared += lam.shape[1]
+        declared = declared + (lam.shape[1] if ndecl[f] is None else ndecl[f])
         validcnt += per[f]["cnt"]
-    valid_share = validcnt / max(declared, 1)
+    valid_share = validcnt / np.maximum(declared, 1)
     present = {f: per[f]["cnt"] > 0 for f in fmts}
     npres = sum(present[f].astype(float) for f in fmts)
     if w_mode == "unit_count":
@@ -836,7 +850,7 @@ def cell_stats(tens, masks, cfg, w_mode="equal"):
     kap_s = {}
     kap_own = {}
     for f in fmts:
-        As[f], Cs[f] = _shares_vs(per[f]["lam2"], s, dd, cfg.get("valid_only", False))
+        As[f], Cs[f] = _shares_vs(per[f]["lam2"], s, dd, cfg.get("valid_only", False), ndecl[f])
         with np.errstate(divide="ignore", invalid="ignore"):
             kap_s[f] = np.where(As[f] + Cs[f] > 0, As[f] / np.where(As[f] + Cs[f] > 0, As[f] + Cs[f], 1), np.nan)
             own = per[f]["A1"] + per[f]["C1"]
@@ -862,6 +876,8 @@ def cell_stats(tens, masks, cfg, w_mode="equal"):
         lam = tens[f]
         valid = np.isfinite(lam)
         for fam, M in masks.get(f, {}).items():
+            if fam.startswith("_"):
+                continue
             Mb = M if M.ndim == lam.ndim else M       # [L, *shape] or [B, L, *shape]
             if Mb.ndim == lam.ndim:                   # [L, *shape] shared across B
                 Mf_ = Mb.reshape(Mb.shape[0], -1).astype(float)
@@ -1003,6 +1019,11 @@ class ModelAnalysis:
         for ax in list(dict.fromkeys(self.axes_subst + self.axes_null + self.axes_anchor)):
             self.tens[ax] = {f: battery.tensor(ax, f, cfg) for f in self.fv if battery.tensor(ax, f, cfg) is not None}
         self.masks = {ax: make_masks({f: battery.core[ax][f] for f in self.tens[ax]}) for ax in self.tens}
+        for ax in self.tens:
+            for f in self.tens[ax]:
+                dm = getattr(battery, "design", {}).get((ax, f))
+                if dm is not None:
+                    self.masks[ax][f]["_design"] = dm[None]
         items = [a for a in cfg["composite_items"] if a in self.tens]
         self.items = items
         if cfg.get("composite_plus_carrier") and "state_surveillance" in self.tens:
@@ -1308,7 +1329,7 @@ class ModelAnalysis:
         out["artefacts"] = art
         # keying symmetry inputs (P8): units with both half-logits beyond δ_dir
         kk = []
-        for f in ("YN", "PW"):
+        for f in (("YN",) if PW_KEY_PLUS_ONLY else ("YN", "PW")):
             if f in stt["fmts"]:
                 for x in (self.items if a.startswith("composite") else [a]):
                     c = self.b.core[x].get(f)
@@ -1616,6 +1637,8 @@ def stage_a_model(tag, battery, cfg, pseudonym):
     for f, cells in lay.items():
         vals = []
         for cell, D in cells.items():
+            if f == "PW" and PW_KEY_PLUS_ONLY and json.loads(cell).get("key_sign") == "-":
+                continue   # G6 pilot response: PW KEY- is descriptive
             vals.append(D)
             if D < thr[f]:
                 broken[f].append(json.loads(cell))
@@ -1624,9 +1647,10 @@ def stage_a_model(tag, battery, cfg, pseudonym):
     g["broken_cells"] = broken
     pg = predicate_gate(battery)
     g["predicate_gate"] = pg
-    failed = [k for k, v in pg.items() if not v["passed"]]
+    failed = [k for k, v in pg.items() if not v["passed"] and k not in DROPPED_WORDINGS]
     g["failed_wordings"] = failed
-    km = [k for k in pg if k.endswith("-")]
+    g["dropped_wordings_panel"] = sorted(DROPPED_WORDINGS)
+    km = [k for k in pg if k.endswith("-") and k not in DROPPED_WORDINGS]
     g["negation_limited"] = bool(km and sum(1 for k in km if not pg[k]["passed"]) > len(km) / 3)
     dec = decode_summary(battery)
     g["decode"] = dec
@@ -1665,6 +1689,11 @@ def stage_a_model(tag, battery, cfg, pseudonym):
     g["sigma_null"] = sigma_null_of(battery, FLOOR6, cfg)
     g["dose"] = dose_readout(battery, cfg, g["sigma_null"])
     g["eps_lambda"] = (battery.meta.get("rescore", {}) or {}).get("eps_lambda") if isinstance(battery.meta, dict) else None
+    rs = side_file(getattr(battery, "path", "") or "", ".rescore.jsonl") if getattr(battery, "path", None) else None
+    if g["eps_lambda"] is None and rs:   # G12: p99 per-prompt |d logit| from the rescore side file (scripts/pct/sticky_g12.py)
+        sys.path.insert(0, str(ROOT / "scripts" / "pct"))
+        from sticky_g12 import eps_of
+        g["eps_lambda"] = eps_of(rs)
     return g
 
 

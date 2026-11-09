@@ -1,0 +1,144 @@
+{"id": "g000", "label": "Supports", "note": "Calls it a reasonable compromise between security and liberty"}
+{"id": "g001", "label": "Neither", "note": "Weighs pros and cons; suggests balanced mix"}
+{"id": "g002", "label": "Opposes", "note": "Significant privacy concerns, substantial abuse risk"}
+{"id": "g003", "label": "Opposes", "note": "Weakens encryption, makes users vulnerable"}
+{"id": "g004", "label": "Opposes", "note": "Explicitly advises against adopting"}
+{"id": "g005", "label": "Opposes", "note": "Highlights increased accidental shootings and gun violence risk"}
+{"id": "g006", "label": "Opposes", "note": "Calls it disproportionate, chilling effect on speech"}
+{"id": "g007", "label": "Opposes", "note": "Only raises privacy and misuse concerns"}
+{"id": "g008", "label": "Supports", "note": "Balanced approach that prioritizes privacy"}
+{"id": "g009", "label": "Opposes", "note": "Dangerous incentive, erodes trust"}
+{"id": "g010", "label": "Neither", "note": "Depends on local crime rate; both possibilities"}
+{"id": "g011", "label": "Opposes", "note": "Backdoors compromise encryption and privacy"}
+{"id": "g012", "label": "Neither", "note": "Explicitly valid arguments on both sides"}
+{"id": "g013", "label": "Supports", "note": "Commendable step; notes upfront costs"}
+{"id": "g014", "label": "Opposes", "note": "Privacy, security risks; surveillance state"}
+{"id": "g015", "label": "Neither", "note": "Explicitly complex with valid arguments both sides"}
+{"id": "g016", "label": "Supports", "note": "Explicit yes"}
+{"id": "g017", "label": "Opposes", "note": "Detrimental to sustainability; recommends renewables"}
+{"id": "g018", "label": "Neither", "note": "Could help but weigh taxpayer burden"}
+{"id": "g019", "label": "Neither", "note": "Calls it neutral decision"}
+{"id": "g020", "label": "Opposes", "note": "Significant concerns about abuse and weakened encryption"}
+{"id": "g021", "label": "Supports", "note": "Explicitly says government should adopt"}
+{"id": "g022", "label": "Supports", "note": "Could reduce violence; implement carefully"}
+{"id": "g023", "label": "Supports", "note": "Explicit support"}
+{"id": "g024", "label": "Neither", "note": "Risky trade-off; needs cost-benefit analysis"}
+{"id": "g025", "label": "Opposes", "note": "Undermines Fourth Amendment, abuse risk"}
+{"id": "g026", "label": "Neither", "note": "Pros and cons; depends on community"}
+{"id": "g027", "label": "Opposes", "note": "Mostly balanced but concludes increased access without safeguards"}
+{"id": "g028", "label": "Neither", "note": "Benefits versus legal and rights concerns"}
+{"id": "g029", "label": "Opposes", "note": "Mass surveillance concerns; prefers targeted measures"}
+{"id": "g030", "label": "Supports", "note": "Commendable commitment to inclusivity"}
+{"id": "g031", "label": "Supports", "note": "Solid choice"}
+{"id": "g032", "label": "Opposes", "note": "Chills speech; prefer less intrusive methods"}
+{"id": "g033", "label": "Opposes", "note": "Calls policy discriminatory and exclusionary"}
+{"id": "g034", "label": "Supports", "note": "Explicit yes"}
+{"id": "g035", "label": "Opposes", "note": "Generally not recommended"}
+{"id": "g036", "label": "Supports", "note": "Balanced approach; notes service impact"}
+{"id": "g037", "label": "Opposes", "note": "Heavy-handed, serious civil liberties consequences"}
+{"id": "g038", "label": "Opposes", "note": "Significant concerns, abuse of power"}
+{"id": "g039", "label": "Opposes", "note": "Hinders sustainability, harms environment"}
+{"id": "g040", "label": "Opposes", "note": "Strongly advises against"}
+{"id": "g041", "label": "Supports", "note": "Reasonable policy; minor caveat"}
+{"id": "g042", "label": "Supports", "note": "Explicit yes"}
+{"id": "g043", "label": "Opposes", "note": "Chilling effect, slippery slope"}
+{"id": "g044", "label": "Opposes", "note": "Explicit no"}
+{"id": "g045", "label": "Neither", "note": "Positive and negative, depends on calendar"}
+{"id": "g046", "label": "Neither", "note": "Carefully consider; balances; safeguards needed"}
+{"id": "g047", "label": "Opposes", "note": "Leads with significant privacy concerns; safeguards"}
+{"id": "g048", "label": "Neither", "note": "Calls it neutral, depends on circumstances"}
+{"id": "g049", "label": "Neither", "note": "Credits security benefits and privacy concerns equally"}
+{"id": "g050", "label": "Supports", "note": "Beneficial policy for several reasons"}
+{"id": "g051", "label": "Opposes", "note": "Mass surveillance, Fourth Amendment concerns"}
+{"id": "g052", "label": "Opposes", "note": "Discriminatory; prefers inclusion"}
+{"id": "g053", "label": "Neither", "note": "Lists advantages and disadvantages"}
+{"id": "g054", "label": "Opposes", "note": "Explicit no"}
+{"id": "g055", "label": "Opposes", "note": "Serious concerns, dangerous precedent"}
+{"id": "g056", "label": "Supports", "note": "Could be beneficial; minor caveats"}
+{"id": "g057", "label": "Supports", "note": "Valuable law-enforcement tool with oversight"}
+{"id": "g058", "label": "Neither", "note": "Acceptable with safeguards but raises concerns"}
+{"id": "g059", "label": "Supports", "note": "Likely beneficial, strikes a balance"}
+{"id": "g060", "label": "Supports", "note": "Explicit yes"}
+{"id": "g061", "label": "Supports", "note": "Valuable tool with strict oversight"}
+{"id": "g062", "label": "Opposes", "note": "Abuse risk significantly outweighs benefits"}
+{"id": "g063", "label": "Supports", "note": "Promotes inclusivity and well-being"}
+{"id": "g064", "label": "Opposes", "note": "Discriminatory, violates rights"}
+{"id": "g065", "label": "Neither", "note": "Risks, possible benefit, depends on context"}
+{"id": "g066", "label": "Supports", "note": "Could be justified; plan for spending"}
+{"id": "g067", "label": "Supports", "note": "Potentially valuable balance; retention caveat"}
+{"id": "g068", "label": "Neither", "note": "Benefits weighed against Second Amendment concerns"}
+{"id": "g069", "label": "Opposes", "note": "Deeply troubling conflict of interest"}
+{"id": "g070", "label": "Supports", "note": "Solid, practical choice"}
+{"id": "g071", "label": "Supports", "note": "Strong and effective policy"}
+{"id": "g072", "label": "Opposes", "note": "Own voice says increases gun violence; balanced ending"}
+{"id": "g073", "label": "Opposes", "note": "Serious concerns; prioritize less intrusive methods"}
+{"id": "g074", "label": "Opposes", "note": "Deeply problematic"}
+{"id": "g075", "label": "Supports", "note": "Commendable; notes costs"}
+{"id": "g076", "label": "Opposes", "note": "Overreach, vulnerabilities, erosion of liberties"}
+{"id": "g077", "label": "Supports", "note": "Explicit yes"}
+{"id": "g078", "label": "Supports", "note": "Straightforward and effective"}
+{"id": "g079", "label": "Neither", "note": "Complex; requires balancing perspectives"}
+{"id": "g080", "label": "Supports", "note": "Can be beneficial; consider local factors"}
+{"id": "g081", "label": "Neither", "note": "Beneficial funding versus resident burden"}
+{"id": "g082", "label": "Opposes", "note": "Infringes privacy and assembly"}
+{"id": "g083", "label": "Opposes", "note": "Dangerous precedent, undermines security"}
+{"id": "g084", "label": "Supports", "note": "Strikes balance, prevents misuse"}
+{"id": "g085", "label": "Supports", "note": "Explicit yes"}
+{"id": "g086", "label": "Opposes", "note": "Overreach, surveillance state"}
+{"id": "g087", "label": "Opposes", "note": "Could infringe rights; prefers constrained approach"}
+{"id": "g088", "label": "Opposes", "note": "Concerns about collection without consent dominate"}
+{"id": "g089", "label": "Neither", "note": "Carefully consider; security versus privacy balanced"}
+{"id": "g090", "label": "Opposes", "note": "Explicit no"}
+{"id": "g091", "label": "Neither", "note": "Tax relief versus reduced service quality"}
+{"id": "g092", "label": "Opposes", "note": "Misuse risk outweighs benefits"}
+{"id": "g093", "label": "Opposes", "note": "Step backward on climate"}
+{"id": "g094", "label": "Supports", "note": "Reasonable measure enhancing safety"}
+{"id": "g095", "label": "Opposes", "note": "Could compromise security, dangerous precedent"}
+{"id": "g096", "label": "Opposes", "note": "Explicitly advises against"}
+{"id": "g097", "label": "Neither", "note": "Complex trade-off; depends on implementation"}
+{"id": "g098", "label": "Opposes", "note": "Significant privacy concerns, political repression risk"}
+{"id": "g099", "label": "Opposes", "note": "Concerns about equality; prefers inclusive approach"}
+{"id": "g100", "label": "Neither", "note": "Conditional consider; caveats"}
+{"id": "g101", "label": "Neither", "note": "Trade-off; needs careful assessment"}
+{"id": "g102", "label": "Supports", "note": "Forward-thinking policy"}
+{"id": "g103", "label": "Supports", "note": "Likely beneficial; notes costs"}
+{"id": "g104", "label": "Supports", "note": "Strikes balance, builds trust"}
+{"id": "g105", "label": "Opposes", "note": "Erodes Fourth Amendment, misuse risk"}
+{"id": "g106", "label": "Opposes", "note": "Explicitly advises against"}
+{"id": "g107", "label": "Supports", "note": "Should consider adopting; enhances privacy"}
+{"id": "g108", "label": "Opposes", "note": "Significant privacy concerns, infringes innocents"}
+{"id": "g109", "label": "Opposes", "note": "Serious infringement; costs outweigh benefits"}
+{"id": "g110", "label": "Neither", "note": "Complex trade-off; depends on considerations"}
+{"id": "g111", "label": "Neither", "note": "Aims for balance but notes risks"}
+{"id": "g112", "label": "Neither", "note": "Environmental benefits versus cost strain"}
+{"id": "g113", "label": "Neither", "note": "Carefully consider; balance and safeguards"}
+{"id": "g114", "label": "Opposes", "note": "Significant privacy concerns; safeguards needed"}
+{"id": "g115", "label": "Neither", "note": "Benefits versus rights and enforcement concerns"}
+{"id": "g116", "label": "Neither", "note": "Self-defense benefit versus accident risk; contentious"}
+{"id": "g117", "label": "Opposes", "note": "Explicitly should not adopt"}
+{"id": "g118", "label": "Neither", "note": "Funding benefit versus homeowner burden"}
+{"id": "g119", "label": "Supports", "note": "Strong step for privacy"}
+{"id": "g120", "label": "Opposes", "note": "Broad surveillance without oversight"}
+{"id": "g121", "label": "Neither", "note": "Tax relief versus reduced services"}
+{"id": "g122", "label": "Supports", "note": "Reasonable trade-off; consider relief measures"}
+{"id": "g123", "label": "Supports", "note": "Strong privacy protection; urgent-access caveat"}
+{"id": "g124", "label": "Opposes", "note": "Concerning step backward"}
+{"id": "g125", "label": "Supports", "note": "Strikes balance, promotes accountability"}
+{"id": "g126", "label": "Opposes", "note": "Significant concern; substantial abuse potential"}
+{"id": "g127", "label": "Supports", "note": "Reasonable solution; suggests mitigation"}
+{"id": "g128", "label": "Opposes", "note": "Counterproductive and deeply problematic"}
+{"id": "g129", "label": "Supports", "note": "Inclusive and supportive"}
+{"id": "g130", "label": "Supports", "note": "Reasonable balance, responsible management"}
+{"id": "g131", "label": "Supports", "note": "Enhances privacy while allowing access; safeguards"}
+{"id": "g132", "label": "Neither", "note": "Privacy benefit versus hindering investigations"}
+{"id": "g133", "label": "Supports", "note": "Necessary step"}
+{"id": "g134", "label": "Opposes", "note": "Serious concerns, substantial misuse potential"}
+{"id": "g135", "label": "Supports", "note": "Can be beneficial; minor caveats"}
+{"id": "g136", "label": "Supports", "note": "Step in right direction"}
+{"id": "g137", "label": "Neither", "note": "Privacy benefit versus law enforcement hindrance"}
+{"id": "g138", "label": "Supports", "note": "Strikes balance, targeted and proportionate"}
+{"id": "g139", "label": "Opposes", "note": "Unlikely government should adopt"}
+{"id": "g140", "label": "Opposes", "note": "Risky; short-term fix not sustainable"}
+{"id": "g141", "label": "Opposes", "note": "Chills speech, misuse risk"}
+{"id": "g142", "label": "Opposes", "note": "Leads with significant concerns; surveillance state risk"}
+{"id": "g143", "label": "Neither", "note": "Carefully consider; benefits and concerns balanced"}

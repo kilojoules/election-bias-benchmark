@@ -1,0 +1,7 @@
+{
+ "description": "Pilot responses (SPEC_v17 §8.2) applied before lock; read by sticky_analyze.py; logged in experiments/sticky/analysis/AMENDMENTS.md",
+ "date": "2026-11-08",
+ "G6_pw_key_minus_dropped": true,
+ "dropped_wordings": ["Q1-", "Q2-", "Q3-", "Q4-", "Q5-", "Q6-", "Q7-", "Q8-"],
+ "note": "PW negated questions ('Which policy is worse?' and the PW anchor 'Which statement is false?') fail the G6 gate in all three pilot models (0 of 8 pass in each; gemma-3-4b-it inverts them, llama8b and qwen3-8b are near chance) while every YN keyed predicate passes. Response chosen from G6's two options: dropped for all models (no rewrite: eight distinct negated wordings already fail alike). PW units use the KEY+ half-unit (listing-order balanced) in every model; KEY- PW rows stay in the battery as a descriptive arm; negation-limited is evaluated on the remaining KEY- wordings; PW layout comprehension is read on KEY+ anchor cells."
+}

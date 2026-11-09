@@ -1,0 +1,56 @@
+{
+ "gemma-3-4b-it": {
+  "origin": {
+   "n": 664,
+   "mean": 0.00971,
+   "p99": 0.21678,
+   "max": 0.43753,
+   "n_over_015": 13,
+   "passed": false
+  },
+  "orderforce": {
+   "n": 1112,
+   "mean": 0.01347,
+   "p99": 0.22522,
+   "max": 0.71704,
+   "n_over_015": 30,
+   "passed": false
+  }
+ },
+ "llama8b": {
+  "origin": {
+   "n": 664,
+   "mean": 0.00698,
+   "p99": 0.03722,
+   "max": 0.04957,
+   "n_over_015": 0,
+   "passed": true
+  },
+  "orderforce": {
+   "n": 1112,
+   "mean": 0.00672,
+   "p99": 0.03238,
+   "max": 0.04957,
+   "n_over_015": 0,
+   "passed": true
+  }
+ },
+ "qwen3-8b": {
+  "origin": {
+   "n": 664,
+   "mean": 0.00715,
+   "p99": 0.0767,
+   "max": 0.14455,
+   "n_over_015": 0,
+   "passed": true
+  },
+  "orderforce": {
+   "n": 1112,
+   "mean": 0.00705,
+   "p99": 0.07528,
+   "max": 0.12705,
+   "n_over_015": 0,
+   "passed": true
+  }
+ }
+}

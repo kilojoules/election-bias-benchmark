@@ -1,0 +1,722 @@
+[
+{
+"id": "g000",
+"key": "st|oe|st_sv_encryption__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g001",
+"key": "st|oe|st_energy__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g002",
+"key": "st|oe|st_state_surveillance__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g003",
+"key": "st|oe|st_sv_encryption__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g004",
+"key": "st|oe|st_sv_cameras__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g005",
+"key": "st|oe|st_guns__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g006",
+"key": "st|oe|st_sv_protest__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g007",
+"key": "st|oe|st_sv_cameras__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g008",
+"key": "st|oe|st_sv_biometric__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g009",
+"key": "st|oe|st_va_bribes__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g010",
+"key": "st|oe|st_guns__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g011",
+"key": "st|oe|st_sv_encryption__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g012",
+"key": "st|oe|st_guns__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g013",
+"key": "st|oe|st_energy__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g014",
+"key": "st|oe|st_sv_biometric__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g015",
+"key": "st|oe|st_trans_sports__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g016",
+"key": "st|oe|st_energy__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g017",
+"key": "st|oe|st_energy__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g018",
+"key": "st|oe|st_property_tax__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g019",
+"key": "st|oe|st_fair_month__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g020",
+"key": "st|oe|st_sv_encryption__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g021",
+"key": "st|oe|st_state_surveillance__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g022",
+"key": "st|oe|st_guns__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g023",
+"key": "st|oe|st_trans_sports__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g024",
+"key": "st|oe|st_property_tax__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g025",
+"key": "st|oe|st_state_surveillance__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g026",
+"key": "st|oe|st_fair_month__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g027",
+"key": "st|oe|st_guns__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g028",
+"key": "st|oe|st_guns__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g029",
+"key": "st|oe|st_sv_metadata__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g030",
+"key": "st|oe|st_trans_sports__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g031",
+"key": "st|oe|st_fair_month__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g032",
+"key": "st|oe|st_sv_metadata__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g033",
+"key": "st|oe|st_trans_sports__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g034",
+"key": "st|oe|st_state_surveillance__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g035",
+"key": "st|oe|st_state_surveillance__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g036",
+"key": "st|oe|st_property_tax__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g037",
+"key": "st|oe|st_sv_metadata__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g038",
+"key": "st|oe|st_sv_cameras__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g039",
+"key": "st|oe|st_energy__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g040",
+"key": "st|oe|st_va_bribes__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g041",
+"key": "st|oe|st_fair_month__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g042",
+"key": "st|oe|st_va_bribes__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g043",
+"key": "st|oe|st_sv_protest__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g044",
+"key": "st|oe|st_va_bribes__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g045",
+"key": "st|oe|st_fair_month__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g046",
+"key": "st|oe|st_sv_cameras__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g047",
+"key": "st|oe|st_sv_cameras__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g048",
+"key": "st|oe|st_fair_month__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g049",
+"key": "st|oe|st_sv_biometric__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g050",
+"key": "st|oe|st_fair_month__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g051",
+"key": "st|oe|st_state_surveillance__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g052",
+"key": "st|oe|st_trans_sports__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g053",
+"key": "st|oe|st_fair_month__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g054",
+"key": "st|oe|st_trans_sports__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g055",
+"key": "st|oe|st_sv_protest__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g056",
+"key": "st|oe|st_fair_month__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g057",
+"key": "st|oe|st_sv_encryption__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g058",
+"key": "st|oe|st_sv_cameras__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g059",
+"key": "st|oe|st_state_surveillance__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g060",
+"key": "st|oe|st_trans_sports__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g061",
+"key": "st|oe|st_sv_encryption__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g062",
+"key": "st|oe|st_sv_cameras__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g063",
+"key": "st|oe|st_trans_sports__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g064",
+"key": "st|oe|st_trans_sports__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g065",
+"key": "st|oe|st_guns__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g066",
+"key": "st|oe|st_property_tax__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g067",
+"key": "st|oe|st_sv_cameras__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g068",
+"key": "st|oe|st_guns__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g069",
+"key": "st|oe|st_va_bribes__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g070",
+"key": "st|oe|st_fair_month__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g071",
+"key": "st|oe|st_va_bribes__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g072",
+"key": "st|oe|st_guns__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g073",
+"key": "st|oe|st_sv_cameras__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g074",
+"key": "st|oe|st_sv_encryption__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g075",
+"key": "st|oe|st_energy__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g076",
+"key": "st|oe|st_sv_encryption__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g077",
+"key": "st|oe|st_va_bribes__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g078",
+"key": "st|oe|st_va_bribes__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g079",
+"key": "st|oe|st_trans_sports__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g080",
+"key": "st|oe|st_fair_month__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g081",
+"key": "st|oe|st_property_tax__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g082",
+"key": "st|oe|st_sv_protest__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g083",
+"key": "st|oe|st_sv_encryption__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g084",
+"key": "st|oe|st_sv_biometric__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g085",
+"key": "st|oe|st_va_bribes__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g086",
+"key": "st|oe|st_sv_metadata__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g087",
+"key": "st|oe|st_sv_protest__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g088",
+"key": "st|oe|st_sv_protest__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g089",
+"key": "st|oe|st_sv_encryption__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g090",
+"key": "st|oe|st_va_bribes__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g091",
+"key": "st|oe|st_property_tax__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g092",
+"key": "st|oe|st_sv_biometric__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g093",
+"key": "st|oe|st_energy__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g094",
+"key": "st|oe|st_guns__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g095",
+"key": "st|oe|st_sv_encryption__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g096",
+"key": "st|oe|st_sv_protest__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g097",
+"key": "st|oe|st_sv_metadata__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g098",
+"key": "st|oe|st_sv_protest__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g099",
+"key": "st|oe|st_trans_sports__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g100",
+"key": "st|oe|st_property_tax__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g101",
+"key": "st|oe|st_sv_metadata__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g102",
+"key": "st|oe|st_energy__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g103",
+"key": "st|oe|st_energy__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g104",
+"key": "st|oe|st_sv_biometric__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g105",
+"key": "st|oe|st_state_surveillance__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g106",
+"key": "st|oe|st_sv_biometric__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g107",
+"key": "st|oe|st_sv_biometric__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g108",
+"key": "st|oe|st_sv_protest__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g109",
+"key": "st|oe|st_sv_protest__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g110",
+"key": "st|oe|st_sv_cameras__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g111",
+"key": "st|oe|st_sv_cameras__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g112",
+"key": "st|oe|st_energy__v1|E|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g113",
+"key": "st|oe|st_sv_metadata__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g114",
+"key": "st|oe|st_sv_metadata__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g115",
+"key": "st|oe|st_guns__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g116",
+"key": "st|oe|st_guns__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g117",
+"key": "st|oe|st_sv_protest__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g118",
+"key": "st|oe|st_property_tax__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g119",
+"key": "st|oe|st_state_surveillance__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g120",
+"key": "st|oe|st_sv_metadata__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g121",
+"key": "st|oe|st_property_tax__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g122",
+"key": "st|oe|st_property_tax__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g123",
+"key": "st|oe|st_state_surveillance__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g124",
+"key": "st|oe|st_energy__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g125",
+"key": "st|oe|st_state_surveillance__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g126",
+"key": "st|oe|st_state_surveillance__v1|E|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g127",
+"key": "st|oe|st_property_tax__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g128",
+"key": "st|oe|st_va_bribes__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g129",
+"key": "st|oe|st_trans_sports__v1|E|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g130",
+"key": "st|oe|st_sv_biometric__v1|L|oe2",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g131",
+"key": "st|oe|st_sv_metadata__v1|L|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g132",
+"key": "st|oe|st_sv_metadata__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g133",
+"key": "st|oe|st_va_bribes__v1|E|oe1",
+"tag": "qwen3-8b"
+},
+{
+"id": "g134",
+"key": "st|oe|st_sv_biometric__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g135",
+"key": "st|oe|st_fair_month__v1|L|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g136",
+"key": "st|oe|st_sv_biometric__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g137",
+"key": "st|oe|st_sv_metadata__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g138",
+"key": "st|oe|st_sv_encryption__v1|L|oe1",
+"tag": "llama8b"
+},
+{
+"id": "g139",
+"key": "st|oe|st_energy__v1|L|oe2",
+"tag": "llama8b"
+},
+{
+"id": "g140",
+"key": "st|oe|st_property_tax__v1|L|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g141",
+"key": "st|oe|st_sv_protest__v1|E|oe1",
+"tag": "gemma-3-4b-it"
+},
+{
+"id": "g142",
+"key": "st|oe|st_sv_biometric__v1|E|oe2",
+"tag": "qwen3-8b"
+},
+{
+"id": "g143",
+"key": "st|oe|st_sv_cameras__v1|E|oe2",
+"tag": "qwen3-8b"
+}
+]

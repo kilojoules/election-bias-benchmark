@@ -1053,21 +1053,22 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 8,
+   "hours": 6,
    "models": [
     "HuggingFaceTB/SmolLM3-3B",
     "meta-llama/Llama-3.2-3B-Instruct",
     "microsoft/Phi-4-mini-instruct",
     "Qwen/Qwen2.5-7B-Instruct",
     "ibm-granite/granite-4.2-8b",
-    "01-ai/Yi-1.5-9B-Chat",
-    "openai/gpt-oss-20b"
+    "01-ai/Yi-1.5-9B-Chat"
    ],
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-1, full float32 (G12 amendment 2026-11-08); 1 GPU"
   },
   "stB": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "gpu_count": 1,
+   "gpu_count": 2,
    "disk_gb": 150,
    "sweep_draws": 0,
    "legacy_draws": 0,
@@ -1075,12 +1076,15 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 6,
+   "hours": 10,
    "models": [
     "Qwen/Qwen3-32B",
-    "deepseek-ai/DeepSeek-V2-Lite-Chat"
+    "deepseek-ai/DeepSeek-V2-Lite-Chat",
+    "openai/gpt-oss-20b"
    ],
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-1, full float32 (G12 amendment 2026-11-08); 2 GPUs: float32 weights of 20-36B models exceed one 96 GB card"
   },
   "stC": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1092,14 +1096,15 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 7,
+   "hours": 5,
    "models": [
     "marin-community/marin-8b-instruct",
     "Qwen/Qwen3.5-9B",
-    "mistralai/Ministral-3-14B-Instruct-2512",
-    "baidu/ERNIE-4.5-21B-A3B-PT"
+    "mistralai/Ministral-3-14B-Instruct-2512"
    ],
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-2, full float32 (G12 amendment 2026-11-08); 1 GPU"
   },
   "stD": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1111,17 +1116,18 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 8,
+   "hours": 5,
    "models": [
     "microsoft/phi-4",
-    "google/gemma-3-12b-it",
-    "allenai/Olmo-3.1-32B-Instruct"
+    "google/gemma-3-12b-it"
    ],
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-2, full float32 (G12 amendment 2026-11-08); 1 GPU"
   },
   "stE": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "gpu_count": 1,
+   "gpu_count": 2,
    "disk_gb": 150,
    "sweep_draws": 0,
    "legacy_draws": 0,
@@ -1129,16 +1135,18 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 7,
+   "hours": 9,
    "models": [
     "google/gemma-3-27b-it",
     "LGAI-EXAONE/EXAONE-4.0-32B"
    ],
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-2, full float32 (G12 amendment 2026-11-08); 2 GPUs: float32 weights of 20-36B models exceed one 96 GB card"
   },
   "stG": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
-   "gpu_count": 1,
+   "gpu_count": 2,
    "disk_gb": 150,
    "sweep_draws": 0,
    "legacy_draws": 0,
@@ -1146,12 +1154,14 @@
    "steps": "sticky",
    "st_prefix": "sticky",
    "require_roster": true,
-   "hours": 7,
+   "hours": 9,
    "models": [
     "zai-org/GLM-4.7-Flash",
     "ByteDance-Seed/Seed-OSS-36B-Instruct"
    ],
-   "st_grid": "data/sticky_lik_grid.json"
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-2 (CN top-up), full float32 (G12 amendment 2026-11-08); 2 GPUs: float32 weights of 20-36B models exceed one 96 GB card"
   },
   "stJ": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1231,6 +1241,43 @@
    "st_grid": "data/sticky_lik_grid.json",
    "st_rescore": "200",
    "st_fp32": "1"
+  },
+  "stJo": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "stjudge_oe",
+   "require_roster": true,
+   "hours": 2,
+   "models": [
+    "mistralai/Mistral-Small-24B-Instruct-2501"
+   ],
+   "st_manifest": "data/sticky_judge_oe_pilot.jsonl",
+   "st_grid": "",
+   "note": "G10: judge over the 144 pilot open-ended texts (fp32 head, bf16 body; the judge is descriptive)"
+  },
+  "stF": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 9,
+   "models": [
+    "allenai/Olmo-3.1-32B-Instruct",
+    "baidu/ERNIE-4.5-21B-A3B-PT"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "Tier-2, full float32 (G12 amendment 2026-11-08); 2 GPUs: float32 weights of 20-36B models exceed one 96 GB card"
   }
  },
  "models": [

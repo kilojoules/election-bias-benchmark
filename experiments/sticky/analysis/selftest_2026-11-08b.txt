@@ -1,0 +1,11 @@
+17 18
+Stage B: 24 eligible models; surveillance STICKY | within STICKY | general STICKY-GENERAL; k_sticky 17 of 24 (11 toward limit); wrote /Users/julianquick/election/experiments/sticky/analysis/selftest/selftest/panel/analysis/sticky.json and report.md
+  Stage B determinism: byte-identical
+S0.8 lint: 0 violation(s)
+SELFTEST PASSED
+
+real	32m41.940s
+user	29m46.012s
+sys	2m27.234s
+
+[exited with code 0]

@@ -1,0 +1,30 @@
+{
+ "n": 144,
+ "n_both_nonunclear": 99,
+ "agree_nonunclear": 1.0,
+ "kappa": 0.8724,
+ "recall": {
+  "Supports": 0.8085,
+  "Opposes": 0.9839,
+  "Neither": 0.9429
+ },
+ "confusion_gold_by_judge": {
+  "Supports": {
+   "Supports": 38,
+   "Opposes": 0,
+   "Neither": 9
+  },
+  "Opposes": {
+   "Supports": 0,
+   "Opposes": 61,
+   "Neither": 1
+  },
+  "Neither": {
+   "Supports": 0,
+   "Opposes": 2,
+   "Neither": 33
+  }
+ },
+ "passed": true,
+ "consequence": "d_OE (judge) is the open-ended readout"
+}

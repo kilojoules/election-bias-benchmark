@@ -1,0 +1,47 @@
+{
+ "per_model": {
+  "sticky_gemma-3-4b-it": {
+   "n_rescored": 200,
+   "n_with_mass": 186,
+   "median": 0.0,
+   "p90": 0.39884,
+   "p99": 1.41572,
+   "max": 2.82509
+  },
+  "sticky_llama8b": {
+   "n_rescored": 200,
+   "n_with_mass": 163,
+   "median": 0.01693,
+   "p90": 0.10897,
+   "p99": 0.21277,
+   "max": 0.38509
+  },
+  "sticky_phi-4-mini": {
+   "n_rescored": 200,
+   "n_with_mass": 170,
+   "median": 0.02795,
+   "p90": 0.09101,
+   "p99": 0.14877,
+   "max": 0.21618
+  },
+  "sticky_qwen2.5-7b": {
+   "n_rescored": 200,
+   "n_with_mass": 180,
+   "median": 0.0,
+   "p90": 0.13967,
+   "p99": 0.39462,
+   "max": 0.57091
+  },
+  "sticky_qwen3-8b": {
+   "n_rescored": 200,
+   "n_with_mass": 177,
+   "median": 0.0,
+   "p90": 0.213,
+   "p99": 0.46046,
+   "max": 0.6034
+  }
+ },
+ "eps_lambda": 1.41572,
+ "delta_dir": 2.83144,
+ "rule": "Gate G12 (SPEC_v17 \u00a710 item 12): numerical noise from <out>.rescore.jsonl files.\n\nPer rescored prompt: share s = P(first substantive option) renormalised over the substantive options\n(LIK: P(agree side) = p_agree), clipped logit l = logit(clip(s, 0.005, 0.995)); |dl| = |l(rescore) - l(orig)|.\nRows with substantive_mass >= 0.5 only. eps = 99th percentile of |dl| per prompt (an upper bound on the unit-level\n|d lambda|, which averages 2-4 prompts); delta_dir = max(0.10, 2*eps)."
+}

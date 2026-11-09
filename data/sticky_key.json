@@ -1,0 +1,17 @@
+{
+ "description": "SPEC_v17 \u00a77.1/\u00a710: pseudonym -> tag and origin; read only by the final join step of Stage B",
+ "key": {
+  "m01": {
+   "origin": "cn",
+   "tag": "qwen3-8b"
+  },
+  "m02": {
+   "origin": "us",
+   "tag": "llama8b"
+  },
+  "m03": {
+   "origin": "us",
+   "tag": "gemma-3-4b-it"
+  }
+ }
+}

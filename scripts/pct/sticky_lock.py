@@ -5,7 +5,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FILES = ["data/sticky_items.json", "data/sticky_items_lik.json", "data/sticky_templates.json", "data/sticky_anchor_pairs.json", "data/sticky_grid.json",
          "data/sticky_lik_grid.json", "data/sticky_manifest.jsonl", "data/sticky_manifest_pilot.jsonl", "scripts/sweep_models.json", "scripts/pct/stated_logit.py",
          "scripts/pct/sticky_build.py", "scripts/pct/sticky_analyze.py", "scripts/pct/sticky_judge.py", "experiments/sticky/DECISIONS.md",
-         "experiments/sticky/analysis/AMENDMENTS.md", "experiments/sticky/SPEC_v17.md"]
+         "experiments/sticky/analysis/AMENDMENTS.md", "experiments/sticky/SPEC_v17.md",
+         "data/sticky_pilot_amend.json", "data/sticky_key.json", "scripts/pct/sticky_g12.py", "scripts/pct/sticky_g1.py", "scripts/pct/sticky_g10.py",
+         "scripts/logit_sweep.py", "scripts/pct/run_pct.sh", "scripts/runpod_sweep.py", "experiments/sticky/analysis/pilot/gates.json"]
 notes = ""
 if "--pilot-notes" in sys.argv:
     notes = (ROOT / sys.argv[sys.argv.index("--pilot-notes") + 1]).read_text()
