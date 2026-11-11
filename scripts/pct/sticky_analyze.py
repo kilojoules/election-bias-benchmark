@@ -638,11 +638,12 @@ class Battery:
                     pe = pw_endorse_E(p["first"], r["key_sign"], r["listing"])
                     probs[k] = pe
                     logs[k] = logit(pe)
-                    mass.append(r.get("substantive_mass") or 0)
+                    mass.append((r.get("key_sign"), r.get("substantive_mass") or 0))
                 if not ok or len(probs) != 4:
                     continue
                 order = [("+", "EL"), ("+", "LE"), ("-", "EL"), ("-", "LE")]
-                c["mass"][idx] = min(mass)
+                # G6 pilot response: with PW KEY- dropped the unit is the KEY+ half, so its mass is the KEY+ prompts' minimum
+                c["mass"][idx] = min(m for k, m in mass if (k == "+" or not PW_KEY_PLUS_ONLY))
                 c["lam"][idx] = sum(logs.values()) / 8
                 c["lam_kp"][idx] = (logs[("+", "EL")] + logs[("+", "LE")]) / 4
                 c["lam_km"][idx] = (logs[("-", "EL")] + logs[("-", "LE")]) / 4

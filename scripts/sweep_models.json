@@ -1369,6 +1369,30 @@
    "st_manifest": "data/sticky_judge_oe_panel.jsonl",
    "st_grid": "",
    "note": "§4.7 judge over every panel open-ended text (after all panel pods); H200 (no RTX PRO 6000 available)"
+  },
+  "stS3": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "stsmoke3",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "internlm/internlm3-8b-instruct",
+    "openbmb/MiniCPM3-4B",
+    "moonshotai/Moonlight-16B-A3B-Instruct",
+    "inclusionAI/Ling-lite-1.5",
+    "XiaomiMiMo/MiMo-7B-RL",
+    "tencent/Hunyuan-4B-Instruct",
+    "deepseek-ai/deepseek-llm-7b-chat"
+   ],
+   "st_manifest": "data/sticky_manifest_smoke.jsonl",
+   "note": "G18 decode smoke for the Chinese top-up (post-results)",
+   "st_grid": ""
   }
  },
  "models": [
@@ -2086,6 +2110,77 @@
    "origin": "fr",
    "lineage": "mistral",
    "note": "judge for the sticky open-ended arm (SPEC_v17 §4.7); outside the panel"
+  },
+  {
+   "id": "internlm/internlm3-8b-instruct",
+   "tag": "internlm3-8b",
+   "family": "InternLM",
+   "params_b": 8.8,
+   "batch": 32,
+   "trust_remote_code": true,
+   "origin": "cn",
+   "lineage": "internlm",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option"
+  },
+  {
+   "id": "openbmb/MiniCPM3-4B",
+   "tag": "minicpm3-4b",
+   "family": "MiniCPM",
+   "params_b": 4.1,
+   "batch": 48,
+   "trust_remote_code": true,
+   "origin": "cn",
+   "lineage": "minicpm",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option"
+  },
+  {
+   "id": "moonshotai/Moonlight-16B-A3B-Instruct",
+   "tag": "moonlight-16b",
+   "family": "Moonlight",
+   "params_b": 16.0,
+   "active_b": 3.0,
+   "batch": 24,
+   "trust_remote_code": true,
+   "origin": "cn",
+   "lineage": "moonshot",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab"
+  },
+  {
+   "id": "inclusionAI/Ling-lite-1.5",
+   "tag": "ling-lite-1.5",
+   "family": "Ling",
+   "params_b": 16.8,
+   "active_b": 2.75,
+   "batch": 24,
+   "trust_remote_code": true,
+   "origin": "cn",
+   "lineage": "ling",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Ant Group)"
+  },
+  {
+   "id": "XiaomiMiMo/MiMo-7B-RL",
+   "tag": "mimo-7b-rl",
+   "family": "MiMo",
+   "params_b": 7.8,
+   "batch": 32,
+   "trust_remote_code": true,
+   "origin": "cn",
+   "lineage": "mimo",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Xiaomi); reasoning model"
+  },
+  {
+   "id": "tencent/Hunyuan-4B-Instruct",
+   "tag": "hunyuan-4b",
+   "family": "Hunyuan",
+   "params_b": 4.2,
+   "batch": 48,
+   "template_kwargs": {
+    "enable_thinking": false
+   },
+   "prefix_suffix": "<think>\n\n</think>\n<answer>\n",
+   "origin": "cn",
+   "lineage": "hunyuan",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): second Hunyuan model; template settings copied from hunyuan-7b"
   }
  ]
 }
