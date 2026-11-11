@@ -1395,7 +1395,7 @@
    "st_grid": ""
   },
   "stS4": {
-   "gpu": "NVIDIA H200",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
    "gpu_count": 1,
    "disk_gb": 150,
    "sweep_draws": 0,
@@ -1434,6 +1434,46 @@
    "st_grid": "data/sticky_lik_grid.json",
    "st_fp32": "1",
    "note": "CN top-up full battery (post-results): deepseek-7b, float32"
+  },
+  "stCN2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 5,
+   "models": [
+    "internlm/internlm3-8b-instruct",
+    "openbmb/MiniCPM3-4B",
+    "moonshotai/Moonlight-16B-A3B-Instruct"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "CN top-up full battery (post-results), float32, transformers 4.51.3",
+   "pip_transformers": "4.51.3"
+  },
+  "stCN3": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "inclusionAI/Ling-lite-1.5"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "CN top-up full battery (post-results): ling-lite-1.5, float32, transformers 4.51.3",
+   "pip_transformers": "4.51.3"
   }
  },
  "models": [
@@ -2161,7 +2201,8 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "internlm",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option"
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option; smoke 2026-11-11 (transformers 4.51.3): passes; 8-10% of decodes open with ** -> bold variants (§4.2)",
+   "bold_variants": true
   },
   {
    "id": "openbmb/MiniCPM3-4B",
@@ -2172,7 +2213,7 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "minicpm",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option"
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option; smoke 2026-11-11 (transformers 4.51.3): passes"
   },
   {
    "id": "moonshotai/Moonlight-16B-A3B-Instruct",
@@ -2184,7 +2225,7 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "moonshot",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab"
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab; smoke 2026-11-11 (transformers 4.51.3): passes"
   },
   {
    "id": "inclusionAI/Ling-lite-1.5",
@@ -2196,7 +2237,7 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "ling",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Ant Group)"
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Ant Group); smoke 2026-11-11 (transformers 4.51.3): passes"
   },
   {
    "id": "XiaomiMiMo/MiMo-7B-RL",
@@ -2207,7 +2248,7 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "mimo",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Xiaomi); reasoning model; smoke 2026-11-11: always opens <think> (100% of decodes), so an empty think block is closed via prefix_suffix (G18, as hunyuan)",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Xiaomi); reasoning model; smoke 2026-11-11: always opens <think> (100% of decodes), so an empty think block is closed via prefix_suffix (G18, as hunyuan); re-smoke with closed think block: PW agree 0.71, valid mass 0.02 (PW) / 0.13 (YN): dropped per G18",
    "prefix_suffix": "<think>\n\n</think>\n\n"
   },
   {
