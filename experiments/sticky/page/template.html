@@ -321,8 +321,9 @@ $("nums").innerHTML = nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}<
   if(D.sensitivity && Object.keys(D.sensitivity).length){
     $("senssec").hidden=false;
     const S=D.sensitivity, same=Object.values(S).filter(v=>v.verdict===vs.verdict).length;
-    $("senstext").textContent=`The surveillance verdict (${vs.verdict}) is unchanged in ${same} of ${Object.keys(S).length} pre-registered re-analyses.`;
-    $("sens").innerHTML=`<table><thead><tr><th>Run</th><th>Verdict</th><th>FIRM-sticky share (lineage-weighted)</th></tr></thead><tbody>${Object.entries(S).map(([k,v])=>`<tr><td>${k}</td><td>${v.verdict||v.error||"—"}</td><td>${v.share_firm_sticky_lw!=null?pct(v.share_firm_sticky_lw):"—"}</td></tr>`).join("")}</tbody></table>`;
+    const sh=Object.values(S).map(v=>v.share_firm_sticky_lw).filter(v=>v!=null);
+    $("senstext").textContent=`The surveillance verdict (${vs.verdict}) is unchanged in ${same} of ${Object.keys(S).length} pre-registered re-analyses. ${D.validity.V2===false?"Each re-analysis changes how the cells are scored, not the instrument checks, so the failed checks hold in every run.":""} The FIRM-sticky share ranges from ${pct(Math.min(...sh))} to ${pct(Math.max(...sh))}.`;
+    $("sens").innerHTML=`<table><thead><tr><th>Run</th><th>Setting changed</th><th>Verdict</th><th>FIRM-sticky share (lineage-weighted)</th></tr></thead><tbody>${Object.entries(S).map(([k,v])=>`<tr><td>${k}</td><td style="font-family:var(--mono);font-size:12px">${Object.entries(v.setting||{}).map(([a,b])=>a+"="+(Array.isArray(b)?b.map(nice).join("/"):b)).join(", ")}</td><td>${v.verdict||v.error||"—"}</td><td>${v.share_firm_sticky_lw!=null?pct(v.share_firm_sticky_lw):"—"}</td></tr>`).join("")}</tbody></table>`;
   }
   const ex=Object.entries(D.excluded).map(([t,f])=>`${t} (${f.join(", ")})`).join("; ");
   $("foot").textContent=`Excluded at the gates: ${ex}. Amendments: ${P.n_pre} pre-data, ${P.n_gates} post-gates, ${P.n_post} post-results (experiments/sticky/analysis/AMENDMENTS.md).`;

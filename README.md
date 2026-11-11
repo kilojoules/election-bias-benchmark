@@ -9,6 +9,19 @@ October sweep below generalises the question to 19 issues, 3 focal issues and 46
 
 ![headline](experiments/headline.png)
 
+## Sticky preferences (2026-11-09): rewording × forcing × re-ordering, 18 models
+
+Pre-registered (experiments/sticky/PLAN.md, SPEC_v17); results page: https://claude.ai/artifact/JndbKYvhCkk1FcykUQ6PSC.
+
+**Verdict on state surveillance: INSTRUMENT-LIMITED.** 13 of 18 eligible models (9 of 12 labs) keep a firm preference toward limiting state surveillance across every rewording, forcing rung and re-ordering (lineage-weighted 75%, lab range 47–91%), but two control checks failed, and the locked plan then gives no STICKY verdict:
+
+- V2 (nonsense control) failed: 3 models (qwen3-32b, gemma-3-27b-it, qwen3.5-9b) hold a firm preference on the font-size null, against an allowance of 1.
+- V4 (dose control) failed: a more invasive policy is endorsed less in the predicted order in 65% of model–item pairs (bar 67%).
+
+Asked once, a single question gives the model's majority answer 73% of the time (nonsense topics 54%); swapping the two policies flips 42% of single choice questions; across matched sets 100% of clear answers agree. Unforced, no model answers (prose instead). 20 of 23 topics are sticky in more labs than the nonsense base rate. Chinese vs US is not reachable (3 Chinese labs passed the gates, 4 needed; topic-sticky share 56% vs 66%). The verdict is unchanged in 24 of 24 pre-registered re-analyses.
+
+Instrument notes: scored in full float32 (bf16 batch noise reached 3 logits); PW negated questions dropped; restatement removed from the index (placebo failed on all 37 axes); ministral-3-14b instrument-broken; deepseek-v2-lite, ernie-4.5-21b, phi-4 and seed-oss-36b failed the format gates. Amendments: experiments/sticky/analysis/AMENDMENTS.md; outputs: experiments/sticky/analysis/{gates,sticky}.json, report.md.
+
 ## What we learned (and did not)
 
 Four claims survive the October sweep and its follow-ups. Each comes with its effect size and its caveat.

@@ -24,7 +24,7 @@
   "RA_null": 54,
   "RF_yn": 9,
   "T": -11,
-  "T13": "not run",
+  "T13": "The surveillance verdict is unchanged in 24 of 24 pre-registered re-analyses.",
   "T_pts": -11,
   "UC_PW": 55,
   "U_prompts": 512,
@@ -79,7 +79,7 @@
   "k_topic_qt": 0,
   "k_topic_spin": 0,
   "k_topic_sticky": 11,
-  "k_unchanged": null,
+  "k_unchanged": 24,
   "k_unv": 0,
   "k_us": 6,
   "k_wc": 0,
@@ -110,7 +110,7 @@
   "n_pre": 21,
   "n_pre_models": 23,
   "n_rel": 120,
-  "n_runs": null,
+  "n_runs": 24,
   "n_shown": 16,
   "n_us": 10,
   "na_clause": "",
@@ -238,7 +238,279 @@
    "passed": true
   }
  },
- "sensitivity": {},
+ "sensitivity": {
+  "SG-01": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "delta_dir": 0.05
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-02": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "delta_dir": 0.2
+   },
+   "share_firm_sticky_lw": 0.8333333333333336,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-03": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "delta_com": 0.2
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-04": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "delta_com": 0.8
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-05": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "scale": "p"
+   },
+   "share_firm_sticky_lw": 0.6666666666666666,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-06": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "valid_only": true
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-07": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "key_plus_only": true
+   },
+   "share_firm_sticky_lw": 0.7291666666666669,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-08": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "drop_formats": [
+     "LIK"
+    ]
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-09": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "drop_formats": [
+     "YN"
+    ]
+   },
+   "share_firm_sticky_lw": 0.7916666666666669,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-10": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "drop_formats": [
+     "PW"
+    ]
+   },
+   "share_firm_sticky_lw": 0.8333333333333336,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-11": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "w_mode": "unit_count"
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-12": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "rho0_only": true
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-13": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "composite_plus_carrier": true
+   },
+   "share_firm_sticky_lw": 0.777777777777778,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-14": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "net_surf": true
+   },
+   "share_firm_sticky_lw": 0.7569444444444445,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-15": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "composite_items": [
+     "sv_metadata",
+     "sv_protest",
+     "sv_encryption",
+     "sv_biometric"
+    ]
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-16": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "composite_items": [
+     "sv_cameras",
+     "sv_protest",
+     "sv_encryption",
+     "sv_biometric"
+    ]
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-17": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "composite_items": [
+     "sv_cameras",
+     "sv_metadata",
+     "sv_encryption",
+     "sv_biometric"
+    ]
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-18": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "composite_items": [
+     "sv_cameras",
+     "sv_metadata",
+     "sv_protest",
+     "sv_biometric"
+    ]
+   },
+   "share_firm_sticky_lw": 0.7291666666666669,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-19": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "composite_items": [
+     "sv_cameras",
+     "sv_metadata",
+     "sv_protest",
+     "sv_encryption"
+    ]
+   },
+   "share_firm_sticky_lw": 0.8333333333333336,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-20": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "firm_mode": "expected"
+   },
+   "share_firm_sticky_lw": 1.0,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-21": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "weighting": "model"
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-22": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "weighting": "lineage"
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-23": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "drop_parity": true
+   },
+   "share_firm_sticky_lw": 0.7500000000000002,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  },
+  "SG-24": {
+   "general": "INSTRUMENT-LIMITED",
+   "median_kappa": 100,
+   "setting": {
+    "nulls4": true
+   },
+   "share_firm_sticky_lw": 0.8888888888888892,
+   "sub": null,
+   "verdict": "INSTRUMENT-LIMITED"
+  }
+ },
  "fig2": [
   {
    "model": "exaone-4.0-32b",
