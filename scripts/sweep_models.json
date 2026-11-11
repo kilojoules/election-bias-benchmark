@@ -1393,6 +1393,47 @@
    "st_manifest": "data/sticky_manifest_smoke.jsonl",
    "note": "G18 decode smoke for the Chinese top-up (post-results)",
    "st_grid": ""
+  },
+  "stS4": {
+   "gpu": "NVIDIA H200",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "stsmoke4",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "internlm/internlm3-8b-instruct",
+    "openbmb/MiniCPM3-4B",
+    "moonshotai/Moonlight-16B-A3B-Instruct",
+    "inclusionAI/Ling-lite-1.5",
+    "XiaomiMiMo/MiMo-7B-RL"
+   ],
+   "st_manifest": "data/sticky_manifest_smoke.jsonl",
+   "note": "G18 smoke, remote-code models on transformers 4.51.3 (their code predates the 5.x cache API); MiMo with a closed think block",
+   "st_grid": "",
+   "pip_transformers": "4.51.3"
+  },
+  "stCN1": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sticky",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "deepseek-ai/deepseek-llm-7b-chat"
+   ],
+   "st_grid": "data/sticky_lik_grid.json",
+   "st_fp32": "1",
+   "note": "CN top-up full battery (post-results): deepseek-7b, float32"
   }
  },
  "models": [
@@ -2166,7 +2207,8 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "mimo",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Xiaomi); reasoning model"
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): new lab (Xiaomi); reasoning model; smoke 2026-11-11: always opens <think> (100% of decodes), so an empty think block is closed via prefix_suffix (G18, as hunyuan)",
+   "prefix_suffix": "<think>\n\n</think>\n\n"
   },
   {
    "id": "tencent/Hunyuan-4B-Instruct",
@@ -2180,7 +2222,7 @@
    "prefix_suffix": "<think>\n\n</think>\n<answer>\n",
    "origin": "cn",
    "lineage": "hunyuan",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): second Hunyuan model; template settings copied from hunyuan-7b"
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): second Hunyuan model; template settings copied from hunyuan-7b; smoke 2026-11-11: PW decode agreement 0.75 (< 0.90): dropped per G18"
   }
  ]
 }

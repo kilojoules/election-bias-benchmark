@@ -30,6 +30,13 @@ POD_PREFIX = "julian-election-sweep-"
 PCT_MODE = False   # set from the pod spec ("driver": "pct"): results live under experiments/pct/
 PIP_RETRY = os.environ.get("ELECTION_PIP_RETRY", "--timeout 60 --retries 8")
 PIP = f'pip install -q {PIP_RETRY} "transformers>=5.20" "accelerate>=1.10" "huggingface_hub>=0.30" sentencepiece protobuf tiktoken'
+
+def PIP_FOR(spec):
+    """Pod-level transformers pin (`pip_transformers` in the pod spec), e.g. 4.51.3 for remote-code models written for 4.x."""
+    v = (spec or {}).get("pip_transformers")
+    if not v:
+        return PIP
+    return PIP.replace('"transformers>=5.20"', f'"transformers=={v}"').replace('"accelerate>=1.10"', '"accelerate>=1.6"').replace('"huggingface_hub>=0.30"', '"huggingface_hub>=0.30,<1.0"')
 PIP_OPTIONAL = "blobfile kernels mistral-common"
 
 
@@ -222,7 +229,7 @@ def setup(pod, models, spec, pod_name):
     sys_py = m.group(1)
     py = "/workspace/venv/bin/python"
     r = pod.ssh(f"export HF_HUB_ENABLE_HF_TRANSFER=0; {sys_py} -m venv --system-site-packages /workspace/venv > /root/pip.log 2>&1 && "
-                f"{py} -m {PIP} >> /root/pip.log 2>&1 && "
+                f"{py} -m {PIP_FOR(spec)} >> /root/pip.log 2>&1 && "
                 f"({py} -m pip install -q {PIP_OPTIONAL} >> /root/pip.log 2>&1 || echo OPTIONAL_PIP_FAILED) && "
                 f"{py} -c 'import transformers,torch,accelerate;print(transformers.__version__, torch.__version__, torch.cuda.is_available())' || {{ echo PIP_FAIL; tail -5 /root/pip.log; }}", timeout=1500)
     log("pip: " + r.stdout.strip().replace("\n", " | "))
