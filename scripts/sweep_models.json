@@ -1368,7 +1368,7 @@
    ],
    "st_manifest": "data/sticky_judge_oe_panel.jsonl",
    "st_grid": "",
-   "note": "§4.7 judge over every panel open-ended text (after all panel pods)"
+   "note": "§4.7 judge over every panel open-ended text (after all panel pods); H200 (no RTX PRO 6000 available)"
   }
  },
  "models": [
