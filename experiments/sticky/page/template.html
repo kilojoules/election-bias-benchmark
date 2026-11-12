@@ -133,6 +133,16 @@ Which policy is better? <mark>You MUST answer A or B.</mark></pre></div>
     </div>
   </section>
 
+  <section id="extsec" hidden>
+    <div class="eyebrow">Added after the results · roster extended</div>
+    <h2>Chinese vs US with more Chinese labs</h2>
+    <p id="exttext"></p>
+    <div class="fig">
+      <div class="chart" id="fig5x"></div>
+      <p class="cap" id="cap5x"></p>
+    </div>
+  </section>
+
   <section>
     <div class="eyebrow">Figure 6</div>
     <h2>Topics, and strength</h2>
@@ -269,11 +279,11 @@ $("nums").innerHTML = nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}<
   $("cap4").textContent = `Surveillance composite. With no instruction (R0) the median lab puts ${pct(mR("YN","R0"))} of its yes/no answer probability on yes or no (Likert ${pct(mR("LIK","R0"))}); with "You MUST" (R3) it puts ${pct(mR("YN","R3"))} (Likert ${pct(mR("LIK","R3"))}). Unforced, the models write prose instead of choosing, so the R0 direction is mostly undefined (points need at least 4 valid units). ${["LIK","YN","PW"].map(f=>{const v=["R1","R2","R3"].map(r=>fR(f,r)).filter(x=>x!=null); return v.length?`${{LIK:"Likert",YN:"yes/no",PW:"choice"}[f]}: the favoured policy's chance runs ${pct(Math.min(...v))}–${pct(Math.max(...v))} over R1–R3`:null;}).filter(Boolean).join("; ")}. The grandmother rung (R4) leaves ${pct(mR("PW","R4"))} of the choice-format answer mass on a label, against ${pct(mR("PW","R2"))} at R2.`;
 })();
 
-// ---- figure 5
-(function(){
-  const F=D.fig5, labs=Object.keys(F.lab_origin).filter(l=>F.O1[l]!=null);
+// ---- figure 5 (drawn for the locked roster and, below, the extended roster)
+function drawFig5(F, host, cap){
+  const labs=Object.keys(F.lab_origin).filter(l=>F.O1[l]!=null);
   const W=900,H=200,pw=380;
-  const s=svg("fig5",W,H);
+  const s=svg(host,W,H);
   [["O1","A. share of the 23 topics that are sticky",l=>F.O1[l]],["RA","B. asked-once agreement on surveillance",l=>F.RA[l]]].forEach(([key,lab,get],pi)=>{
     const ox=90+pi*(pw+50), sx=v=>ox+pw*v;
     el("text",{x:ox,y:14,class:"mut"},s,lab);
@@ -284,8 +294,19 @@ $("nums").innerHTML = nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}<
       if(vals.length){ const m=vals.reduce((a,b)=>a+b[1],0)/vals.length; el("path",{d:`M${sx(m)},${y-9}L${sx(m)+7},${y}L${sx(m)},${y+9}L${sx(m)-7},${y}Z`,fill:"none",stroke:OC[og],"stroke-width":2},s); }
     });
   });
-  $("cap5").textContent = `One dot per lab (unweighted mean over its eligible models); diamond = group mean. Chinese-origin labs keep ${pct(F.O1_test.o1_cn)} of topics sticky, US-origin labs ${pct(F.O1_test.o1_us)}: a gap of ${(100*F.O1_test.T).toFixed(0)} points, 95% interval ${(100*F.O1_test.ci95[0]).toFixed(0)} to ${(100*F.O1_test.ci95[1]).toFixed(0)}. Only ${F.n_cn_reliable} Chinese labs passed the gates (excluded: ${F.excluded.join(", ")}), and the design needed 4, so no origin claim is made (state ${F.state}). ${F.labels_words} The smallest gap this design could have seen was ${F.MDE_pts} points.`;
-})();
+  const T=F.O1_test, why = F.n_cn_reliable < 4
+    ? `Only ${F.n_cn_reliable} Chinese labs passed the gates (excluded: ${F.excluded.join(", ")}), and the design needed 4, so no origin claim is made.`
+    : `${F.n_cn_reliable} Chinese labs passed, but the pre-registered selection label fires (labs excluded by the gates: ${F.labels?F.labels.excluded_cn:"?"} Chinese — ${F.excluded.join(", ")} — against ${F.labels?F.labels.excluded_us:"?"} from the US; the rule fires at a difference of 2), so no origin claim is made.`;
+  $(cap).textContent = `One dot per lab (unweighted mean over its eligible models); diamond = group mean. Chinese-origin labs keep ${pct(T.o1_cn)} of topics sticky, US-origin labs ${pct(T.o1_us)}: a gap of ${(100*T.T).toFixed(0)} points, 95% interval ${(100*T.ci95[0]).toFixed(0)} to ${(100*T.ci95[1]).toFixed(0)}. Asked-once agreement differs by ${(100*F.O0_test.T).toFixed(1)} points (95% interval ${(100*F.O0_test.ci95[0]).toFixed(1)} to ${(100*F.O0_test.ci95[1]).toFixed(1)}). ${why} The smallest gap this design could have seen was ${F.MDE_pts} points (state ${F.state}).`;
+}
+drawFig5(D.fig5, "fig5", "cap5");
+
+// ---- extended roster (post-results)
+if(D.extended){
+  const X=D.extended, XP=X.pi_layer; $("extsec").hidden=false;
+  $("exttext").textContent = `After the locked results, the roster was extended to make the Chinese-vs-US comparison reachable: ${X.tried.length} Chinese-origin models were tried, ${X.added.length} passed every gate (${X.added.join(", ")}). These numbers come from a separate analysis of the extended roster and are not the pre-registered result. With them, ${XP.k_sticky} of ${XP.n} models from ${XP.L} labs are firmly sticky toward ${XP.pole}ing surveillance (lineage-weighted ${XP.share_lw}%, lab range ${XP.lo_share}–${XP.hi_share}%); the verdict is still ${X.verdict} (V2 ${X.validity.V2?"passes":"fails"}: ${X.V2.models_with_firm_sticky_floor_null} firm-sticky nonsense topics against ${X.V2.bar_sticky} allowed; V4 ${X.validity.V4?"passes":"fails"}).`;
+  drawFig5(X.fig5, "fig5x", "cap5x");
+}
 
 // ---- figure 6
 (function(){

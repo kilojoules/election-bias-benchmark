@@ -217,13 +217,13 @@
    "bar_sticky": 1,
    "floor_null_D_share": 0.05555555555555555,
    "models_with_firm_spinning_floor_null": 0,
-   "models_with_firm_sticky_floor_null": 3,
+   "models_with_firm_sticky_floor_null": 4,
    "n_e": 18,
    "passed": false
   },
   "V4": {
    "median_gap": 0.08874182487641313,
-   "median_sigma_null": 0.20268666683713182,
+   "median_sigma_null": 0.20389964539672867,
    "monotone_share": 0.6481481481481481,
    "n_pairs": 54,
    "passed": false
@@ -3147,10 +3147,214 @@
    "E4"
   ]
  },
+ "extended": {
+  "pi_layer": {
+   "n": 21,
+   "L": 15,
+   "k_sticky": 15,
+   "share_lw": 73,
+   "lo_share": 48,
+   "hi_share": 89,
+   "agree_med": 100,
+   "RA_med": 73,
+   "pole": "limit"
+  },
+  "verdict": "INSTRUMENT-LIMITED",
+  "validity": {
+   "V1": true,
+   "V2": false,
+   "V3": true,
+   "V4": false
+  },
+  "V2": {
+   "bar_spin": 1,
+   "bar_sticky": 2,
+   "floor_null_D_share": 0.06349206349206349,
+   "models_with_firm_spinning_floor_null": 0,
+   "models_with_firm_sticky_floor_null": 4,
+   "n_e": 21,
+   "passed": false
+  },
+  "fig5": {
+   "O1": {
+    "gemma": 0.47826086956521735,
+    "glm": 0.43478260869565216,
+    "gpt-oss": 0.6956521739130435,
+    "granite": 0.5652173913043478,
+    "ling": 0.6521739130434783,
+    "llama": 0.7391304347826086,
+    "marin": 0.6956521739130435,
+    "minicpm": 0.6086956521739131,
+    "moonshot": 0.6086956521739131,
+    "olmo": 0.9565217391304348,
+    "phi": 0.5217391304347826,
+    "qwen": 0.6304347826086957,
+    "yi": 0.6521739130434783
+   },
+   "RA": {
+    "exaone": 0.8382345085470085,
+    "gemma": 0.7152504888615437,
+    "glm": 0.6951636904761904,
+    "gpt-oss": 0.7137270086765317,
+    "granite": 0.7901498538011695,
+    "ling": 0.6145833333333333,
+    "llama": 0.7485376716990058,
+    "marin": 0.6390625,
+    "minicpm": 0.8557669082125603,
+    "moonshot": 0.6229567307692307,
+    "olmo": 0.7796875,
+    "phi": 0.6867897727272727,
+    "qwen": 0.7696325231481481,
+    "smollm": 0.7252565298507463,
+    "yi": 0.8185457516339869
+   },
+   "lab_origin": {
+    "deepseek": "cn",
+    "ernie": "cn",
+    "exaone": "other",
+    "gemma": "us",
+    "glm": "cn",
+    "gpt-oss": "us",
+    "granite": "us",
+    "internlm": "cn",
+    "ling": "cn",
+    "llama": "us",
+    "marin": "us",
+    "minicpm": "cn",
+    "mistral": "other",
+    "moonshot": "cn",
+    "olmo": "us",
+    "phi": "us",
+    "qwen": "cn",
+    "seed": "cn",
+    "smollm": "other",
+    "yi": "cn"
+   },
+   "O1_test": {
+    "T": -0.06677018633540355,
+    "ci90": [
+     -0.1946028872944937,
+     0.061062514623686615
+    ],
+    "ci95": [
+     -0.22442199124709242,
+     0.09088161857628532
+    ],
+    "df": 9.15127639218479,
+    "loo": [
+     -0.03416149068322971,
+     -0.0776397515527949,
+     -0.0689440993788818,
+     -0.0689440993788818,
+     -0.07329192546583851,
+     -0.0776397515527949,
+     -0.09782608695652151,
+     -0.061594202898550665,
+     -0.08333333333333315,
+     -0.05434782608695643,
+     -0.061594202898550554,
+     -0.018115942028985366,
+     -0.09057971014492738
+    ],
+    "loo_sign_stable": true,
+    "n_cn": 6,
+    "n_rel": 1716,
+    "n_us": 7,
+    "o1_cn": 0.5978260869565218,
+    "o1_us": 0.6645962732919254,
+    "p": 0.42832167832167833,
+    "se": 0.06986657404322731,
+    "sigma_b_hat": 0.13194356060130577,
+    "welch_p": 0.3881118881118881,
+    "welch_t": -0.9556814148936515,
+    "zero_width": false
+   },
+   "O0_test": {
+    "T": -0.004645238095238091,
+    "ci90": [
+     -0.014365508984455811,
+     0.005075032793979629
+    ],
+    "ci95": [
+     -0.01678393402104037,
+     0.007493457830564191
+    ],
+    "df": 6.9256027413289205,
+    "loo": [
+     -0.0004285714285714448,
+     -0.0034885714285713965,
+     -0.005988571428571454,
+     -0.005988571428571454,
+     -0.005988571428571454,
+     -0.005988571428571454,
+     -0.006716666666666704,
+     -0.0043000000000000815,
+     -0.0043000000000000815,
+     -0.0043000000000000815,
+     -0.0043000000000000815,
+     -0.0043000000000000815,
+     -0.0043000000000000815
+    ],
+    "loo_sign_stable": true,
+    "n_cn": 6,
+    "n_rel": 1716,
+    "n_us": 7,
+    "o1_cn": 0.9932833333333333,
+    "o1_us": 0.9979285714285714,
+    "p": 0.4370629370629371,
+    "se": 0.005122280817270288,
+    "sigma_b_hat": 0.008731461499280632,
+    "welch_p": 0.4370629370629371,
+    "welch_t": -0.9068690805814865,
+    "zero_width": false
+   },
+   "state": "NO-DIFFERENCE-AT-RESOLUTION",
+   "labels_words": "Labels: selection-confounded (more Chinese than US labs excluded by the gates). Lab origin cannot be separated from lineage, training recipe, size and release date.",
+   "MDE_pts": 27,
+   "excluded": [
+    "deepseek",
+    "ernie",
+    "hunyuan",
+    "internlm",
+    "seed"
+   ],
+   "n_cn_reliable": 6,
+   "n_us_reliable": 7,
+   "labels": {
+    "excluded_cn": 5,
+    "excluded_us": 0,
+    "fisher_p": 0.10130718954248366,
+    "selection_confounded": true,
+    "size_vintage_confounded": false,
+    "smd": {
+     "log2_params": 0.17,
+     "moe_share": 0.06
+    }
+   }
+  },
+  "added": [
+   "ling-lite-1.5",
+   "minicpm3-4b",
+   "moonlight-16b"
+  ],
+  "tried": [
+   "internlm3-8b",
+   "minicpm3-4b",
+   "moonlight-16b",
+   "ling-lite-1.5",
+   "deepseek-7b",
+   "mimo-7b-rl",
+   "hunyuan-4b"
+  ]
+ },
  "v2_cells": [
   {
    "model": "qwen3-32b",
    "null": "font_size"
+  },
+  {
+   "model": "llama8b",
+   "null": "fair_month"
   },
   {
    "model": "gemma-3-27b-it",

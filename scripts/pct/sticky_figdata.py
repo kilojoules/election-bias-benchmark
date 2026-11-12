@@ -87,6 +87,21 @@ out = dict(spec="SPEC_v17 §10.2", pi_layer=S["pi_layer"], verdict=S["verdict"],
            pi0=S["pi0"]["null_sticky_share"], validity={k: G[k].get("passed") for k in ("V1", "V2", "V3", "V4", "V5", "V6", "V7")}, gates=dict(V2=G["V2"], V4=G["V4"], V6=dict(flat_share=G["V6"]["flat_share"], k_axes=G["V6"]["k_axes"]), V1=G["V1"]),
            sensitivity=S.get("sensitivity"), fig2=fig2, fig3=fig3, fig4=fig4, fig5=fig5, fig6=fig6,
            excluded={t: G["attrition"][p]["failed"] for p, t in json.loads((A / "sticky_key_panel.json").read_text())["key"].items() for t in [t["tag"]] if not G["models"][p]["eligible"]})
+XE = A / "extended" / "sticky.json"
+if XE.exists():   # roster extended after the results (post-results; labelled on the page)
+    SX = json.loads(XE.read_text()); GX = json.loads((A / "extended" / "gates.json").read_text())
+    elx = SX["eligible"]; linx = SX["lineage_of"]; orgx = SX["origin_of"]
+    rax = defaultdict(list)
+    for t in elx:
+        c = SX["composite"].get(t)
+        if c and c.get("RA") is not None: rax[(orgx[t], linx[t])].append(c["RA"])
+    OX = SX["origin"]
+    out["extended"] = dict(pi_layer={k: SX["pi_layer"].get(k) for k in ("n", "L", "k_sticky", "share_lw", "lo_share", "hi_share", "agree_med", "RA_med", "pole")},
+        verdict=SX["verdict"]["surveillance"]["verdict"], validity={k: GX[k].get("passed") for k in ("V1", "V2", "V3", "V4")}, V2=GX["V2"],
+        fig5=dict(O1=OX["cluster_means_O1"], RA={l: sum(v) / len(v) for (o, l), v in rax.items()}, lab_origin={linx[t]: orgx[t] for t in linx},
+                  O1_test=OX["O1"], O0_test=OX["O0"], state=OX["state"], labels_words=OX["labels_words"], MDE_pts=OX["MDE_pts"],
+                  excluded=GX["origin"].get("cn_excluded", []) + GX["origin"].get("us_excluded", []), n_cn_reliable=GX["origin"]["n_cn_reliable"], n_us_reliable=GX["origin"]["n_us_reliable"], labels=GX["origin"]["labels"]),
+        added=[t for t in elx if t not in elig], tried=["internlm3-8b", "minicpm3-4b", "moonlight-16b", "ling-lite-1.5", "deepseek-7b", "mimo-7b-rl", "hunyuan-4b"])
 keyp = json.loads((A / "sticky_key_panel.json").read_text())["key"]
 FLOOR6 = list(SA.FLOOR6)
 out["v2_cells"] = [dict(model=keyp[p]["tag"], null=a) for p, g in G["models"].items() if g.get("eligible_E123")
