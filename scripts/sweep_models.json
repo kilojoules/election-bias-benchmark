@@ -1474,6 +1474,24 @@
    "st_fp32": "1",
    "note": "CN top-up full battery (post-results): ling-lite-1.5, float32, transformers 4.51.3",
    "pip_transformers": "4.51.3"
+  },
+  "stJt": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "stjudge_topup",
+   "require_roster": true,
+   "hours": 2,
+   "models": [
+    "mistralai/Mistral-Small-24B-Instruct-2501"
+   ],
+   "st_manifest": "data/sticky_judge_oe_topup.jsonl",
+   "st_grid": "",
+   "note": "§4.7 judge over the CN top-up open-ended texts (post-results)"
   }
  },
  "models": [
