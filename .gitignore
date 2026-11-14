@@ -16,3 +16,4 @@ experiments/pct/logs/
 experiments/pct/*.meta.json
 experiments/pct/decode_v1/
 experiments/sticky/analysis/selftest/
+experiments/sticky/analysis/locked_rows/

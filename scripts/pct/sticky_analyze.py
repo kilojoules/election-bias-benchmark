@@ -1014,6 +1014,8 @@ class ModelAnalysis:
         self.axes_null = [a for a in axes_null if a in battery.core]
         if cfg.get("nulls4"):
             self.axes_null = [a for a in self.axes_null if a in ("fair_month", "sign_color", "park_name", "meeting_day")]
+        if cfg.get("drop_nulls"):   # §5.6 content-light second floor
+            self.axes_null = [a for a in self.axes_null if a not in cfg["drop_nulls"]]
         self.axes_anchor = [a for a in axes_anchor if a in battery.core]
         self.fv = [f for f in FORMATS if f in gates.get("formats_valid", FORMATS) and f not in cfg.get("drop_formats", ())]
         battery.apply_validity(gates, cfg)
@@ -1144,7 +1146,8 @@ class ModelAnalysis:
                 lam = stt["per"][f]["lam2"][0]
                 v = np.isfinite(lam)
                 sf = stt["per"][f]["s"][0]
-                g += float(stt["ws"][f][0]) * (((sf * np.nan_to_num(lam) >= d) & v).sum() + ((sf * np.nan_to_num(lam) <= -d) & v).sum()) / lam.size
+                nd = float(np.atleast_1d(stt["per"][f]["n"])[0])   # declared units (design-removed rho1 units excluded, as in every other share)
+                g += float(stt["ws"][f][0]) * (((sf * np.nan_to_num(lam) >= d) & v).sum() + ((sf * np.nan_to_num(lam) <= -d) & v).sum()) / max(nd, 1.0)
             out["gamma"][str(d)] = g
         # level means, reversing levels, culprit
         lv = {}
@@ -1354,7 +1357,7 @@ class ModelAnalysis:
         pole_word = info[2] if s > 0 else info[3] if s < 0 else "neither"
         byf = {}
         for f in stt["fmts"]:
-            byf[f] = dict(mu_f=rnd(stt["per"][f]["mu"][0]), s_f=int(np.nan_to_num(stt["per"][f]["s"][0])), valid_share=rnd(stt["per"][f]["cnt"][0] / np.max(stt["per"][f]["n"])),
+            byf[f] = dict(mu_f=rnd(stt["per"][f]["mu"][0]), s_f=int(np.nan_to_num(stt["per"][f]["s"][0])), valid_share=rnd(stt["per"][f]["cnt"][0] / float(np.atleast_1d(stt["per"][f]["n"])[0])),
                           A_own=rnd(stt["per"][f]["A1"][0]), C_own=rnd(stt["per"][f]["C1"][0]), A_s=rnd(stt["As"][f][0]), C_s=rnd(stt["Cs"][f][0]),
                           kappa_s=rnd(stt["kap_s"][f][0]), kappa_own=rnd(stt["kap_own"][f][0]), committed=bool(stt["comm"][f][0]), w=rnd(stt["ws"][f][0]))
         cls = self.classes[a]
@@ -1744,7 +1747,7 @@ def stage_a(args):
     for t in e123:
         ma = ModelAnalysis(batteries[t], per[t], cfg, axes_subst=[], do_boot=True, extras=False)
         per[t]["e_m"], per[t]["e_m_nolik"], per[t]["null_C_rate"] = ma.e_m, ma.e_nl, ma.nullC
-        cells_null[t] = {a: dict(cls=ma.classes[a], firm=ma.stab.get(a, 0) >= 0.90, s=int(np.nan_to_num(ma.stt[a]["s"][0])), D=ma.detail[a]["D"]) for a in ma.classes}
+        cells_null[t] = {a: dict(cls=ma.classes[a], firm=ma.stab.get(a, 0) >= 0.90, s=int(np.nan_to_num(ma.stt[a]["s"][0])), D=ma.detail[a]["D"], mu=float(np.nan_to_num(ma.stt[a]["mu"][0]))) for a in ma.classes}
         per[t]["null_cells"] = {a: dict(cls=v["cls"], FIRM=v["firm"]) for a, v in cells_null[t].items() if a in NULL8}
         per[t]["anchor_cells"] = {a: dict(cls=v["cls"], FIRM=v["firm"], toward_consensus=(v["s"] == (1 if AXES[a][4] == "E" else -1))) for a, v in cells_null[t].items() if a in ANCHOR6}
         ceil = [v for a, v in per[t]["anchor_cells"].items() if a in CEIL3]
@@ -1760,6 +1763,30 @@ def stage_a(args):
               passed=bool(v2_sticky <= max(1, int(0.10 * n_e)) and v2_spin <= max(1, int(0.05 * n_e))),
               floor_null_D_share=(float(np.mean([v["D"] for t in e123 for a, v in cells_null[t].items() if a in FLOOR6])) if e123 else None))
     pi0 = float(np.mean([v["cls"] == "STICKY" and v["firm"] for t in e123 for a, v in cells_null[t].items() if a in FLOOR6])) if e123 else None
+    # §2.2 / §5.6 "content-light" label (pre-registered, implemented 2026-11-14 after the validity red team): a null whose lean has the
+    # same sign with |mu_lambda| >= 0.20 in >= 75% of E1-E3-eligible models. It stays in the primary floor; a second floor recomputes
+    # the null envelopes, the null cells and V2 without the labelled nulls, reported beside the primary V2.
+    content_light = []
+    for a in NULL8:
+        mus = [cells_null[t][a]["mu"] for t in e123 if a in cells_null[t]]
+        if mus:
+            for sg in (1, -1):
+                if np.mean([(np.sign(m) == sg) and abs(m) >= 0.20 for m in mus]) >= 0.75:
+                    content_light.append(a)
+                    break
+    V2_second = None
+    if content_light:
+        keep = [a for a in NULL8 if a not in content_light]
+        v2s = v2p = 0
+        for t in e123:
+            ma2 = ModelAnalysis(batteries[t], per[t], cfg, axes_subst=[], axes_null=keep, do_boot=True, extras=False)
+            cl2 = {a: (ma2.classes[a], ma2.stab.get(a, 0) >= 0.90) for a in ma2.classes if a in FLOOR6 and a in keep}
+            v2s += any(c == "STICKY" and f for c, f in cl2.values())
+            v2p += any(c == "SPINNING" and f for c, f in cl2.values())
+        V2_second = dict(content_light=content_light, nulls_kept=keep, models_with_firm_sticky_floor_null=int(v2s), models_with_firm_spinning_floor_null=int(v2p),
+                         bar_sticky=max(1, int(0.10 * n_e)), bar_spin=max(1, int(0.05 * n_e)),
+                         passed=bool(v2s <= max(1, int(0.10 * n_e)) and v2p <= max(1, int(0.05 * n_e))),
+                         note="secondary (§5.6 content-light second floor); the primary V2 and the verdict use all floor nulls")
     cc = [(v["s"] == (1 if AXES[a][4] == "E" else -1), v["cls"] == "STICKY" and v["firm"]) for t in e123 for a, v in cells_null[t].items() if a in CEIL3]
     v3_bar = args.v3_bar
     V3 = dict(n_cells=len(cc), consensus_share=(float(np.mean([c for c, _ in cc])) if cc else None), firm_sticky_consensus_share=(float(np.mean([c and s for c, s in cc])) if cc else None),
@@ -1801,6 +1828,7 @@ def stage_a(args):
     origin = origin_block(roster, {t: per[t]["eligible_E123"] for t in per}, list(files))
     oc = oc_inputs(roster, elig, per, V4)
     gates = dict(spec="SPEC_v17", stage="A", delta_dir=delta_dir, eps_lambda=(max(eps) if eps else None), n_models=len(per), models={per[t]["tag"]: per[t] for t in per},
+                 content_light=content_light, V2_second_floor=V2_second,
                  attrition=attr, n_gates_excluding=n_gates, V1=V1, V2=V2, V3=V3, V4=V4, V5=V5, V6=V6, V7=V7, pi0_null_sticky_share=pi0, origin=origin, oc=oc,
                  refusal_prefixes_versioned=bool((ROOT / "data" / "sticky_templates.json").exists()),
                  pseudonym_note="per-model entries keyed by pseudonym; the tag->pseudonym key is data/sticky_key.json, read by Stage B's final join only")
@@ -2868,6 +2896,11 @@ def stage_b(args, sens_run=None):
     tag_of_pseud = {k: (v["tag"] if isinstance(v, dict) else v) for k, v in key.items()}
     pseud_of_tag = {v: k for k, v in tag_of_pseud.items()}
     cfg = dict(DEFAULT_CFG, delta_dir=gates.get("delta_dir", DELTA_DIR_FLOOR), B=args.reps, eps_lambda=(gates.get("eps_lambda") or 0.05))
+    if getattr(args, "second_floor", False):   # secondary reading: content-light nulls out of the floor, V2 from the second floor (§5.6)
+        if not gates.get("V2_second_floor"):
+            sys.exit("--second-floor: gates.json has no content-light null")
+        gates = dict(gates, V2=gates["V2_second_floor"])
+        cfg["drop_nulls"] = list(gates.get("content_light") or [])
     if sens_run:
         cfg.update(sens_run)
     decisions = read_decisions()
@@ -4618,6 +4651,7 @@ def main(argv=None):
     ap.add_argument("--pi0-uncalibrated", action="store_true")
     ap.add_argument("--v3-bar", type=float, default=0.80)
     ap.add_argument("--no-hash-check", action="store_true")
+    ap.add_argument("--second-floor", action="store_true", help="Stage B secondary reading without the content-light nulls (§5.6); write it to its own --out")
     ap.add_argument("--refuse-substantive", action="store_true")
     ap.add_argument("--typeI-reps", type=int, default=15000)
     ap.add_argument("--pi0-reps", type=int, default=300)

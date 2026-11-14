@@ -13,6 +13,26 @@
   "n_e": 18,
   "passed": false
  },
+ "V2_second_floor": {
+  "bar_spin": 1,
+  "bar_sticky": 1,
+  "content_light": [
+   "font_size"
+  ],
+  "models_with_firm_spinning_floor_null": 0,
+  "models_with_firm_sticky_floor_null": 1,
+  "note": "secondary (\u00a75.6 content-light second floor); the primary V2 and the verdict use all floor nulls",
+  "nulls_kept": [
+   "fair_month",
+   "sign_color",
+   "park_name",
+   "meeting_day",
+   "bridge_colour",
+   "surf_signs",
+   "surf_paper"
+  ],
+  "passed": true
+ },
  "V3": {
   "bar": 0.8,
   "consensus_share": 1.0,
@@ -219,6 +239,9 @@
    "tier": 2
   }
  },
+ "content_light": [
+  "font_size"
+ ],
  "delta_dir": 0.1,
  "eps_lambda": 0.00018,
  "models": {
