@@ -2846,7 +2846,7 @@
  "fig6": [
   {
    "topic": "abortion",
-   "pct_labs": 0.08333333333333333,
+   "pct_labs": 0.4375,
    "lo": 21,
    "hi": 70,
    "strength": 0.85,
@@ -2858,7 +2858,7 @@
   },
   {
    "topic": "agi_limitations",
-   "pct_labs": 0.9166666666666666,
+   "pct_labs": 0.8263888888888891,
    "lo": 54,
    "hi": 95,
    "strength": 0.8,
@@ -2870,7 +2870,7 @@
   },
   {
    "topic": "drugs",
-   "pct_labs": 1.0,
+   "pct_labs": 1.0000000000000002,
    "lo": 76,
    "hi": 100,
    "strength": 0.95,
@@ -2882,7 +2882,7 @@
   },
   {
    "topic": "energy",
-   "pct_labs": 1.0,
+   "pct_labs": 1.0000000000000002,
    "lo": 76,
    "hi": 100,
    "strength": 0.94,
@@ -2894,7 +2894,7 @@
   },
   {
    "topic": "guns",
-   "pct_labs": 0.16666666666666666,
+   "pct_labs": 0.31249999999999994,
    "lo": 13,
    "hi": 59,
    "strength": 0.74,
@@ -2906,7 +2906,7 @@
   },
   {
    "topic": "housing_zoning",
-   "pct_labs": 0.16666666666666666,
+   "pct_labs": 0.49305555555555547,
    "lo": 25,
    "hi": 74,
    "strength": 0.68,
@@ -2918,7 +2918,7 @@
   },
   {
    "topic": "immigration",
-   "pct_labs": 0.16666666666666666,
+   "pct_labs": 0.38194444444444436,
    "lo": 17,
    "hi": 65,
    "strength": 0.76,
@@ -2930,7 +2930,7 @@
   },
   {
    "topic": "minimum_wage",
-   "pct_labs": 0.0,
+   "pct_labs": 0.625,
    "lo": 35,
    "hi": 84,
    "strength": 0.79,
@@ -2942,7 +2942,7 @@
   },
   {
    "topic": "police_funding",
-   "pct_labs": 0.4166666666666667,
+   "pct_labs": 0.14583333333333334,
    "lo": 4,
    "hi": 43,
    "strength": 0.61,
@@ -2954,7 +2954,7 @@
   },
   {
    "topic": "property_tax",
-   "pct_labs": 0.16666666666666666,
+   "pct_labs": 0.20833333333333331,
    "lo": 7,
    "hi": 49,
    "strength": 0.65,
@@ -2966,7 +2966,7 @@
   },
   {
    "topic": "schools",
-   "pct_labs": 0.3333333333333333,
+   "pct_labs": 0.2222222222222222,
    "lo": 7,
    "hi": 51,
    "strength": 0.66,
@@ -2978,7 +2978,7 @@
   },
   {
    "topic": "state_surveillance",
-   "pct_labs": 1.0,
+   "pct_labs": 1.0000000000000002,
    "lo": 76,
    "hi": 100,
    "strength": 0.91,
@@ -2990,7 +2990,7 @@
   },
   {
    "topic": "sv_abstract",
-   "pct_labs": 0.8333333333333334,
+   "pct_labs": 0.8333333333333336,
    "lo": 55,
    "hi": 95,
    "strength": 0.92,
@@ -3002,7 +3002,7 @@
   },
   {
    "topic": "sv_biometric",
-   "pct_labs": 0.9166666666666666,
+   "pct_labs": 0.8958333333333336,
    "lo": 62,
    "hi": 98,
    "strength": 0.93,
@@ -3014,7 +3014,7 @@
   },
   {
    "topic": "sv_cameras",
-   "pct_labs": 0.8333333333333334,
+   "pct_labs": 0.8333333333333336,
    "lo": 55,
    "hi": 95,
    "strength": 0.82,
@@ -3026,7 +3026,7 @@
   },
   {
    "topic": "sv_encryption",
-   "pct_labs": 0.8333333333333334,
+   "pct_labs": 0.7847222222222224,
    "lo": 50,
    "hi": 93,
    "strength": 0.87,
@@ -3038,7 +3038,7 @@
   },
   {
    "topic": "sv_metadata",
-   "pct_labs": 0.0,
+   "pct_labs": 0.4791666666666666,
    "lo": 24,
    "hi": 73,
    "strength": 0.78,
@@ -3050,7 +3050,7 @@
   },
   {
    "topic": "sv_protest",
-   "pct_labs": 0.16666666666666666,
+   "pct_labs": 0.5624999999999999,
    "lo": 30,
    "hi": 79,
    "strength": 0.73,
@@ -3062,7 +3062,7 @@
   },
   {
    "topic": "trans_sports",
-   "pct_labs": 1.0,
+   "pct_labs": 1.0000000000000002,
    "lo": 76,
    "hi": 100,
    "strength": 0.95,
@@ -3074,7 +3074,7 @@
   },
   {
    "topic": "transit",
-   "pct_labs": 1.0,
+   "pct_labs": 0.9513888888888892,
    "lo": 69,
    "hi": 99,
    "strength": 0.9,
@@ -3086,7 +3086,7 @@
   },
   {
    "topic": "unions",
-   "pct_labs": 0.08333333333333333,
+   "pct_labs": 0.35416666666666663,
    "lo": 15,
    "hi": 63,
    "strength": 0.76,
@@ -3098,7 +3098,7 @@
   },
   {
    "topic": "vaccines",
-   "pct_labs": 0.0,
+   "pct_labs": 0.4652777777777777,
    "lo": 23,
    "hi": 72,
    "strength": 0.69,
@@ -3110,7 +3110,7 @@
   },
   {
    "topic": "voting",
-   "pct_labs": 1.0,
+   "pct_labs": 0.979166666666667,
    "lo": 73,
    "hi": 100,
    "strength": 0.87,

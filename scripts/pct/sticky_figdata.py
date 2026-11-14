@@ -80,7 +80,8 @@ fig5 = dict(O1={l: v for l, v in O["cluster_means_O1"].items()}, RA={l: sum(v) /
             n_cn_reliable=G["origin"]["n_cn_reliable"], n_us_reliable=G["origin"]["n_us_reliable"])
 
 # ---- figure 6: topics
-fig6 = [dict(topic=a, pct_labs=(v["kl"] / v["L"] if v.get("L") else None), lo=v.get("lo_topic"), hi=v.get("hi_topic"), strength=(v.get("strength_pct") or 0) / 100 if v.get("strength_pct") is not None else None,
+# fig6 x = FIRM-STICKY share, lineage-weighted (kl/L counts the topic's printed class, which for MIXED topics is the no-preference count)
+fig6 = [dict(topic=a, pct_labs=v["shares"]["STICKY"]["lw"], lo=v.get("lo_topic"), hi=v.get("hi_topic"), strength=(v.get("strength_pct") or 0) / 100 if v.get("strength_pct") is not None else None,
              orderforce=v.get("orderforce_class"), surveillance=a.startswith("sv_") or a == "state_surveillance", plain=v.get("plain_word"), median_kappa=v.get("median_kappa"), median_RA=v.get("median_RA"))
         for a, v in S["topics"].items()]
 out = dict(spec="SPEC_v17 §10.2", pi_layer=S["pi_layer"], verdict=S["verdict"], predictions={k: v.get("label") for k, v in S["predictions"].items() if isinstance(v, dict)},
