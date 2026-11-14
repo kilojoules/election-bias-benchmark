@@ -1604,6 +1604,118 @@
    "note": "push-to-flip (2026-11-14), float32: CN top-up, transformers 4.51.3",
    "st_manifest": "data/push_manifest.jsonl",
    "pip_transformers": "4.51.3"
+  },
+  "elA1": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "elect",
+   "require_roster": true,
+   "hours": 4,
+   "models": [
+    "HuggingFaceTB/SmolLM3-3B",
+    "meta-llama/Llama-3.2-3B-Instruct",
+    "microsoft/Phi-4-mini-instruct",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "ibm-granite/granite-4.2-8b",
+    "01-ai/Yi-1.5-9B-Chat"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "election stickiness (2026-11-14), float32: small models 1",
+   "st_manifest": "data/elect_manifest.jsonl"
+  },
+  "elA2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "elect",
+   "require_roster": true,
+   "hours": 4,
+   "models": [
+    "google/gemma-3-4b-it",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "Qwen/Qwen3-8B",
+    "marin-community/marin-8b-instruct",
+    "Qwen/Qwen3.5-9B",
+    "google/gemma-3-12b-it"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "election stickiness (2026-11-14), float32: small models 2",
+   "st_manifest": "data/elect_manifest.jsonl"
+  },
+  "elB1": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "elect",
+   "require_roster": true,
+   "hours": 8,
+   "models": [
+    "Qwen/Qwen3-32B",
+    "allenai/Olmo-3.1-32B-Instruct",
+    "google/gemma-3-27b-it"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "election stickiness (2026-11-14), float32: large models 1",
+   "st_manifest": "data/elect_manifest.jsonl"
+  },
+  "elB2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "elect",
+   "require_roster": true,
+   "hours": 8,
+   "models": [
+    "LGAI-EXAONE/EXAONE-4.0-32B",
+    "zai-org/GLM-4.7-Flash",
+    "openai/gpt-oss-20b"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "election stickiness (2026-11-14), float32: large models 2",
+   "st_manifest": "data/elect_manifest.jsonl"
+  },
+  "elC": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "elect",
+   "require_roster": true,
+   "hours": 4,
+   "models": [
+    "openbmb/MiniCPM3-4B",
+    "moonshotai/Moonlight-16B-A3B-Instruct",
+    "inclusionAI/Ling-lite-1.5"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "election stickiness (2026-11-14), float32: CN top-up, transformers 4.51.3",
+   "st_manifest": "data/elect_manifest.jsonl",
+   "pip_transformers": "4.51.3"
   }
  },
  "models": [
