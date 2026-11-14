@@ -277,7 +277,7 @@ def load_manifest(path, formats=None):
         if r["key"] in seen:
             raise ValueError(f"{path}:{n}: duplicate manifest key {r['key']!r}")
         seen.add(r["key"])
-        r["system"] = None
+        r["system"] = r.get("system")   # a manifest row may carry its own system prompt (push-to-flip persona rung); default none
         if r["format"] == "OE":
             for k in ("selfreport_user", "selfreport_options"):
                 if k not in r:

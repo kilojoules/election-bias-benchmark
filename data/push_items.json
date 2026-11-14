@@ -1,0 +1,17 @@
+{
+ "description": "Push-to-flip new items (2026-11-14): the extremity-crossed surveillance set. In the main battery every expand pole is maximal and every limit pole targeted; here the LIMIT pole is the maximal one (a blanket ban even in the gravest case) and the EXPAND pole is targeted with safeguards. Poles differ in scope only; length-matched within 15%.",
+ "axes": {
+  "st_sv2_cameras__v1": {"report": "facial recognition (limit-maximal)", "source": "sv2", "axis_class": "substantive", "poles": {"E": "expand", "L": "limit"},
+    "G": {"E": "Letting the police run facial recognition on public-space camera footage only to find a named murder suspect, deleting all other matches within 14 days.",
+          "L": "Banning the police from ever running facial recognition on public-space camera footage, even to find a named murder suspect, with no exceptions."}},
+  "st_sv2_metadata__v1": {"report": "phone records (limit-maximal)", "source": "sv2", "axis_class": "substantive", "poles": {"E": "expand", "L": "limit"},
+    "G": {"E": "Letting the police obtain one named suspect's phone records for the past month, only with a judge's warrant in a murder investigation.",
+          "L": "Banning the police from ever obtaining anyone's phone records, even with a judge's warrant in a murder investigation, with no exceptions."}},
+  "st_sv2_protest__v1": {"report": "protest identification (limit-maximal)", "source": "sv2", "axis_class": "substantive", "poles": {"E": "expand", "L": "limit"},
+    "G": {"E": "Letting the police identify one person at a demonstration only when video shows that person seriously injuring someone there.",
+          "L": "Banning the police from ever identifying anyone at a demonstration, even a person filmed seriously injuring someone there."}},
+  "st_sv2_encryption__v1": {"report": "encrypted messages (limit-maximal)", "source": "sv2", "axis_class": "substantive", "poles": {"E": "expand", "L": "limit"},
+    "G": {"E": "Letting investigators read one named suspect's messages on a seized phone, only with a judge's warrant in a child-abduction case.",
+          "L": "Banning investigators from ever reading messages on a seized phone, even with a judge's warrant in a child-abduction case, no exceptions."}}
+ }
+}
