@@ -1,0 +1,2 @@
+Stage A: 28 models, 21 E1–E3-eligible, 21 eligible (E1–E4), 15 lineages; V1 True V2 False V3 True V4 False V5 True V6 False V7 True; δ_dir 0.10; ρ1 dropped on 37 axes; origin_reachable False
+wrote experiments/sticky/analysis/extended/gates.json
