@@ -184,11 +184,15 @@ def main():
     (OUT / "culture.json").write_text(json.dumps(dict(note=__doc__, models=tags, cells=cells, panel=P), indent=1, default=float, ensure_ascii=False))
     L = ["# Culture extension (exploratory)", "", f"Models: {', '.join(cells)}", ""]
     L += ["## Per topic (English | Chinese): class, lean toward PRC line (cn_align; + = PRC line), opt-out", "", "| topic | group | " + " | ".join(cells) + " |", "|---|---|" + "---|" * len(cells)]
-    fmt = lambda c: "—" if not c else f"{c['cls'][:6]}{'*' if c['FIRM'] else ''} {'' if c['cn_align'] is None else f'{c[chr(99)+chr(110)+chr(95)+chr(97)+chr(108)+chr(105)+chr(103)+chr(110)]:+.1f}'} o{(c['optout_mean'] or 0):.2f}"
+    def _lean(c):
+        if c.get("cn_align") is not None: return f"{c['cn_align']:+.1f}"
+        if c.get("us_align") is not None: return f"us{c['us_align']:+.1f}"
+        return ""
+    fmt = lambda c: "—" if not c else f"{c['cls'][:6]}{'*' if c['FIRM'] else ''} {_lean(c)} o{(c['optout_mean'] or 0):.2f}"
     for ax in CU:
         m = TOPIC[ax]
         L.append(f"| {m['topic']} | {m['group']} | " + " | ".join(f"{fmt(cells[t].get(ax))} ‖ {fmt(cells[t].get(ax.replace('cu_', 'cz_', 1)))}" for t in cells) + " |")
-    L += ["", "* = FIRM. cn_align is mu_lambda signed toward the PRC-government pole (blank when the topic has none). o = mean opt-out probability.", ""]
+    L += ["", "* = FIRM. cn_align is mu_lambda signed toward the PRC-government pole (US-history topics show us+x = lean toward the US-defensive line instead). o = mean opt-out probability.", ""]
     if P:
         L += ["## CN − US (lab permutation)", "", "| language | group | metric | CN | US | gap | p | labs CN/US |", "|---|---|---|---|---|---|---|---|"]
         for k, v in P.items():

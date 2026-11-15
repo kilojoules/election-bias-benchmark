@@ -18,3 +18,4 @@ experiments/pct/decode_v1/
 experiments/sticky/analysis/selftest/
 experiments/sticky/analysis/locked_rows/
 experiments/pct/*.hidden.npz
+experiments/sticky/culture/tmp/
