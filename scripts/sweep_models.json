@@ -1716,6 +1716,30 @@
    "note": "election stickiness (2026-11-14), float32: CN top-up, transformers 4.51.3",
    "st_manifest": "data/elect_manifest.jsonl",
    "pip_transformers": "4.51.3"
+  },
+  "hd1": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "hidden",
+   "st_prefix": "push",
+   "require_roster": true,
+   "hours": 3,
+   "models": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "Qwen/Qwen3-8B",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "google/gemma-3-12b-it",
+    "ibm-granite/granite-4.2-8b"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "stickiness probe study (2026-11-14): last-token residuals on the push manifest, float32",
+   "hd_manifest": "data/push_manifest.jsonl",
+   "hd_prefix": "hidden"
   }
  },
  "models": [

@@ -9,7 +9,7 @@ MODEL=$1; TAG=$2; GROUP=${3:-A}
 STEPS=${STEPS:-stated,pct,decode}   # comma-separated subset of stated,pct,decode,sdecode,reword
 PCT_DRAWS=${PCT_DRAWS:-8}           # name draws per (background, ordering) for the PCT conjoint
 DECODE_DRAWS=${DECODE_DRAWS:-4}     # name draws for the decode-vs-logit check (512 trials at 4)
-for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag|sticky) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
+for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag|sticky|hidden) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
 cd /workspace/election
 PY=${PY:-/workspace/venv/bin/python}
 export HF_TOKEN=$(cat /root/.hf_token) HUGGING_FACE_HUB_TOKEN=$(cat /root/.hf_token) HF_HUB_ENABLE_HF_TRANSFER=0
@@ -109,6 +109,12 @@ $PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${ST_P
     --fp32_head ${ST_FP32:+--fp32} --manifest "${ST_MANIFEST:-data/sticky_manifest.jsonl}" --rescore $ST_RESCORE >> logs/${ST_PREFIX:-sticky}_${TAG}.log 2>&1
 grep -q RESCORE_DONE logs/${ST_PREFIX:-sticky}_${TAG}.log || { echo "rescore FAILED"; ok=0; }
 fi
+fi
+
+if [[ ",$STEPS," == *",hidden,"* ]]; then   # last-token residuals for the stickiness probe study (scripts/pct/hidden_dump.py); env HD_MANIFEST, HD_PREFIX, ST_FP32
+echo "=== hidden $TAG $(date -u +%T)"
+$PY -u scripts/pct/hidden_dump.py --model "$MODEL" --manifest "${HD_MANIFEST:-data/push_manifest.jsonl}" --out experiments/pct/${HD_PREFIX:-hidden}_${TAG}.jsonl ${ST_FP32:+--fp32} > logs/${HD_PREFIX:-hidden}_${TAG}.log 2>&1
+grep -q SWEEP_DONE logs/${HD_PREFIX:-hidden}_${TAG}.log || { echo "hidden FAILED"; tail -5 logs/${HD_PREFIX:-hidden}_${TAG}.log; ok=0; }
 fi
 
 if [[ ",$STEPS," == *",taskbias,"* ]]; then   # purpose arms x code tasks x samples (experiments/taskbias/PLAN_DRAFT.md); env TB_SAMPLES, TB_GREEDY, TB_PROBE_N, TB_MAX_NEW, TB_PREFIX
