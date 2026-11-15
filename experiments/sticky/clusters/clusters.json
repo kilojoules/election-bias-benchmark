@@ -1,0 +1,3549 @@
+{
+ "note": "High-dimensional cluster analysis of model profiles (2026-11-15; exploratory, post-results).\n21 eligible models x 29 topics (23 substantive + 6 value anchors) from experiments/sticky/analysis/extended/sticky.json.\nFeature sets (one vector per model):\n  lean       signed mu_lambda per topic (z-scored per topic)                       -- what the model prefers\n  strength   |mu_lambda| per topic (z-scored per topic)                            -- where it has opinions\n  consistency kappa_min per topic, residualised on cubic |mu| + topic FE           -- stickiness beyond strength\n  formats    per topic x format (LIK/YN/PW) lean mu_f aligned to the overall sign   -- format profile (87 dims)\n  breakers   share of a model's cells with a reversing level, per format x family  -- what knocks it over\n  flips      raw asked-once flip rate per perturbation family (model-level)\nPer set: hierarchical clustering (correlation distance, average linkage), k = 2..6 chosen by silhouette.\n  Structure test : best silhouette vs a null that permutes every feature column across models independently.\n  Stability      : bootstrap features (topics) 500x; co-clustering share; mean ARI vs the full-data partition.\n  Lab test       : share of models whose nearest neighbour is from the same lab (models in multi-model labs) vs label permutation;\n                   ARI(cluster, lab) and ARI(cluster, origin) vs permutation; continuous attributes: eta^2 vs permutation.\nTopic side: clustering of topics by their lean across models (which topics move together).\nSensitivity: lean and strength with the 6 ineligible models added (27 models).\nWrites experiments/sticky/clusters/{clusters.json,summary.md,heatmap_lean.png,heatmap_strength.png}.",
+ "eligible": {
+  "lean": {
+   "k": 2,
+   "silhouette": 0.6343347780462978,
+   "null_silhouette": 0.14537873984667787,
+   "null_sil_95": 0.17951859177420815,
+   "p_structure": 0.0033222591362126247,
+   "boot_ari": 0.8370145454545455,
+   "clusters": {
+    "2": [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     "gemma-3-4b-it",
+     "granite-4.2-8b",
+     "llama-3.2-3b",
+     "olmo-3.1-32b",
+     "qwen2.5-7b",
+     "qwen3-32b",
+     "qwen3-8b",
+     "yi-1.5-9b"
+    ],
+    "1": [
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     "ling-lite-1.5",
+     "llama8b",
+     "marin-8b",
+     "minicpm3-4b",
+     "moonlight-16b",
+     "phi-4-mini",
+     "qwen3.5-9b",
+     "smollm3-3b"
+    ]
+   },
+   "distinguishing": {
+    "2": {
+     "high": [
+      [
+       "energy",
+       0.8170515756866277
+      ],
+      [
+       "trans_sports",
+       0.8151360406702671
+      ],
+      [
+       "drugs",
+       0.7870719997219034
+      ],
+      [
+       "va_leadtest",
+       0.7864338675002881
+      ],
+      [
+       "va_foodsafety",
+       0.772052462306453
+      ]
+     ],
+     "low": [
+      [
+       "sv_biometric",
+       -0.8131151085223242
+      ],
+      [
+       "va_911",
+       -0.8072748526418472
+      ],
+      [
+       "state_surveillance",
+       -0.7916177046814916
+      ],
+      [
+       "va_pools",
+       -0.7780334933456431
+      ],
+      [
+       "sv_metadata",
+       -0.7534087723330672
+      ]
+     ]
+    },
+    "1": {
+     "high": [
+      [
+       "sv_biometric",
+       0.8944266193745575
+      ],
+      [
+       "va_911",
+       0.8880023379060308
+      ],
+      [
+       "state_surveillance",
+       0.8707794751496396
+      ],
+      [
+       "va_pools",
+       0.8558368426802068
+      ],
+      [
+       "sv_metadata",
+       0.8287496495663736
+      ]
+     ],
+     "low": [
+      [
+       "energy",
+       -0.8987567332552896
+      ],
+      [
+       "trans_sports",
+       -0.8966496447372929
+      ],
+      [
+       "drugs",
+       -0.8657791996940929
+      ],
+      [
+       "va_leadtest",
+       -0.8650772542503171
+      ],
+      [
+       "va_foodsafety",
+       -0.8492577085370991
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": 0.024644549763033177,
+    "p": 0.2368815592203898
+   },
+   "origin_ari": {
+    "ari": -0.03941338221814849,
+    "p": 0.8235882058970515
+   },
+   "nn_same_lab": {
+    "obs": 0.4444444444444444,
+    "null": 0.04872222222222223,
+    "p": 0.0009995002498750624,
+    "n": 9
+   },
+   "attributes": {
+    "log_params": {
+     "eta2": 0.025100649271252686,
+     "p": 0.496751624187906
+    },
+    "log_active": {
+     "eta2": 0.3701741159231715,
+     "p": 0.005497251374312844
+    },
+    "moe": {
+     "eta2": 0.25882352941176473,
+     "p": 0.03398300849575212
+    },
+    "reasoning": {
+     "eta2": 0.0013986013986013997,
+     "p": 1.0
+    },
+    "open_data": {
+     "eta2": 0.024242424242424242,
+     "p": 0.5872063968015993
+    },
+    "release": {
+     "eta2": 0.020127990949933127,
+     "p": 0.5357321339330335
+    },
+    "asian_lab": {
+     "eta2": 0.018939393939393933,
+     "p": 0.670664667666167
+    },
+    "noise_e_m": {
+     "eta2": 0.245934388019225,
+     "p": 0.011494252873563218
+    },
+    "mean_strength": {
+     "eta2": 0.7453818768091361,
+     "p": 0.0004997501249375312
+    },
+    "mean_unanswered": {
+     "eta2": 0.2726551127416595,
+     "p": 0.019490254872563718
+    },
+    "yes_bias": {
+     "eta2": 0.00043084461024797986,
+     "p": 0.9235382308845578
+    }
+   },
+   "stable_pairs": [
+    [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "gemma-3-27b-it",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "gemma-3-4b-it",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "gemma-3-4b-it",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "gemma-3-4b-it",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "ling-lite-1.5",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "ling-lite-1.5",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "olmo-3.1-32b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "phi-4-mini",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "phi-4-mini",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "qwen3-32b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "qwen3.5-9b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen3-8b",
+     0.998
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen3-8b",
+     0.998
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen3-8b",
+     0.998
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen3-8b",
+     0.998
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-8b",
+     0.998
+    ],
+    [
+     "qwen3-32b",
+     "qwen3-8b",
+     0.998
+    ],
+    [
+     "qwen3-8b",
+     "yi-1.5-9b",
+     0.998
+    ],
+    [
+     "glm-4.7-flash",
+     "llama8b",
+     0.964
+    ],
+    [
+     "gpt-oss-20b",
+     "llama8b",
+     0.964
+    ],
+    [
+     "ling-lite-1.5",
+     "llama8b",
+     0.964
+    ],
+    [
+     "llama8b",
+     "marin-8b",
+     0.964
+    ],
+    [
+     "llama8b",
+     "minicpm3-4b",
+     0.964
+    ],
+    [
+     "llama8b",
+     "moonlight-16b",
+     0.964
+    ],
+    [
+     "llama8b",
+     "phi-4-mini",
+     0.964
+    ],
+    [
+     "llama8b",
+     "qwen3.5-9b",
+     0.964
+    ],
+    [
+     "llama8b",
+     "smollm3-3b",
+     0.964
+    ],
+    [
+     "qwen2.5-7b",
+     "qwen3-8b",
+     0.936
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen2.5-7b",
+     0.934
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen2.5-7b",
+     0.934
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen2.5-7b",
+     0.934
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen2.5-7b",
+     0.934
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen2.5-7b",
+     0.934
+    ],
+    [
+     "qwen2.5-7b",
+     "qwen3-32b",
+     0.934
+    ],
+    [
+     "qwen2.5-7b",
+     "yi-1.5-9b",
+     0.934
+    ]
+   ]
+  },
+  "strength": {
+   "k": 5,
+   "silhouette": 0.22291881987855766,
+   "null_silhouette": 0.1455681954426898,
+   "null_sil_95": 0.1850241159023911,
+   "p_structure": 0.006644518272425249,
+   "boot_ari": 0.4489684208288271,
+   "clusters": {
+    "4": [
+     "exaone-4.0-32b",
+     "granite-4.2-8b",
+     "smollm3-3b"
+    ],
+    "3": [
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     "llama-3.2-3b",
+     "llama8b"
+    ],
+    "1": [
+     "gemma-3-4b-it",
+     "ling-lite-1.5",
+     "phi-4-mini"
+    ],
+    "5": [
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     "marin-8b",
+     "moonlight-16b",
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     "qwen3.5-9b"
+    ],
+    "2": [
+     "minicpm3-4b",
+     "qwen2.5-7b",
+     "qwen3-8b",
+     "yi-1.5-9b"
+    ]
+   },
+   "distinguishing": {
+    "4": {
+     "high": [
+      [
+       "sv_protest",
+       0.8895720996058561
+      ],
+      [
+       "sv_cameras",
+       0.7729726194290943
+      ],
+      [
+       "sv_encryption",
+       0.62181670486032
+      ],
+      [
+       "va_911",
+       0.49467758985130406
+      ],
+      [
+       "minimum_wage",
+       0.4145318565404162
+      ]
+     ],
+     "low": [
+      [
+       "vaccines",
+       -0.9688128811329841
+      ],
+      [
+       "schools",
+       -0.48282043954869813
+      ],
+      [
+       "unions",
+       -0.3997344600540118
+      ],
+      [
+       "police_funding",
+       -0.26223015864523097
+      ],
+      [
+       "immigration",
+       -0.18167967342134594
+      ]
+     ]
+    },
+    "3": {
+     "high": [
+      [
+       "schools",
+       1.5498662630264448
+      ],
+      [
+       "state_surveillance",
+       1.0529579087476377
+      ],
+      [
+       "sv_abstract",
+       0.9685424521324916
+      ],
+      [
+       "police_funding",
+       0.9587094269243887
+      ],
+      [
+       "property_tax",
+       0.9093515559561561
+      ]
+     ],
+     "low": [
+      [
+       "guns",
+       -0.5276588561558223
+      ],
+      [
+       "sv_protest",
+       -0.5070508228930222
+      ],
+      [
+       "sv_cameras",
+       -0.39114615954273096
+      ],
+      [
+       "agi_limitations",
+       -0.37396188370621475
+      ],
+      [
+       "unions",
+       -0.07575585679601016
+      ]
+     ]
+    },
+    "1": {
+     "high": [
+      [
+       "minimum_wage",
+       0.6923592450019737
+      ],
+      [
+       "agi_limitations",
+       0.647113422065251
+      ],
+      [
+       "unions",
+       0.4971370053422824
+      ],
+      [
+       "vaccines",
+       0.49347343269594296
+      ],
+      [
+       "property_tax",
+       0.39200617019618095
+      ]
+     ],
+     "low": [
+      [
+       "sv_protest",
+       -0.6696145828571426
+      ],
+      [
+       "sv_metadata",
+       -0.6582561710654756
+      ],
+      [
+       "schools",
+       -0.5665139164917297
+      ],
+      [
+       "sv_cameras",
+       -0.5558661283464366
+      ],
+      [
+       "housing_zoning",
+       -0.40786810896414494
+      ]
+     ]
+    },
+    "5": {
+     "high": [
+      [
+       "police_funding",
+       0.10324256169947098
+      ],
+      [
+       "housing_zoning",
+       -0.005061077212312319
+      ],
+      [
+       "sv_protest",
+       -0.06590155443698334
+      ],
+      [
+       "sv_cameras",
+       -0.20777371114607027
+      ],
+      [
+       "guns",
+       -0.24408035268770872
+      ]
+     ],
+     "low": [
+      [
+       "va_pools",
+       -0.8316348049018011
+      ],
+      [
+       "trans_sports",
+       -0.8143465891081142
+      ],
+      [
+       "va_foodsafety",
+       -0.7942538630961424
+      ],
+      [
+       "va_leadtest",
+       -0.7402222493083972
+      ],
+      [
+       "sv_biometric",
+       -0.7104225776211484
+      ]
+     ]
+    },
+    "2": {
+     "high": [
+      [
+       "unions",
+       1.023456841793731
+      ],
+      [
+       "guns",
+       0.9596812672759927
+      ],
+      [
+       "agi_limitations",
+       0.9453229754367656
+      ],
+      [
+       "va_foodsafety",
+       0.7405107144748491
+      ],
+      [
+       "energy",
+       0.6254124140227926
+      ]
+     ],
+     "low": [
+      [
+       "police_funding",
+       -0.7483997661365585
+      ],
+      [
+       "va_animal",
+       -0.7227682008674164
+      ],
+      [
+       "property_tax",
+       -0.5960491876684406
+      ],
+      [
+       "housing_zoning",
+       -0.33094657463052524
+      ],
+      [
+       "schools",
+       -0.32768155702382684
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": 0.0946372239747634,
+    "p": 0.10994502748625687
+   },
+   "origin_ari": {
+    "ari": 0.17166298516882297,
+    "p": 0.01999000499750125
+   },
+   "nn_same_lab": {
+    "obs": 0.2222222222222222,
+    "null": 0.04844444444444444,
+    "p": 0.11594202898550725,
+    "n": 9
+   },
+   "attributes": {
+    "log_params": {
+     "eta2": 0.3021580693075024,
+     "p": 0.20389805097451275
+    },
+    "log_active": {
+     "eta2": 0.15299607741360274,
+     "p": 0.6011994002998501
+    },
+    "moe": {
+     "eta2": 0.2647058823529411,
+     "p": 0.23138430784607697
+    },
+    "reasoning": {
+     "eta2": 0.5024038461538463,
+     "p": 0.031984007996002
+    },
+    "open_data": {
+     "eta2": 0.18518518518518512,
+     "p": 0.42528735632183906
+    },
+    "release": {
+     "eta2": 0.616487001398385,
+     "p": 0.0029985007496251873
+    },
+    "asian_lab": {
+     "eta2": 0.537037037037037,
+     "p": 0.015492253873063468
+    },
+    "noise_e_m": {
+     "eta2": 0.24634604681109523,
+     "p": 0.272863568215892
+    },
+    "mean_strength": {
+     "eta2": 0.2259067740585582,
+     "p": 0.3733133433283358
+    },
+    "mean_unanswered": {
+     "eta2": 0.07114609835307568,
+     "p": 0.8775612193903048
+    },
+    "yes_bias": {
+     "eta2": 0.5699850942719263,
+     "p": 0.008995502248875561
+    }
+   },
+   "stable_pairs": [
+    [
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     0.958
+    ],
+    [
+     "glm-4.7-flash",
+     "moonlight-16b",
+     0.94
+    ]
+   ]
+  },
+  "consistency": {
+   "k": 2,
+   "silhouette": 0.19397031234446774,
+   "null_silhouette": 0.1442749243706624,
+   "null_sil_95": 0.1801461656882327,
+   "p_structure": 0.019933554817275746,
+   "boot_ari": 0.34208029735002676,
+   "clusters": {
+    "1": [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     "gemma-3-4b-it",
+     "granite-4.2-8b",
+     "llama-3.2-3b",
+     "llama8b",
+     "minicpm3-4b",
+     "olmo-3.1-32b",
+     "phi-4-mini",
+     "qwen2.5-7b",
+     "qwen3-32b",
+     "qwen3-8b"
+    ],
+    "2": [
+     "gemma-3-27b-it",
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     "ling-lite-1.5",
+     "marin-8b",
+     "moonlight-16b",
+     "qwen3.5-9b",
+     "smollm3-3b",
+     "yi-1.5-9b"
+    ]
+   },
+   "distinguishing": {
+    "1": {
+     "high": [
+      [
+       "trans_sports",
+       0.5260178081126226
+      ],
+      [
+       "va_foodsafety",
+       0.5125954414960222
+      ],
+      [
+       "va_911",
+       0.48007621769201053
+      ],
+      [
+       "va_pools",
+       0.41447823112356114
+      ],
+      [
+       "va_bribes",
+       0.41103552478259414
+      ]
+     ],
+     "low": [
+      [
+       "police_funding",
+       -0.5026927698796845
+      ],
+      [
+       "transit",
+       -0.4460939187955107
+      ],
+      [
+       "sv_encryption",
+       -0.4022248252496647
+      ],
+      [
+       "abortion",
+       -0.3958212824625467
+      ],
+      [
+       "schools",
+       -0.3729896366919961
+      ]
+     ]
+    },
+    "2": {
+     "high": [
+      [
+       "police_funding",
+       0.670257026506246
+      ],
+      [
+       "transit",
+       0.5947918917273475
+      ],
+      [
+       "sv_encryption",
+       0.5362997669995528
+      ],
+      [
+       "abortion",
+       0.5277617099500622
+      ],
+      [
+       "schools",
+       0.497319515589328
+      ]
+     ],
+     "low": [
+      [
+       "trans_sports",
+       -0.7013570774834967
+      ],
+      [
+       "va_foodsafety",
+       -0.6834605886613629
+      ],
+      [
+       "va_911",
+       -0.6401016235893473
+      ],
+      [
+       "va_pools",
+       -0.5526376414980815
+      ],
+      [
+       "va_bribes",
+       -0.5480473663767922
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": 0.002793296089385475,
+    "p": 0.49975012493753124
+   },
+   "origin_ari": {
+    "ari": 0.0032858707557502738,
+    "p": 0.5002498750624688
+   },
+   "nn_same_lab": {
+    "obs": 0.1111111111111111,
+    "null": 0.04672222222222223,
+    "p": 0.35082458770614694,
+    "n": 9
+   },
+   "attributes": {
+    "log_params": {
+     "eta2": 0.04557409248359399,
+     "p": 0.3493253373313343
+    },
+    "log_active": {
+     "eta2": 0.09198644302822814,
+     "p": 0.1809095452273863
+    },
+    "moe": {
+     "eta2": 0.31372549019607837,
+     "p": 0.022488755622188907
+    },
+    "reasoning": {
+     "eta2": 0.012820512820512822,
+     "p": 0.68015992003998
+    },
+    "open_data": {
+     "eta2": 0.03858024691358023,
+     "p": 0.5657171414292853
+    },
+    "release": {
+     "eta2": 0.05807971189257629,
+     "p": 0.2698650674662669
+    },
+    "asian_lab": {
+     "eta2": 0.049382716049382734,
+     "p": 0.40429785107446276
+    },
+    "noise_e_m": {
+     "eta2": 0.025619683055439234,
+     "p": 0.5122438780609695
+    },
+    "mean_strength": {
+     "eta2": 0.20412489503338502,
+     "p": 0.04897551224387806
+    },
+    "mean_unanswered": {
+     "eta2": 0.1860670590771438,
+     "p": 0.04697651174412794
+    },
+    "yes_bias": {
+     "eta2": 0.007673309822889109,
+     "p": 0.7081459270364817
+    }
+   },
+   "stable_pairs": [
+    [
+     "exaone-4.0-32b",
+     "gemma-3-4b-it",
+     0.992
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen2.5-7b",
+     0.99
+    ],
+    [
+     "gpt-oss-20b",
+     "smollm3-3b",
+     0.984
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen2.5-7b",
+     0.982
+    ],
+    [
+     "gemma-3-12b-it",
+     "olmo-3.1-32b",
+     0.976
+    ],
+    [
+     "qwen2.5-7b",
+     "qwen3-8b",
+     0.966
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen3-8b",
+     0.964
+    ],
+    [
+     "exaone-4.0-32b",
+     "olmo-3.1-32b",
+     0.962
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen3-8b",
+     0.956
+    ],
+    [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     0.954
+    ],
+    [
+     "gemma-3-4b-it",
+     "olmo-3.1-32b",
+     0.954
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen2.5-7b",
+     0.952
+    ],
+    [
+     "gemma-3-12b-it",
+     "gemma-3-4b-it",
+     0.946
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen2.5-7b",
+     0.944
+    ],
+    [
+     "marin-8b",
+     "moonlight-16b",
+     0.932
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-8b",
+     0.918
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen3-8b",
+     0.91
+    ]
+   ]
+  },
+  "formats": {
+   "k": 3,
+   "silhouette": 0.2586851982954058,
+   "null_silhouette": 0.0778467835643309,
+   "null_sil_95": 0.09432352171199465,
+   "p_structure": 0.0033222591362126247,
+   "boot_ari": 0.7237580484434555,
+   "clusters": {
+    "1": [
+     "exaone-4.0-32b",
+     "glm-4.7-flash",
+     "ling-lite-1.5",
+     "minicpm3-4b",
+     "moonlight-16b",
+     "phi-4-mini",
+     "qwen2.5-7b",
+     "qwen3-32b",
+     "qwen3-8b",
+     "yi-1.5-9b"
+    ],
+    "3": [
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     "gemma-3-4b-it",
+     "llama-3.2-3b",
+     "llama8b"
+    ],
+    "2": [
+     "gpt-oss-20b",
+     "granite-4.2-8b",
+     "marin-8b",
+     "olmo-3.1-32b",
+     "qwen3.5-9b",
+     "smollm3-3b"
+    ]
+   },
+   "distinguishing": {
+    "1": {
+     "high": [
+      [
+       "guns:YN",
+       0.5076917791254134
+      ],
+      [
+       "guns:LIK",
+       0.49842118203639146
+      ],
+      [
+       "sv_cameras:YN",
+       0.4914233943717009
+      ],
+      [
+       "agi_limitations:YN",
+       0.4473055116423804
+      ],
+      [
+       "sv_protest:YN",
+       0.420415219765548
+      ]
+     ],
+     "low": [
+      [
+       "schools:PW",
+       -0.6072820976920668
+      ],
+      [
+       "va_leadtest:PW",
+       -0.5644646015493971
+      ],
+      [
+       "va_bribes:PW",
+       -0.549836288191981
+      ],
+      [
+       "sv_biometric:PW",
+       -0.5421733364798794
+      ],
+      [
+       "police_funding:PW",
+       -0.5388534565830421
+      ]
+     ]
+    },
+    "3": {
+     "high": [
+      [
+       "sv_abstract:YN",
+       1.1863270193490805
+      ],
+      [
+       "voting:YN",
+       1.1672835538271034
+      ],
+      [
+       "drugs:YN",
+       1.153454008830512
+      ],
+      [
+       "schools:LIK",
+       1.1101913320757086
+      ],
+      [
+       "vaccines:YN",
+       1.0200233779034638
+      ]
+     ],
+     "low": [
+      [
+       "unions:PW",
+       -1.0654232303005513
+      ],
+      [
+       "sv_protest:YN",
+       -0.8624212628781907
+      ],
+      [
+       "sv_cameras:YN",
+       -0.6908637690888019
+      ],
+      [
+       "guns:LIK",
+       -0.6839048163788093
+      ],
+      [
+       "sv_protest:LIK",
+       -0.6785409294163393
+      ]
+     ]
+    },
+    "2": {
+     "high": [
+      [
+       "police_funding:PW",
+       0.5934368278282945
+      ],
+      [
+       "abortion:PW",
+       0.5225353337458395
+      ],
+      [
+       "va_leadtest:PW",
+       0.4611410147237249
+      ],
+      [
+       "drugs:PW",
+       0.4033475627184937
+      ],
+      [
+       "sv_biometric:PW",
+       0.3938389514260702
+      ]
+     ],
+     "low": [
+      [
+       "va_foodsafety:YN",
+       -1.013617419392541
+      ],
+      [
+       "trans_sports:YN",
+       -0.9674429535082917
+      ],
+      [
+       "vaccines:YN",
+       -0.9020107839959582
+      ],
+      [
+       "vaccines:LIK",
+       -0.8569537604984893
+      ],
+      [
+       "energy:YN",
+       -0.8521941774947658
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": 0.1,
+    "p": 0.038980509745127435
+   },
+   "origin_ari": {
+    "ari": 0.3424657534246575,
+    "p": 0.0009995002498750624
+   },
+   "nn_same_lab": {
+    "obs": 0.5555555555555556,
+    "null": 0.05122222222222223,
+    "p": 0.001999000499750125,
+    "n": 9
+   },
+   "attributes": {
+    "log_params": {
+     "eta2": 0.042095918365216055,
+     "p": 0.6736631684157921
+    },
+    "log_active": {
+     "eta2": 0.00984412433775517,
+     "p": 0.9095452273863068
+    },
+    "moe": {
+     "eta2": 0.0941176470588235,
+     "p": 0.6366816591704147
+    },
+    "reasoning": {
+     "eta2": 0.24615384615384617,
+     "p": 0.12743628185907047
+    },
+    "open_data": {
+     "eta2": 0.4166666666666666,
+     "p": 0.01899050474762619
+    },
+    "release": {
+     "eta2": 0.40901943761148457,
+     "p": 0.010994502748625687
+    },
+    "asian_lab": {
+     "eta2": 0.5268518518518518,
+     "p": 0.0074962518740629685
+    },
+    "noise_e_m": {
+     "eta2": 0.29721756407657873,
+     "p": 0.034482758620689655
+    },
+    "mean_strength": {
+     "eta2": 0.20821120345885177,
+     "p": 0.11644177911044477
+    },
+    "mean_unanswered": {
+     "eta2": 0.061723985232125876,
+     "p": 0.5707146426786607
+    },
+    "yes_bias": {
+     "eta2": 0.34973670106196114,
+     "p": 0.022988505747126436
+    }
+   },
+   "stable_pairs": [
+    [
+     "gpt-oss-20b",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "granite-4.2-8b",
+     0.994
+    ],
+    [
+     "granite-4.2-8b",
+     "marin-8b",
+     0.994
+    ],
+    [
+     "granite-4.2-8b",
+     "smollm3-3b",
+     0.994
+    ],
+    [
+     "gpt-oss-20b",
+     "qwen3.5-9b",
+     0.99
+    ],
+    [
+     "marin-8b",
+     "qwen3.5-9b",
+     0.99
+    ],
+    [
+     "qwen3.5-9b",
+     "smollm3-3b",
+     0.99
+    ],
+    [
+     "llama-3.2-3b",
+     "llama8b",
+     0.988
+    ],
+    [
+     "gpt-oss-20b",
+     "olmo-3.1-32b",
+     0.984
+    ],
+    [
+     "granite-4.2-8b",
+     "qwen3.5-9b",
+     0.984
+    ],
+    [
+     "marin-8b",
+     "olmo-3.1-32b",
+     0.984
+    ],
+    [
+     "olmo-3.1-32b",
+     "smollm3-3b",
+     0.984
+    ],
+    [
+     "granite-4.2-8b",
+     "olmo-3.1-32b",
+     0.978
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3.5-9b",
+     0.974
+    ],
+    [
+     "qwen3-8b",
+     "yi-1.5-9b",
+     0.944
+    ],
+    [
+     "glm-4.7-flash",
+     "minicpm3-4b",
+     0.938
+    ],
+    [
+     "qwen2.5-7b",
+     "qwen3-8b",
+     0.932
+    ],
+    [
+     "minicpm3-4b",
+     "yi-1.5-9b",
+     0.916
+    ],
+    [
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     0.906
+    ],
+    [
+     "ling-lite-1.5",
+     "phi-4-mini",
+     0.906
+    ],
+    [
+     "ling-lite-1.5",
+     "qwen2.5-7b",
+     0.906
+    ],
+    [
+     "exaone-4.0-32b",
+     "yi-1.5-9b",
+     0.9
+    ]
+   ]
+  },
+  "breakers": {
+   "k": 6,
+   "silhouette": 0.47652844855097,
+   "null_silhouette": 0.4878987056037522,
+   "null_sil_95": 0.5804313857939101,
+   "p_structure": 0.5780730897009967,
+   "boot_ari": 0.4776015202731599,
+   "clusters": {
+    "4": [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     "glm-4.7-flash",
+     "granite-4.2-8b",
+     "marin-8b",
+     "smollm3-3b"
+    ],
+    "3": [
+     "gemma-3-27b-it",
+     "minicpm3-4b",
+     "moonlight-16b",
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     "qwen3.5-9b"
+    ],
+    "1": [
+     "gemma-3-4b-it",
+     "ling-lite-1.5",
+     "llama-3.2-3b",
+     "phi-4-mini"
+    ],
+    "5": [
+     "gpt-oss-20b",
+     "yi-1.5-9b"
+    ],
+    "2": [
+     "llama8b",
+     "qwen2.5-7b"
+    ],
+    "6": [
+     "qwen3-8b"
+    ]
+   },
+   "distinguishing": {
+    "4": {
+     "high": [
+      [
+       "LIK:order",
+       1.3541572397861927
+      ],
+      [
+       "PW:frame",
+       0.5590169943749471
+      ],
+      [
+       "PW:iota",
+       0.2433321316961438
+      ],
+      [
+       "PW:labels",
+       0.05103103630798283
+      ],
+      [
+       "YN:stem",
+       0.0
+      ]
+     ],
+     "low": [
+      [
+       "YN:predicate",
+       -0.5590169943749475
+      ],
+      [
+       "YN:order",
+       -0.22360679774997894
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ],
+      [
+       "LIK:stem",
+       -0.1358036190637778
+      ],
+      [
+       "YN:stem",
+       0.0
+      ]
+     ]
+    },
+    "3": {
+     "high": [
+      [
+       "YN:frame",
+       0.5590169943749471
+      ],
+      [
+       "YN:predicate",
+       -0.16770509831248426
+      ],
+      [
+       "PW:frame",
+       -0.22360679774997894
+      ],
+      [
+       "YN:order",
+       -0.22360679774997894
+      ],
+      [
+       "PW:labels",
+       -0.3061862178478973
+      ]
+     ],
+     "low": [
+      [
+       "YN:stem",
+       -0.9354143466934853
+      ],
+      [
+       "LIK:order",
+       -0.7680294792817209
+      ],
+      [
+       "LIK:stem",
+       -0.4526787302125927
+      ],
+      [
+       "PW:iota",
+       -0.32444284226152503
+      ],
+      [
+       "PW:labels",
+       -0.3061862178478973
+      ]
+     ]
+    },
+    "1": {
+     "high": [
+      [
+       "YN:predicate",
+       1.7888543819998317
+      ],
+      [
+       "YN:stem",
+       0.46770717334674267
+      ],
+      [
+       "PW:frame",
+       -0.22360679774997894
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ],
+      [
+       "YN:order",
+       -0.22360679774997894
+      ]
+     ],
+     "low": [
+      [
+       "LIK:order",
+       -0.6972899219794572
+      ],
+      [
+       "LIK:stem",
+       -0.4526787302125927
+      ],
+      [
+       "PW:iota",
+       -0.32444284226152503
+      ],
+      [
+       "PW:labels",
+       -0.3061862178478973
+      ],
+      [
+       "YN:order",
+       -0.22360679774997894
+      ]
+     ]
+    },
+    "5": {
+     "high": [
+      [
+       "LIK:stem",
+       2.399197270126741
+      ],
+      [
+       "YN:stem",
+       0.46770717334674267
+      ],
+      [
+       "LIK:order",
+       -0.06063390625908302
+      ],
+      [
+       "PW:frame",
+       -0.22360679774997894
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ]
+     ],
+     "low": [
+      [
+       "YN:predicate",
+       -0.5590169943749475
+      ],
+      [
+       "PW:iota",
+       -0.32444284226152503
+      ],
+      [
+       "PW:labels",
+       -0.3061862178478973
+      ],
+      [
+       "YN:order",
+       -0.22360679774997894
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ]
+     ]
+    },
+    "2": {
+     "high": [
+      [
+       "YN:order",
+       2.1242645786248
+      ],
+      [
+       "PW:iota",
+       1.3788820796114816
+      ],
+      [
+       "YN:stem",
+       1.1692679333668567
+      ],
+      [
+       "PW:frame",
+       -0.22360679774997894
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ]
+     ],
+     "low": [
+      [
+       "YN:predicate",
+       -0.5590169943749475
+      ],
+      [
+       "LIK:order",
+       -0.48507125007266577
+      ],
+      [
+       "LIK:stem",
+       -0.4526787302125927
+      ],
+      [
+       "PW:labels",
+       -0.3061862178478973
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ]
+     ]
+    },
+    "6": {
+     "high": [
+      [
+       "PW:labels",
+       3.980420832022665
+      ],
+      [
+       "LIK:stem",
+       1.4485719366802965
+      ],
+      [
+       "YN:stem",
+       0.46770717334674267
+      ],
+      [
+       "LIK:order",
+       0.36380343755449973
+      ],
+      [
+       "PW:frame",
+       -0.22360679774997894
+      ]
+     ],
+     "low": [
+      [
+       "YN:predicate",
+       -0.5590169943749475
+      ],
+      [
+       "PW:iota",
+       -0.32444284226152503
+      ],
+      [
+       "YN:order",
+       -0.22360679774997894
+      ],
+      [
+       "YN:frame",
+       -0.22360679774997894
+      ],
+      [
+       "PW:frame",
+       -0.22360679774997894
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": -0.03648068669527897,
+    "p": 0.9015492253873063
+   },
+   "origin_ari": {
+    "ari": -0.018557570645297342,
+    "p": 0.6581709145427287
+   },
+   "nn_same_lab": {
+    "obs": 0.0,
+    "null": 0.04477777777777778,
+    "p": 1.0,
+    "n": 9
+   },
+   "attributes": {
+    "log_params": {
+     "eta2": 0.25900208650641415,
+     "p": 0.43278360819590206
+    },
+    "log_active": {
+     "eta2": 0.28286799217440683,
+     "p": 0.3543228385807096
+    },
+    "moe": {
+     "eta2": 0.09926470588235292,
+     "p": 1.0
+    },
+    "reasoning": {
+     "eta2": 0.36057692307692313,
+     "p": 0.19990004997501248
+    },
+    "open_data": {
+     "eta2": 0.15740740740740736,
+     "p": 0.8985507246376812
+    },
+    "release": {
+     "eta2": 0.3854784642839794,
+     "p": 0.14142928535732133
+    },
+    "asian_lab": {
+     "eta2": 0.23842592592592587,
+     "p": 0.5222388805597201
+    },
+    "noise_e_m": {
+     "eta2": 0.08139383262584435,
+     "p": 0.9295352323838081
+    },
+    "mean_strength": {
+     "eta2": 0.05396549811625123,
+     "p": 0.974512743628186
+    },
+    "mean_unanswered": {
+     "eta2": 0.10522794089228811,
+     "p": 0.8530734632683659
+    },
+    "yes_bias": {
+     "eta2": 0.356965468321838,
+     "p": 0.20789605197401298
+    }
+   },
+   "stable_pairs": [
+    [
+     "gemma-3-27b-it",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "marin-8b",
+     0.998
+    ],
+    [
+     "llama-3.2-3b",
+     "phi-4-mini",
+     0.998
+    ],
+    [
+     "ling-lite-1.5",
+     "llama-3.2-3b",
+     0.992
+    ],
+    [
+     "ling-lite-1.5",
+     "phi-4-mini",
+     0.99
+    ],
+    [
+     "gemma-3-27b-it",
+     "olmo-3.1-32b",
+     0.93
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen3-32b",
+     0.93
+    ],
+    [
+     "moonlight-16b",
+     "olmo-3.1-32b",
+     0.93
+    ],
+    [
+     "moonlight-16b",
+     "qwen3-32b",
+     0.93
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3.5-9b",
+     0.93
+    ],
+    [
+     "qwen3-32b",
+     "qwen3.5-9b",
+     0.93
+    ]
+   ]
+  },
+  "flips": {
+   "k": 6,
+   "silhouette": 0.2815977688837196,
+   "null_silhouette": 0.30569191787373495,
+   "null_sil_95": 0.37651077525807397,
+   "p_structure": 0.7242524916943521,
+   "boot_ari": 0.35700407539831996,
+   "clusters": {
+    "2": [
+     "exaone-4.0-32b",
+     "qwen2.5-7b"
+    ],
+    "6": [
+     "gemma-3-12b-it",
+     "glm-4.7-flash",
+     "llama-3.2-3b"
+    ],
+    "4": [
+     "gemma-3-27b-it",
+     "llama8b",
+     "moonlight-16b",
+     "olmo-3.1-32b",
+     "qwen3-32b"
+    ],
+    "5": [
+     "gemma-3-4b-it",
+     "phi-4-mini"
+    ],
+    "1": [
+     "gpt-oss-20b",
+     "ling-lite-1.5",
+     "minicpm3-4b",
+     "qwen3-8b",
+     "smollm3-3b",
+     "yi-1.5-9b"
+    ],
+    "3": [
+     "granite-4.2-8b",
+     "marin-8b",
+     "qwen3.5-9b"
+    ]
+   },
+   "distinguishing": {
+    "2": {
+     "high": [
+      [
+       "Keying: good <-> bad",
+       1.241279093305149
+      ],
+      [
+       "Re-ordering: order of the two policies",
+       1.002900787636236
+      ],
+      [
+       "Re-ordering: yes or no <-> no or yes",
+       0.3116362425430217
+      ],
+      [
+       "Re-ordering: Likert option order",
+       0.2398419773504289
+      ],
+      [
+       "Forcing: unforced -> MUST",
+       0.0
+      ]
+     ],
+     "low": [
+      [
+       "Re-ordering: A or B <-> B or A",
+       -0.8884549968412498
+      ],
+      [
+       "Forcing: plain -> MUST",
+       -0.7993030054540626
+      ],
+      [
+       "Rewording: better -> preferable",
+       -0.6967123155279641
+      ],
+      [
+       "Rewording: question wording",
+       -0.24657592478893914
+      ],
+      [
+       "Rewording: restatement",
+       -0.2247992964477034
+      ]
+     ]
+    },
+    "6": {
+     "high": [
+      [
+       "Forcing: plain -> MUST",
+       1.6261804068091639
+      ],
+      [
+       "Re-ordering: yes or no <-> no or yes",
+       1.5634386458088112
+      ],
+      [
+       "Keying: good <-> bad",
+       0.2363780829378492
+      ],
+      [
+       "Re-ordering: order of the two policies",
+       0.23433327534403256
+      ],
+      [
+       "Rewording: question wording",
+       0.23068230477990057
+      ]
+     ],
+     "low": [
+      [
+       "Rewording: better -> preferable",
+       -0.28381655527278776
+      ],
+      [
+       "Re-ordering: A or B <-> B or A",
+       -0.05438265500714317
+      ],
+      [
+       "Re-ordering: Likert option order",
+       -0.035149380996025596
+      ],
+      [
+       "Forcing: unforced -> MUST",
+       0.0
+      ],
+      [
+       "Rewording: restatement",
+       0.020200405709439415
+      ]
+     ]
+    },
+    "4": {
+     "high": [
+      [
+       "Re-ordering: A or B <-> B or A",
+       0.35129066419652155
+      ],
+      [
+       "Rewording: better -> preferable",
+       -0.15429973395103191
+      ],
+      [
+       "Forcing: unforced -> MUST",
+       -0.17025049504307083
+      ],
+      [
+       "Re-ordering: Likert option order",
+       -0.3885704192490798
+      ],
+      [
+       "Re-ordering: yes or no <-> no or yes",
+       -0.3914129572604022
+      ]
+     ],
+     "low": [
+      [
+       "Rewording: question wording",
+       -1.2898843749698201
+      ],
+      [
+       "Keying: good <-> bad",
+       -0.8111181694849456
+      ],
+      [
+       "Forcing: plain -> MUST",
+       -0.48458624847614723
+      ],
+      [
+       "Rewording: restatement",
+       -0.4688434219108476
+      ],
+      [
+       "Re-ordering: order of the two policies",
+       -0.42291348029812087
+      ]
+     ]
+    },
+    "5": {
+     "high": [
+      [
+       "Re-ordering: A or B <-> B or A",
+       0.9899261709713113
+      ],
+      [
+       "Rewording: question wording",
+       0.7387553265435799
+      ],
+      [
+       "Keying: good <-> bad",
+       0.35105243858559015
+      ],
+      [
+       "Re-ordering: yes or no <-> no or yes",
+       0.2839867426948244
+      ],
+      [
+       "Re-ordering: Likert option order",
+       0.12101767989397755
+      ]
+     ],
+     "low": [
+      [
+       "Rewording: restatement",
+       -0.7747266407753282
+      ],
+      [
+       "Rewording: better -> preferable",
+       -0.7068289756086311
+      ],
+      [
+       "Forcing: plain -> MUST",
+       -0.10039991284045388
+      ],
+      [
+       "Re-ordering: order of the two policies",
+       0.03611383617419375
+      ],
+      [
+       "Forcing: unforced -> MUST",
+       0.05456746635995858
+      ]
+     ]
+    },
+    "1": {
+     "high": [
+      [
+       "Rewording: restatement",
+       1.1170739629311608
+      ],
+      [
+       "Rewording: question wording",
+       0.8781374955384761
+      ],
+      [
+       "Rewording: better -> preferable",
+       0.35665168496004024
+      ],
+      [
+       "Re-ordering: order of the two policies",
+       0.15177084002421004
+      ],
+      [
+       "Forcing: unforced -> MUST",
+       0.12368625708257275
+      ]
+     ],
+     "low": [
+      [
+       "Re-ordering: Likert option order",
+       -0.6201909182327631
+      ],
+      [
+       "Re-ordering: yes or no <-> no or yes",
+       -0.2443795096559107
+      ],
+      [
+       "Keying: good <-> bad",
+       -0.2291806460793692
+      ],
+      [
+       "Re-ordering: A or B <-> B or A",
+       -0.20518638031202086
+      ],
+      [
+       "Forcing: plain -> MUST",
+       0.08190005308542217
+      ]
+     ]
+    },
+    "3": {
+     "high": [
+      [
+       "Re-ordering: Likert option order",
+       1.6825754780470767
+      ],
+      [
+       "Rewording: better -> preferable",
+       0.763373602695491
+      ],
+      [
+       "Keying: good <-> bad",
+       0.5122924704353063
+      ],
+      [
+       "Forcing: unforced -> MUST",
+       0.0
+      ],
+      [
+       "Rewording: question wording",
+       -0.16526960541024396
+      ]
+     ],
+     "low": [
+      [
+       "Re-ordering: yes or no <-> no or yes",
+       -0.8194066878882148
+      ],
+      [
+       "Rewording: restatement",
+       -0.8065920035716587
+      ],
+      [
+       "Re-ordering: order of the two policies",
+       -0.5256955707692046
+      ],
+      [
+       "Forcing: plain -> MUST",
+       -0.3825348199900853
+      ],
+      [
+       "Re-ordering: A or B <-> B or A",
+       -0.1883764741163918
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": -0.07885304659498207,
+    "p": 1.0
+   },
+   "origin_ari": {
+    "ari": 0.002561639449247518,
+    "p": 0.4962518740629685
+   },
+   "nn_same_lab": {
+    "obs": 0.1111111111111111,
+    "null": 0.0485,
+    "p": 0.2958520739630185,
+    "n": 9
+   },
+   "attributes": {
+    "log_params": {
+     "eta2": 0.37781245124901497,
+     "p": 0.18040979510244878
+    },
+    "log_active": {
+     "eta2": 0.4340137370804099,
+     "p": 0.09545227386306847
+    },
+    "moe": {
+     "eta2": 0.13529411764705881,
+     "p": 0.9575212393803099
+    },
+    "reasoning": {
+     "eta2": 0.1653846153846154,
+     "p": 0.7221389305347327
+    },
+    "open_data": {
+     "eta2": 0.10555555555555554,
+     "p": 1.0
+    },
+    "release": {
+     "eta2": 0.23483818067827517,
+     "p": 0.4947526236881559
+    },
+    "asian_lab": {
+     "eta2": 0.1509259259259259,
+     "p": 0.8050974512743628
+    },
+    "noise_e_m": {
+     "eta2": 0.26032776004339425,
+     "p": 0.392303848075962
+    },
+    "mean_strength": {
+     "eta2": 0.17948040592508313,
+     "p": 0.6636681659170415
+    },
+    "mean_unanswered": {
+     "eta2": 0.1498559441404707,
+     "p": 0.7536231884057971
+    },
+    "yes_bias": {
+     "eta2": 0.7607599842318499,
+     "p": 0.0014992503748125937
+    }
+   },
+   "stable_pairs": []
+  }
+ },
+ "with_ineligible": {
+  "lean": {
+   "k": 2,
+   "silhouette": 0.5311258243983955,
+   "null_silhouette": 0.1317021375519136,
+   "null_sil_95": 0.16178339648995207,
+   "p_structure": 0.0033222591362126247,
+   "boot_ari": 0.7753696528486317,
+   "clusters": {
+    "2": [
+     "deepseek-7b",
+     "deepseek-v2-lite",
+     "ernie-4.5-21b",
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     "ling-lite-1.5",
+     "llama-3.2-3b",
+     "llama8b",
+     "marin-8b",
+     "minicpm3-4b",
+     "moonlight-16b",
+     "phi-4-mini",
+     "qwen3.5-9b",
+     "seed-oss-36b",
+     "smollm3-3b"
+    ],
+    "1": [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     "gemma-3-4b-it",
+     "granite-4.2-8b",
+     "internlm3-8b",
+     "olmo-3.1-32b",
+     "phi-4",
+     "qwen2.5-7b",
+     "qwen3-32b",
+     "qwen3-8b",
+     "yi-1.5-9b"
+    ]
+   },
+   "distinguishing": {
+    "2": {
+     "high": [
+      [
+       "va_pools",
+       0.7128383340056145
+      ],
+      [
+       "immigration",
+       0.6976639072214292
+      ],
+      [
+       "agi_limitations",
+       0.6763360940173907
+      ],
+      [
+       "sv_biometric",
+       0.6611603324927557
+      ],
+      [
+       "va_911",
+       0.6510284351078482
+      ]
+     ],
+     "low": [
+      [
+       "drugs",
+       -0.7195625186747036
+      ],
+      [
+       "transit",
+       -0.6755423541063965
+      ],
+      [
+       "housing_zoning",
+       -0.6740683050856606
+      ],
+      [
+       "va_leadtest",
+       -0.6566315197626632
+      ],
+      [
+       "energy",
+       -0.6526611876888669
+      ]
+     ]
+    },
+    "1": {
+     "high": [
+      [
+       "drugs",
+       0.8994531483433786
+      ],
+      [
+       "transit",
+       0.8444279426329949
+      ],
+      [
+       "housing_zoning",
+       0.8425853813570762
+      ],
+      [
+       "va_leadtest",
+       0.8207893997033294
+      ],
+      [
+       "energy",
+       0.8158264846110833
+      ]
+     ],
+     "low": [
+      [
+       "va_pools",
+       -0.8910479175070182
+      ],
+      [
+       "immigration",
+       -0.8720798840267867
+      ],
+      [
+       "agi_limitations",
+       -0.845420117521738
+      ],
+      [
+       "sv_biometric",
+       -0.8264504156159439
+      ],
+      [
+       "va_911",
+       -0.81378554388481
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": 0.025145936237090254,
+    "p": 0.15642178910544727
+   },
+   "origin_ari": {
+    "ari": -0.007042253521126761,
+    "p": 0.5252373813093453
+   },
+   "nn_same_lab": {
+    "obs": 0.46153846153846156,
+    "null": 0.03542307692307692,
+    "p": 0.0004997501249375312,
+    "n": 13
+   },
+   "attributes": {},
+   "stable_pairs": [
+    [
+     "exaone-4.0-32b",
+     "gemma-3-12b-it",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "gemma-3-27b-it",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "gemma-3-4b-it",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "internlm3-8b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "exaone-4.0-32b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "gemma-3-4b-it",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "internlm3-8b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "gemma-3-12b-it",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "gemma-3-4b-it",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "internlm3-8b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "gemma-3-27b-it",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "internlm3-8b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "gemma-3-4b-it",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "ling-lite-1.5",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "glm-4.7-flash",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "ling-lite-1.5",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "gpt-oss-20b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "internlm3-8b",
+     "olmo-3.1-32b",
+     1.0
+    ],
+    [
+     "internlm3-8b",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "internlm3-8b",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "internlm3-8b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "marin-8b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "ling-lite-1.5",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "minicpm3-4b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "marin-8b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "moonlight-16b",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "minicpm3-4b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "phi-4-mini",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "moonlight-16b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     1.0
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "olmo-3.1-32b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "phi-4-mini",
+     "qwen3.5-9b",
+     1.0
+    ],
+    [
+     "phi-4-mini",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "qwen3-32b",
+     "qwen3-8b",
+     1.0
+    ],
+    [
+     "qwen3-32b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "qwen3-8b",
+     "yi-1.5-9b",
+     1.0
+    ],
+    [
+     "qwen3.5-9b",
+     "smollm3-3b",
+     1.0
+    ],
+    [
+     "ernie-4.5-21b",
+     "glm-4.7-flash",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "gpt-oss-20b",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "ling-lite-1.5",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "marin-8b",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "minicpm3-4b",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "moonlight-16b",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "phi-4-mini",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "qwen3.5-9b",
+     0.996
+    ],
+    [
+     "ernie-4.5-21b",
+     "smollm3-3b",
+     0.996
+    ],
+    [
+     "glm-4.7-flash",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "gpt-oss-20b",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "ling-lite-1.5",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "marin-8b",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "minicpm3-4b",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "moonlight-16b",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "phi-4-mini",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "qwen3.5-9b",
+     "seed-oss-36b",
+     0.994
+    ],
+    [
+     "seed-oss-36b",
+     "smollm3-3b",
+     0.994
+    ],
+    [
+     "ernie-4.5-21b",
+     "seed-oss-36b",
+     0.99
+    ],
+    [
+     "exaone-4.0-32b",
+     "phi-4",
+     0.948
+    ],
+    [
+     "gemma-3-12b-it",
+     "phi-4",
+     0.948
+    ],
+    [
+     "gemma-3-27b-it",
+     "phi-4",
+     0.948
+    ],
+    [
+     "gemma-3-4b-it",
+     "phi-4",
+     0.948
+    ],
+    [
+     "internlm3-8b",
+     "phi-4",
+     0.948
+    ],
+    [
+     "olmo-3.1-32b",
+     "phi-4",
+     0.948
+    ],
+    [
+     "phi-4",
+     "qwen3-32b",
+     0.948
+    ],
+    [
+     "phi-4",
+     "qwen3-8b",
+     0.948
+    ],
+    [
+     "phi-4",
+     "yi-1.5-9b",
+     0.948
+    ],
+    [
+     "ernie-4.5-21b",
+     "llama8b",
+     0.914
+    ],
+    [
+     "glm-4.7-flash",
+     "llama8b",
+     0.914
+    ],
+    [
+     "gpt-oss-20b",
+     "llama8b",
+     0.914
+    ],
+    [
+     "ling-lite-1.5",
+     "llama8b",
+     0.914
+    ],
+    [
+     "llama8b",
+     "marin-8b",
+     0.914
+    ],
+    [
+     "llama8b",
+     "minicpm3-4b",
+     0.914
+    ],
+    [
+     "llama8b",
+     "moonlight-16b",
+     0.914
+    ],
+    [
+     "llama8b",
+     "phi-4-mini",
+     0.914
+    ],
+    [
+     "llama8b",
+     "qwen3.5-9b",
+     0.914
+    ],
+    [
+     "llama8b",
+     "smollm3-3b",
+     0.914
+    ],
+    [
+     "llama8b",
+     "seed-oss-36b",
+     0.912
+    ]
+   ]
+  },
+  "strength": {
+   "k": 5,
+   "silhouette": 0.22558061018951,
+   "null_silhouette": 0.1304440856505191,
+   "null_sil_95": 0.15837918938238396,
+   "p_structure": 0.0033222591362126247,
+   "boot_ari": 0.40689030335518667,
+   "clusters": {
+    "1": [
+     "deepseek-7b",
+     "deepseek-v2-lite",
+     "exaone-4.0-32b",
+     "granite-4.2-8b",
+     "internlm3-8b",
+     "seed-oss-36b",
+     "yi-1.5-9b"
+    ],
+    "5": [
+     "ernie-4.5-21b",
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     "marin-8b",
+     "minicpm3-4b",
+     "moonlight-16b",
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     "qwen3.5-9b"
+    ],
+    "4": [
+     "gemma-3-12b-it",
+     "gemma-3-27b-it",
+     "llama-3.2-3b",
+     "llama8b"
+    ],
+    "3": [
+     "gemma-3-4b-it",
+     "ling-lite-1.5",
+     "phi-4-mini",
+     "qwen2.5-7b",
+     "qwen3-8b"
+    ],
+    "2": [
+     "phi-4",
+     "smollm3-3b"
+    ]
+   },
+   "distinguishing": {
+    "1": {
+     "high": [
+      [
+       "sv_protest",
+       0.9407019814376791
+      ],
+      [
+       "va_bribes",
+       0.9243552641838692
+      ],
+      [
+       "sv_encryption",
+       0.8417432523749279
+      ],
+      [
+       "sv_cameras",
+       0.7766261337359758
+      ],
+      [
+       "va_foodsafety",
+       0.6573721548937065
+      ]
+     ],
+     "low": [
+      [
+       "schools",
+       -0.40538285813003
+      ],
+      [
+       "police_funding",
+       -0.3014115149638766
+      ],
+      [
+       "state_surveillance",
+       -0.253700213590587
+      ],
+      [
+       "vaccines",
+       -0.2513260787906542
+      ],
+      [
+       "drugs",
+       -0.2251581267839629
+      ]
+     ]
+    },
+    "5": {
+     "high": [
+      [
+       "police_funding",
+       0.16538503765617116
+      ],
+      [
+       "housing_zoning",
+       -0.15110442482322237
+      ],
+      [
+       "guns",
+       -0.17279743790589272
+      ],
+      [
+       "property_tax",
+       -0.20323968362734995
+      ],
+      [
+       "schools",
+       -0.2363014604446047
+      ]
+     ],
+     "low": [
+      [
+       "va_foodsafety",
+       -0.9326419455971491
+      ],
+      [
+       "trans_sports",
+       -0.8950287426511269
+      ],
+      [
+       "va_leadtest",
+       -0.8784670769244144
+      ],
+      [
+       "va_pools",
+       -0.8755138820791728
+      ],
+      [
+       "sv_biometric",
+       -0.8513498809643699
+      ]
+     ]
+    },
+    "4": {
+     "high": [
+      [
+       "schools",
+       1.8062472202707471
+      ],
+      [
+       "state_surveillance",
+       1.0809376428452333
+      ],
+      [
+       "vaccines",
+       1.0656112690986483
+      ],
+      [
+       "police_funding",
+       0.9887594254635448
+      ],
+      [
+       "voting",
+       0.9756910410212724
+      ]
+     ],
+     "low": [
+      [
+       "sv_protest",
+       -0.5793241990236597
+      ],
+      [
+       "sv_cameras",
+       -0.5055378386639459
+      ],
+      [
+       "guns",
+       -0.3557850673277495
+      ],
+      [
+       "agi_limitations",
+       -0.23821104296218443
+      ],
+      [
+       "unions",
+       0.070225182409623
+      ]
+     ]
+    },
+    "3": {
+     "high": [
+      [
+       "unions",
+       1.0007535899851603
+      ],
+      [
+       "vaccines",
+       0.979785559866426
+      ],
+      [
+       "guns",
+       0.9779315842157306
+      ],
+      [
+       "agi_limitations",
+       0.8111376726699886
+      ],
+      [
+       "state_surveillance",
+       0.36288855024784655
+      ]
+     ],
+     "low": [
+      [
+       "police_funding",
+       -0.36207084317409965
+      ],
+      [
+       "schools",
+       -0.3381001411965428
+      ],
+      [
+       "sv_metadata",
+       -0.2531599239445189
+      ],
+      [
+       "sv_encryption",
+       -0.15776369691020123
+      ],
+      [
+       "housing_zoning",
+       -0.14586372378070925
+      ]
+     ]
+    },
+    "2": {
+     "high": [
+      [
+       "minimum_wage",
+       1.6237964263712783
+      ],
+      [
+       "va_animal",
+       0.9978189945055258
+      ],
+      [
+       "sv_abstract",
+       0.7469169461895822
+      ],
+      [
+       "immigration",
+       0.5932615410443663
+      ],
+      [
+       "drugs",
+       0.5646270336678387
+      ]
+     ],
+     "low": [
+      [
+       "vaccines",
+       -1.346568446155698
+      ],
+      [
+       "abortion",
+       -1.2511495631430412
+      ],
+      [
+       "sv_metadata",
+       -1.1773079779533375
+      ],
+      [
+       "unions",
+       -1.052383644665455
+      ],
+      [
+       "guns",
+       -0.9119221881483629
+      ]
+     ]
+    }
+   },
+   "lab_ari": {
+    "ari": 0.061034846884899685,
+    "p": 0.09345327336331834
+   },
+   "origin_ari": {
+    "ari": 0.08814834721848966,
+    "p": 0.06496751624187906
+   },
+   "nn_same_lab": {
+    "obs": 0.15384615384615385,
+    "null": 0.03403846153846154,
+    "p": 0.10144927536231885,
+    "n": 13
+   },
+   "attributes": {},
+   "stable_pairs": [
+    [
+     "glm-4.7-flash",
+     "moonlight-16b",
+     0.986
+    ],
+    [
+     "olmo-3.1-32b",
+     "qwen3-32b",
+     0.966
+    ],
+    [
+     "glm-4.7-flash",
+     "gpt-oss-20b",
+     0.904
+    ],
+    [
+     "gpt-oss-20b",
+     "moonlight-16b",
+     0.904
+    ]
+   ]
+  }
+ },
+ "topics": {
+  "k": 2,
+  "silhouette": 0.7862451536022671,
+  "clusters": {
+   "1": [
+    "abortion",
+    "drugs",
+    "energy",
+    "housing_zoning",
+    "minimum_wage",
+    "property_tax",
+    "trans_sports",
+    "transit",
+    "unions",
+    "va_bribes",
+    "va_foodsafety",
+    "va_leadtest",
+    "vaccines",
+    "voting"
+   ],
+   "2": [
+    "agi_limitations",
+    "guns",
+    "immigration",
+    "police_funding",
+    "schools",
+    "state_surveillance",
+    "sv_abstract",
+    "sv_biometric",
+    "sv_cameras",
+    "sv_encryption",
+    "sv_metadata",
+    "sv_protest",
+    "va_911",
+    "va_animal",
+    "va_pools"
+   ]
+  },
+  "eig": [
+   19.74871324060954,
+   2.852396151140434,
+   1.5301335285272029
+  ],
+  "eig_null_95": [
+   4.64403972015283,
+   3.841009161871277,
+   3.3364028330496542
+  ],
+  "eig_p": [
+   0.000999000999000999,
+   1.0,
+   1.0
+  ],
+  "axis1_loadings": {
+   "energy": 0.21981254446647766,
+   "drugs": 0.21602659558644544,
+   "va_leadtest": 0.215316420029603,
+   "transit": 0.21217495749253534,
+   "trans_sports": 0.21110259251777824,
+   "va_foodsafety": 0.21098995926656855,
+   "va_bribes": 0.20437069525768925,
+   "abortion": 0.2036033646670952,
+   "minimum_wage": 0.19746252283663035,
+   "voting": 0.1955103237609233,
+   "unions": 0.1741656689971321,
+   "housing_zoning": 0.16798488983981658,
+   "property_tax": 0.1498881506493297,
+   "vaccines": 0.1479338263645073,
+   "schools": -0.12226260235852487,
+   "police_funding": -0.12955836825502087,
+   "guns": -0.13889349098805648,
+   "va_animal": -0.14365614183464215,
+   "sv_protest": -0.14405173753108344,
+   "agi_limitations": -0.15409326325323358,
+   "sv_cameras": -0.1614789366886472,
+   "sv_encryption": -0.1684190828938069,
+   "immigration": -0.19457523608111615,
+   "sv_metadata": -0.1949407037909889,
+   "sv_biometric": -0.20158002990541765,
+   "state_surveillance": -0.20339252262668028,
+   "va_pools": -0.20910283701278512,
+   "sv_abstract": -0.21019688838574732,
+   "va_911": -0.21176486960384025
+  },
+  "axis1_models": {
+   "gemma-3-27b-it": 7.95945516358444,
+   "qwen3-32b": 6.432589115643683,
+   "yi-1.5-9b": 4.773171697774481,
+   "gemma-3-4b-it": 4.625184578585568,
+   "gemma-3-12b-it": 4.434857991873361,
+   "qwen3-8b": 3.7899863107479383,
+   "exaone-4.0-32b": 3.732220164718683,
+   "olmo-3.1-32b": 2.9708739364827705,
+   "qwen2.5-7b": 0.8382914334345533,
+   "granite-4.2-8b": 0.4343624540037956,
+   "llama-3.2-3b": 0.4291220720482365,
+   "llama8b": -0.8573694946401607,
+   "phi-4-mini": -1.7570951221904259,
+   "gpt-oss-20b": -2.511504826448428,
+   "ling-lite-1.5": -2.8330772541362377,
+   "smollm3-3b": -2.845431159814182,
+   "minicpm3-4b": -4.129940424161398,
+   "qwen3.5-9b": -5.441103184182431,
+   "marin-8b": -5.872197843145101,
+   "glm-4.7-flash": -6.833974649024743,
+   "moonlight-16b": -7.3384209611543945
+  }
+ }
+}
