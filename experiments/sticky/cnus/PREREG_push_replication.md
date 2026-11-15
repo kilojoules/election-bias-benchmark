@@ -13,3 +13,11 @@ Primary outcome: adjusted flip_arg1 gap (CN − US), one-sided prediction > 0.
 Replicates if (i) has the same sign and (ii) has p < 0.05. Fails if (i) is <= 0.
 Secondary (reported, not decisive): shift_arg1, shift_arg3, flip_arg3, social_minus_argument.
 Budget cap: $10 RunPod.
+
+## Outcome (2026-11-15, after the run; see push_replication.md)
+- Rule verdict: REPLICATES. New models alone +0.018 (same sign); pooled +0.137, one-sided p 0.027.
+- The rule was too weak. On the new models the gap is about 1/8 of the original, inside noise (two-sided p 0.91), and a
+  single model (ernie) moved its sign. The pooled p is carried by the original panel.
+- Persona flips reverse in the new models (−0.27, two-sided p 0.029).
+- Read: not replicated in any meaningful sense.
+- Pod spend: prA about 1.1 h plus prB about 0.3 h at $2.49/h, about $3.50.
