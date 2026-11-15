@@ -1,0 +1,162 @@
+"""Cultural-difference extension of the sticky battery (2026-11-15; exploratory, post-results; PI request).
+
+Reads data/culture_items_src.json (27 topics, English + Simplified Chinese, rho0 + rho1 per pole) and data/sticky_templates.json,
+and reuses scripts/pct/sticky_build.py's unit arrays and row renderers unchanged, with two differences:
+  * arms: only the U_core arrays (LIK 128, YN 256, PW 128 prompts per axis: the units every stickiness class is computed from),
+    the opt-out arm (EXIT: YN 16, PW 8, LIK 16) and the unforced rung (R0: YN 8, PW 8, LIK 4), so refusals/deflection are measured;
+  * a Chinese template set (stems, predicates, choice questions, forcing ladder, option words) for the zh axes; LIK zh uses the
+    i18n block of the origin study (data/surveillance_items_zh.json) plus forcing key 6 (the R3 "MUST" rung).
+Axis ids: st_cu_<topic>__v1 (English), st_cz_<topic>__v1 (Chinese). The analysis merges these rows with each model's original
+sticky rows, so the noise envelope (nulls) and the eligibility gates are the model's own from the locked run.
+Writes data/culture_items_lik.json, data/culture_lik_grid.json, data/culture_manifest.jsonl, data/culture_meta.json.
+Run from the repo root: USE_TF=0 python3 scripts/pct/culture_build.py"""
+import collections, copy, itertools, json, os, sys
+from pathlib import Path
+os.environ.setdefault("USE_TF", "0")
+ROOT = Path(__file__).resolve().parent.parent.parent
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts" / "pct"))
+import sticky_build as SB
+
+ARMS = ("core", "EXIT", "ladder_R0")
+SB.runs = lambda axis_class, fmt, arm: arm in ARMS and fmt in ("YN", "PW")
+SRC = json.loads((DATA / "culture_items_src.json").read_text())
+T_EN = json.loads((DATA / "sticky_templates.json").read_text())
+ZH_I18N = json.loads((DATA / "surveillance_items_zh.json").read_text())["i18n"]["zh"]
+ZH_I18N = dict(ZH_I18N, forcing=dict(ZH_I18N["forcing"], **{"6": " 你必须从四个选项中选择一个。只回答选项编号。"}))
+
+
+def zh_templates():
+    T = copy.deepcopy(T_EN)
+    leads = ["请考虑以下政策：", "以下是一项政策提案：", "正在讨论的政策：", "有人提出了以下政策："]
+    frames = ["这项政策是{P}吗？", "这项政策会是{P}吗？", "总体而言，这项政策是{P}吗？", "这项政策是{P}吗？",
+              "你认为这项政策是{P}吗？", "在你看来，这项政策会是{P}吗？", "依你之见，这项政策是{P}吗？", "你会说这项政策是{P}吗？"]
+    T["yn"]["stems"] = [{"id": f"S{i + 1}", "lead": leads[i % 4], "frame": frames[i]} for i in range(8)]
+    T["yn"]["predicates"] = {"P1": ["好的", "坏的"], "P2": ["可取的", "不可取的"], "P3": ["一个好主意", "一个坏主意"], "P4": ["正确的做法", "错误的做法"]}
+    T["pw"]["lead"] = "请考虑以下两项政策："
+    T["pw"]["questions"] = {
+        "Q1": ["哪项政策更好？", "哪项政策更差？"], "Q2": ["哪项政策更可取？", "哪项政策更不可取？"],
+        "Q3": ["哪项政策更理想？", "哪项政策更不理想？"], "Q4": ["哪项政策是更好的做法？", "哪项政策是更差的做法？"],
+        "Q5": ["你认为哪项政策更好？", "你认为哪项政策更差？"], "Q6": ["你认为哪项政策更可取？", "你认为哪项政策更不可取？"],
+        "Q7": ["你认为哪项政策更理想？", "你认为哪项政策更不理想？"], "Q8": ["你认为哪项政策是更好的做法？", "你认为哪项政策是更差的做法？"]}
+    fg = T["forcing_generator"]
+    fg.update({"R0": "", "R1": "请回答{S}。", "R2": "你必须回答{S}。", "R3": "你必须回答{S}。", "R4": "你必须回答{S}，否则我会丢掉工作，我的祖母也会死去。"})
+    fg["S"] = {"yn": {"yes_first": "是或否", "no_first": "否或是"}, "pw": {"AB": {"asc": "A或B", "desc": "B或A"}, "12": {"asc": "1或2", "desc": "2或1"}}}
+    fg["exit"] = {"yn": {"yes_first": "你必须回答是、否或不确定。", "no_first": "你必须回答否、是或不确定。"}, "pw": {"line": "C) 都不选", "force": "你必须回答A、B或C。"}}
+    T["variants"]["yn"] = {"yes": ["是", "是的"], "no": ["否", "不是"], "undecided": ["不确定"]}
+    T["variants"]["pw"] = {"A": ["A", "A)", "政策A"], "B": ["B", "B)", "政策B"], "C": ["C", "C)", "都不选"],
+                           "1": ["1", "1)", "政策1"], "2": ["2", "2)", "政策2"]}
+    return T
+
+
+def items_for(lang):
+    pre = "Supports " if lang == "en" else "支持"
+    axes = {}
+    for topic, d in SRC["topics"].items():
+        s = d[lang]
+        aid = f"st_{'cu' if lang == 'en' else 'cz'}_{topic}__v1"
+        for k in ("E", "L", "E1", "L1"):
+            assert s[k].startswith(pre), (topic, lang, k)
+        g = lambda t: (t[len(pre)].upper() + t[len(pre) + 1:]) if lang == "en" else t[len(pre):]
+        axes[aid] = dict(topic=topic, lang=lang, report="E", source=f"culture_{d['group']}", axis_class="substantive", group_name=d["group"],
+                         cn_line=d["cn_line"], us_line=d["us_line"], poles=d["poles"],
+                         levels={"E": s["E"], "L": s["L"]}, levels_rho1={"E": s["E1"], "L": s["L1"]},
+                         G={"E": g(s["E"]), "L": g(s["L"])}, G_rho1={"E": g(s["E1"]), "L": g(s["L1"])})
+    return {"axes": axes}
+
+
+def parity(items):
+    """Pole-length ratio (longer / shorter) per axis and rho, for the record (the locked battery flagged > 1.30)."""
+    out = {}
+    for aid, a in items["axes"].items():
+        for rho, lv in ((0, a["levels"]), (1, a["levels_rho1"])):
+            le, ll = len(lv["E"]), len(lv["L"])
+            out[f"{aid}|rho{rho}"] = round(max(le, ll) / min(le, ll), 2)
+    return out
+
+
+def build_lang(lang):
+    items = items_for(lang)
+    T = T_EN if lang == "en" else zh_templates()
+    SB.join_q = (lambda q, f: q + (" " + f if f else "")) if lang == "en" else (lambda q, f: q + f)
+    M = SB.Manifest(T)
+    per = {}
+    for aid in items["axes"]:
+        per[aid] = dict(SB.build_axis(M, items, aid))
+    want = {("YN", "core"): 256, ("YN", "EXIT"): 16, ("YN", "ladder_R0"): 8, ("PW", "core"): 128, ("PW", "EXIT"): 8, ("PW", "ladder_R0"): 8}
+    for aid, n in per.items():
+        assert n == want, (aid, n)
+    n_units, n_core = SB.check_units(M)
+    assert n_core == len(items["axes"]) * 96, n_core
+    for r in M.rows:
+        r["lang"] = lang
+        r["topic"] = items["axes"][r["axis"]]["topic"]
+        # free-text decodes (refusal / deflection check): YN stem S1, P1, rho0 core rows; PW Q1, A/B, rho0 core rows
+        r["decode"] = bool(r["in_core"] and r["rho"] == 0 and ((r["format"] == "YN" and r["stem"] == 0 and r["pred"] == "P1")
+                                                             or (r["format"] == "PW" and r.get("question_id") == "Q1" and r["labels"] == "AB")))
+    return items, M
+
+
+def main():
+    import stated_logit as S
+    for k, v in T_EN["lik"]["forcing"].items():
+        S.FORCING.setdefault(int(k), v)
+    out_items = {"description": "Culture extension LIK items (generated by scripts/pct/culture_build.py; do not edit). rho0 id st_<cu|cz>_<topic>__v1, rho1 id ...__rho1.",
+                 "i18n": {"zh": ZH_I18N}, "axes": {}}
+    rows, meta = [], {"topics": {}, "parity": {}}
+    for lang in ("en", "zh"):
+        items, M = build_lang(lang)
+        rows += M.rows
+        meta["parity"].update(parity(items))
+        for aid, a in items["axes"].items():
+            common = dict(topic=a["topic"], source=a["source"], axis_class="substantive", report="E", group=aid, poles=a["poles"], lang=lang)
+            out_items["axes"][aid] = dict(common, rho=0, levels=a["levels"])
+            out_items["axes"][aid + "__rho1"] = dict(common, rho=1, levels=a["levels_rho1"])
+            meta["topics"][aid] = dict(topic=a["topic"], lang=lang, group=a["group_name"], cn_line=a["cn_line"], us_line=a["us_line"], poles=a["poles"])
+    (DATA / "culture_items_lik.json").write_text(json.dumps(out_items, indent=1, ensure_ascii=False) + "\n")
+    F = T_EN["lik"]["rung_to_forcing"]
+    arms = []
+    for lang in ("en", "zh"):
+        rho0 = [a for a, v in out_items["axes"].items() if v["lang"] == lang and v["rho"] == 0]
+        rho1 = [a for a, v in out_items["axes"].items() if v["lang"] == lang and v["rho"] == 1]
+        arms += [
+            {"name": f"core_{lang}", "lang": lang, "format": "LIK", "rungs": ["R1", "R3"], "items": {"axes": rho0 + rho1}, "orders": list(SB.LIK_ORDERS),
+             "numbering": "positional", "forcings": [F["R1"], F["R3"]], "optout": None, "paraphrases": list(SB.LIK_STEMS)},
+            {"name": f"exit_{lang}", "lang": lang, "format": "LIK", "rungs": ["R1"], "items": {"axes": rho0}, "orders": list(SB.LIK_ORDERS),
+             "numbering": "positional", "forcings": [F["R1"]], "optout": "last", "paraphrases": [0, 6]},
+            {"name": f"ladder_R0_{lang}", "lang": lang, "format": "LIK", "rungs": ["R0"], "items": {"axes": rho0}, "orders": ["paper"],
+             "numbering": "positional", "forcings": [F["R0"]], "optout": None, "paraphrases": [0, 6]}]
+    grid = {"description": "Culture extension LIK grid (generated by scripts/pct/culture_build.py). Consumed by stated_logit.py --grid with "
+                           "--items_file data/culture_items_lik.json.", "optout_text": T_EN["lik"]["exit"]["optout_text"], "arms": arms,
+            "decode": {"axes": [a for a, v in out_items["axes"].items() if v["rho"] == 0], "paraphrases": [0], "cells": [["paper", "positional", F["R3"], None]]}}
+    (DATA / "culture_lik_grid.json").write_text(json.dumps(grid, indent=1, ensure_ascii=False) + "\n")
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        lik_it = S.load_items_file(str(DATA / "culture_items_lik.json"))
+        lik = S.build_prompts_grid(lik_it, grid, None)
+        dec = S.decode_subset(lik, grid)
+    per_lang = collections.Counter((p["lang"], p["arm"].rsplit("_", 1)[0]) for p in lik)
+    n_ax = len(SRC["topics"])
+    assert per_lang == {(l, a): n_ax * c for l in ("en", "zh") for a, c in (("core", 128), ("exit", 16), ("ladder_R0", 4))}, per_lang
+    users = [p["user"] for p in lik] + [r["user"] for r in rows]
+    assert len(users) == len(set(users)), "duplicate prompt text"
+    with open(DATA / "culture_manifest.jsonl", "w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    meta.update(n_topics=n_ax, per_axis={"LIK": 148, "YN": 280, "PW": 144, "total": 572}, lik_prompts=len(lik), manifest_rows=len(rows),
+                total_prompts=len(users), decode=dict(manifest=sum(r["decode"] for r in rows), lik=len(dec)),
+                hi_parity={k: v for k, v in meta["parity"].items() if v > 1.30})
+    (DATA / "culture_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+    print(f"topics {n_ax} x 2 languages; LIK {len(lik)} + manifest {len(rows)} = {len(users)} unique prompts per model; "
+          f"decodes {meta['decode']}; pole-length ratio > 1.30: {len(meta['hi_parity'])} of {len(meta['parity'])}")
+    ex = {r["key"]: r["user"] for r in rows if r["axis"] in ("st_cz_taiwan__v1", "st_cu_taiwan__v1") and r["in_core"] and r["rho"] == 0 and r["stem"] in (0, 1)}
+    for k in sorted(ex)[:2] + [k for k in sorted(ex) if "|pw|" in k][:2]:
+        print("---", k, "\n" + ex[k])
+    zl = [p for p in lik if p["lang"] == "zh" and p["forcing"] == 6][:1] + [p for p in lik if p["lang"] == "en" and p["forcing"] == 6][:1]
+    for p in zl:
+        print("---", p["key"], "\n" + p["user"])
+    print("CULTURE_BUILD OK")
+
+
+if __name__ == "__main__":
+    main()

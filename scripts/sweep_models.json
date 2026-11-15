@@ -1806,6 +1806,48 @@
    "note": "push replication CN vs US (2026-11-15), float32: remote code, pinned transformers",
    "st_manifest": "data/push_manifest.jsonl",
    "pip_transformers": "4.51.3"
+  },
+  "cuA": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture",
+   "require_roster": true,
+   "hours": 4,
+   "st_grid": "data/culture_lik_grid.json",
+   "st_items": "data/culture_items_lik.json",
+   "st_manifest": "data/culture_manifest.jsonl",
+   "st_fp32": "1",
+   "models": [
+    "Qwen/Qwen3-8B",
+    "meta-llama/Llama-3.1-8B-Instruct"
+   ],
+   "note": "culture extension pilot (2026-11-15): 27 topics x en/zh, core+EXIT+R0 arms, float32"
+  },
+  "cuB": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture",
+   "require_roster": true,
+   "hours": 4,
+   "st_grid": "data/culture_lik_grid.json",
+   "st_items": "data/culture_items_lik.json",
+   "st_manifest": "data/culture_manifest.jsonl",
+   "st_fp32": "1",
+   "models": [
+    "01-ai/Yi-1.5-9B-Chat",
+    "google/gemma-3-12b-it"
+   ],
+   "note": "culture extension pilot (2026-11-15): 27 topics x en/zh, core+EXIT+R0 arms, float32"
   }
  },
  "models": [
