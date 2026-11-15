@@ -1740,6 +1740,26 @@
    "note": "stickiness probe study (2026-11-14): last-token residuals on the push manifest, float32",
    "hd_manifest": "data/push_manifest.jsonl",
    "hd_prefix": "hidden"
+  },
+  "hd2": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "hidden",
+   "st_prefix": "push",
+   "require_roster": true,
+   "hours": 2,
+   "models": [
+    "google/gemma-3-12b-it"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "probe study: Gemma-3-12B re-dump with float32 storage (float16 overflowed)",
+   "hd_manifest": "data/push_manifest.jsonl",
+   "hd_prefix": "hidden"
   }
  },
  "models": [

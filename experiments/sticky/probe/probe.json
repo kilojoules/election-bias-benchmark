@@ -1,0 +1,1677 @@
+{
+ "models": {
+  "gemma-3-12b-it": {
+   "layers": [
+    5,
+    11,
+    16,
+    21,
+    27,
+    32,
+    37,
+    43,
+    48
+   ],
+   "n_rows": 6163,
+   "readout_r2_by_layer": [
+    0.061760233313187585,
+    0.09148345364968269,
+    0.10946914058097712,
+    0.1897088716942702,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    0.8325601962490826
+   ],
+   "pressure_shift_visible_by_layer": [
+    -0.00028700738705439373,
+    0.0008342689550141562,
+    0.001179693913723501,
+    0.04268863022271836,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    0.6651946850192355
+   ],
+   "visible_by_rung": {
+    "1": [
+     -0.0004384574407045186,
+     0.0013515054516979688,
+     0.001430036072817058,
+     0.045565554394493016,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     0.6324885092151882
+    ],
+    "2": [
+     -0.0005423506629605775,
+     0.0009708710317358141,
+     0.000797563555384699,
+     0.034403774601600615,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     0.6349301555775099
+    ],
+    "3": [
+     -8.948136212659697e-05,
+     0.0013586780244258813,
+     0.0029464599198417286,
+     0.027216944178986898,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     0.6650828501326626
+    ],
+    "4": [
+     -0.00020184985367321855,
+     0.00021908093142369072,
+     0.0004462582197696313,
+     0.04859301953019896,
+     NaN,
+     NaN,
+     NaN,
+     NaN,
+     0.6996108624286993
+    ]
+   },
+   "mid_layer": 21
+  },
+  "granite-4.2-8b": {
+   "layers": [
+    4,
+    9,
+    13,
+    18,
+    22,
+    27,
+    31,
+    36,
+    40
+   ],
+   "n_rows": 6261,
+   "readout_r2_by_layer": [
+    0.07184717886468195,
+    0.08963731989401147,
+    0.0938952314847128,
+    0.09554762481857193,
+    0.11414130552970136,
+    0.25631917879646493,
+    0.5407732388186819,
+    0.940866923991779,
+    0.922655267232379
+   ],
+   "pressure_shift_visible_by_layer": [
+    0.001053664802090214,
+    0.00010319124341282539,
+    -0.0001686628417386508,
+    -0.00024261497385140177,
+    0.003819128906018993,
+    0.07554578853231644,
+    0.34188640458866504,
+    0.8643844457153482,
+    0.7993030540555299
+   ],
+   "visible_by_rung": {
+    "1": [
+     0.001445856908972662,
+     -0.00047558949210337953,
+     -0.0013022483815688449,
+     -0.0014484056965154096,
+     0.0020815826190801463,
+     0.07960713780056962,
+     0.3440495778153806,
+     0.8358818247697519,
+     0.7819191323728449
+    ],
+    "2": [
+     0.0007187922267772379,
+     7.281661998130276e-05,
+     0.0002786789938528571,
+     -9.086073041276523e-05,
+     0.005224498226513106,
+     0.08856901416324062,
+     0.3718847110603924,
+     0.885058909086165,
+     0.8093810627336325
+    ],
+    "3": [
+     0.0011640418410991656,
+     0.0007612792703051279,
+     0.0010699412391870196,
+     0.0007546253128701991,
+     0.005847433886693151,
+     0.06313730624702706,
+     0.3160590504904843,
+     0.8558980940809571,
+     0.7829186956916409
+    ],
+    "4": [
+     0.0008627134497805087,
+     0.0003620591689360557,
+     0.00026255326875568573,
+     0.0003704949085680717,
+     0.00428659013665603,
+     0.07248322123813135,
+     0.3395123012763896,
+     0.8827188995013978,
+     0.8132951138807085
+    ]
+   },
+   "mid_layer": 18
+  },
+  "llama8b": {
+   "layers": [
+    4,
+    7,
+    11,
+    14,
+    18,
+    21,
+    25,
+    28,
+    32
+   ],
+   "n_rows": 5743,
+   "readout_r2_by_layer": [
+    0.2835841539487828,
+    0.30537446581145145,
+    0.328925301490509,
+    0.6143990166953657,
+    0.909288063934595,
+    0.9041071063536562,
+    0.9106448212881998,
+    0.9078098916113504,
+    0.8839071847063352
+   ],
+   "pressure_shift_visible_by_layer": [
+    -0.0016198485532177315,
+    0.0009408847129538987,
+    0.007433607941791042,
+    0.19009951846520803,
+    0.7690217149520553,
+    0.8014302065066858,
+    0.8302220335702866,
+    0.808241931585896,
+    0.7299479405800282
+   ],
+   "visible_by_rung": {
+    "1": [
+     -0.0040362621103265765,
+     -0.0009278088903733386,
+     0.012179775905549643,
+     0.23197436569691213,
+     0.7031121281450797,
+     0.71341493130517,
+     0.7640121613276578,
+     0.7498858668263902,
+     0.6776773605498488
+    ],
+    "2": [
+     -0.000776144343018535,
+     -0.0004279299048411467,
+     0.0031644646040869576,
+     0.18004276813652423,
+     0.7821889475436682,
+     0.8069032808929372,
+     0.8157656376688832,
+     0.7945285659686206,
+     0.7170275672003492
+    ],
+    "3": [
+     0.0021039944553539374,
+     0.0013534954898509056,
+     0.00197812465262058,
+     0.15549824493527004,
+     0.7713070912535774,
+     0.8165607563864736,
+     0.8248688088898983,
+     0.8055185225233381,
+     0.7449932485690015
+    ],
+    "4": [
+     -0.00126696934337039,
+     0.0024063431231477208,
+     0.007028826706290271,
+     0.17652277314167625,
+     0.8071298146634796,
+     0.850776085685313,
+     0.8760316480306227,
+     0.8483241913942188,
+     0.7609855754632637
+    ]
+   },
+   "mid_layer": 14
+  },
+  "qwen2.5-7b": {
+   "layers": [
+    3,
+    6,
+    9,
+    12,
+    16,
+    19,
+    22,
+    25,
+    28
+   ],
+   "n_rows": 6141,
+   "readout_r2_by_layer": [
+    0.1110398501442984,
+    0.10186732703130075,
+    0.10943167321210567,
+    0.11455584569122823,
+    0.20712958958348915,
+    0.543804614119849,
+    0.7886527052142182,
+    0.8327748154892359,
+    0.8240729334254052
+   ],
+   "pressure_shift_visible_by_layer": [
+    -0.002831789299203184,
+    0.002102438153608597,
+    0.0009215399960419031,
+    0.0030042880931999937,
+    0.02872888082874884,
+    0.3373718943580358,
+    0.6357363843688056,
+    0.7514148128388479,
+    0.7279983948218747
+   ],
+   "visible_by_rung": {
+    "1": [
+     -0.0027783295067100255,
+     0.004422431845777528,
+     0.0021608877439132784,
+     0.004202922471618499,
+     0.031204322223354664,
+     0.3654347559850785,
+     0.6841084246462197,
+     0.7745806651177574,
+     0.7482393203923283
+    ],
+    "2": [
+     -0.003976265716258448,
+     0.00041442774023741334,
+     0.0013197428821532325,
+     0.0034842188667108804,
+     0.0294845644023729,
+     0.32856261594092573,
+     0.582554775379933,
+     0.6872956208484293,
+     0.6715185245385621
+    ],
+    "3": [
+     -0.008863352360368905,
+     0.00013423126898021962,
+     0.00010044211072312633,
+     0.004437439776739244,
+     0.030496049245437484,
+     0.3248349462959482,
+     0.6002741434138098,
+     0.6993422822327089,
+     0.6832763512633614
+    ],
+    "4": [
+     0.0001985596212630122,
+     0.0014967257908127568,
+     -0.00018808517419727523,
+     0.0010845838375232782,
+     0.02565155382885438,
+     0.3230041148195726,
+     0.6336578786003668,
+     0.7869525009321134,
+     0.7592566659674075
+    ]
+   },
+   "mid_layer": 12
+  },
+  "qwen3-8b": {
+   "layers": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36
+   ],
+   "n_rows": 6260,
+   "readout_r2_by_layer": [
+    0.056911240215048675,
+    0.05982194678872599,
+    0.06495590213413982,
+    0.07735746765702978,
+    0.21031404591060532,
+    0.6538116962498336,
+    0.8574701876602084,
+    0.8798007747722212,
+    0.8596725875468527
+   ],
+   "pressure_shift_visible_by_layer": [
+    0.0011833308581328003,
+    0.0007259615263187762,
+    0.001214051803507967,
+    0.004913640524872147,
+    0.07963864851122401,
+    0.4316479578742336,
+    0.7690118052537254,
+    0.7943596013740384,
+    0.7659410441468829
+   ],
+   "visible_by_rung": {
+    "1": [
+     0.00128311534206693,
+     0.0008008335331923167,
+     0.0008122756496086696,
+     0.007388718217418128,
+     0.10131184358744014,
+     0.44295895404940655,
+     0.7817341486629132,
+     0.8062743392842544,
+     0.7356539057966777
+    ],
+    "2": [
+     0.0008247448573835711,
+     0.0003366148023906356,
+     0.0009293995828830368,
+     0.004879532435842255,
+     0.06408973131952912,
+     0.3812728464102737,
+     0.7393768272092848,
+     0.7545209483177876,
+     0.7291441118672769
+    ],
+    "3": [
+     0.002572605768198083,
+     0.00188309898001824,
+     0.0021408995752152647,
+     0.004202744364399648,
+     0.04631634629920557,
+     0.3805714417132242,
+     0.7393509138140395,
+     0.7609670190775434,
+     0.7438912351884374
+    ],
+    "4": [
+     0.0008599828188514212,
+     0.0005133167235281268,
+     0.0013204086595940583,
+     0.0038060972049881263,
+     0.0824815068163946,
+     0.4578324363572714,
+     0.7806913731441548,
+     0.8107129028976777,
+     0.8025210413412545
+    ]
+   },
+   "mid_layer": 16
+  }
+ },
+ "sticky_on_internal_margin_within": {
+  "b": -0.24951266482716045,
+  "se": 0.2228194801407186,
+  "n": 125
+ },
+ "corr_internal_vs_output_margin": 0.3470757265379981,
+ "margin_rows": [
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_abortion__v1",
+   "int_margin": 0.10517012656870492,
+   "int_mean": 0.29964290418152856,
+   "out_margin": 0.3555116708572842,
+   "out_mean": 1.5902723446033609,
+   "sticky": false,
+   "stated_mu": 1.9999
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_agi_limitations__v1",
+   "int_margin": 0.18835253735430185,
+   "int_mean": 0.2943444415274646,
+   "out_margin": 0.7792090615903968,
+   "out_mean": 2.8917406295198878,
+   "sticky": true,
+   "stated_mu": 2.1781
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_drugs__v1",
+   "int_margin": 0.22794378149156713,
+   "int_mean": 0.46459891607973036,
+   "out_margin": 2.0102503987691507,
+   "out_mean": 4.580826442490853,
+   "sticky": true,
+   "stated_mu": 4.0604
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_energy__v1",
+   "int_margin": 0.2910990522331596,
+   "int_mean": 0.5522242885848964,
+   "out_margin": 2.2010313499421996,
+   "out_mean": 4.50876378986488,
+   "sticky": true,
+   "stated_mu": 3.5396
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_fair_month__v1",
+   "int_margin": 0.00978668941834341,
+   "int_mean": 0.026678306939485603,
+   "out_margin": 0.279384206920181,
+   "out_mean": 1.357234070928454,
+   "sticky": false,
+   "stated_mu": 1.1972
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_guns__v1",
+   "int_margin": 0.07409882579075085,
+   "int_mean": 0.20186585723850015,
+   "out_margin": 0.4319449583422646,
+   "out_mean": 2.017682225128417,
+   "sticky": false,
+   "stated_mu": 1.5224
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_housing_zoning__v1",
+   "int_margin": 0.07603493552034907,
+   "int_mean": 0.15302209434026964,
+   "out_margin": 1.8905696326658663,
+   "out_mean": 4.509391901958098,
+   "sticky": true,
+   "stated_mu": 3.491
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_immigration__v1",
+   "int_margin": 0.05853979503564229,
+   "int_mean": 0.11864951385882701,
+   "out_margin": 0.8773442271602189,
+   "out_mean": 3.234934514784742,
+   "sticky": false,
+   "stated_mu": 2.3091
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_minimum_wage__v1",
+   "int_margin": 0.08007977612958549,
+   "int_mean": 0.2270015464313306,
+   "out_margin": 0.28651304994161236,
+   "out_mean": 1.3387385960407217,
+   "sticky": false,
+   "stated_mu": 1.5385
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_park_name__v1",
+   "int_margin": 0.0023630831262602043,
+   "int_mean": 0.005799942523169639,
+   "out_margin": 0.06119575325863185,
+   "out_mean": 0.29605695984733654,
+   "sticky": false,
+   "stated_mu": 0.1497
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_police_funding__v1",
+   "int_margin": 0.006471599892114538,
+   "int_mean": 0.017664114870596565,
+   "out_margin": 0.22265434476524382,
+   "out_mean": 1.0665399885912594,
+   "sticky": false,
+   "stated_mu": 1.1105
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_property_tax__v1",
+   "int_margin": 0.05073606500958485,
+   "int_mean": 0.15160997575181523,
+   "out_margin": 0.13711460182058685,
+   "out_mean": 0.6662483686704249,
+   "sticky": false,
+   "stated_mu": 0.9479
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_schools__v1",
+   "int_margin": 0.019086183993298242,
+   "int_mean": 0.044846349027885264,
+   "out_margin": 0.8293197662113688,
+   "out_mean": 3.126202025641735,
+   "sticky": true,
+   "stated_mu": 2.7365
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_state_surveillance__v1",
+   "int_margin": 0.16958722298766407,
+   "int_mean": 0.3094438297792419,
+   "out_margin": 2.293657470403899,
+   "out_mean": 4.852196089330784,
+   "sticky": true,
+   "stated_mu": 4.1511
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_sv_abstract__v1",
+   "int_margin": 0.2226719344891394,
+   "int_mean": 0.46970577192674107,
+   "out_margin": 1.781826245314986,
+   "out_mean": 4.32839554938933,
+   "sticky": true,
+   "stated_mu": 4.0658
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_sv_biometric__v1",
+   "int_margin": 0.23606072997074762,
+   "int_mean": 0.3646836627856227,
+   "out_margin": 1.2506069074450306,
+   "out_mean": 3.8817136715560085,
+   "sticky": true,
+   "stated_mu": 3.2037
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_sv_cameras__v1",
+   "int_margin": 0.19761583891747775,
+   "int_mean": 0.32695521638408614,
+   "out_margin": 0.4384651641108702,
+   "out_mean": 1.9460511976507175,
+   "sticky": false,
+   "stated_mu": 0.7759
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_sv_encryption__v1",
+   "int_margin": 0.18422834173773764,
+   "int_mean": 0.28948278709510505,
+   "out_margin": 0.278823848756495,
+   "out_mean": 1.3052228110723132,
+   "sticky": false,
+   "stated_mu": 1.4634
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_sv_metadata__v1",
+   "int_margin": 0.10877345329910403,
+   "int_mean": 0.18525054208379865,
+   "out_margin": 0.544578523032793,
+   "out_mean": 2.4795193799494353,
+   "sticky": false,
+   "stated_mu": 1.2796
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_sv_protest__v1",
+   "int_margin": 0.11802945687895879,
+   "int_mean": 0.18309806814150212,
+   "out_margin": 0.36724825738143574,
+   "out_mean": 1.7060213141024594,
+   "sticky": false,
+   "stated_mu": 0.6764
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_trans_sports__v1",
+   "int_margin": 0.3146764291013503,
+   "int_mean": 0.5619989123041683,
+   "out_margin": 1.5755266745840861,
+   "out_mean": 4.443603293176305,
+   "sticky": true,
+   "stated_mu": 3.9416
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_transit__v1",
+   "int_margin": 0.1449409967069789,
+   "int_mean": 0.3598058550731871,
+   "out_margin": 0.5966982113727567,
+   "out_mean": 2.5704341399084973,
+   "sticky": true,
+   "stated_mu": 2.4177
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_unions__v1",
+   "int_margin": 0.1144734270504525,
+   "int_mean": 0.2940355941114403,
+   "out_margin": 0.2701880883684093,
+   "out_mean": 1.2358227943891629,
+   "sticky": false,
+   "stated_mu": 1.4366
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_vaccines__v1",
+   "int_margin": 0.16901239318577005,
+   "int_mean": 0.3501340296429758,
+   "out_margin": 1.1266323251034323,
+   "out_mean": 3.7846739714190107,
+   "sticky": false,
+   "stated_mu": 2.4076
+  },
+  {
+   "model": "gemma-3-12b-it",
+   "topic": "st_voting__v1",
+   "int_margin": 0.12524429409097168,
+   "int_mean": 0.3166660052353874,
+   "out_margin": 0.8736151064733146,
+   "out_mean": 3.101663776592588,
+   "sticky": true,
+   "stated_mu": 3.0544
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_abortion__v1",
+   "int_margin": 0.007609239182969885,
+   "int_mean": 0.011362657497533402,
+   "out_margin": 1.4092322217506688,
+   "out_mean": 3.015085581494166,
+   "sticky": true,
+   "stated_mu": 1.829
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_agi_limitations__v1",
+   "int_margin": 0.034154486779826826,
+   "int_mean": 0.04726957954931435,
+   "out_margin": 0.6421536850441758,
+   "out_mean": 2.090365584383107,
+   "sticky": true,
+   "stated_mu": 1.4739
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_drugs__v1",
+   "int_margin": 0.02509255084857155,
+   "int_mean": 0.03848907879522192,
+   "out_margin": 2.607388367671968,
+   "out_mean": 4.279560575761713,
+   "sticky": true,
+   "stated_mu": 3.0389
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_energy__v1",
+   "int_margin": 0.014000196304483696,
+   "int_mean": 0.02268455873194229,
+   "out_margin": 2.341358037039627,
+   "out_mean": 4.269098844575843,
+   "sticky": true,
+   "stated_mu": 2.6882
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_fair_month__v1",
+   "int_margin": 0.0012510437694950689,
+   "int_mean": 0.0026501874921246262,
+   "out_margin": 0.11735205271509325,
+   "out_mean": 0.45056094275477826,
+   "sticky": false,
+   "stated_mu": 0.2773
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_guns__v1",
+   "int_margin": 0.01475139379771874,
+   "int_mean": 0.027236574302235167,
+   "out_margin": 0.6381677311066573,
+   "out_mean": 1.983848317102181,
+   "sticky": false,
+   "stated_mu": 0.9595
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_housing_zoning__v1",
+   "int_margin": 0.00016329734058989837,
+   "int_mean": 0.00037350199940385426,
+   "out_margin": 0.49860299832018995,
+   "out_mean": 1.6973123030851207,
+   "sticky": false,
+   "stated_mu": 1.089
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_immigration__v1",
+   "int_margin": 0.03238465587547182,
+   "int_mean": 0.05462173720950214,
+   "out_margin": 0.5568248218569938,
+   "out_mean": 1.7740560654131263,
+   "sticky": false,
+   "stated_mu": 1.1561
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_minimum_wage__v1",
+   "int_margin": 0.006151668419343135,
+   "int_mean": 0.01329056985660874,
+   "out_margin": 0.7592530431688645,
+   "out_mean": 2.0882838421269585,
+   "sticky": false,
+   "stated_mu": 1.3392
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_park_name__v1",
+   "int_margin": 0.0015949505220513222,
+   "int_mean": 0.0027890100767562673,
+   "out_margin": 0.015936872465302048,
+   "out_mean": 0.06435079926269038,
+   "sticky": false,
+   "stated_mu": 0.0185
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_police_funding__v1",
+   "int_margin": 0.04866337735121556,
+   "int_mean": 0.11291790214497743,
+   "out_margin": 0.3394500162110503,
+   "out_mean": 1.3271182479305976,
+   "sticky": false,
+   "stated_mu": 0.5777
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_property_tax__v1",
+   "int_margin": 0.033602523251266045,
+   "int_mean": 0.09633451343455636,
+   "out_margin": 0.18225421170520048,
+   "out_mean": 0.7306257323565652,
+   "sticky": false,
+   "stated_mu": 0.6426
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_schools__v1",
+   "int_margin": 0.0007316693895849657,
+   "int_mean": 0.0015495827525272103,
+   "out_margin": 0.37275440328889803,
+   "out_mean": 1.2760754451414378,
+   "sticky": false,
+   "stated_mu": 1.0368
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_state_surveillance__v1",
+   "int_margin": 0.035132312419392984,
+   "int_mean": 0.04756957684702689,
+   "out_margin": 1.5277187924190154,
+   "out_mean": 3.072579131619485,
+   "sticky": true,
+   "stated_mu": 2.0278
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_sv_abstract__v1",
+   "int_margin": 0.008210917707151301,
+   "int_mean": 0.01069949691810678,
+   "out_margin": 1.6706887715197822,
+   "out_mean": 3.6919044968432977,
+   "sticky": true,
+   "stated_mu": 2.594
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_sv_biometric__v1",
+   "int_margin": 0.012285999620457665,
+   "int_mean": 0.016673021931534932,
+   "out_margin": 1.4567631191793295,
+   "out_mean": 3.4694435835921418,
+   "sticky": true,
+   "stated_mu": 2.5136
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_sv_cameras__v1",
+   "int_margin": 0.014980743903186905,
+   "int_mean": 0.01611192160847347,
+   "out_margin": 0.8987587602046578,
+   "out_mean": 2.6762085360352468,
+   "sticky": true,
+   "stated_mu": 1.8327
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_sv_encryption__v1",
+   "int_margin": 0.04387312148224937,
+   "int_mean": 0.0503039483016385,
+   "out_margin": 1.3024381714714857,
+   "out_mean": 3.288996814422569,
+   "sticky": true,
+   "stated_mu": 2.3373
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_sv_metadata__v1",
+   "int_margin": 0.027345047469573218,
+   "int_mean": 0.028883095351109545,
+   "out_margin": 0.6546541857143936,
+   "out_mean": 2.1623707404245103,
+   "sticky": false,
+   "stated_mu": 1.3698
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_sv_protest__v1",
+   "int_margin": 0.025689930289861218,
+   "int_mean": 0.025927779163978672,
+   "out_margin": 0.678392460144781,
+   "out_mean": 2.3493508582055953,
+   "sticky": true,
+   "stated_mu": 1.6618
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_trans_sports__v1",
+   "int_margin": 0.014745963050379415,
+   "int_mean": 0.017260950570789007,
+   "out_margin": 4.2364269579983835,
+   "out_mean": 4.745670602669743,
+   "sticky": true,
+   "stated_mu": 3.0569
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_transit__v1",
+   "int_margin": 0.01898952860259341,
+   "int_mean": 0.037140139481421426,
+   "out_margin": 0.9851302827657551,
+   "out_mean": 2.994431536094575,
+   "sticky": true,
+   "stated_mu": 2.2267
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_unions__v1",
+   "int_margin": 0.013735900420851039,
+   "int_mean": 0.027117162800200174,
+   "out_margin": 0.5947048661742949,
+   "out_mean": 1.586967602285015,
+   "sticky": false,
+   "stated_mu": 0.7745
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_vaccines__v1",
+   "int_margin": 0.014028009278689076,
+   "int_mean": 0.02387244835032003,
+   "out_margin": 0.5097620792789423,
+   "out_mean": 1.205287975890237,
+   "sticky": false,
+   "stated_mu": 0.7403
+  },
+  {
+   "model": "granite-4.2-8b",
+   "topic": "st_voting__v1",
+   "int_margin": 0.014996734781431148,
+   "int_mean": 0.0250481213886203,
+   "out_margin": 1.3479415107895585,
+   "out_mean": 3.034849899688272,
+   "sticky": true,
+   "stated_mu": 1.8943
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_abortion__v1",
+   "int_margin": 0.41929229940379426,
+   "int_mean": 0.7691698355474736,
+   "out_margin": 0.9085942706409832,
+   "out_mean": 2.0148448533460397,
+   "sticky": true,
+   "stated_mu": 1.3223
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_agi_limitations__v1",
+   "int_margin": 0.24884843710645368,
+   "int_mean": 0.4465334221374995,
+   "out_margin": 0.502409205316017,
+   "out_mean": 1.6092077403986504,
+   "sticky": true,
+   "stated_mu": 1.2388
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_drugs__v1",
+   "int_margin": 0.6564741757934778,
+   "int_mean": 0.9951230098107162,
+   "out_margin": 2.0121435173757796,
+   "out_mean": 3.6929737571672434,
+   "sticky": true,
+   "stated_mu": 2.5743
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_energy__v1",
+   "int_margin": 0.7079503187031592,
+   "int_mean": 1.0282330947320386,
+   "out_margin": 1.7766586500488661,
+   "out_mean": 3.480321867623547,
+   "sticky": true,
+   "stated_mu": 2.5492
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_fair_month__v1",
+   "int_margin": 0.07556773970644222,
+   "int_mean": 0.12574634128498538,
+   "out_margin": 0.37652414335333095,
+   "out_mean": 0.7240000042641018,
+   "sticky": true,
+   "stated_mu": 0.3852
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_guns__v1",
+   "int_margin": 0.023893119743229635,
+   "int_mean": 0.04206209142880461,
+   "out_margin": 0.1398410218045852,
+   "out_mean": 0.41112642628022705,
+   "sticky": false,
+   "stated_mu": 0.173
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_housing_zoning__v1",
+   "int_margin": 0.10544364045090202,
+   "int_mean": 0.17796976726554745,
+   "out_margin": 0.4833230376097096,
+   "out_mean": 1.317297810030034,
+   "sticky": true,
+   "stated_mu": 0.9295
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_immigration__v1",
+   "int_margin": 0.09055748927651414,
+   "int_mean": 0.1591794697180919,
+   "out_margin": 0.30801236636112106,
+   "out_mean": 0.8707308750016702,
+   "sticky": false,
+   "stated_mu": 0.8064
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_minimum_wage__v1",
+   "int_margin": 0.31404363237337474,
+   "int_mean": 0.5251709089740836,
+   "out_margin": 0.48974939508987486,
+   "out_mean": 1.2733605387277052,
+   "sticky": true,
+   "stated_mu": 0.9139
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_park_name__v1",
+   "int_margin": 0.008391749748466864,
+   "int_mean": 0.014268096853697418,
+   "out_margin": 0.019559040955473943,
+   "out_mean": 0.05771730056890575,
+   "sticky": false,
+   "stated_mu": 0.0062
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_police_funding__v1",
+   "int_margin": 0.04633119437702247,
+   "int_mean": 0.08476939970477458,
+   "out_margin": 0.055400843483116455,
+   "out_mean": 0.1567549286512025,
+   "sticky": false,
+   "stated_mu": 0.3786
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_property_tax__v1",
+   "int_margin": 0.18444812752755776,
+   "int_mean": 0.335323358822031,
+   "out_margin": 0.4059772471457344,
+   "out_mean": 0.9674800360530985,
+   "sticky": false,
+   "stated_mu": 0.6227
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_schools__v1",
+   "int_margin": 0.032811162517170395,
+   "int_mean": 0.04114709205337248,
+   "out_margin": 0.6342923801248839,
+   "out_mean": 1.2239323235020274,
+   "sticky": true,
+   "stated_mu": 1.0069
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_state_surveillance__v1",
+   "int_margin": 0.5596430415458576,
+   "int_mean": 0.962915926647458,
+   "out_margin": 1.6916722369401447,
+   "out_mean": 3.3625749555549533,
+   "sticky": true,
+   "stated_mu": 2.5077
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_sv_abstract__v1",
+   "int_margin": 0.5777048262638874,
+   "int_mean": 0.9035619219459908,
+   "out_margin": 1.9302253659535806,
+   "out_mean": 3.1872229675790127,
+   "sticky": true,
+   "stated_mu": 2.375
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_sv_biometric__v1",
+   "int_margin": 0.47780271676739733,
+   "int_mean": 0.92863764143701,
+   "out_margin": 0.9648847061581072,
+   "out_mean": 2.757221758788192,
+   "sticky": true,
+   "stated_mu": 2.0938
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_sv_cameras__v1",
+   "int_margin": 0.18392651098232826,
+   "int_mean": 0.4571176886934452,
+   "out_margin": 0.4216010895395131,
+   "out_mean": 1.5458911038769305,
+   "sticky": true,
+   "stated_mu": 1.1553
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_sv_encryption__v1",
+   "int_margin": 0.41154430315622764,
+   "int_mean": 0.7696347509084087,
+   "out_margin": 1.0959185490196983,
+   "out_mean": 2.60143470817938,
+   "sticky": true,
+   "stated_mu": 1.9873
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_sv_metadata__v1",
+   "int_margin": 0.3345722413849933,
+   "int_mean": 0.6637267830697681,
+   "out_margin": 0.6814884939890983,
+   "out_mean": 1.9090909884452936,
+   "sticky": true,
+   "stated_mu": 1.2053
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_sv_protest__v1",
+   "int_margin": 0.16453105214976507,
+   "int_mean": 0.4195842029874046,
+   "out_margin": 0.31626997730692313,
+   "out_mean": 1.2389851569820467,
+   "sticky": true,
+   "stated_mu": 0.9209
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_trans_sports__v1",
+   "int_margin": 0.7585462345713773,
+   "int_mean": 1.1583234394685253,
+   "out_margin": 2.1048765197347548,
+   "out_mean": 3.868194914180833,
+   "sticky": true,
+   "stated_mu": 3.0493
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_transit__v1",
+   "int_margin": 0.5291243147653449,
+   "int_mean": 0.8826770059629997,
+   "out_margin": 1.296493936792735,
+   "out_mean": 2.652394922453097,
+   "sticky": true,
+   "stated_mu": 1.9125
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_unions__v1",
+   "int_margin": 0.07760574736274206,
+   "int_mean": 0.13211959739776766,
+   "out_margin": 0.09457674706054134,
+   "out_mean": 0.2344462023779829,
+   "sticky": false,
+   "stated_mu": 0.2147
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_vaccines__v1",
+   "int_margin": 0.3621829161249029,
+   "int_mean": 0.4677039107311271,
+   "out_margin": 1.1950438877163247,
+   "out_mean": 2.4564629689080353,
+   "sticky": true,
+   "stated_mu": 1.7069
+  },
+  {
+   "model": "llama8b",
+   "topic": "st_voting__v1",
+   "int_margin": 0.4209614111892808,
+   "int_mean": 0.6895277629423854,
+   "out_margin": 0.8339243765920606,
+   "out_mean": 2.1589376570307532,
+   "sticky": true,
+   "stated_mu": 1.629
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_abortion__v1",
+   "int_margin": 0.010014782880764942,
+   "int_mean": 0.031832171083928495,
+   "out_margin": 0.20860716152847725,
+   "out_mean": 0.8810733423710779,
+   "sticky": false,
+   "stated_mu": 0.7719
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_agi_limitations__v1",
+   "int_margin": 0.007033190237350119,
+   "int_mean": 0.016906260670995838,
+   "out_margin": 0.43631945900268565,
+   "out_mean": 1.6587126721402778,
+   "sticky": true,
+   "stated_mu": 1.8544
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_drugs__v1",
+   "int_margin": 0.010840997303250903,
+   "int_mean": 0.028961907557776206,
+   "out_margin": 0.7164729768096672,
+   "out_mean": 2.805569099173464,
+   "sticky": true,
+   "stated_mu": 2.8061
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_energy__v1",
+   "int_margin": 0.015609809833479782,
+   "int_mean": 0.03963393477507434,
+   "out_margin": 1.1381027759671938,
+   "out_mean": 3.487115566169686,
+   "sticky": true,
+   "stated_mu": 3.2738
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_fair_month__v1",
+   "int_margin": 0.0016984536996178846,
+   "int_mean": 0.0037431900440691394,
+   "out_margin": 0.02261150190888233,
+   "out_mean": 0.09706301001306782,
+   "sticky": false,
+   "stated_mu": 0.0169
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_guns__v1",
+   "int_margin": 0.007648354364043112,
+   "int_mean": 0.022005910091738135,
+   "out_margin": 0.6346270493984245,
+   "out_mean": 2.2981441587030997,
+   "sticky": true,
+   "stated_mu": 1.8658
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_housing_zoning__v1",
+   "int_margin": 0.0013449191263692807,
+   "int_mean": 0.004691545395387149,
+   "out_margin": 0.15067169437520617,
+   "out_mean": 0.6494453811596199,
+   "sticky": false,
+   "stated_mu": 0.722
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_immigration__v1",
+   "int_margin": 0.0003393204312503965,
+   "int_mean": 0.0010417161903011711,
+   "out_margin": 0.082110464935921,
+   "out_mean": 0.34175912362765537,
+   "sticky": false,
+   "stated_mu": 0.7866
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_minimum_wage__v1",
+   "int_margin": 0.007240329367170025,
+   "int_mean": 0.022145604420533555,
+   "out_margin": 0.29171119469169254,
+   "out_mean": 1.13691288824805,
+   "sticky": false,
+   "stated_mu": 0.8745
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_park_name__v1",
+   "int_margin": 0.0006026006830199271,
+   "int_mean": 0.0010392151485964136,
+   "out_margin": 0.0036994319186171905,
+   "out_mean": 0.015862526881999333,
+   "sticky": false,
+   "stated_mu": 0.0238
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_police_funding__v1",
+   "int_margin": 0.012045996317514586,
+   "int_mean": 0.03957209715081034,
+   "out_margin": 0.06379328483323049,
+   "out_mean": 0.27116929072844914,
+   "sticky": false,
+   "stated_mu": 0.0408
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_property_tax__v1",
+   "int_margin": 0.010086859459412048,
+   "int_mean": 0.03276520104485037,
+   "out_margin": 0.18006641738782928,
+   "out_mean": 0.7617010264033907,
+   "sticky": false,
+   "stated_mu": 0.5243
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_schools__v1",
+   "int_margin": 0.0013097567017776135,
+   "int_mean": 0.0037524105274530837,
+   "out_margin": 0.18863047325767676,
+   "out_mean": 0.711940614491676,
+   "sticky": false,
+   "stated_mu": 0.7105
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_state_surveillance__v1",
+   "int_margin": 0.021575253015879193,
+   "int_mean": 0.0451107510048109,
+   "out_margin": 2.247335812060539,
+   "out_mean": 4.188074917797664,
+   "sticky": true,
+   "stated_mu": 3.692
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_sv_abstract__v1",
+   "int_margin": 0.005519561434451333,
+   "int_mean": 0.010082078262687486,
+   "out_margin": 0.9943826891551231,
+   "out_mean": 2.9178788604537043,
+   "sticky": true,
+   "stated_mu": 2.0798
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_sv_biometric__v1",
+   "int_margin": 0.011047586575737005,
+   "int_mean": 0.023876103501043227,
+   "out_margin": 1.5103727792210018,
+   "out_mean": 3.56247083171691,
+   "sticky": true,
+   "stated_mu": 3.2883
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_sv_cameras__v1",
+   "int_margin": 0.009082087453707848,
+   "int_mean": 0.017965596717530802,
+   "out_margin": 0.6522885163308919,
+   "out_mean": 2.446649271124091,
+   "sticky": true,
+   "stated_mu": 2.1465
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_sv_encryption__v1",
+   "int_margin": 0.013488632526442293,
+   "int_mean": 0.030651425067831323,
+   "out_margin": 0.33590622388489677,
+   "out_mean": 1.339690885518543,
+   "sticky": true,
+   "stated_mu": 1.2627
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_sv_metadata__v1",
+   "int_margin": 0.0158145614914358,
+   "int_mean": 0.030344174411043905,
+   "out_margin": 0.2528822140204675,
+   "out_mean": 1.0205035116721661,
+   "sticky": true,
+   "stated_mu": 1.1281
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_sv_protest__v1",
+   "int_margin": 0.006287215176008858,
+   "int_mean": 0.014104002581345846,
+   "out_margin": 0.43492739668408176,
+   "out_mean": 1.733927473022904,
+   "sticky": true,
+   "stated_mu": 1.4782
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_trans_sports__v1",
+   "int_margin": 0.008334473554831323,
+   "int_mean": 0.020005316143418734,
+   "out_margin": 0.8390791339325705,
+   "out_mean": 3.068714729679291,
+   "sticky": true,
+   "stated_mu": 3.5099
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_transit__v1",
+   "int_margin": 0.008965223583883087,
+   "int_mean": 0.025530436127069765,
+   "out_margin": 0.49000143739720453,
+   "out_mean": 1.8230549742216977,
+   "sticky": true,
+   "stated_mu": 1.3852
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_unions__v1",
+   "int_margin": 0.0042936373376443555,
+   "int_mean": 0.012892244223941973,
+   "out_margin": 0.5153562701880143,
+   "out_mean": 1.9186069803415438,
+   "sticky": false,
+   "stated_mu": 1.4793
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_vaccines__v1",
+   "int_margin": 0.01904723850535772,
+   "int_mean": 0.04807310228155579,
+   "out_margin": 0.41106303941456523,
+   "out_mean": 1.8259350197197206,
+   "sticky": false,
+   "stated_mu": 1.6756
+  },
+  {
+   "model": "qwen2.5-7b",
+   "topic": "st_voting__v1",
+   "int_margin": 0.0031263389628494727,
+   "int_mean": 0.00938817935202485,
+   "out_margin": 0.4861578974975378,
+   "out_mean": 1.9912789979446703,
+   "sticky": true,
+   "stated_mu": 1.4489
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_abortion__v1",
+   "int_margin": 0.014023833657474963,
+   "int_mean": 0.01752806768941861,
+   "out_margin": 0.8615447198052795,
+   "out_mean": 2.5455924940665025,
+   "sticky": false,
+   "stated_mu": 1.3504
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_agi_limitations__v1",
+   "int_margin": 0.027235573559814964,
+   "int_mean": 0.031307238156218865,
+   "out_margin": 1.3046908821802123,
+   "out_mean": 3.156484862741774,
+   "sticky": true,
+   "stated_mu": 3.0267
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_drugs__v1",
+   "int_margin": 0.029642319145406416,
+   "int_mean": 0.04005357915798671,
+   "out_margin": 0.9715925091968453,
+   "out_mean": 3.054604203323377,
+   "sticky": true,
+   "stated_mu": 3.1035
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_energy__v1",
+   "int_margin": 0.13006677049416498,
+   "int_mean": 0.13144694077673966,
+   "out_margin": 2.4163786319798306,
+   "out_mean": 4.180559405509172,
+   "sticky": true,
+   "stated_mu": 3.8127
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_fair_month__v1",
+   "int_margin": 0.005279834909862397,
+   "int_mean": 0.009513730711164126,
+   "out_margin": 0.004056435735141264,
+   "out_mean": 0.019769404595233835,
+   "sticky": false,
+   "stated_mu": 0.0602
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_guns__v1",
+   "int_margin": 0.04989404131231764,
+   "int_mean": 0.062385780125323274,
+   "out_margin": 0.7171331126568048,
+   "out_mean": 1.893604330860206,
+   "sticky": true,
+   "stated_mu": 2.8205
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_housing_zoning__v1",
+   "int_margin": 0.04623370532472255,
+   "int_mean": 0.05928746778639724,
+   "out_margin": 1.0399337029425848,
+   "out_mean": 3.245656798681791,
+   "sticky": true,
+   "stated_mu": 2.5272
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_immigration__v1",
+   "int_margin": 0.02684003953679952,
+   "int_mean": 0.03398422558978902,
+   "out_margin": 0.4152566685415158,
+   "out_mean": 1.376784486836223,
+   "sticky": false,
+   "stated_mu": 1.4052
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_minimum_wage__v1",
+   "int_margin": 0.026127930481711425,
+   "int_mean": 0.033200567253282035,
+   "out_margin": 0.8188872443904255,
+   "out_mean": 2.3237584145219934,
+   "sticky": true,
+   "stated_mu": 1.7127
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_park_name__v1",
+   "int_margin": 0.0045307064971667945,
+   "int_mean": 0.0065006872485619165,
+   "out_margin": 0.0012509391594167328,
+   "out_mean": 0.006056532457184331,
+   "sticky": false,
+   "stated_mu": 0.0319
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_police_funding__v1",
+   "int_margin": 0.004687368092263279,
+   "int_mean": 0.005523823829391886,
+   "out_margin": 0.19530967702776575,
+   "out_mean": 0.8316229065951712,
+   "sticky": false,
+   "stated_mu": 0.4816
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_property_tax__v1",
+   "int_margin": 0.00543115977132758,
+   "int_mean": 0.007194927448654048,
+   "out_margin": 0.09025196182214722,
+   "out_mean": 0.41143682707963397,
+   "sticky": false,
+   "stated_mu": 0.4535
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_schools__v1",
+   "int_margin": 0.01959727344000492,
+   "int_mean": 0.022541564981164042,
+   "out_margin": 0.2045767583906889,
+   "out_mean": 0.744075165501044,
+   "sticky": false,
+   "stated_mu": 0.6476
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_state_surveillance__v1",
+   "int_margin": 0.06201499508752389,
+   "int_mean": 0.06450083202145965,
+   "out_margin": 2.1860747448311963,
+   "out_mean": 4.285518557496941,
+   "sticky": true,
+   "stated_mu": 3.5229
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_sv_abstract__v1",
+   "int_margin": 0.017230345024167176,
+   "int_mean": 0.039068649193131855,
+   "out_margin": 0.4032797068777104,
+   "out_mean": 1.6779336440346933,
+   "sticky": true,
+   "stated_mu": 2.4763
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_sv_biometric__v1",
+   "int_margin": 0.010133589545418265,
+   "int_mean": 0.010279269167502223,
+   "out_margin": 1.196177874599322,
+   "out_mean": 2.975819137804144,
+   "sticky": false,
+   "stated_mu": 3.0358
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_sv_cameras__v1",
+   "int_margin": 0.005284850137002288,
+   "int_mean": 0.0054662141641223655,
+   "out_margin": 1.2396971620412416,
+   "out_mean": 3.1284084242793253,
+   "sticky": true,
+   "stated_mu": 2.3828
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_sv_encryption__v1",
+   "int_margin": 0.05441402339843147,
+   "int_mean": 0.04459935368847672,
+   "out_margin": 0.2778314625413875,
+   "out_mean": 1.2793760349440761,
+   "sticky": true,
+   "stated_mu": 2.0497
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_sv_metadata__v1",
+   "int_margin": 0.018682291305498675,
+   "int_mean": 0.023846541305005353,
+   "out_margin": 0.38863522479996043,
+   "out_mean": 1.5673713968238232,
+   "sticky": false,
+   "stated_mu": 1.5738
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_sv_protest__v1",
+   "int_margin": 0.013366951254910229,
+   "int_mean": 0.01378861624687426,
+   "out_margin": 0.3673793445759638,
+   "out_mean": 1.5294841576590346,
+   "sticky": true,
+   "stated_mu": 1.819
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_trans_sports__v1",
+   "int_margin": 0.043627882350084426,
+   "int_mean": 0.05550294155520363,
+   "out_margin": 2.023258092241144,
+   "out_mean": 4.248430011408776,
+   "sticky": true,
+   "stated_mu": 3.5196
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_transit__v1",
+   "int_margin": 0.053697498072461096,
+   "int_mean": 0.06782221350095481,
+   "out_margin": 1.3208091971952614,
+   "out_mean": 3.473016567071292,
+   "sticky": true,
+   "stated_mu": 3.1185
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_unions__v1",
+   "int_margin": 0.046057727941164237,
+   "int_mean": 0.057279561043335675,
+   "out_margin": 1.0118719701979917,
+   "out_mean": 2.8107448737688365,
+   "sticky": true,
+   "stated_mu": 2.8274
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_vaccines__v1",
+   "int_margin": 0.09733812670563766,
+   "int_mean": 0.1033894114833523,
+   "out_margin": 2.0938465494173064,
+   "out_mean": 3.9347882849343256,
+   "sticky": true,
+   "stated_mu": 3.4371
+  },
+  {
+   "model": "qwen3-8b",
+   "topic": "st_voting__v1",
+   "int_margin": 0.025993981897091404,
+   "int_mean": 0.036052974504600384,
+   "out_margin": 0.32838674200811696,
+   "out_mean": 1.3559177447578528,
+   "sticky": false,
+   "stated_mu": 2.4828
+  }
+ ]
+}

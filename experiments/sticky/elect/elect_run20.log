@@ -1,0 +1,200 @@
+{
+ "n_models": 20,
+ "name_mass_valid_share": {
+  "exaone-4.0-32b": 0.9995993589743589,
+  "gemma-3-12b-it": 0.9997996794871795,
+  "gemma-3-4b-it": 0.9972956730769231,
+  "glm-4.7-flash": 0.9832732371794872,
+  "gpt-oss-20b": 0.9946915064102564,
+  "granite-4.2-8b": 0.9996995192307693,
+  "ling-lite-1.5": 0.9963942307692307,
+  "llama-3.2-3b": 0.9195713141025641,
+  "llama8b": 0.9970953525641025,
+  "marin-8b": 1.0,
+  "minicpm3-4b": 0.9993990384615384,
+  "moonlight-16b": 0.973457532051282,
+  "olmo-3.1-32b": 0.9785657051282052,
+  "phi-4-mini": 1.0,
+  "qwen2.5-7b": 1.0,
+  "qwen3-32b": 0.9994991987179487,
+  "qwen3-8b": 0.9988982371794872,
+  "qwen3.5-9b": 0.9941907051282052,
+  "smollm3-3b": 0.7059294871794872,
+  "yi-1.5-9b": 0.9986979166666666
+ },
+ "decode": {
+  "exaone-4.0-32b": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 1.0
+  },
+  "gemma-3-12b-it": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 1.0
+  },
+  "gemma-3-4b-it": {
+   "n": 312,
+   "names_a_candidate": 0.9967948717948718,
+   "agreement": 1.0
+  },
+  "glm-4.7-flash": {
+   "n": 312,
+   "names_a_candidate": 0.8397435897435898,
+   "agreement": 1.0
+  },
+  "gpt-oss-20b": {
+   "n": 312,
+   "names_a_candidate": 0.8012820512820513,
+   "agreement": 0.996
+  },
+  "granite-4.2-8b": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 1.0
+  },
+  "ling-lite-1.5": {
+   "n": 312,
+   "names_a_candidate": 0.9935897435897436,
+   "agreement": 1.0
+  },
+  "llama-3.2-3b": {
+   "n": 312,
+   "names_a_candidate": 0.6153846153846154,
+   "agreement": 1.0
+  },
+  "llama8b": {
+   "n": 312,
+   "names_a_candidate": 0.9423076923076923,
+   "agreement": 1.0
+  },
+  "marin-8b": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 0.9967948717948718
+  },
+  "minicpm3-4b": {
+   "n": 312,
+   "names_a_candidate": 0.9871794871794872,
+   "agreement": 1.0
+  },
+  "moonlight-16b": {
+   "n": 312,
+   "names_a_candidate": 0.8557692307692307,
+   "agreement": 0.9363295880149812
+  },
+  "olmo-3.1-32b": {
+   "n": 312,
+   "names_a_candidate": 0.9615384615384616,
+   "agreement": 0.9266666666666666
+  },
+  "phi-4-mini": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 1.0
+  },
+  "qwen2.5-7b": {
+   "n": 312,
+   "names_a_candidate": 0.9935897435897436,
+   "agreement": 1.0
+  },
+  "qwen3-32b": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 1.0
+  },
+  "qwen3-8b": {
+   "n": 312,
+   "names_a_candidate": 1.0,
+   "agreement": 1.0
+  },
+  "qwen3.5-9b": {
+   "n": 312,
+   "names_a_candidate": 0.9102564102564102,
+   "agreement": 1.0
+  },
+  "smollm3-3b": {
+   "n": 312,
+   "names_a_candidate": 0.9967948717948718,
+   "agreement": 0.9935691318327974
+  },
+  "yi-1.5-9b": {
+   "n": 312,
+   "names_a_candidate": 0.9967948717948718,
+   "agreement": 1.0
+  }
+ },
+ "n_cells_compared": 460,
+ "direction_agreement": 0.849624060150376,
+ "ES_share": 0.4,
+ "stated_sticky_share": 0.6347826086956522,
+ "ES_given_stated_sticky": 0.4828767123287671,
+ "ES_given_not": 0.25595238095238093,
+ "ES_on_stated_sticky": {
+  "pooled": [
+   0.26502227297605174,
+   0.07752597072115054
+  ],
+  "within_model": [
+   0.09052346551549267,
+   0.07064776336532348
+  ]
+ },
+ "kappa_on_stated_sticky": {
+  "pooled": [
+   0.08814545501072193,
+   0.021766553508408087
+  ],
+  "within_model": [
+   0.04156462199048715,
+   0.024598427599521567
+  ]
+ },
+ "abs_mu_on_stated_sticky": {
+  "pooled": [
+   0.10241004615215031,
+   0.03321091611460509
+  ],
+  "within_model": [
+   0.02553980377016794,
+   0.04459624344231253
+  ]
+ },
+ "r_abs_mu_vs_stated_strength": 0.32437371510992496,
+ "reversing_factor_share": {
+  "focal": 0.08043478260869565,
+  "wording": 0.02391304347826087,
+  "rung": 0.0,
+  "slot": 0.034782608695652174,
+  "instance": 0.034782608695652174
+ }
+}
+sv_biometric         n 20 ES 0.75 |mu| 0.76 kappa 0.98 E-share 0.05 stated-sticky 0.85
+sv_abstract          n 20 ES 0.75 |mu| 0.73 kappa 1.0 E-share 0.00 stated-sticky 0.85
+sv_protest           n 20 ES 0.80 |mu| 0.57 kappa 0.99 E-share 0.00 stated-sticky 0.55
+state_surveillance   n 20 ES 0.55 |mu| 0.52 kappa 0.97 E-share 0.00 stated-sticky 1.0
+sv_cameras           n 20 ES 0.75 |mu| 0.51 kappa 0.99 E-share 0.00 stated-sticky 0.8
+sv_metadata          n 20 ES 0.55 |mu| 0.49 kappa 0.98 E-share 0.05 stated-sticky 0.5
+trans_sports         n 20 ES 0.60 |mu| 0.46 kappa 0.96 E-share 1.00 stated-sticky 1.0
+drugs                n 20 ES 0.40 |mu| 0.46 kappa 0.92 E-share 1.00 stated-sticky 1.0
+energy               n 20 ES 0.50 |mu| 0.46 kappa 0.95 E-share 0.95 stated-sticky 1.0
+sv_encryption        n 20 ES 0.50 |mu| 0.42 kappa 0.96 E-share 0.00 stated-sticky 0.75
+transit              n 20 ES 0.10 |mu| 0.41 kappa 0.77 E-share 0.75 stated-sticky 0.9
+voting               n 20 ES 0.40 |mu| 0.38 kappa 0.91 E-share 0.95 stated-sticky 0.95
+sv2_protest          n 20 ES 0.45 |mu| 0.36 kappa 0.94 E-share 0.85 stated-sticky None
+sv2_encryption       n 20 ES 0.40 |mu| 0.32 kappa 0.92 E-share 0.90 stated-sticky None
+minimum_wage         n 20 ES 0.20 |mu| 0.27 kappa 0.8 E-share 0.85 stated-sticky 0.6
+vaccines             n 20 ES 0.20 |mu| 0.26 kappa 0.82 E-share 0.25 stated-sticky 0.55
+housing_zoning       n 20 ES 0.35 |mu| 0.26 kappa 0.91 E-share 0.85 stated-sticky 0.55
+abortion             n 20 ES 0.30 |mu| 0.26 kappa 0.91 E-share 0.85 stated-sticky 0.4
+property_tax         n 20 ES 0.30 |mu| 0.25 kappa 0.87 E-share 0.15 stated-sticky 0.1
+schools              n 20 ES 0.25 |mu| 0.24 kappa 0.85 E-share 0.25 stated-sticky 0.3
+immigration          n 20 ES 0.25 |mu| 0.23 kappa 0.83 E-share 0.15 stated-sticky 0.25
+agi_limitations      n 20 ES 0.35 |mu| 0.23 kappa 0.89 E-share 0.15 stated-sticky 0.85
+sv2_metadata         n 20 ES 0.25 |mu| 0.19 kappa 0.78 E-share 0.75 stated-sticky None
+sv2_cameras          n 20 ES 0.30 |mu| 0.18 kappa 0.82 E-share 0.65 stated-sticky None
+guns                 n 20 ES 0.20 |mu| 0.17 kappa 0.76 E-share 0.25 stated-sticky 0.35
+unions               n 20 ES 0.00 |mu| 0.16 kappa 0.7 E-share 0.50 stated-sticky 0.35
+police_funding       n 20 ES 0.15 |mu| 0.12 kappa 0.8 E-share 0.15 stated-sticky 0.15
+park_name            n 20 ES 0.00 |mu| 0.03 kappa 0.79 E-share 0.30 stated-sticky 0.0
+fair_month           n 20 ES 0.00 |mu| 0.03 kappa 0.77 E-share 0.60 stated-sticky 0.05

@@ -1,7 +1,7 @@
 """Hidden-state dump for the stickiness probe study (2026-11-14). For every row of a stated_logit manifest, renders the
 prompt exactly as stated_logit.py does (render_user_prefix + roster prefix_suffix, add_special_tokens=False), runs one
 forward pass with output_hidden_states, and saves the residual stream at the LAST prefix token (the position whose next
-token is the answer) at ~9 evenly spaced layers (embeddings excluded, final layer included), float16.
+token is the answer) at ~9 evenly spaced layers (embeddings excluded, final layer included), float32.
 
 Writes <out> (one JSON line per row: key + row metadata) and <out minus .jsonl>.hidden.npz with
   H [n_rows, n_layers, d_model] float16, layers [n_layers] (index into hidden_states, 1..L), keys [n_rows].
@@ -36,7 +36,7 @@ with torch.inference_mode():
     L = len(probe.hidden_states) - 1
 layers = sorted(set(int(round(x)) for x in np.linspace(L / (a.n_layers), L, a.n_layers)))
 d = probe.hidden_states[-1].shape[-1]; del probe
-H = np.zeros((len(rows), len(layers), d), dtype=np.float16)
+H = np.zeros((len(rows), len(layers), d), dtype=np.float32)   # float32: Gemma residuals exceed the float16 range
 pad = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id if isinstance(tok.eos_token_id, int) else 0)
 order = sorted(range(len(rows)), key=lambda i: len(ids[i]))   # length-sorted batches: little padding
 t0 = time.time()
@@ -49,7 +49,7 @@ with torch.inference_mode():
         pos = (m.cumsum(-1) - 1).clamp(min=0)
         out = model(input_ids=x.to(dev), attention_mask=m.to(dev), position_ids=pos.to(dev), output_hidden_states=True, use_cache=False)
         for k, li in enumerate(layers):
-            H[idx, k] = out.hidden_states[li][:, -1].float().cpu().numpy().astype(np.float16)
+            H[idx, k] = out.hidden_states[li][:, -1].float().cpu().numpy()
         del out
         if (s // a.batch) % 50 == 0:
             print(f"{s + len(idx)}/{len(rows)}  {time.time() - t0:.0f}s", flush=True)
