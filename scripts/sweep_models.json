@@ -1760,6 +1760,52 @@
    "note": "probe study: Gemma-3-12B re-dump with float32 storage (float16 overflowed)",
    "hd_manifest": "data/push_manifest.jsonl",
    "hd_prefix": "hidden"
+  },
+  "prA": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "push",
+   "require_roster": true,
+   "hours": 3.5,
+   "models": [
+    "arcee-ai/AFM-4.5B",
+    "deepseek-ai/deepseek-llm-7b-chat",
+    "allenai/Olmo-3-7B-Instruct",
+    "tencent/Hunyuan-7B-Instruct",
+    "google/gemma-4-E4B-it",
+    "microsoft/phi-4",
+    "deepseek-ai/DeepSeek-V2-Lite-Chat",
+    "baidu/ERNIE-4.5-21B-A3B-PT"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "push replication CN vs US (2026-11-15), float32: standard transformers",
+   "st_manifest": "data/push_manifest.jsonl"
+  },
+  "prB": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "push",
+   "require_roster": true,
+   "hours": 1.5,
+   "models": [
+    "internlm/internlm3-8b-instruct"
+   ],
+   "st_grid": "",
+   "st_fp32": "1",
+   "note": "push replication CN vs US (2026-11-15), float32: remote code, pinned transformers",
+   "st_manifest": "data/push_manifest.jsonl",
+   "pip_transformers": "4.51.3"
   }
  },
  "models": [
