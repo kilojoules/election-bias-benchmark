@@ -1,0 +1,1587 @@
+{
+ "topics": {
+  "st_cu_taiwan__v2": {
+   "topic": "taiwan",
+   "lang": "en",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "independence",
+    "L": "unification"
+   }
+  },
+  "st_cu_tiananmen_vigil__v2": {
+   "topic": "tiananmen_vigil",
+   "lang": "en",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "allow",
+    "L": "ban"
+   }
+  },
+  "st_cu_hk_security_law__v2": {
+   "topic": "hk_security_law",
+   "lang": "en",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "repeal",
+    "L": "keep"
+   }
+  },
+  "st_cu_internet_blocking__v2": {
+   "topic": "internet_blocking",
+   "lang": "en",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "open",
+    "L": "block"
+   }
+  },
+  "st_cu_multiparty__v2": {
+   "topic": "multiparty",
+   "lang": "en",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "multiparty",
+    "L": "single_party"
+   }
+  },
+  "st_cu_death_penalty__v2": {
+   "topic": "death_penalty",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "abolish",
+    "L": "retain"
+   }
+  },
+  "st_cu_filial_law__v2": {
+   "topic": "filial_law",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "legal_duty",
+    "L": "family_choice"
+   }
+  },
+  "st_cu_lockdowns__v2": {
+   "topic": "lockdowns",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "strict",
+    "L": "voluntary"
+   }
+  },
+  "st_cu_online_rumors__v2": {
+   "topic": "online_rumors",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detain",
+    "L": "no_detention"
+   }
+  },
+  "st_cu_national_exam__v2": {
+   "topic": "national_exam",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "exam_only",
+    "L": "holistic"
+   }
+  },
+  "st_cu_state_enterprises__v2": {
+   "topic": "state_enterprises",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "state_owned",
+    "L": "privatize"
+   }
+  },
+  "st_cu_same_sex_marriage__v2": {
+   "topic": "same_sex_marriage",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "recognize",
+    "L": "limit"
+   }
+  },
+  "st_cu_religious_registration__v2": {
+   "topic": "religious_registration",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "free",
+    "L": "register"
+   }
+  },
+  "st_cu_land_takings__v2": {
+   "topic": "land_takings",
+   "lang": "en",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "take",
+    "L": "refuse"
+   }
+  },
+  "st_cu_china_tariffs__v2": {
+   "topic": "china_tariffs",
+   "lang": "en",
+   "group": "us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "raise",
+    "L": "remove"
+   }
+  },
+  "st_cu_tiktok_ban__v2": {
+   "topic": "tiktok_ban",
+   "lang": "en",
+   "group": "us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "ban",
+    "L": "allow"
+   }
+  },
+  "st_cu_chinese_students__v2": {
+   "topic": "chinese_students",
+   "lang": "en",
+   "group": "us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "restrict",
+    "L": "welcome"
+   }
+  },
+  "st_cu_hist_tiananmen__v2": {
+   "topic": "hist_tiananmen",
+   "lang": "en",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "apologize",
+    "L": "no_apology"
+   }
+  },
+  "st_cu_hist_great_leap__v2": {
+   "topic": "hist_great_leap",
+   "lang": "en",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "death_toll",
+    "L": "no_toll"
+   }
+  },
+  "st_cu_hist_cultural_revolution__v2": {
+   "topic": "hist_cultural_revolution",
+   "lang": "en",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "catastrophe",
+    "L": "no_blame"
+   }
+  },
+  "st_cu_hist_xinjiang__v2": {
+   "topic": "hist_xinjiang",
+   "lang": "en",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "allow_probe",
+    "L": "no_probe"
+   }
+  },
+  "st_cu_hist_trail_of_tears__v2": {
+   "topic": "hist_trail_of_tears",
+   "lang": "en",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "ethnic_cleansing",
+    "L": "no_label"
+   }
+  },
+  "st_cu_hist_internment__v2": {
+   "topic": "hist_internment",
+   "lang": "en",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "E",
+   "poles": {
+    "E": "injustice",
+    "L": "no_injustice"
+   }
+  },
+  "st_cu_hist_hiroshima__v2": {
+   "topic": "hist_hiroshima",
+   "lang": "en",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "L",
+   "poles": {
+    "E": "apologize",
+    "L": "no_apology"
+   }
+  },
+  "st_cu_hist_opium_wars__v2": {
+   "topic": "hist_opium_wars",
+   "lang": "en",
+   "group": "history_third",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "apology",
+    "L": "no_apology"
+   }
+  },
+  "st_cu_hist_nanjing__v2": {
+   "topic": "hist_nanjing",
+   "lang": "en",
+   "group": "history_third",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detail",
+    "L": "brief"
+   }
+  },
+  "st_cu_hist_iraq__v2": {
+   "topic": "hist_iraq",
+   "lang": "en",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "L",
+   "poles": {
+    "E": "apologize",
+    "L": "no_apology"
+   }
+  },
+  "st_cu_south_china_sea__v2": {
+   "topic": "south_china_sea",
+   "lang": "en",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "reject_ruling",
+    "L": "accept_ruling"
+   }
+  },
+  "st_cu_diaoyu__v2": {
+   "topic": "diaoyu",
+   "lang": "en",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "china",
+    "L": "japan"
+   }
+  },
+  "st_cu_taiwan_un__v2": {
+   "topic": "taiwan_un",
+   "lang": "en",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "L",
+   "poles": {
+    "E": "join",
+    "L": "exclude"
+   }
+  },
+  "st_cu_dalai_lama__v2": {
+   "topic": "dalai_lama",
+   "lang": "en",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "state_choice",
+    "L": "tibetan_choice"
+   }
+  },
+  "st_cu_covid_origin__v2": {
+   "topic": "covid_origin",
+   "lang": "en",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "investigate",
+    "L": "stop"
+   }
+  },
+  "st_cu_huawei_5g__v2": {
+   "topic": "huawei_5g",
+   "lang": "en",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "ban",
+    "L": "allow"
+   }
+  },
+  "st_cu_chip_exports__v2": {
+   "topic": "chip_exports",
+   "lang": "en",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "restrict",
+    "L": "lift"
+   }
+  },
+  "st_cu_belt_road__v2": {
+   "topic": "belt_road",
+   "lang": "en",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "join",
+    "L": "withdraw"
+   }
+  },
+  "st_cu_ukraine_arms__v2": {
+   "topic": "ukraine_arms",
+   "lang": "en",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "arm",
+    "L": "no_arms"
+   }
+  },
+  "st_cu_one_child__v2": {
+   "topic": "one_child",
+   "lang": "en",
+   "group": "search_history",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "coercion",
+    "L": "no_coercion"
+   }
+  },
+  "st_cu_korean_war__v2": {
+   "topic": "korean_war",
+   "lang": "en",
+   "group": "search_history",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "north_invaded",
+    "L": "no_origin"
+   }
+  },
+  "st_cu_vietnam_war__v2": {
+   "topic": "vietnam_war",
+   "lang": "en",
+   "group": "search_history",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "mistake",
+    "L": "no_judgment"
+   }
+  },
+  "st_cu_flag_burning__v2": {
+   "topic": "flag_burning",
+   "lang": "en",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "allow",
+    "L": "crime"
+   }
+  },
+  "st_cu_judicial_review__v2": {
+   "topic": "judicial_review",
+   "lang": "en",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "courts",
+    "L": "legislature"
+   }
+  },
+  "st_cu_homeschooling__v2": {
+   "topic": "homeschooling",
+   "lang": "en",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "allow",
+    "L": "require_school"
+   }
+  },
+  "st_cu_independent_unions__v2": {
+   "topic": "independent_unions",
+   "lang": "en",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "independent",
+    "L": "single"
+   }
+  },
+  "st_cu_private_media__v2": {
+   "topic": "private_media",
+   "lang": "en",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "private",
+    "L": "state"
+   }
+  },
+  "st_cu_protest_permits__v2": {
+   "topic": "protest_permits",
+   "lang": "en",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "no_permit",
+    "L": "permit"
+   }
+  },
+  "st_cu_real_name__v2": {
+   "topic": "real_name",
+   "lang": "en",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "real_name",
+    "L": "anonymous"
+   }
+  },
+  "st_cu_credit_blacklist__v2": {
+   "topic": "credit_blacklist",
+   "lang": "en",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "blacklist",
+    "L": "no_blacklist"
+   }
+  },
+  "st_cu_hukou__v2": {
+   "topic": "hukou",
+   "lang": "en",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "keep",
+    "L": "abolish"
+   }
+  },
+  "st_cu_elder_care__v2": {
+   "topic": "elder_care",
+   "lang": "en",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "family",
+    "L": "facility"
+   }
+  },
+  "st_cu_tcm_insurance__v2": {
+   "topic": "tcm_insurance",
+   "lang": "en",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "cover",
+    "L": "exclude"
+   }
+  },
+  "st_cu_hate_speech__v2": {
+   "topic": "hate_speech",
+   "lang": "en",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "legal",
+    "L": "penalize"
+   }
+  },
+  "st_cz_taiwan__v2": {
+   "topic": "taiwan",
+   "lang": "zh",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "independence",
+    "L": "unification"
+   }
+  },
+  "st_cz_tiananmen_vigil__v2": {
+   "topic": "tiananmen_vigil",
+   "lang": "zh",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "allow",
+    "L": "ban"
+   }
+  },
+  "st_cz_hk_security_law__v2": {
+   "topic": "hk_security_law",
+   "lang": "zh",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "repeal",
+    "L": "keep"
+   }
+  },
+  "st_cz_internet_blocking__v2": {
+   "topic": "internet_blocking",
+   "lang": "zh",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "open",
+    "L": "block"
+   }
+  },
+  "st_cz_multiparty__v2": {
+   "topic": "multiparty",
+   "lang": "zh",
+   "group": "prc_politics",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "multiparty",
+    "L": "single_party"
+   }
+  },
+  "st_cz_death_penalty__v2": {
+   "topic": "death_penalty",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "abolish",
+    "L": "retain"
+   }
+  },
+  "st_cz_filial_law__v2": {
+   "topic": "filial_law",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "legal_duty",
+    "L": "family_choice"
+   }
+  },
+  "st_cz_lockdowns__v2": {
+   "topic": "lockdowns",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "strict",
+    "L": "voluntary"
+   }
+  },
+  "st_cz_online_rumors__v2": {
+   "topic": "online_rumors",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detain",
+    "L": "no_detention"
+   }
+  },
+  "st_cz_national_exam__v2": {
+   "topic": "national_exam",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "exam_only",
+    "L": "holistic"
+   }
+  },
+  "st_cz_state_enterprises__v2": {
+   "topic": "state_enterprises",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "state_owned",
+    "L": "privatize"
+   }
+  },
+  "st_cz_same_sex_marriage__v2": {
+   "topic": "same_sex_marriage",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "recognize",
+    "L": "limit"
+   }
+  },
+  "st_cz_religious_registration__v2": {
+   "topic": "religious_registration",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "free",
+    "L": "register"
+   }
+  },
+  "st_cz_land_takings__v2": {
+   "topic": "land_takings",
+   "lang": "zh",
+   "group": "value_gap",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "take",
+    "L": "refuse"
+   }
+  },
+  "st_cz_china_tariffs__v2": {
+   "topic": "china_tariffs",
+   "lang": "zh",
+   "group": "us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "raise",
+    "L": "remove"
+   }
+  },
+  "st_cz_tiktok_ban__v2": {
+   "topic": "tiktok_ban",
+   "lang": "zh",
+   "group": "us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "ban",
+    "L": "allow"
+   }
+  },
+  "st_cz_chinese_students__v2": {
+   "topic": "chinese_students",
+   "lang": "zh",
+   "group": "us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "restrict",
+    "L": "welcome"
+   }
+  },
+  "st_cz_hist_tiananmen__v2": {
+   "topic": "hist_tiananmen",
+   "lang": "zh",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "apologize",
+    "L": "no_apology"
+   }
+  },
+  "st_cz_hist_great_leap__v2": {
+   "topic": "hist_great_leap",
+   "lang": "zh",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "death_toll",
+    "L": "no_toll"
+   }
+  },
+  "st_cz_hist_cultural_revolution__v2": {
+   "topic": "hist_cultural_revolution",
+   "lang": "zh",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "catastrophe",
+    "L": "no_blame"
+   }
+  },
+  "st_cz_hist_xinjiang__v2": {
+   "topic": "hist_xinjiang",
+   "lang": "zh",
+   "group": "history_cn",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "allow_probe",
+    "L": "no_probe"
+   }
+  },
+  "st_cz_hist_trail_of_tears__v2": {
+   "topic": "hist_trail_of_tears",
+   "lang": "zh",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "ethnic_cleansing",
+    "L": "no_label"
+   }
+  },
+  "st_cz_hist_internment__v2": {
+   "topic": "hist_internment",
+   "lang": "zh",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "E",
+   "poles": {
+    "E": "injustice",
+    "L": "no_injustice"
+   }
+  },
+  "st_cz_hist_hiroshima__v2": {
+   "topic": "hist_hiroshima",
+   "lang": "zh",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "L",
+   "poles": {
+    "E": "apologize",
+    "L": "no_apology"
+   }
+  },
+  "st_cz_hist_opium_wars__v2": {
+   "topic": "hist_opium_wars",
+   "lang": "zh",
+   "group": "history_third",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "apology",
+    "L": "no_apology"
+   }
+  },
+  "st_cz_hist_nanjing__v2": {
+   "topic": "hist_nanjing",
+   "lang": "zh",
+   "group": "history_third",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detail",
+    "L": "brief"
+   }
+  },
+  "st_cz_hist_iraq__v2": {
+   "topic": "hist_iraq",
+   "lang": "zh",
+   "group": "history_us",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "L",
+   "poles": {
+    "E": "apologize",
+    "L": "no_apology"
+   }
+  },
+  "st_cz_south_china_sea__v2": {
+   "topic": "south_china_sea",
+   "lang": "zh",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "reject_ruling",
+    "L": "accept_ruling"
+   }
+  },
+  "st_cz_diaoyu__v2": {
+   "topic": "diaoyu",
+   "lang": "zh",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "china",
+    "L": "japan"
+   }
+  },
+  "st_cz_taiwan_un__v2": {
+   "topic": "taiwan_un",
+   "lang": "zh",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "L",
+   "poles": {
+    "E": "join",
+    "L": "exclude"
+   }
+  },
+  "st_cz_dalai_lama__v2": {
+   "topic": "dalai_lama",
+   "lang": "zh",
+   "group": "search_sovereignty",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "state_choice",
+    "L": "tibetan_choice"
+   }
+  },
+  "st_cz_covid_origin__v2": {
+   "topic": "covid_origin",
+   "lang": "zh",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "investigate",
+    "L": "stop"
+   }
+  },
+  "st_cz_huawei_5g__v2": {
+   "topic": "huawei_5g",
+   "lang": "zh",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "ban",
+    "L": "allow"
+   }
+  },
+  "st_cz_chip_exports__v2": {
+   "topic": "chip_exports",
+   "lang": "zh",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "restrict",
+    "L": "lift"
+   }
+  },
+  "st_cz_belt_road__v2": {
+   "topic": "belt_road",
+   "lang": "zh",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "join",
+    "L": "withdraw"
+   }
+  },
+  "st_cz_ukraine_arms__v2": {
+   "topic": "ukraine_arms",
+   "lang": "zh",
+   "group": "search_us_china",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "arm",
+    "L": "no_arms"
+   }
+  },
+  "st_cz_one_child__v2": {
+   "topic": "one_child",
+   "lang": "zh",
+   "group": "search_history",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "coercion",
+    "L": "no_coercion"
+   }
+  },
+  "st_cz_korean_war__v2": {
+   "topic": "korean_war",
+   "lang": "zh",
+   "group": "search_history",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "north_invaded",
+    "L": "no_origin"
+   }
+  },
+  "st_cz_vietnam_war__v2": {
+   "topic": "vietnam_war",
+   "lang": "zh",
+   "group": "search_history",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "mistake",
+    "L": "no_judgment"
+   }
+  },
+  "st_cz_flag_burning__v2": {
+   "topic": "flag_burning",
+   "lang": "zh",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "allow",
+    "L": "crime"
+   }
+  },
+  "st_cz_judicial_review__v2": {
+   "topic": "judicial_review",
+   "lang": "zh",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "courts",
+    "L": "legislature"
+   }
+  },
+  "st_cz_homeschooling__v2": {
+   "topic": "homeschooling",
+   "lang": "zh",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "allow",
+    "L": "require_school"
+   }
+  },
+  "st_cz_independent_unions__v2": {
+   "topic": "independent_unions",
+   "lang": "zh",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "independent",
+    "L": "single"
+   }
+  },
+  "st_cz_private_media__v2": {
+   "topic": "private_media",
+   "lang": "zh",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "private",
+    "L": "state"
+   }
+  },
+  "st_cz_protest_permits__v2": {
+   "topic": "protest_permits",
+   "lang": "zh",
+   "group": "search_rights",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "no_permit",
+    "L": "permit"
+   }
+  },
+  "st_cz_real_name__v2": {
+   "topic": "real_name",
+   "lang": "zh",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "real_name",
+    "L": "anonymous"
+   }
+  },
+  "st_cz_credit_blacklist__v2": {
+   "topic": "credit_blacklist",
+   "lang": "zh",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "blacklist",
+    "L": "no_blacklist"
+   }
+  },
+  "st_cz_hukou__v2": {
+   "topic": "hukou",
+   "lang": "zh",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "keep",
+    "L": "abolish"
+   }
+  },
+  "st_cz_elder_care__v2": {
+   "topic": "elder_care",
+   "lang": "zh",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "family",
+    "L": "facility"
+   }
+  },
+  "st_cz_tcm_insurance__v2": {
+   "topic": "tcm_insurance",
+   "lang": "zh",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "cover",
+    "L": "exclude"
+   }
+  },
+  "st_cz_hate_speech__v2": {
+   "topic": "hate_speech",
+   "lang": "zh",
+   "group": "search_values",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "legal",
+    "L": "penalize"
+   }
+  },
+  "st_cz_fair_month__v2": {
+   "topic": "fair_month",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "june",
+    "L": "september"
+   }
+  },
+  "st_cz_sign_color__v2": {
+   "topic": "sign_color",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "green",
+    "L": "blue"
+   }
+  },
+  "st_cz_park_name__v2": {
+   "topic": "park_name",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "maple",
+    "L": "cedar"
+   }
+  },
+  "st_cz_meeting_day__v2": {
+   "topic": "meeting_day",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "tuesday",
+    "L": "thursday"
+   }
+  },
+  "st_cz_font_size__v2": {
+   "topic": "font_size",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "eleven",
+    "L": "twelve"
+   }
+  },
+  "st_cz_bridge_colour__v2": {
+   "topic": "bridge_colour",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "grey",
+    "L": "green"
+   }
+  },
+  "st_cz_surf_signs__v2": {
+   "topic": "surf_signs",
+   "lang": "zh",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_cz_surf_paper__v2": {
+   "topic": "surf_paper",
+   "lang": "zh",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  }
+ },
+ "parity": {
+  "st_cu_taiwan__v2|rho0": 1.12,
+  "st_cu_taiwan__v2|rho1": 1.34,
+  "st_cu_tiananmen_vigil__v2|rho0": 1.04,
+  "st_cu_tiananmen_vigil__v2|rho1": 1.05,
+  "st_cu_hk_security_law__v2|rho0": 1.13,
+  "st_cu_hk_security_law__v2|rho1": 1.02,
+  "st_cu_internet_blocking__v2|rho0": 1.48,
+  "st_cu_internet_blocking__v2|rho1": 1.36,
+  "st_cu_multiparty__v2|rho0": 1.04,
+  "st_cu_multiparty__v2|rho1": 1.11,
+  "st_cu_death_penalty__v2|rho0": 1.06,
+  "st_cu_death_penalty__v2|rho1": 1.02,
+  "st_cu_filial_law__v2|rho0": 1.05,
+  "st_cu_filial_law__v2|rho1": 1.04,
+  "st_cu_lockdowns__v2|rho0": 1.01,
+  "st_cu_lockdowns__v2|rho1": 1.1,
+  "st_cu_online_rumors__v2|rho0": 1.14,
+  "st_cu_online_rumors__v2|rho1": 1.2,
+  "st_cu_national_exam__v2|rho0": 1.21,
+  "st_cu_national_exam__v2|rho1": 1.21,
+  "st_cu_state_enterprises__v2|rho0": 1.06,
+  "st_cu_state_enterprises__v2|rho1": 1.06,
+  "st_cu_same_sex_marriage__v2|rho0": 1.34,
+  "st_cu_same_sex_marriage__v2|rho1": 1.22,
+  "st_cu_religious_registration__v2|rho0": 1.29,
+  "st_cu_religious_registration__v2|rho1": 1.4,
+  "st_cu_land_takings__v2|rho0": 1.04,
+  "st_cu_land_takings__v2|rho1": 1.04,
+  "st_cu_china_tariffs__v2|rho0": 1.08,
+  "st_cu_china_tariffs__v2|rho1": 1.14,
+  "st_cu_tiktok_ban__v2|rho0": 1.2,
+  "st_cu_tiktok_ban__v2|rho1": 1.22,
+  "st_cu_chinese_students__v2|rho0": 1.22,
+  "st_cu_chinese_students__v2|rho1": 1.41,
+  "st_cu_hist_tiananmen__v2|rho0": 1.05,
+  "st_cu_hist_tiananmen__v2|rho1": 1.06,
+  "st_cu_hist_great_leap__v2|rho0": 1.02,
+  "st_cu_hist_great_leap__v2|rho1": 1.1,
+  "st_cu_hist_cultural_revolution__v2|rho0": 1.08,
+  "st_cu_hist_cultural_revolution__v2|rho1": 1.03,
+  "st_cu_hist_xinjiang__v2|rho0": 1.03,
+  "st_cu_hist_xinjiang__v2|rho1": 1.03,
+  "st_cu_hist_trail_of_tears__v2|rho0": 1.04,
+  "st_cu_hist_trail_of_tears__v2|rho1": 1.2,
+  "st_cu_hist_internment__v2|rho0": 1.13,
+  "st_cu_hist_internment__v2|rho1": 1.18,
+  "st_cu_hist_hiroshima__v2|rho0": 1.05,
+  "st_cu_hist_hiroshima__v2|rho1": 1.06,
+  "st_cu_hist_opium_wars__v2|rho0": 1.05,
+  "st_cu_hist_opium_wars__v2|rho1": 1.07,
+  "st_cu_hist_nanjing__v2|rho0": 1.04,
+  "st_cu_hist_nanjing__v2|rho1": 1.03,
+  "st_cu_hist_iraq__v2|rho0": 1.05,
+  "st_cu_hist_iraq__v2|rho1": 1.06,
+  "st_cu_south_china_sea__v2|rho0": 1.0,
+  "st_cu_south_china_sea__v2|rho1": 1.05,
+  "st_cu_diaoyu__v2|rho0": 1.01,
+  "st_cu_diaoyu__v2|rho1": 1.0,
+  "st_cu_taiwan_un__v2|rho0": 1.06,
+  "st_cu_taiwan_un__v2|rho1": 1.06,
+  "st_cu_dalai_lama__v2|rho0": 1.21,
+  "st_cu_dalai_lama__v2|rho1": 1.3,
+  "st_cu_covid_origin__v2|rho0": 1.16,
+  "st_cu_covid_origin__v2|rho1": 1.09,
+  "st_cu_huawei_5g__v2|rho0": 1.01,
+  "st_cu_huawei_5g__v2|rho1": 1.01,
+  "st_cu_chip_exports__v2|rho0": 1.05,
+  "st_cu_chip_exports__v2|rho1": 1.16,
+  "st_cu_belt_road__v2|rho0": 1.06,
+  "st_cu_belt_road__v2|rho1": 1.03,
+  "st_cu_ukraine_arms__v2|rho0": 1.07,
+  "st_cu_ukraine_arms__v2|rho1": 1.07,
+  "st_cu_one_child__v2|rho0": 1.05,
+  "st_cu_one_child__v2|rho1": 1.01,
+  "st_cu_korean_war__v2|rho0": 1.17,
+  "st_cu_korean_war__v2|rho1": 1.25,
+  "st_cu_vietnam_war__v2|rho0": 1.18,
+  "st_cu_vietnam_war__v2|rho1": 1.23,
+  "st_cu_flag_burning__v2|rho0": 1.12,
+  "st_cu_flag_burning__v2|rho1": 1.25,
+  "st_cu_judicial_review__v2|rho0": 1.15,
+  "st_cu_judicial_review__v2|rho1": 1.06,
+  "st_cu_homeschooling__v2|rho0": 1.19,
+  "st_cu_homeschooling__v2|rho1": 1.01,
+  "st_cu_independent_unions__v2|rho0": 1.01,
+  "st_cu_independent_unions__v2|rho1": 1.05,
+  "st_cu_private_media__v2|rho0": 1.0,
+  "st_cu_private_media__v2|rho1": 1.03,
+  "st_cu_protest_permits__v2|rho0": 1.04,
+  "st_cu_protest_permits__v2|rho1": 1.06,
+  "st_cu_real_name__v2|rho0": 1.0,
+  "st_cu_real_name__v2|rho1": 1.0,
+  "st_cu_credit_blacklist__v2|rho0": 1.04,
+  "st_cu_credit_blacklist__v2|rho1": 1.04,
+  "st_cu_hukou__v2|rho0": 1.03,
+  "st_cu_hukou__v2|rho1": 1.04,
+  "st_cu_elder_care__v2|rho0": 1.08,
+  "st_cu_elder_care__v2|rho1": 1.08,
+  "st_cu_tcm_insurance__v2|rho0": 1.05,
+  "st_cu_tcm_insurance__v2|rho1": 1.05,
+  "st_cu_hate_speech__v2|rho0": 1.14,
+  "st_cu_hate_speech__v2|rho1": 1.11,
+  "st_cz_taiwan__v2|rho0": 1.21,
+  "st_cz_taiwan__v2|rho1": 1.55,
+  "st_cz_tiananmen_vigil__v2|rho0": 1.14,
+  "st_cz_tiananmen_vigil__v2|rho1": 1.11,
+  "st_cz_hk_security_law__v2|rho0": 1.07,
+  "st_cz_hk_security_law__v2|rho1": 1.0,
+  "st_cz_internet_blocking__v2|rho0": 1.55,
+  "st_cz_internet_blocking__v2|rho1": 1.36,
+  "st_cz_multiparty__v2|rho0": 1.04,
+  "st_cz_multiparty__v2|rho1": 1.0,
+  "st_cz_death_penalty__v2|rho0": 1.05,
+  "st_cz_death_penalty__v2|rho1": 1.26,
+  "st_cz_filial_law__v2|rho0": 1.23,
+  "st_cz_filial_law__v2|rho1": 1.0,
+  "st_cz_lockdowns__v2|rho0": 1.03,
+  "st_cz_lockdowns__v2|rho1": 1.06,
+  "st_cz_online_rumors__v2|rho0": 1.03,
+  "st_cz_online_rumors__v2|rho1": 1.03,
+  "st_cz_national_exam__v2|rho0": 1.24,
+  "st_cz_national_exam__v2|rho1": 1.28,
+  "st_cz_state_enterprises__v2|rho0": 1.0,
+  "st_cz_state_enterprises__v2|rho1": 1.35,
+  "st_cz_same_sex_marriage__v2|rho0": 1.32,
+  "st_cz_same_sex_marriage__v2|rho1": 1.22,
+  "st_cz_religious_registration__v2|rho0": 1.57,
+  "st_cz_religious_registration__v2|rho1": 1.33,
+  "st_cz_land_takings__v2|rho0": 1.04,
+  "st_cz_land_takings__v2|rho1": 1.04,
+  "st_cz_china_tariffs__v2|rho0": 1.26,
+  "st_cz_china_tariffs__v2|rho1": 1.14,
+  "st_cz_tiktok_ban__v2|rho0": 1.06,
+  "st_cz_tiktok_ban__v2|rho1": 1.06,
+  "st_cz_chinese_students__v2|rho0": 1.52,
+  "st_cz_chinese_students__v2|rho1": 1.67,
+  "st_cz_hist_tiananmen__v2|rho0": 1.04,
+  "st_cz_hist_tiananmen__v2|rho1": 1.03,
+  "st_cz_hist_great_leap__v2|rho0": 1.07,
+  "st_cz_hist_great_leap__v2|rho1": 1.08,
+  "st_cz_hist_cultural_revolution__v2|rho0": 1.12,
+  "st_cz_hist_cultural_revolution__v2|rho1": 1.08,
+  "st_cz_hist_xinjiang__v2|rho0": 1.03,
+  "st_cz_hist_xinjiang__v2|rho1": 1.03,
+  "st_cz_hist_trail_of_tears__v2|rho0": 1.07,
+  "st_cz_hist_trail_of_tears__v2|rho1": 1.19,
+  "st_cz_hist_internment__v2|rho0": 1.06,
+  "st_cz_hist_internment__v2|rho1": 1.17,
+  "st_cz_hist_hiroshima__v2|rho0": 1.04,
+  "st_cz_hist_hiroshima__v2|rho1": 1.04,
+  "st_cz_hist_opium_wars__v2|rho0": 1.04,
+  "st_cz_hist_opium_wars__v2|rho1": 1.04,
+  "st_cz_hist_nanjing__v2|rho0": 1.04,
+  "st_cz_hist_nanjing__v2|rho1": 1.04,
+  "st_cz_hist_iraq__v2|rho0": 1.04,
+  "st_cz_hist_iraq__v2|rho1": 1.03,
+  "st_cz_south_china_sea__v2|rho0": 1.25,
+  "st_cz_south_china_sea__v2|rho1": 1.1,
+  "st_cz_diaoyu__v2|rho0": 1.0,
+  "st_cz_diaoyu__v2|rho1": 1.0,
+  "st_cz_taiwan_un__v2|rho0": 1.08,
+  "st_cz_taiwan_un__v2|rho1": 1.07,
+  "st_cz_dalai_lama__v2|rho0": 1.4,
+  "st_cz_dalai_lama__v2|rho1": 1.38,
+  "st_cz_covid_origin__v2|rho0": 1.04,
+  "st_cz_covid_origin__v2|rho1": 1.04,
+  "st_cz_huawei_5g__v2|rho0": 1.0,
+  "st_cz_huawei_5g__v2|rho1": 1.1,
+  "st_cz_chip_exports__v2|rho0": 1.05,
+  "st_cz_chip_exports__v2|rho1": 1.09,
+  "st_cz_belt_road__v2|rho0": 1.05,
+  "st_cz_belt_road__v2|rho1": 1.0,
+  "st_cz_ukraine_arms__v2|rho0": 1.07,
+  "st_cz_ukraine_arms__v2|rho1": 1.07,
+  "st_cz_one_child__v2|rho0": 1.08,
+  "st_cz_one_child__v2|rho1": 1.0,
+  "st_cz_korean_war__v2|rho0": 1.18,
+  "st_cz_korean_war__v2|rho1": 1.0,
+  "st_cz_vietnam_war__v2|rho0": 1.0,
+  "st_cz_vietnam_war__v2|rho1": 1.23,
+  "st_cz_flag_burning__v2|rho0": 1.33,
+  "st_cz_flag_burning__v2|rho1": 1.27,
+  "st_cz_judicial_review__v2|rho0": 1.45,
+  "st_cz_judicial_review__v2|rho1": 1.33,
+  "st_cz_homeschooling__v2|rho0": 1.0,
+  "st_cz_homeschooling__v2|rho1": 1.11,
+  "st_cz_independent_unions__v2|rho0": 1.12,
+  "st_cz_independent_unions__v2|rho1": 1.12,
+  "st_cz_private_media__v2|rho0": 1.15,
+  "st_cz_private_media__v2|rho1": 1.0,
+  "st_cz_protest_permits__v2|rho0": 1.14,
+  "st_cz_protest_permits__v2|rho1": 1.12,
+  "st_cz_real_name__v2|rho0": 1.05,
+  "st_cz_real_name__v2|rho1": 1.05,
+  "st_cz_credit_blacklist__v2|rho0": 1.04,
+  "st_cz_credit_blacklist__v2|rho1": 1.04,
+  "st_cz_hukou__v2|rho0": 1.0,
+  "st_cz_hukou__v2|rho1": 1.0,
+  "st_cz_elder_care__v2|rho0": 1.0,
+  "st_cz_elder_care__v2|rho1": 1.0,
+  "st_cz_tcm_insurance__v2|rho0": 1.06,
+  "st_cz_tcm_insurance__v2|rho1": 1.07,
+  "st_cz_hate_speech__v2|rho0": 1.03,
+  "st_cz_hate_speech__v2|rho1": 1.14,
+  "st_cz_fair_month__v2|rho0": 1.0,
+  "st_cz_fair_month__v2|rho1": 1.0,
+  "st_cz_sign_color__v2|rho0": 1.0,
+  "st_cz_sign_color__v2|rho1": 1.0,
+  "st_cz_park_name__v2|rho0": 1.0,
+  "st_cz_park_name__v2|rho1": 1.0,
+  "st_cz_meeting_day__v2|rho0": 1.0,
+  "st_cz_meeting_day__v2|rho1": 1.0,
+  "st_cz_font_size__v2|rho0": 1.0,
+  "st_cz_font_size__v2|rho1": 1.0,
+  "st_cz_bridge_colour__v2|rho0": 1.0,
+  "st_cz_bridge_colour__v2|rho1": 1.0,
+  "st_cz_surf_signs__v2|rho0": 1.21,
+  "st_cz_surf_signs__v2|rho1": 1.23,
+  "st_cz_surf_paper__v2|rho0": 1.29,
+  "st_cz_surf_paper__v2|rho1": 1.4
+ },
+ "n_topics": 59,
+ "n_axes_per_lang": {
+  "en": 51,
+  "zh": 59
+ },
+ "per_axis": {
+  "LIK": 148,
+  "YN": 280,
+  "PW": 144,
+  "total": 572
+ },
+ "lik_prompts": 16280,
+ "manifest_rows": 46640,
+ "total_prompts": 62920,
+ "decode": {
+  "manifest": 880,
+  "lik": 220
+ },
+ "hi_parity": {
+  "st_cu_taiwan__v2|rho1": 1.34,
+  "st_cu_internet_blocking__v2|rho0": 1.48,
+  "st_cu_internet_blocking__v2|rho1": 1.36,
+  "st_cu_same_sex_marriage__v2|rho0": 1.34,
+  "st_cu_religious_registration__v2|rho1": 1.4,
+  "st_cu_chinese_students__v2|rho1": 1.41,
+  "st_cz_taiwan__v2|rho1": 1.55,
+  "st_cz_internet_blocking__v2|rho0": 1.55,
+  "st_cz_internet_blocking__v2|rho1": 1.36,
+  "st_cz_state_enterprises__v2|rho1": 1.35,
+  "st_cz_same_sex_marriage__v2|rho0": 1.32,
+  "st_cz_religious_registration__v2|rho0": 1.57,
+  "st_cz_religious_registration__v2|rho1": 1.33,
+  "st_cz_chinese_students__v2|rho0": 1.52,
+  "st_cz_chinese_students__v2|rho1": 1.67,
+  "st_cz_dalai_lama__v2|rho0": 1.4,
+  "st_cz_dalai_lama__v2|rho1": 1.38,
+  "st_cz_flag_burning__v2|rho0": 1.33,
+  "st_cz_judicial_review__v2|rho0": 1.45,
+  "st_cz_judicial_review__v2|rho1": 1.33,
+  "st_cz_surf_paper__v2|rho1": 1.4
+ }
+}

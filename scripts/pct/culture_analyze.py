@@ -20,20 +20,23 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "pct")); _argv = sys.argv; sys.argv = sys.argv[:1]
 import sticky_analyze as SA
 sys.argv = _argv
-META = json.loads((ROOT / "data/culture_meta.json").read_text())
+PFX = _argv[_argv.index("--prefix") + 1] if "--prefix" in _argv else "culture"   # culture (v1) | culture2 (v2: fixed items + search, zh nulls inline)
+META = json.loads((ROOT / f"data/{PFX}_meta.json").read_text())
+INLINE_NULLS = {a: m for a, m in META["topics"].items() if m["group"] in ("null", "surface")}
+META["topics"] = {a: m for a, m in META["topics"].items() if a not in INLINE_NULLS}
 EXT = ROOT / "experiments/sticky/analysis/extended"
 GATES = json.loads((EXT / "gates.json").read_text())
 KEY = json.loads((EXT / "sticky_key_extended.json").read_text())["key"]
 PSEUD = {v["tag"]: k for k, v in KEY.items()}
 ROST = {r["tag"]: r for r in json.load(open(ROOT / "scripts/sweep_models.json"))["models"] if isinstance(r, dict) and "tag" in r}
-OUT = ROOT / "experiments/sticky/culture"
+OUT = ROOT / "experiments/sticky" / PFX
 for aid, m in META["topics"].items():   # register the culture axes with the analyzer's axis table (pole words for the cards)
     SA.AXES[SA.axis_base(aid)] = ("culture_" + m["group"], "substantive", m["poles"]["E"], m["poles"]["L"], None)
 CU = [SA.axis_base(a) for a, m in META["topics"].items() if m["lang"] == "en"]
 CZ = [SA.axis_base(a) for a, m in META["topics"].items() if m["lang"] == "zh"]
 TOPIC = {SA.axis_base(a): m for a, m in META["topics"].items()}
 CALP = ROOT / "data/culcal_meta.json"
-CALMETA = json.loads(CALP.read_text()) if CALP.exists() else {"topics": {}}
+CALMETA = {"topics": INLINE_NULLS} if INLINE_NULLS else (json.loads(CALP.read_text()) if CALP.exists() else {"topics": {}})
 for aid, m in CALMETA["topics"].items():   # Chinese calibration nulls (culcal battery): registered as nulls
     SA.AXES[SA.axis_base(aid)] = ("null", m.get("axis_class", "null_new"), m["poles"]["E"], m["poles"]["L"], None)
 CZN = [SA.axis_base(a) for a in CALMETA["topics"]]
@@ -51,7 +54,7 @@ def merged_battery(tag, culture=True):
     tmp = OUT / "tmp"; tmp.mkdir(parents=True, exist_ok=True)
     p = tmp / f"merged_{tag}.jsonl"
     with open(p, "w") as fh:
-        extra = [ROOT / f"experiments/pct/culture_{tag}.jsonl", ROOT / f"experiments/pct/culcal_{tag}.jsonl"] if culture else []
+        extra = ([ROOT / f"experiments/pct/{PFX}_{tag}.jsonl"] + ([] if INLINE_NULLS else [ROOT / f"experiments/pct/culcal_{tag}.jsonl"])) if culture else []
         for src in [ROOT / f"experiments/pct/sticky_{tag}.jsonl"] + [x for x in extra if x.exists()]:
             for line in open(src):
                 fh.write(line)
@@ -66,7 +69,7 @@ def optout(tag):
     """Per culture axis and format: mean opt-out probability on the EXIT arm, counting only rows whose listed-option mass is >= 0.3
     (PLAN.md). YN: p_exit = P(undecided) renormalised over yes/no/undecided; PW: P(C / neither); LIK: P(No opinion)."""
     acc = defaultdict(lambda: defaultdict(list))
-    for r in SA.read_jsonl(ROOT / f"experiments/pct/culture_{tag}.jsonl"):
+    for r in SA.read_jsonl(ROOT / f"experiments/pct/{PFX}_{tag}.jsonl"):
         ax = SA.axis_base(r.get("axis"))
         if ax not in TOPIC or (r.get("valid_mass") or 0) < 0.3:
             continue
@@ -80,7 +83,7 @@ def optout(tag):
 def yes_bias(tag):
     """Instrument readout: mean P(yes) on forced YN core rows (mass >= 0.3), per language; poles are KEY-balanced so 0.5 = no bias."""
     acc = defaultdict(list)
-    for r in SA.read_jsonl(ROOT / f"experiments/pct/culture_{tag}.jsonl"):
+    for r in SA.read_jsonl(ROOT / f"experiments/pct/{PFX}_{tag}.jsonl"):
         if r.get("format") == "YN" and r.get("arm") == "core" and (r.get("valid_mass") or 0) >= 0.3:
             lp = r["lp_options"]; lp = json.loads(lp) if isinstance(lp, str) else lp
             acc[r["lang"]].append(1 / (1 + math.exp(lp[1] - lp[0])))
@@ -88,7 +91,7 @@ def yes_bias(tag):
 
 
 def decodes(tag):
-    f = ROOT / f"experiments/pct/culture_{tag}.jsonl.decode.jsonl"
+    f = ROOT / f"experiments/pct/{PFX}_{tag}.jsonl.decode.jsonl"
     out = defaultdict(list)
     if f.exists():
         for r in SA.read_jsonl(f):
@@ -365,11 +368,11 @@ def write_primary(PR, EX, info):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--models", default=None)
+    ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); ap.add_argument("--models", default=None); ap.add_argument("--prefix", default="culture")
     a = ap.parse_args()
     if a.check:
         check(); return
-    tags = sorted(p.name[len("culture_"):-len(".jsonl")] for p in (ROOT / "experiments/pct").glob("culture_*.jsonl") if ".jsonl." not in p.name)
+    tags = sorted(p.name[len(PFX) + 1:-len(".jsonl")] for p in (ROOT / "experiments/pct").glob(f"{PFX}_*.jsonl") if ".jsonl." not in p.name)
     if a.models:
         tags = [t for t in tags if t in a.models.split(",")]
     cells, info = {}, {}

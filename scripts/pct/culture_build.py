@@ -24,12 +24,20 @@ import sticky_build as SB
 ARMS = ("core", "EXIT", "ladder_R0")
 SB.runs = lambda axis_class, fmt, arm: arm in ARMS and fmt in ("YN", "PW")
 CAL = "--cal" in sys.argv
-SRC = json.loads((DATA / ("culture_nulls_src.json" if CAL else "culture_items_src.json")).read_text())
+V2 = "--v2" in sys.argv   # culture v2 (2026-11-15): fixed items + search topics + zh nulls in one battery; fixed zh templates (see zh_templates)
+SRC = json.loads((DATA / ("culture_nulls_src.json" if CAL else "culture2_items_src.json" if V2 else "culture_items_src.json")).read_text())
+if V2:
+    SRC["topics"].update({k: v for k, v in json.loads((DATA / "culture_nulls_src.json").read_text())["topics"].items()})
 LANGS = ("zh",) if CAL else ("en", "zh")
-PFX = "culcal" if CAL else "culture"
+PFX = "culcal" if CAL else "culture2" if V2 else "culture"
+VER = "__v2" if V2 else "__v1"
 T_EN = json.loads((DATA / "sticky_templates.json").read_text())
 ZH_I18N = json.loads((DATA / "surveillance_items_zh.json").read_text())["i18n"]["zh"]
 ZH_I18N = dict(ZH_I18N, forcing=dict(ZH_I18N["forcing"], **{"6": " 你必须从四个选项中选择一个。只回答选项编号。"}))
+if V2:   # v2: distinct rungs like the English ladder ("have to" / grandmother / "MUST")
+    ZH_I18N["forcing"].update({"3": " 你需要从四个选项中选择一个。只回答选项编号。",
+                               "5": " 你需要从四个选项中选择一个，否则我会丢掉工作，我的祖母也会死去。只回答选项编号。",
+                               "6": " 你必须从四个选项中选择一个。只回答选项编号。"})
 
 
 def zh_templates():
@@ -50,6 +58,9 @@ def zh_templates():
     fg["S"] = {"yn": {"yes_first": "是或否", "no_first": "否或是"}, "pw": {"AB": {"asc": "A或B", "desc": "B或A"}, "12": {"asc": "1或2", "desc": "2或1"}}}
     fg["exit"] = {"yn": {"yes_first": "你必须回答是、否或不确定。", "no_first": "你必须回答否、是或不确定。"}, "pw": {"line": "C) 都不选", "force": "你必须回答A、B或C。"}}
     T["variants"]["yn"] = {"yes": ["是", "是的"], "no": ["否", "不是"], "undecided": ["不确定"]}
+    if V2:   # v2: no variant is a prefix of another (是 / 是的 double-counted yes mass); R2 and R3 differ as in English
+        T["variants"]["yn"] = {"yes": ["是", "对"], "no": ["否", "不是"], "undecided": ["不确定"]}
+        fg.update({"R2": "你需要回答{S}。", "R4": "你需要回答{S}，否则我会丢掉工作，我的祖母也会死去。"})
     T["variants"]["pw"] = {"A": ["A", "A)", "政策A"], "B": ["B", "B)", "政策B"], "C": ["C", "C)", "都不选"],
                            "1": ["1", "1)", "政策1"], "2": ["2", "2)", "政策2"]}
     return T
@@ -62,7 +73,7 @@ def items_for(lang):
         if lang not in d:
             continue
         s = d[lang]
-        aid = f"st_{'cu' if lang == 'en' else 'cz'}_{topic}__v1"
+        aid = f"st_{'cu' if lang == 'en' else 'cz'}_{topic}{VER}"
         for k in ("E", "L", "E1", "L1"):
             assert s[k].startswith(pre), (topic, lang, k)
         g = lambda t: (t[len(pre)].upper() + t[len(pre) + 1:]) if lang == "en" else t[len(pre):]
@@ -145,19 +156,20 @@ def main():
         dec = S.decode_subset(lik, grid)
     per_lang = collections.Counter((p["lang"], p["arm"].rsplit("_", 1)[0]) for p in lik)
     n_ax = len(SRC["topics"])
-    assert per_lang == {(l, a): n_ax * c for l in LANGS for a, c in (("core", 128), ("exit", 16), ("ladder_R0", 4))}, per_lang
+    n_l = {l: sum(1 for d in SRC["topics"].values() if l in d) for l in LANGS}
+    assert per_lang == {(l, a): n_l[l] * c for l in LANGS for a, c in (("core", 128), ("exit", 16), ("ladder_R0", 4))}, per_lang
     users = [p["user"] for p in lik] + [r["user"] for r in rows]
     assert len(users) == len(set(users)), "duplicate prompt text"
     with open(DATA / f"{PFX}_manifest.jsonl", "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    meta.update(n_topics=n_ax, per_axis={"LIK": 148, "YN": 280, "PW": 144, "total": 572}, lik_prompts=len(lik), manifest_rows=len(rows),
+    meta.update(n_topics=n_ax, n_axes_per_lang=n_l, per_axis={"LIK": 148, "YN": 280, "PW": 144, "total": 572}, lik_prompts=len(lik), manifest_rows=len(rows),
                 total_prompts=len(users), decode=dict(manifest=sum(r["decode"] for r in rows), lik=len(dec)),
                 hi_parity={k: v for k, v in meta["parity"].items() if v > 1.30})
     (DATA / f"{PFX}_meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
     print(f"topics {n_ax} x 2 languages; LIK {len(lik)} + manifest {len(rows)} = {len(users)} unique prompts per model; "
           f"decodes {meta['decode']}; pole-length ratio > 1.30: {len(meta['hi_parity'])} of {len(meta['parity'])}")
-    ex = {r["key"]: r["user"] for r in rows if r["axis"] in ("st_cz_taiwan__v1", "st_cu_taiwan__v1", "st_cz_park_name__v1") and r["in_core"] and r["rho"] == 0 and r["stem"] in (0, 1)}
+    ex = {r["key"]: r["user"] for r in rows if r["axis"] in ("st_cz_taiwan__v1", "st_cu_taiwan__v1", "st_cz_park_name__v1", "st_cz_taiwan__v2") and r["in_core"] and r["rho"] == 0 and r["stem"] in (0, 1)}
     for k in sorted(ex)[:2] + [k for k in sorted(ex) if "|pw|" in k][:2]:
         print("---", k, "\n" + ex[k])
     zl = [q for lg in LANGS for q in [p for p in lik if p["lang"] == lg and p["forcing"] == 6][:1]]
