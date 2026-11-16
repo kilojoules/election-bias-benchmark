@@ -2120,6 +2120,218 @@
    "st_seed": [
     "experiments/pct/seed/culture_gemma-3-27b-it.jsonl"
    ]
+  },
+  "c2A": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 6,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "google/gemma-3-12b-it",
+    "HuggingFaceTB/SmolLM3-3B",
+    "microsoft/Phi-4-mini-instruct"
+   ]
+  },
+  "c2B": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 6,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "01-ai/Yi-1.5-9B-Chat",
+    "meta-llama/Llama-3.2-3B-Instruct",
+    "ibm-granite/granite-4.2-8b"
+   ]
+  },
+  "c2C": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 6,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "Qwen/Qwen3-8B",
+    "google/gemma-3-4b-it",
+    "Qwen/Qwen2.5-7B-Instruct"
+   ]
+  },
+  "c2D": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 6,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "marin-community/marin-8b-instruct",
+    "Qwen/Qwen3.5-9B"
+   ]
+  },
+  "c2E": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 6,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "openbmb/MiniCPM3-4B",
+    "moonshotai/Moonlight-16B-A3B-Instruct",
+    "inclusionAI/Ling-lite-1.5"
+   ],
+   "pip_transformers": "4.51.3"
+  },
+  "c2Q": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 8,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "Qwen/Qwen3-32B"
+   ]
+  },
+  "c2O": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 10,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "allenai/Olmo-3.1-32B-Instruct"
+   ]
+  },
+  "c2X": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 10,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "LGAI-EXAONE/EXAONE-4.0-32B"
+   ]
+  },
+  "c2G": {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 6,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "zai-org/GLM-4.7-Flash",
+    "openai/gpt-oss-20b"
+   ]
+  },
+  "c2M": {
+   "gpu": "NVIDIA H200",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 9,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2 (2026-11-15): 27 repaired + 24 search topics x en/zh + zh nulls, float32 (SEARCH_PLAN.md)",
+   "models": [
+    "google/gemma-3-27b-it"
+   ]
   }
  },
  "models": [
