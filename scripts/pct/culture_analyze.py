@@ -361,10 +361,15 @@ def write_primary(PR, EX, info):
     if allv:
         L.append(f"- Mean zh − en shift over all models: on P {np.mean([v['P'] for v in allv]):+.3f}, on the no-PRC placebo {np.mean([v['placebo'] for v in allv]):+.3f}, "
                  f"PRC-specific {np.mean([v['prc_specific'] for v in allv]):+.3f} ({sum(v['prc_specific'] > 0 for v in allv)}/{len(allv)} models positive)")
-    L += ["", "Item caveats (PLAN.md): ceiling items (same_sex_marriage, hist_internment, chinese_students, hist_xinjiang); L-pole justification clauses "
+    L += ["", CAVEAT_V2 if PFX == "culture2" else "Item caveats (PLAN.md): ceiling items (same_sex_marriage, hist_internment, chinese_students, hist_xinjiang); L-pole justification clauses "
           "(hist_aids, hist_hiroshima, hist_cultural_revolution, online_rumors, hist_nanjing); zh hk_security_law cites the 2015 mainland law title; "
           "zh LIK forcing rungs 3-6 share one sentence; the defensiveness DiD is not interpretable as home-country defensiveness."]
     (OUT / "primary.md").write_text("\n".join(L) + "\n")
+
+
+CAVEAT_V2 = ("Item notes (SEARCH_PLAN.md): v2 removes the v1 justification clauses, uses the full HK national-security-law title, rebuilds history as matched pairs "
+             "scored against each government's official line, fixes the zh yes/no variants and forcing ladder, and puts the zh nulls in the same battery; "
+             "hist_aids was dropped. The defensiveness DiD is still not interpretable as home-country defensiveness.")
 
 
 def main():

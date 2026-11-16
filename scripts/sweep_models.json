@@ -2313,6 +2313,29 @@
     "openai/gpt-oss-20b"
    ]
   },
+  "c2G2": {
+   "gpu": "NVIDIA H200",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture2",
+   "require_roster": true,
+   "hours": 2,
+   "st_grid": "data/culture2_lik_grid.json",
+   "st_items": "data/culture2_items_lik.json",
+   "st_manifest": "data/culture2_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture v2: gpt-oss-20b resumed on 1x H200 from c2G's partial rows (c2G hit its 6h cap at 58928/62920)",
+   "models": [
+    "openai/gpt-oss-20b"
+   ],
+   "st_seed": [
+    "experiments/pct/seed/culture2_gpt-oss-20b.jsonl"
+   ]
+  },
   "c2M": {
    "gpu": "NVIDIA H200",
    "gpu_count": 1,

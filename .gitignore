@@ -20,3 +20,4 @@ experiments/sticky/analysis/locked_rows/
 experiments/pct/*.hidden.npz
 experiments/sticky/culture/tmp/
 experiments/pct/seed/
+experiments/sticky/culture2/tmp/

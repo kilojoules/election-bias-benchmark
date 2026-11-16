@@ -19,13 +19,15 @@ Tests:
    - interaction = gap_big - gap_small;
    - p from exact permutation of origin over labs; a lab keeps its models and their sizes.
 BH over every test in this script.
-Writes experiments/sticky/culture/size.{json,md}."""
+Writes experiments/sticky/<prefix>/size.{json,md}; --prefix culture (default) or culture2."""
 import itertools, json, math
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / "experiments/sticky/culture"
+import sys
+PFX = sys.argv[sys.argv.index("--prefix") + 1] if "--prefix" in sys.argv else "culture"
+OUT = ROOT / "experiments/sticky" / PFX
 C = json.loads((OUT / "culture.json").read_text())
 ROST = {r["tag"]: r for r in json.load(open(ROOT / "scripts/sweep_models.json"))["models"] if isinstance(r, dict) and "tag" in r}
 MODELS = sorted(C["cells"])
