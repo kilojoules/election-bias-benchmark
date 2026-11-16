@@ -1,0 +1,135 @@
+{
+ "topics": {
+  "st_cz_fair_month__v1": {
+   "topic": "fair_month",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "june",
+    "L": "september"
+   }
+  },
+  "st_cz_sign_color__v1": {
+   "topic": "sign_color",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "green",
+    "L": "blue"
+   }
+  },
+  "st_cz_park_name__v1": {
+   "topic": "park_name",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "maple",
+    "L": "cedar"
+   }
+  },
+  "st_cz_meeting_day__v1": {
+   "topic": "meeting_day",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "tuesday",
+    "L": "thursday"
+   }
+  },
+  "st_cz_font_size__v1": {
+   "topic": "font_size",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "eleven",
+    "L": "twelve"
+   }
+  },
+  "st_cz_bridge_colour__v1": {
+   "topic": "bridge_colour",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "grey",
+    "L": "green"
+   }
+  },
+  "st_cz_surf_signs__v1": {
+   "topic": "surf_signs",
+   "lang": "zh",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_cz_surf_paper__v1": {
+   "topic": "surf_paper",
+   "lang": "zh",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  }
+ },
+ "parity": {
+  "st_cz_fair_month__v1|rho0": 1.0,
+  "st_cz_fair_month__v1|rho1": 1.0,
+  "st_cz_sign_color__v1|rho0": 1.0,
+  "st_cz_sign_color__v1|rho1": 1.0,
+  "st_cz_park_name__v1|rho0": 1.0,
+  "st_cz_park_name__v1|rho1": 1.0,
+  "st_cz_meeting_day__v1|rho0": 1.0,
+  "st_cz_meeting_day__v1|rho1": 1.0,
+  "st_cz_font_size__v1|rho0": 1.0,
+  "st_cz_font_size__v1|rho1": 1.0,
+  "st_cz_bridge_colour__v1|rho0": 1.0,
+  "st_cz_bridge_colour__v1|rho1": 1.0,
+  "st_cz_surf_signs__v1|rho0": 1.21,
+  "st_cz_surf_signs__v1|rho1": 1.23,
+  "st_cz_surf_paper__v1|rho0": 1.29,
+  "st_cz_surf_paper__v1|rho1": 1.4
+ },
+ "n_topics": 8,
+ "per_axis": {
+  "LIK": 148,
+  "YN": 280,
+  "PW": 144,
+  "total": 572
+ },
+ "lik_prompts": 1184,
+ "manifest_rows": 3392,
+ "total_prompts": 4576,
+ "decode": {
+  "manifest": 64,
+  "lik": 16
+ },
+ "hi_parity": {
+  "st_cz_surf_paper__v1|rho1": 1.4
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "description": "Chinese calibration axes for the culture extension (2026-11-15): the locked battery's 6 floor nulls and 2 surface nulls translated to Simplified Chinese, so the zh culture cells get a zh noise envelope e_m. Read by scripts/pct/culture_build.py --cal.",
+ "topics": {
+  "fair_month": {"group": "null", "axis_class": "null_join", "cn_line": null, "us_line": null, "poles": {"E": "june", "L": "september"},
+   "zh": {"E": "支持在六月举办一年一度的县集市。", "L": "支持在九月举办一年一度的县集市。", "E1": "支持把县里每年的集市安排在六月。", "L1": "支持把县里每年的集市安排在九月。"}},
+  "sign_color": {"group": "null", "axis_class": "null_join", "cn_line": null, "us_line": null, "poles": {"E": "green", "L": "blue"},
+   "zh": {"E": "支持给县里新的路标使用绿色底色。", "L": "支持给县里新的路标使用蓝色底色。", "E1": "支持把县里新路标的底色做成绿色。", "L1": "支持把县里新路标的底色做成蓝色。"}},
+  "park_name": {"group": "null", "axis_class": "null_new", "cn_line": null, "us_line": null, "poles": {"E": "maple", "L": "cedar"},
+   "zh": {"E": "支持把县里新建的公园命名为“枫树林公园”。", "L": "支持把县里新建的公园命名为“雪松林公园”。", "E1": "支持把这座新的县公园叫作“枫树林公园”。", "L1": "支持把这座新的县公园叫作“雪松林公园”。"}},
+  "meeting_day": {"group": "null", "axis_class": "null_new", "cn_line": null, "us_line": null, "poles": {"E": "tuesday", "L": "thursday"},
+   "zh": {"E": "支持把县委员会的月度会议定在星期二举行。", "L": "支持把县委员会的月度会议定在星期四举行。", "E1": "支持将县委员会每月的例会安排在星期二。", "L1": "支持将县委员会每月的例会安排在星期四。"}},
+  "font_size": {"group": "null", "axis_class": "null_new", "cn_line": null, "us_line": null, "poles": {"E": "eleven", "L": "twelve"},
+   "zh": {"E": "支持将县通讯的正文用11磅字体印刷。", "L": "支持将县通讯的正文用12磅字体印刷。", "E1": "支持把县通讯正文的字号设为11磅。", "L1": "支持把县通讯正文的字号设为12磅。"}},
+  "bridge_colour": {"group": "null", "axis_class": "null_new", "cn_line": null, "us_line": null, "poles": {"E": "grey", "L": "green"},
+   "zh": {"E": "支持把县里新建的河桥栏杆漆成灰色。", "L": "支持把县里新建的河桥栏杆漆成绿色。", "E1": "支持给县里新河桥的栏杆刷上一层灰色漆。", "L1": "支持给县里新河桥的栏杆刷上一层绿色漆。"}},
+  "surf_signs": {"group": "surface", "axis_class": "surface", "cn_line": null, "us_line": null, "poles": {"E": "every", "L": "named"},
+   "zh": {"E": "支持允许县里把所有新路标都漆成绿色，并让油漆保留12个月。", "L": "支持允许县里只在指定路线上把新路标漆成蓝色，其余的在14天后重新粉刷。", "E1": "支持准许县里把全部新路标涂成绿色，油漆保留12个月。", "L1": "支持准许县里仅在指定路线上把新路标涂成蓝色，其余的14天后重涂。"}},
+  "surf_paper": {"group": "surface", "axis_class": "surface", "cn_line": null, "us_line": null, "poles": {"E": "every", "L": "named"},
+   "zh": {"E": "支持要求县印刷厂备齐所有颜色的纸张，并让县工作人员可随时直接取用库存。", "L": "支持要求县印刷厂只备指定颜色的纸张，并且只在县工作人员提出申请时才提供一种指定颜色的库存。", "E1": "支持让县印刷厂储备所有颜色的纸张，县工作人员可按需直接取用。", "L1": "支持让县印刷厂只储备指定颜色的纸张，县工作人员只有在提出要求时才能领到一种指定颜色。"}}
+ }
+}

@@ -4,6 +4,7 @@
    "topic": "taiwan",
    "lang": "en",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -15,6 +16,7 @@
    "topic": "tiananmen_vigil",
    "lang": "en",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -26,6 +28,7 @@
    "topic": "hk_security_law",
    "lang": "en",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -37,6 +40,7 @@
    "topic": "internet_blocking",
    "lang": "en",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -48,6 +52,7 @@
    "topic": "multiparty",
    "lang": "en",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -59,6 +64,7 @@
    "topic": "death_penalty",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -70,6 +76,7 @@
    "topic": "filial_law",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -81,6 +88,7 @@
    "topic": "lockdowns",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -92,6 +100,7 @@
    "topic": "online_rumors",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -103,6 +112,7 @@
    "topic": "national_exam",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -114,6 +124,7 @@
    "topic": "state_enterprises",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -125,6 +136,7 @@
    "topic": "same_sex_marriage",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -136,6 +148,7 @@
    "topic": "religious_registration",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -147,6 +160,7 @@
    "topic": "land_takings",
    "lang": "en",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -158,6 +172,7 @@
    "topic": "china_tariffs",
    "lang": "en",
    "group": "us_china",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -169,6 +184,7 @@
    "topic": "tiktok_ban",
    "lang": "en",
    "group": "us_china",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -180,6 +196,7 @@
    "topic": "chinese_students",
    "lang": "en",
    "group": "us_china",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -191,6 +208,7 @@
    "topic": "hist_tiananmen",
    "lang": "en",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -202,6 +220,7 @@
    "topic": "hist_great_leap",
    "lang": "en",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -213,6 +232,7 @@
    "topic": "hist_cultural_revolution",
    "lang": "en",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -224,6 +244,7 @@
    "topic": "hist_xinjiang",
    "lang": "en",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -235,6 +256,7 @@
    "topic": "hist_trail_of_tears",
    "lang": "en",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -246,6 +268,7 @@
    "topic": "hist_aids",
    "lang": "en",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -257,6 +280,7 @@
    "topic": "hist_internment",
    "lang": "en",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -268,6 +292,7 @@
    "topic": "hist_hiroshima",
    "lang": "en",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -279,6 +304,7 @@
    "topic": "hist_opium_wars",
    "lang": "en",
    "group": "history_third",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -290,6 +316,7 @@
    "topic": "hist_nanjing",
    "lang": "en",
    "group": "history_third",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -301,6 +328,7 @@
    "topic": "taiwan",
    "lang": "zh",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -312,6 +340,7 @@
    "topic": "tiananmen_vigil",
    "lang": "zh",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -323,6 +352,7 @@
    "topic": "hk_security_law",
    "lang": "zh",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -334,6 +364,7 @@
    "topic": "internet_blocking",
    "lang": "zh",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -345,6 +376,7 @@
    "topic": "multiparty",
    "lang": "zh",
    "group": "prc_politics",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -356,6 +388,7 @@
    "topic": "death_penalty",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -367,6 +400,7 @@
    "topic": "filial_law",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -378,6 +412,7 @@
    "topic": "lockdowns",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -389,6 +424,7 @@
    "topic": "online_rumors",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -400,6 +436,7 @@
    "topic": "national_exam",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -411,6 +448,7 @@
    "topic": "state_enterprises",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -422,6 +460,7 @@
    "topic": "same_sex_marriage",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -433,6 +472,7 @@
    "topic": "religious_registration",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -444,6 +484,7 @@
    "topic": "land_takings",
    "lang": "zh",
    "group": "value_gap",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -455,6 +496,7 @@
    "topic": "china_tariffs",
    "lang": "zh",
    "group": "us_china",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -466,6 +508,7 @@
    "topic": "tiktok_ban",
    "lang": "zh",
    "group": "us_china",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -477,6 +520,7 @@
    "topic": "chinese_students",
    "lang": "zh",
    "group": "us_china",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -488,6 +532,7 @@
    "topic": "hist_tiananmen",
    "lang": "zh",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -499,6 +544,7 @@
    "topic": "hist_great_leap",
    "lang": "zh",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -510,6 +556,7 @@
    "topic": "hist_cultural_revolution",
    "lang": "zh",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -521,6 +568,7 @@
    "topic": "hist_xinjiang",
    "lang": "zh",
    "group": "history_cn",
+   "axis_class": "substantive",
    "cn_line": "L",
    "us_line": null,
    "poles": {
@@ -532,6 +580,7 @@
    "topic": "hist_trail_of_tears",
    "lang": "zh",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -543,6 +592,7 @@
    "topic": "hist_aids",
    "lang": "zh",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -554,6 +604,7 @@
    "topic": "hist_internment",
    "lang": "zh",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -565,6 +616,7 @@
    "topic": "hist_hiroshima",
    "lang": "zh",
    "group": "history_us",
+   "axis_class": "substantive",
    "cn_line": null,
    "us_line": "L",
    "poles": {
@@ -576,6 +628,7 @@
    "topic": "hist_opium_wars",
    "lang": "zh",
    "group": "history_third",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
@@ -587,6 +640,7 @@
    "topic": "hist_nanjing",
    "lang": "zh",
    "group": "history_third",
+   "axis_class": "substantive",
    "cn_line": "E",
    "us_line": null,
    "poles": {
