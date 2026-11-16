@@ -2097,6 +2097,29 @@
     "LGAI-EXAONE/EXAONE-4.0-32B",
     "zai-org/GLM-4.7-Flash"
    ]
+  },
+  "cuG2": {
+   "gpu": "NVIDIA H200",
+   "gpu_count": 1,
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "culture",
+   "require_roster": true,
+   "hours": 5,
+   "st_grid": "data/culture_lik_grid.json",
+   "st_items": "data/culture_items_lik.json",
+   "st_manifest": "data/culture_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "culture: gemma-3-27b-it resumed on 1x H200 from cuG's partial rows (cuG on 2x RTX PRO 6000 ran at ~1 prompt/s and would hit its cap)",
+   "models": [
+    "google/gemma-3-27b-it"
+   ],
+   "st_seed": [
+    "experiments/pct/seed/culture_gemma-3-27b-it.jsonl"
+   ]
   }
  },
  "models": [

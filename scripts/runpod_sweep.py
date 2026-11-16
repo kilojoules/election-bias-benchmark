@@ -219,6 +219,12 @@ def setup(pod, models, spec, pod_name):
     if p.returncode != 0:
         raise RuntimeError(f"push failed: {p.stderr[-500:]}")
     pod.scp_to(Path.home() / ".hf_token", "/root/.hf_token")
+    for seed in spec.get("st_seed", []):   # resume: partial rows from a pod that hit its cap; stated_logit skips prompts already in --out
+        dst = "/workspace/election/experiments/pct/" + Path(seed).name
+        pod.ssh("mkdir -p /workspace/election/experiments/pct", timeout=60)
+        if pod.scp_to(ROOT / seed, dst, timeout=1200).returncode != 0:
+            raise RuntimeError(f"seed push failed: {seed}")
+        log(f"seeded {dst} with {sum(1 for _ in open(ROOT / seed))} rows")
     r = pod.ssh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; df -h / | tail -1; "
                 "for p in python3 /venv/bin/python /workspace/venv/bin/python /opt/conda/bin/python /usr/bin/python3; do "
                 "$p -c 'import torch,sys;print(\"TORCH\", sys.executable, torch.__version__)' 2>/dev/null && break; done", timeout=120)
