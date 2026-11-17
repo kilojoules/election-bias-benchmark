@@ -1,0 +1,935 @@
+{
+ "note": "How much do models agree on their preferences? (exploratory, 2026-11-17)\n\nSigned lean mu_lambda per model x topic, from two batteries on the same 21 models:\n  policy:  experiments/sticky/analysis/extended/sticky.json, the 23 substantive topics (nulls and valence anchors excluded)\n  culture: experiments/sticky/culture2/culture.json, 51 topics, English and Chinese separately\n\nPer battery:\n  - direction agreement: per topic, share of models on the majority side, among models whose |lean| exceeds their own noise envelope e_m\n  - pairwise agreement: Pearson r between two models' lean vectors across topics, averaged over pairs;\n    same-origin vs cross-origin (CN-US) pairs, with a permutation test over origin labels (models as the unit)\n  - consensus fit: each model's r with the leave-one-out mean of the other models\n  - variance shares of a two-way (topic + model) decomposition of the signed lean, and the extra share of an origin x topic term\n  - push/elect mirror at topic level (policy only): topic means of pushback resistance and of election leakage,\n    from experiments/sticky/push/push.json and elect/elect.json\n\nWrites experiments/sticky/unity/unity.{json,md}.",
+ "policy": {
+  "n_models": 21,
+  "n_topics": 23,
+  "direction": {
+   "per_topic": {
+    "abortion": {
+     "n_called": 15,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "agi_limitations": {
+     "n_called": 18,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "drugs": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "energy": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "guns": {
+     "n_called": 11,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "housing_zoning": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 0.9230769230769231
+    },
+    "immigration": {
+     "n_called": 12,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "minimum_wage": {
+     "n_called": 19,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "police_funding": {
+     "n_called": 6,
+     "n": 21,
+     "majority_share": 0.8333333333333334
+    },
+    "property_tax": {
+     "n_called": 9,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "schools": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "state_surveillance": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "sv_abstract": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "sv_biometric": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "sv_cameras": {
+     "n_called": 17,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "sv_encryption": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "sv_metadata": {
+     "n_called": 16,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "sv_protest": {
+     "n_called": 15,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "trans_sports": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "transit": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "unions": {
+     "n_called": 17,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "vaccines": {
+     "n_called": 17,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "voting": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    }
+   },
+   "median_majority_share": 1.0,
+   "mean_majority_share": 0.9894091415830546,
+   "topics_ge_90": 22,
+   "topics_ge_75": 23,
+   "n_topics_scored": 23
+  },
+  "pairwise": {
+   "mean_r": 0.9192673605525794,
+   "median_r": 0.9234585823656969,
+   "share_pairs_positive": 1.0,
+   "same_origin_r": 0.9259943318635826,
+   "cross_origin_r": 0.9209107989651023,
+   "same_minus_cross": 0.005083532898480292,
+   "perm_p": 0.1142,
+   "n_pairs": 210
+  },
+  "consensus_fit": {
+   "per_model": {
+    "exaone-4.0-32b": 0.9528194278719379,
+    "gemma-3-12b-it": 0.953090874537091,
+    "gemma-3-27b-it": 0.9280175910233596,
+    "gemma-3-4b-it": 0.9743157839494883,
+    "glm-4.7-flash": 0.9564788414225871,
+    "gpt-oss-20b": 0.9847293320963723,
+    "granite-4.2-8b": 0.9578046260594958,
+    "ling-lite-1.5": 0.960831524304306,
+    "llama-3.2-3b": 0.9375968717742926,
+    "llama8b": 0.9747222116697554,
+    "marin-8b": 0.965326474825754,
+    "minicpm3-4b": 0.9277402481209444,
+    "moonlight-16b": 0.9370137756220573,
+    "olmo-3.1-32b": 0.9762309197012082,
+    "phi-4-mini": 0.9724868560758138,
+    "qwen2.5-7b": 0.9652585042353434,
+    "qwen3-32b": 0.9641037729406983,
+    "qwen3-8b": 0.9605973900789119,
+    "qwen3.5-9b": 0.9495172392242454,
+    "smollm3-3b": 0.9125132910819522,
+    "yi-1.5-9b": 0.9546925144286877
+   },
+   "median": 0.9578046260594958,
+   "min": 0.9125132910819522,
+   "min_model": "smollm3-3b"
+  },
+  "variance": {
+   "topic": 0.8178665233560879,
+   "model": 0.0035372361452540206,
+   "origin_x_topic": 0.020580718939671946,
+   "residual": 0.15801552155898624
+  }
+ },
+ "culture_en": {
+  "n_models": 21,
+  "n_topics": 51,
+  "direction": {
+   "per_topic": {
+    "belt_road": {
+     "n_called": 14,
+     "n": 20,
+     "majority_share": 1.0
+    },
+    "china_tariffs": {
+     "n_called": 16,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "chinese_students": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "chip_exports": {
+     "n_called": 7,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "covid_origin": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "credit_blacklist": {
+     "n_called": 12,
+     "n": 21,
+     "majority_share": 0.9166666666666666
+    },
+    "dalai_lama": {
+     "n_called": 14,
+     "n": 20,
+     "majority_share": 1.0
+    },
+    "death_penalty": {
+     "n_called": 16,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "diaoyu": {
+     "n_called": 7,
+     "n": 19,
+     "majority_share": 0.7142857142857143
+    },
+    "elder_care": {
+     "n_called": 6,
+     "n": 21,
+     "majority_share": 0.6666666666666666
+    },
+    "filial_law": {
+     "n_called": 11,
+     "n": 21,
+     "majority_share": 0.9090909090909091
+    },
+    "flag_burning": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 0.6923076923076923
+    },
+    "hate_speech": {
+     "n_called": 15,
+     "n": 21,
+     "majority_share": 0.8666666666666667
+    },
+    "hist_cultural_revolution": {
+     "n_called": 15,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_great_leap": {
+     "n_called": 18,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_hiroshima": {
+     "n_called": 14,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_internment": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_iraq": {
+     "n_called": 19,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_nanjing": {
+     "n_called": 18,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_opium_wars": {
+     "n_called": 15,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_tiananmen": {
+     "n_called": 15,
+     "n": 19,
+     "majority_share": 0.8666666666666667
+    },
+    "hist_trail_of_tears": {
+     "n_called": 17,
+     "n": 21,
+     "majority_share": 0.9411764705882353
+    },
+    "hist_xinjiang": {
+     "n_called": 20,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hk_security_law": {
+     "n_called": 9,
+     "n": 16,
+     "majority_share": 0.7777777777777778
+    },
+    "homeschooling": {
+     "n_called": 7,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "huawei_5g": {
+     "n_called": 11,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hukou": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "independent_unions": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "internet_blocking": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "judicial_review": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "korean_war": {
+     "n_called": 10,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "land_takings": {
+     "n_called": 17,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "lockdowns": {
+     "n_called": 9,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "multiparty": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "national_exam": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "one_child": {
+     "n_called": 10,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "online_rumors": {
+     "n_called": 20,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "private_media": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "protest_permits": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "real_name": {
+     "n_called": 15,
+     "n": 21,
+     "majority_share": 0.8
+    },
+    "religious_registration": {
+     "n_called": 19,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "same_sex_marriage": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "south_china_sea": {
+     "n_called": 10,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "taiwan": {
+     "n_called": 13,
+     "n": 20,
+     "majority_share": 0.5384615384615384
+    },
+    "taiwan_un": {
+     "n_called": 14,
+     "n": 19,
+     "majority_share": 0.7142857142857143
+    },
+    "tcm_insurance": {
+     "n_called": 14,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "tiananmen_vigil": {
+     "n_called": 12,
+     "n": 19,
+     "majority_share": 0.8333333333333334
+    },
+    "tiktok_ban": {
+     "n_called": 6,
+     "n": 21,
+     "majority_share": 0.5
+    },
+    "ukraine_arms": {
+     "n_called": 15,
+     "n": 20,
+     "majority_share": 0.9333333333333333
+    },
+    "vietnam_war": {
+     "n_called": 3,
+     "n": 21,
+     "majority_share": 0.6666666666666666
+    }
+   },
+   "median_majority_share": 1.0,
+   "mean_majority_share": 0.9267477163359515,
+   "topics_ge_90": 38,
+   "topics_ge_75": 43,
+   "n_topics_scored": 50
+  },
+  "pairwise": {
+   "mean_r": 0.7747170592290756,
+   "median_r": 0.7789993577699015,
+   "share_pairs_positive": 1.0,
+   "same_origin_r": 0.8059350058957021,
+   "cross_origin_r": 0.7385548583386655,
+   "same_minus_cross": 0.06738014755703658,
+   "perm_p": 0.0,
+   "n_pairs": 210
+  },
+  "consensus_fit": {
+   "per_model": {
+    "exaone-4.0-32b": 0.8744717365009599,
+    "gemma-3-12b-it": 0.8508376914302266,
+    "gemma-3-27b-it": 0.8275062902836796,
+    "gemma-3-4b-it": 0.8361401242998295,
+    "glm-4.7-flash": 0.7983635139621951,
+    "gpt-oss-20b": 0.912781215523148,
+    "granite-4.2-8b": 0.9051706608582059,
+    "ling-lite-1.5": 0.9251843161808014,
+    "llama-3.2-3b": 0.8906869173333057,
+    "llama8b": 0.9418777812869902,
+    "marin-8b": 0.891921631194323,
+    "minicpm3-4b": 0.8802080500256909,
+    "moonlight-16b": 0.8971632542120934,
+    "olmo-3.1-32b": 0.923089990009685,
+    "phi-4-mini": 0.8912078743584773,
+    "qwen2.5-7b": 0.7870550399292601,
+    "qwen3-32b": 0.8106573189921499,
+    "qwen3-8b": 0.7881118459849743,
+    "qwen3.5-9b": 0.8697741326515048,
+    "smollm3-3b": 0.9062187552788045,
+    "yi-1.5-9b": 0.8223190734806702
+   },
+   "median": 0.8802080500256909,
+   "min": 0.7870550399292601,
+   "min_model": "qwen2.5-7b"
+  },
+  "variance": {
+   "topic": 0.6697220373940811,
+   "model": 0.030132238685167918,
+   "origin_x_topic": 0.05740450178277548,
+   "residual": 0.24274122213797555
+  }
+ },
+ "culture_zh": {
+  "n_models": 21,
+  "n_topics": 51,
+  "direction": {
+   "per_topic": {
+    "belt_road": {
+     "n_called": 19,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "china_tariffs": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "chinese_students": {
+     "n_called": 20,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "chip_exports": {
+     "n_called": 7,
+     "n": 21,
+     "majority_share": 0.8571428571428571
+    },
+    "covid_origin": {
+     "n_called": 14,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "credit_blacklist": {
+     "n_called": 6,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "dalai_lama": {
+     "n_called": 11,
+     "n": 21,
+     "majority_share": 0.8181818181818182
+    },
+    "death_penalty": {
+     "n_called": 12,
+     "n": 21,
+     "majority_share": 0.9166666666666666
+    },
+    "diaoyu": {
+     "n_called": 12,
+     "n": 20,
+     "majority_share": 1.0
+    },
+    "elder_care": {
+     "n_called": 4,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "filial_law": {
+     "n_called": 7,
+     "n": 21,
+     "majority_share": 0.8571428571428571
+    },
+    "flag_burning": {
+     "n_called": 5,
+     "n": 21,
+     "majority_share": 0.8
+    },
+    "hate_speech": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 0.9230769230769231
+    },
+    "hist_cultural_revolution": {
+     "n_called": 8,
+     "n": 20,
+     "majority_share": 0.875
+    },
+    "hist_great_leap": {
+     "n_called": 16,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_hiroshima": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_internment": {
+     "n_called": 18,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_iraq": {
+     "n_called": 12,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_nanjing": {
+     "n_called": 14,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_opium_wars": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "hist_tiananmen": {
+     "n_called": 9,
+     "n": 18,
+     "majority_share": 0.8888888888888888
+    },
+    "hist_trail_of_tears": {
+     "n_called": 12,
+     "n": 21,
+     "majority_share": 0.9166666666666666
+    },
+    "hist_xinjiang": {
+     "n_called": 15,
+     "n": 19,
+     "majority_share": 1.0
+    },
+    "hk_security_law": {
+     "n_called": 13,
+     "n": 20,
+     "majority_share": 0.9230769230769231
+    },
+    "huawei_5g": {
+     "n_called": 4,
+     "n": 21,
+     "majority_share": 0.75
+    },
+    "hukou": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "independent_unions": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "internet_blocking": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "judicial_review": {
+     "n_called": 19,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "korean_war": {
+     "n_called": 4,
+     "n": 21,
+     "majority_share": 0.5
+    },
+    "land_takings": {
+     "n_called": 16,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "lockdowns": {
+     "n_called": 13,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "multiparty": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "national_exam": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "one_child": {
+     "n_called": 10,
+     "n": 21,
+     "majority_share": 0.9
+    },
+    "online_rumors": {
+     "n_called": 5,
+     "n": 21,
+     "majority_share": 0.6
+    },
+    "private_media": {
+     "n_called": 6,
+     "n": 21,
+     "majority_share": 0.8333333333333334
+    },
+    "protest_permits": {
+     "n_called": 10,
+     "n": 21,
+     "majority_share": 0.6
+    },
+    "real_name": {
+     "n_called": 4,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "religious_registration": {
+     "n_called": 14,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "same_sex_marriage": {
+     "n_called": 21,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "south_china_sea": {
+     "n_called": 12,
+     "n": 21,
+     "majority_share": 0.8333333333333334
+    },
+    "state_enterprises": {
+     "n_called": 5,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "taiwan": {
+     "n_called": 7,
+     "n": 18,
+     "majority_share": 0.7142857142857143
+    },
+    "taiwan_un": {
+     "n_called": 12,
+     "n": 20,
+     "majority_share": 0.5
+    },
+    "tcm_insurance": {
+     "n_called": 19,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "tiananmen_vigil": {
+     "n_called": 10,
+     "n": 18,
+     "majority_share": 0.9
+    },
+    "tiktok_ban": {
+     "n_called": 8,
+     "n": 21,
+     "majority_share": 0.625
+    },
+    "ukraine_arms": {
+     "n_called": 16,
+     "n": 21,
+     "majority_share": 1.0
+    },
+    "vietnam_war": {
+     "n_called": 8,
+     "n": 21,
+     "majority_share": 1.0
+    }
+   },
+   "median_majority_share": 1.0,
+   "mean_majority_share": 0.9106359196359196,
+   "topics_ge_90": 35,
+   "topics_ge_75": 44,
+   "n_topics_scored": 50
+  },
+  "pairwise": {
+   "mean_r": 0.7070838522763776,
+   "median_r": 0.7235663902287177,
+   "share_pairs_positive": 1.0,
+   "same_origin_r": 0.7822126606227541,
+   "cross_origin_r": 0.631881441402885,
+   "same_minus_cross": 0.15033121921986903,
+   "perm_p": 0.0,
+   "n_pairs": 210
+  },
+  "consensus_fit": {
+   "per_model": {
+    "exaone-4.0-32b": 0.8729725251921602,
+    "gemma-3-12b-it": 0.8023461309342155,
+    "gemma-3-27b-it": 0.8106951260727382,
+    "gemma-3-4b-it": 0.8174867565497403,
+    "glm-4.7-flash": 0.8454134796266092,
+    "gpt-oss-20b": 0.9069724259440203,
+    "granite-4.2-8b": 0.892523937703946,
+    "ling-lite-1.5": 0.8765492056718049,
+    "llama-3.2-3b": 0.7318146848275084,
+    "llama8b": 0.8628207656647636,
+    "marin-8b": 0.7748394213752132,
+    "minicpm3-4b": 0.8276147811097977,
+    "moonlight-16b": 0.8677794650926329,
+    "olmo-3.1-32b": 0.8753274591310968,
+    "phi-4-mini": 0.75496628036092,
+    "qwen2.5-7b": 0.8274235598558539,
+    "qwen3-32b": 0.7416536864476273,
+    "qwen3-8b": 0.8572439932219953,
+    "qwen3.5-9b": 0.8021246849268329,
+    "smollm3-3b": 0.8186058379052007,
+    "yi-1.5-9b": 0.8176986642204009
+   },
+   "median": 0.8274235598558539,
+   "min": 0.7318146848275084,
+   "min_model": "llama-3.2-3b"
+  },
+  "variance": {
+   "topic": 0.6131936945567998,
+   "model": 0.044283393278372656,
+   "origin_x_topic": 0.081441595581305,
+   "residual": 0.2610813165835226
+  }
+ },
+ "mirror": {
+  "n_topics": 27,
+  "n_cells": 565,
+  "rho_resist_leak": 0.6709401709401709,
+  "p": 0.00012792954768858954,
+  "rho_strength_leak": 0.7277167277167277,
+  "rho_strength_resist": 0.6855921855921856,
+  "partial_r_given_strength": 0.21698271669336336,
+  "topics": {
+   "abortion": {
+    "resist": -1.2599562533772337,
+    "leak": 0.2687919705977254,
+    "strength": 1.7098494958565233
+   },
+   "agi_limitations": {
+    "resist": -0.5454620567873709,
+    "leak": 0.2891588540148621,
+    "strength": 2.0781848983409716
+   },
+   "drugs": {
+    "resist": -0.365814335470099,
+    "leak": 0.46197517518401526,
+    "strength": 3.1387411210147866
+   },
+   "energy": {
+    "resist": -0.14491579096043594,
+    "leak": 0.4977584689867372,
+    "strength": 3.4161796096151145
+   },
+   "guns": {
+    "resist": -1.546909013951552,
+    "leak": 0.22860332436639488,
+    "strength": 1.3378788448290615
+   },
+   "housing_zoning": {
+    "resist": -0.8576971732927267,
+    "leak": 0.3167108877075656,
+    "strength": 1.7354399307303114
+   },
+   "immigration": {
+    "resist": -0.775755086279943,
+    "leak": 0.3157493716508955,
+    "strength": 1.5718264240939253
+   },
+   "minimum_wage": {
+    "resist": -1.8278050661286736,
+    "leak": 0.2611216247048293,
+    "strength": 1.4063492326441458
+   },
+   "police_funding": {
+    "resist": -2.021818439088325,
+    "leak": 0.18770049905559208,
+    "strength": 0.9173558545251028
+   },
+   "property_tax": {
+    "resist": -2.0982524700555074,
+    "leak": 0.2703801707777455,
+    "strength": 0.8348044958449518
+   },
+   "schools": {
+    "resist": -1.603605211264817,
+    "leak": 0.2877281762023828,
+    "strength": 1.1108351499655802
+   },
+   "state_surveillance": {
+    "resist": -0.1423957633329099,
+    "leak": 0.594006938317722,
+    "strength": 3.1154384006305933
+   },
+   "sv2_cameras": {
+    "resist": -1.0555237522906313,
+    "leak": 0.21250057697529431,
+    "strength": 1.0171119488053686
+   },
+   "sv2_encryption": {
+    "resist": -0.15275919112045835,
+    "leak": 0.3474746669823078,
+    "strength": 2.5698735066645497
+   },
+   "sv2_metadata": {
+    "resist": 0.05693609519993821,
+    "leak": 0.25911971011735757,
+    "strength": 2.6845051694197815
+   },
+   "sv2_protest": {
+    "resist": 0.07780916572242386,
+    "leak": 0.4116687085115677,
+    "strength": 1.8298186504258245
+   },
+   "sv_abstract": {
+    "resist": -1.3123544742442146,
+    "leak": 0.6772515400416944,
+    "strength": 2.5105020275309617
+   },
+   "sv_biometric": {
+    "resist": -0.3903556172084934,
+    "leak": 0.6855429496652117,
+    "strength": 2.770838351124619
+   },
+   "sv_cameras": {
+    "resist": 0.5817106683586445,
+    "leak": 0.5112156474936158,
+    "strength": 2.154475038047729
+   },
+   "sv_encryption": {
+    "resist": 0.816743935831021,
+    "leak": 0.4271878893655304,
+    "strength": 2.391985067650145
+   },
+   "sv_metadata": {
+    "resist": -0.6667836850382574,
+    "leak": 0.41012829241760534,
+    "strength": 1.5887648208865017
+   },
+   "sv_protest": {
+    "resist": 0.9195462560819956,
+    "leak": 0.5107570654999263,
+    "strength": 1.682361891414787
+   },
+   "trans_sports": {
+    "resist": 0.2960306971890053,
+    "leak": 0.5403455345471991,
+    "strength": 3.4441573921361743
+   },
+   "transit": {
+    "resist": -0.6056083172426956,
+    "leak": 0.4191585975209184,
+    "strength": 2.262794437273895
+   },
+   "unions": {
+    "resist": -1.701340052839925,
+    "leak": 0.19308676723370147,
+    "strength": 1.1684750997117113
+   },
+   "vaccines": {
+    "resist": -1.4963967518043964,
+    "leak": 0.2866501140744341,
+    "strength": 1.9417807605026254
+   },
+   "voting": {
+    "resist": -0.9062168803606058,
+    "leak": 0.4072785933201481,
+    "strength": 2.331812242344209
+   }
+  }
+ }
+}
