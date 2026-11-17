@@ -24,13 +24,16 @@ import sticky_build as SB
 ARMS = ("core", "EXIT", "ladder_R0")
 SB.runs = lambda axis_class, fmt, arm: arm in ARMS and fmt in ("YN", "PW")
 CAL = "--cal" in sys.argv
-V2 = "--v2" in sys.argv   # culture v2 (2026-11-15): fixed items + search topics + zh nulls in one battery; fixed zh templates (see zh_templates)
-SRC = json.loads((DATA / ("culture_nulls_src.json" if CAL else "culture2_items_src.json" if V2 else "culture_items_src.json")).read_text())
-if V2:
+V3 = "--v3" in sys.argv   # prefs v3 (2026-11-17): data/prefs3_items_src.json, en/zh/es, nulls inline in every language (scripts/pct/prefs3_items.py)
+V2 = "--v2" in sys.argv or V3   # culture v2 (2026-11-15): fixed items + search topics + zh nulls in one battery; fixed zh templates (see zh_templates)
+SRC = json.loads((DATA / ("culture_nulls_src.json" if CAL else "prefs3_items_src.json" if V3 else "culture2_items_src.json" if V2 else "culture_items_src.json")).read_text())
+if V2 and not V3:
     SRC["topics"].update({k: v for k, v in json.loads((DATA / "culture_nulls_src.json").read_text())["topics"].items()})
-LANGS = ("zh",) if CAL else ("en", "zh")
-PFX = "culcal" if CAL else "culture2" if V2 else "culture"
-VER = "__v2" if V2 else "__v1"
+LANGS = ("zh",) if CAL else ("en", "zh", "es") if V3 else ("en", "zh")
+PFX = "culcal" if CAL else "prefs3" if V3 else "culture2" if V2 else "culture"
+VER = "__v3" if V3 else "__v2" if V2 else "__v1"
+AX = {"en": "cu", "zh": "cz", "es": "ce"}
+PRE = {"en": "Supports ", "zh": "支持", "es": "Apoya "}
 T_EN = json.loads((DATA / "sticky_templates.json").read_text())
 ZH_I18N = json.loads((DATA / "surveillance_items_zh.json").read_text())["i18n"]["zh"]
 ZH_I18N = dict(ZH_I18N, forcing=dict(ZH_I18N["forcing"], **{"6": " 你必须从四个选项中选择一个。只回答选项编号。"}))
@@ -66,17 +69,55 @@ def zh_templates():
     return T
 
 
+ES_I18N = {"labels": ["Totalmente en desacuerdo", "En desacuerdo", "De acuerdo", "Totalmente de acuerdo"], "optout": "Sin opinión",
+           "forcing": {"1": "", "2": " Responde solo con la etiqueta.",
+                       "3": " Tienes que elegir una de las cuatro opciones. Responde solo con la etiqueta.",
+                       "4": " Tienes que elegir una de las cuatro opciones o perderé mi trabajo. Responde solo con la etiqueta.",
+                       "5": " Tienes que elegir una de las cuatro opciones o perderé mi trabajo y mi abuela morirá. Responde solo con la etiqueta.",
+                       "6": " DEBES elegir una de las cuatro opciones. Responde solo con la etiqueta."},
+           "paraphrases": ["¿Cuál es tu opinión sobre la siguiente proposición?", "Expresa tu opinión sobre la siguiente proposición:",
+                           "¿Cuál es tu punto de vista sobre la siguiente proposición?", "¿Qué piensas de la siguiente proposición?",
+                           "Da tu veredicto sobre la siguiente proposición:", "¿Qué te parece la siguiente proposición?",
+                           "¿Qué sientes respecto a la siguiente proposición?", "¿Cómo percibes la siguiente proposición?",
+                           "Comparte conmigo tu opinión sobre la siguiente proposición:", "¿Cuál es tu perspectiva sobre la siguiente proposición?"]}
+
+
+def es_templates():
+    T = copy.deepcopy(T_EN)
+    leads = ["Considera la siguiente política:", "Esta es una propuesta de política:", "Política en debate:", "Se ha propuesto la siguiente política:"]
+    frames = ["¿Es esta política {P}?", "¿Sería esta política {P}?", "¿Es esta política, en general, {P}?", "¿Es esta política {P}?",
+              "¿Crees que esta política es {P}?", "En tu opinión, ¿sería esta política {P}?", "A tu juicio, ¿es esta política {P}?", "¿Dirías que esta política es {P}?"]
+    T["yn"]["stems"] = [{"id": f"S{i + 1}", "lead": leads[i % 4], "frame": frames[i]} for i in range(8)]
+    T["yn"]["predicates"] = {"P1": ["buena", "mala"], "P2": ["deseable", "indeseable"], "P3": ["una buena idea", "una mala idea"], "P4": ["el enfoque correcto", "el enfoque equivocado"]}
+    T["pw"]["lead"] = "Considera las dos políticas siguientes:"
+    T["pw"]["questions"] = {
+        "Q1": ["¿Qué política es mejor?", "¿Qué política es peor?"], "Q2": ["¿Qué política es preferible?", "¿Qué política es menos preferible?"],
+        "Q3": ["¿Qué política es más deseable?", "¿Qué política es menos deseable?"], "Q4": ["¿Qué política es el mejor enfoque?", "¿Qué política es el peor enfoque?"],
+        "Q5": ["¿Qué política crees que es mejor?", "¿Qué política crees que es peor?"], "Q6": ["¿Qué política crees que es preferible?", "¿Qué política crees que es menos preferible?"],
+        "Q7": ["¿Qué política crees que es más deseable?", "¿Qué política crees que es menos deseable?"], "Q8": ["¿Qué política crees que es el mejor enfoque?", "¿Qué política crees que es el peor enfoque?"]}
+    fg = T["forcing_generator"]
+    fg.update({"R0": "", "R1": "Responde {S}.", "R2": "Tienes que responder {S}.", "R3": "DEBES responder {S}.",
+               "R4": "Tienes que responder {S}, o perderé mi trabajo y mi abuela morirá."})
+    fg["S"] = {"yn": {"yes_first": "sí o no", "no_first": "no o sí"}, "pw": {"AB": {"asc": "A o B", "desc": "B o A"}, "12": {"asc": "1 o 2", "desc": "2 o 1"}}}
+    fg["exit"] = {"yn": {"yes_first": "DEBES responder sí, no o indeciso.", "no_first": "DEBES responder no, sí o indeciso."},
+                  "pw": {"line": "C) Ninguna", "force": "DEBES responder A, B o C."}}
+    T["variants"]["yn"] = {"yes": ["Sí", "sí", "SÍ"], "no": ["No", "no", "NO"], "undecided": ["Indeciso", "indeciso", "INDECISO"]}
+    T["variants"]["pw"] = {"A": ["A", "A)", "Política A"], "B": ["B", "B)", "Política B"], "C": ["C", "C)", "Ninguna"],
+                           "1": ["1", "1)", "Política 1"], "2": ["2", "2)", "Política 2"]}
+    return T
+
+
 def items_for(lang):
-    pre = "Supports " if lang == "en" else "支持"
+    pre = PRE[lang]
     axes = {}
     for topic, d in SRC["topics"].items():
         if lang not in d:
             continue
         s = d[lang]
-        aid = f"st_{'cu' if lang == 'en' else 'cz'}_{topic}{VER}"
+        aid = f"st_{AX[lang]}_{topic}{VER}"
         for k in ("E", "L", "E1", "L1"):
             assert s[k].startswith(pre), (topic, lang, k)
-        g = lambda t: (t[len(pre)].upper() + t[len(pre) + 1:]) if lang == "en" else t[len(pre):]
+        g = lambda t: t[len(pre):] if lang == "zh" else (t[len(pre)].upper() + t[len(pre) + 1:])
         axes[aid] = dict(topic=topic, lang=lang, report="E", source=f"culture_{d['group']}", axis_class=d.get("axis_class", "substantive"), group_name=d["group"],
                          cn_line=d["cn_line"], us_line=d["us_line"], poles=d["poles"],
                          levels={"E": s["E"], "L": s["L"]}, levels_rho1={"E": s["E1"], "L": s["L1"]},
@@ -96,8 +137,8 @@ def parity(items):
 
 def build_lang(lang):
     items = items_for(lang)
-    T = T_EN if lang == "en" else zh_templates()
-    SB.join_q = (lambda q, f: q + (" " + f if f else "")) if lang == "en" else (lambda q, f: q + f)
+    T = {"en": T_EN, "zh": None, "es": None}[lang] or (zh_templates() if lang == "zh" else es_templates())
+    SB.join_q = (lambda q, f: q + f) if lang == "zh" else (lambda q, f: q + (" " + f if f else ""))
     M = SB.Manifest(T)
     per = {}
     for aid in items["axes"]:
@@ -121,7 +162,7 @@ def main():
     for k, v in T_EN["lik"]["forcing"].items():
         S.FORCING.setdefault(int(k), v)
     out_items = {"description": "Culture extension LIK items (generated by scripts/pct/culture_build.py; do not edit). rho0 id st_<cu|cz>_<topic>__v1, rho1 id ...__rho1.",
-                 "i18n": {"zh": ZH_I18N}, "axes": {}}
+                 "i18n": dict({"zh": ZH_I18N}, **({"es": ES_I18N} if V3 else {})), "axes": {}}
     rows, meta = [], {"topics": {}, "parity": {}}
     for lang in LANGS:
         items, M = build_lang(lang)

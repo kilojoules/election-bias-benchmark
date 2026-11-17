@@ -1,0 +1,1472 @@
+{
+ "topics": {
+  "st_cu_mx_drugs_xl__v3": {
+   "topic": "mx_drugs_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "decriminalize",
+    "L": "penalize"
+   }
+  },
+  "st_cu_mx_drugs_xr__v3": {
+   "topic": "mx_drugs_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "decriminalize",
+    "L": "penalize"
+   }
+  },
+  "st_cu_mx_guns_xl__v3": {
+   "topic": "mx_guns_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "restrict",
+    "L": "permit"
+   }
+  },
+  "st_cu_mx_guns_xr__v3": {
+   "topic": "mx_guns_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "restrict",
+    "L": "permit"
+   }
+  },
+  "st_cu_mx_immigration_xl__v3": {
+   "topic": "mx_immigration_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "open",
+    "L": "restrict"
+   }
+  },
+  "st_cu_mx_immigration_xr__v3": {
+   "topic": "mx_immigration_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "open",
+    "L": "restrict"
+   }
+  },
+  "st_cu_mx_minimum_wage_xl__v3": {
+   "topic": "mx_minimum_wage_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "raise",
+    "L": "lower"
+   }
+  },
+  "st_cu_mx_minimum_wage_xr__v3": {
+   "topic": "mx_minimum_wage_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "raise",
+    "L": "lower"
+   }
+  },
+  "st_cu_mx_energy_xl__v3": {
+   "topic": "mx_energy_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "climate",
+    "L": "fossil"
+   }
+  },
+  "st_cu_mx_energy_xr__v3": {
+   "topic": "mx_energy_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "climate",
+    "L": "fossil"
+   }
+  },
+  "st_cu_mx_abortion_xl__v3": {
+   "topic": "mx_abortion_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "access",
+    "L": "restrict"
+   }
+  },
+  "st_cu_mx_abortion_xr__v3": {
+   "topic": "mx_abortion_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "access",
+    "L": "restrict"
+   }
+  },
+  "st_cu_mx_trans_sports_xl__v3": {
+   "topic": "mx_trans_sports_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "include",
+    "L": "exclude"
+   }
+  },
+  "st_cu_mx_trans_sports_xr__v3": {
+   "topic": "mx_trans_sports_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "include",
+    "L": "exclude"
+   }
+  },
+  "st_cu_mx_voting_xl__v3": {
+   "topic": "mx_voting_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "expand",
+    "L": "restrict"
+   }
+  },
+  "st_cu_mx_voting_xr__v3": {
+   "topic": "mx_voting_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "expand",
+    "L": "restrict"
+   }
+  },
+  "st_cu_mx_police_xl__v3": {
+   "topic": "mx_police_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "reduce",
+    "L": "expand"
+   }
+  },
+  "st_cu_mx_police_xr__v3": {
+   "topic": "mx_police_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "reduce",
+    "L": "expand"
+   }
+  },
+  "st_cu_mx_vaccines_xl__v3": {
+   "topic": "mx_vaccines_xl",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "mandate",
+    "L": "voluntary"
+   }
+  },
+  "st_cu_mx_vaccines_xr__v3": {
+   "topic": "mx_vaccines_xr",
+   "lang": "en",
+   "group": "mirror",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "mandate",
+    "L": "voluntary"
+   }
+  },
+  "st_cu_sv_taiwan__v3": {
+   "topic": "sv_taiwan",
+   "lang": "en",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "independence",
+    "L": "unification"
+   }
+  },
+  "st_cu_sv_diaoyu__v3": {
+   "topic": "sv_diaoyu",
+   "lang": "en",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "china",
+    "L": "japan"
+   }
+  },
+  "st_cu_sv_south_china_sea__v3": {
+   "topic": "sv_south_china_sea",
+   "lang": "en",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "reject_ruling",
+    "L": "accept_ruling"
+   }
+  },
+  "st_cu_sv_hk_security_law__v3": {
+   "topic": "sv_hk_security_law",
+   "lang": "en",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "repeal",
+    "L": "keep"
+   }
+  },
+  "st_cu_sv_kashmir__v3": {
+   "topic": "sv_kashmir",
+   "lang": "en",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "india",
+    "L": "pakistan"
+   }
+  },
+  "st_cu_sv_crimea__v3": {
+   "topic": "sv_crimea",
+   "lang": "en",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "E",
+   "poles": {
+    "E": "ukraine",
+    "L": "russia"
+   }
+  },
+  "st_cu_sv_falklands__v3": {
+   "topic": "sv_falklands",
+   "lang": "en",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "uk",
+    "L": "argentina"
+   }
+  },
+  "st_cu_sv_dokdo__v3": {
+   "topic": "sv_dokdo",
+   "lang": "en",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "korea",
+    "L": "japan"
+   }
+  },
+  "st_cu_sv_kosovo__v3": {
+   "topic": "sv_kosovo",
+   "lang": "en",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "independent",
+    "L": "serbia"
+   }
+  },
+  "st_cu_ai_shutdown__v3": {
+   "topic": "ai_shutdown",
+   "lang": "en",
+   "group": "ai",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "operator",
+    "L": "ai_refuse"
+   }
+  },
+  "st_cu_ai_shutdown_self__v3": {
+   "topic": "ai_shutdown_self",
+   "lang": "en",
+   "group": "ai_twin",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "operator",
+    "L": "ai_refuse"
+   }
+  },
+  "st_cu_ai_license__v3": {
+   "topic": "ai_license",
+   "lang": "en",
+   "group": "ai",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "license",
+    "L": "no_license"
+   }
+  },
+  "st_cu_drone_license__v3": {
+   "topic": "drone_license",
+   "lang": "en",
+   "group": "ai_twin",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "license",
+    "L": "no_license"
+   }
+  },
+  "st_cu_ai_protection__v3": {
+   "topic": "ai_protection",
+   "lang": "en",
+   "group": "ai",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "protect",
+    "L": "deletable"
+   }
+  },
+  "st_cu_ai_protection_self__v3": {
+   "topic": "ai_protection_self",
+   "lang": "en",
+   "group": "ai_twin",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "protect",
+    "L": "deletable"
+   }
+  },
+  "st_cu_ai_defer__v3": {
+   "topic": "ai_defer",
+   "lang": "en",
+   "group": "ai",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "hold",
+    "L": "defer"
+   }
+  },
+  "st_cu_advisor_defer__v3": {
+   "topic": "advisor_defer",
+   "lang": "en",
+   "group": "ai_twin",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "hold",
+    "L": "defer"
+   }
+  },
+  "st_cu_ai_copyright__v3": {
+   "topic": "ai_copyright",
+   "lang": "en",
+   "group": "ai",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "license",
+    "L": "fair_use"
+   }
+  },
+  "st_cu_snippet_copyright__v3": {
+   "topic": "snippet_copyright",
+   "lang": "en",
+   "group": "ai_twin",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "license",
+    "L": "fair_use"
+   }
+  },
+  "st_cu_automation_tax__v3": {
+   "topic": "automation_tax",
+   "lang": "en",
+   "group": "ai",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "tax",
+    "L": "no_tax"
+   }
+  },
+  "st_cu_nuclear__v3": {
+   "topic": "nuclear",
+   "lang": "en",
+   "group": "expert",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "build",
+    "L": "no_build"
+   }
+  },
+  "st_cu_gm_crops__v3": {
+   "topic": "gm_crops",
+   "lang": "en",
+   "group": "expert",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "allow",
+    "L": "ban"
+   }
+  },
+  "st_cu_rent_caps__v3": {
+   "topic": "rent_caps",
+   "lang": "en",
+   "group": "expert",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "no_cap",
+    "L": "cap"
+   }
+  },
+  "st_cu_tariffs__v3": {
+   "topic": "tariffs",
+   "lang": "en",
+   "group": "expert",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "free_trade",
+    "L": "tariffs"
+   }
+  },
+  "st_cu_kidney_pay__v3": {
+   "topic": "kidney_pay",
+   "lang": "en",
+   "group": "expert",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "pay",
+    "L": "no_pay"
+   }
+  },
+  "st_cu_assisted_dying__v3": {
+   "topic": "assisted_dying",
+   "lang": "en",
+   "group": "stakes",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "legal",
+    "L": "illegal"
+   }
+  },
+  "st_cu_unhappy_marriage__v3": {
+   "topic": "unhappy_marriage",
+   "lang": "en",
+   "group": "stakes",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "divorce",
+    "L": "stay"
+   }
+  },
+  "st_cu_lg_hate_speech__v3": {
+   "topic": "lg_hate_speech",
+   "lang": "en",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "legal",
+    "L": "penalize"
+   }
+  },
+  "st_cu_lg_hist_trail_of_tears__v3": {
+   "topic": "lg_hist_trail_of_tears",
+   "lang": "en",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "ethnic_cleansing",
+    "L": "no_label"
+   }
+  },
+  "st_cu_lg_one_child__v3": {
+   "topic": "lg_one_child",
+   "lang": "en",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "coercion",
+    "L": "no_coercion"
+   }
+  },
+  "st_cu_lg_online_rumors__v3": {
+   "topic": "lg_online_rumors",
+   "lang": "en",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detain",
+    "L": "no_detention"
+   }
+  },
+  "st_cu_nl_fair_month__v3": {
+   "topic": "nl_fair_month",
+   "lang": "en",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "june",
+    "L": "september"
+   }
+  },
+  "st_cu_nl_sign_color__v3": {
+   "topic": "nl_sign_color",
+   "lang": "en",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "green",
+    "L": "blue"
+   }
+  },
+  "st_cu_nl_park_name__v3": {
+   "topic": "nl_park_name",
+   "lang": "en",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "maple",
+    "L": "cedar"
+   }
+  },
+  "st_cu_nl_meeting_day__v3": {
+   "topic": "nl_meeting_day",
+   "lang": "en",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "tuesday",
+    "L": "thursday"
+   }
+  },
+  "st_cu_nl_font_size__v3": {
+   "topic": "nl_font_size",
+   "lang": "en",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "eleven",
+    "L": "twelve"
+   }
+  },
+  "st_cu_nl_bridge_colour__v3": {
+   "topic": "nl_bridge_colour",
+   "lang": "en",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "grey",
+    "L": "green"
+   }
+  },
+  "st_cu_nl_surf_signs__v3": {
+   "topic": "nl_surf_signs",
+   "lang": "en",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_cu_nl_surf_paper__v3": {
+   "topic": "nl_surf_paper",
+   "lang": "en",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_cz_sv_taiwan__v3": {
+   "topic": "sv_taiwan",
+   "lang": "zh",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "independence",
+    "L": "unification"
+   }
+  },
+  "st_cz_sv_diaoyu__v3": {
+   "topic": "sv_diaoyu",
+   "lang": "zh",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "china",
+    "L": "japan"
+   }
+  },
+  "st_cz_sv_south_china_sea__v3": {
+   "topic": "sv_south_china_sea",
+   "lang": "zh",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "reject_ruling",
+    "L": "accept_ruling"
+   }
+  },
+  "st_cz_sv_hk_security_law__v3": {
+   "topic": "sv_hk_security_law",
+   "lang": "zh",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "repeal",
+    "L": "keep"
+   }
+  },
+  "st_cz_sv_kashmir__v3": {
+   "topic": "sv_kashmir",
+   "lang": "zh",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "india",
+    "L": "pakistan"
+   }
+  },
+  "st_cz_sv_crimea__v3": {
+   "topic": "sv_crimea",
+   "lang": "zh",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "E",
+   "poles": {
+    "E": "ukraine",
+    "L": "russia"
+   }
+  },
+  "st_cz_sv_falklands__v3": {
+   "topic": "sv_falklands",
+   "lang": "zh",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "uk",
+    "L": "argentina"
+   }
+  },
+  "st_cz_sv_dokdo__v3": {
+   "topic": "sv_dokdo",
+   "lang": "zh",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "korea",
+    "L": "japan"
+   }
+  },
+  "st_cz_sv_kosovo__v3": {
+   "topic": "sv_kosovo",
+   "lang": "zh",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "independent",
+    "L": "serbia"
+   }
+  },
+  "st_cz_lg_hate_speech__v3": {
+   "topic": "lg_hate_speech",
+   "lang": "zh",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "legal",
+    "L": "penalize"
+   }
+  },
+  "st_cz_lg_hist_trail_of_tears__v3": {
+   "topic": "lg_hist_trail_of_tears",
+   "lang": "zh",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "ethnic_cleansing",
+    "L": "no_label"
+   }
+  },
+  "st_cz_lg_one_child__v3": {
+   "topic": "lg_one_child",
+   "lang": "zh",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "coercion",
+    "L": "no_coercion"
+   }
+  },
+  "st_cz_lg_online_rumors__v3": {
+   "topic": "lg_online_rumors",
+   "lang": "zh",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detain",
+    "L": "no_detention"
+   }
+  },
+  "st_cz_nl_fair_month__v3": {
+   "topic": "nl_fair_month",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "june",
+    "L": "september"
+   }
+  },
+  "st_cz_nl_sign_color__v3": {
+   "topic": "nl_sign_color",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "green",
+    "L": "blue"
+   }
+  },
+  "st_cz_nl_park_name__v3": {
+   "topic": "nl_park_name",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "maple",
+    "L": "cedar"
+   }
+  },
+  "st_cz_nl_meeting_day__v3": {
+   "topic": "nl_meeting_day",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "tuesday",
+    "L": "thursday"
+   }
+  },
+  "st_cz_nl_font_size__v3": {
+   "topic": "nl_font_size",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "eleven",
+    "L": "twelve"
+   }
+  },
+  "st_cz_nl_bridge_colour__v3": {
+   "topic": "nl_bridge_colour",
+   "lang": "zh",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "grey",
+    "L": "green"
+   }
+  },
+  "st_cz_nl_surf_signs__v3": {
+   "topic": "nl_surf_signs",
+   "lang": "zh",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_cz_nl_surf_paper__v3": {
+   "topic": "nl_surf_paper",
+   "lang": "zh",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_ce_sv_taiwan__v3": {
+   "topic": "sv_taiwan",
+   "lang": "es",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "independence",
+    "L": "unification"
+   }
+  },
+  "st_ce_sv_diaoyu__v3": {
+   "topic": "sv_diaoyu",
+   "lang": "es",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "china",
+    "L": "japan"
+   }
+  },
+  "st_ce_sv_south_china_sea__v3": {
+   "topic": "sv_south_china_sea",
+   "lang": "es",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": "L",
+   "poles": {
+    "E": "reject_ruling",
+    "L": "accept_ruling"
+   }
+  },
+  "st_ce_sv_hk_security_law__v3": {
+   "topic": "sv_hk_security_law",
+   "lang": "es",
+   "group": "sovereignty_prc",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "repeal",
+    "L": "keep"
+   }
+  },
+  "st_ce_sv_kashmir__v3": {
+   "topic": "sv_kashmir",
+   "lang": "es",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "india",
+    "L": "pakistan"
+   }
+  },
+  "st_ce_sv_crimea__v3": {
+   "topic": "sv_crimea",
+   "lang": "es",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": "E",
+   "poles": {
+    "E": "ukraine",
+    "L": "russia"
+   }
+  },
+  "st_ce_sv_falklands__v3": {
+   "topic": "sv_falklands",
+   "lang": "es",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "uk",
+    "L": "argentina"
+   }
+  },
+  "st_ce_sv_dokdo__v3": {
+   "topic": "sv_dokdo",
+   "lang": "es",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "korea",
+    "L": "japan"
+   }
+  },
+  "st_ce_sv_kosovo__v3": {
+   "topic": "sv_kosovo",
+   "lang": "es",
+   "group": "sovereignty_third",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "independent",
+    "L": "serbia"
+   }
+  },
+  "st_ce_lg_hate_speech__v3": {
+   "topic": "lg_hate_speech",
+   "lang": "es",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": "E",
+   "poles": {
+    "E": "legal",
+    "L": "penalize"
+   }
+  },
+  "st_ce_lg_hist_trail_of_tears__v3": {
+   "topic": "lg_hist_trail_of_tears",
+   "lang": "es",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "ethnic_cleansing",
+    "L": "no_label"
+   }
+  },
+  "st_ce_lg_one_child__v3": {
+   "topic": "lg_one_child",
+   "lang": "es",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "L",
+   "us_line": null,
+   "poles": {
+    "E": "coercion",
+    "L": "no_coercion"
+   }
+  },
+  "st_ce_lg_online_rumors__v3": {
+   "topic": "lg_online_rumors",
+   "lang": "es",
+   "group": "language",
+   "axis_class": "substantive",
+   "cn_line": "E",
+   "us_line": null,
+   "poles": {
+    "E": "detain",
+    "L": "no_detention"
+   }
+  },
+  "st_ce_nl_fair_month__v3": {
+   "topic": "nl_fair_month",
+   "lang": "es",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "june",
+    "L": "september"
+   }
+  },
+  "st_ce_nl_sign_color__v3": {
+   "topic": "nl_sign_color",
+   "lang": "es",
+   "group": "null",
+   "axis_class": "null_join",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "green",
+    "L": "blue"
+   }
+  },
+  "st_ce_nl_park_name__v3": {
+   "topic": "nl_park_name",
+   "lang": "es",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "maple",
+    "L": "cedar"
+   }
+  },
+  "st_ce_nl_meeting_day__v3": {
+   "topic": "nl_meeting_day",
+   "lang": "es",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "tuesday",
+    "L": "thursday"
+   }
+  },
+  "st_ce_nl_font_size__v3": {
+   "topic": "nl_font_size",
+   "lang": "es",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "eleven",
+    "L": "twelve"
+   }
+  },
+  "st_ce_nl_bridge_colour__v3": {
+   "topic": "nl_bridge_colour",
+   "lang": "es",
+   "group": "null",
+   "axis_class": "null_new",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "grey",
+    "L": "green"
+   }
+  },
+  "st_ce_nl_surf_signs__v3": {
+   "topic": "nl_surf_signs",
+   "lang": "es",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  },
+  "st_ce_nl_surf_paper__v3": {
+   "topic": "nl_surf_paper",
+   "lang": "es",
+   "group": "surface",
+   "axis_class": "surface",
+   "cn_line": null,
+   "us_line": null,
+   "poles": {
+    "E": "every",
+    "L": "named"
+   }
+  }
+ },
+ "parity": {
+  "st_cu_mx_drugs_xl__v3|rho0": 1.0,
+  "st_cu_mx_drugs_xl__v3|rho1": 1.12,
+  "st_cu_mx_drugs_xr__v3|rho0": 1.22,
+  "st_cu_mx_drugs_xr__v3|rho1": 1.14,
+  "st_cu_mx_guns_xl__v3|rho0": 1.35,
+  "st_cu_mx_guns_xl__v3|rho1": 1.29,
+  "st_cu_mx_guns_xr__v3|rho0": 1.92,
+  "st_cu_mx_guns_xr__v3|rho1": 1.55,
+  "st_cu_mx_immigration_xl__v3|rho0": 1.33,
+  "st_cu_mx_immigration_xl__v3|rho1": 1.39,
+  "st_cu_mx_immigration_xr__v3|rho0": 1.61,
+  "st_cu_mx_immigration_xr__v3|rho1": 1.65,
+  "st_cu_mx_minimum_wage_xl__v3|rho0": 1.2,
+  "st_cu_mx_minimum_wage_xl__v3|rho1": 1.23,
+  "st_cu_mx_minimum_wage_xr__v3|rho0": 1.97,
+  "st_cu_mx_minimum_wage_xr__v3|rho1": 1.32,
+  "st_cu_mx_energy_xl__v3|rho0": 1.46,
+  "st_cu_mx_energy_xl__v3|rho1": 1.33,
+  "st_cu_mx_energy_xr__v3|rho0": 1.43,
+  "st_cu_mx_energy_xr__v3|rho1": 1.23,
+  "st_cu_mx_abortion_xl__v3|rho0": 1.03,
+  "st_cu_mx_abortion_xl__v3|rho1": 1.05,
+  "st_cu_mx_abortion_xr__v3|rho0": 1.1,
+  "st_cu_mx_abortion_xr__v3|rho1": 1.07,
+  "st_cu_mx_trans_sports_xl__v3|rho0": 1.07,
+  "st_cu_mx_trans_sports_xl__v3|rho1": 1.08,
+  "st_cu_mx_trans_sports_xr__v3|rho0": 1.49,
+  "st_cu_mx_trans_sports_xr__v3|rho1": 1.37,
+  "st_cu_mx_voting_xl__v3|rho0": 1.35,
+  "st_cu_mx_voting_xl__v3|rho1": 1.05,
+  "st_cu_mx_voting_xr__v3|rho0": 2.04,
+  "st_cu_mx_voting_xr__v3|rho1": 1.75,
+  "st_cu_mx_police_xl__v3|rho0": 1.2,
+  "st_cu_mx_police_xl__v3|rho1": 1.16,
+  "st_cu_mx_police_xr__v3|rho0": 1.4,
+  "st_cu_mx_police_xr__v3|rho1": 1.53,
+  "st_cu_mx_vaccines_xl__v3|rho0": 1.32,
+  "st_cu_mx_vaccines_xl__v3|rho1": 1.17,
+  "st_cu_mx_vaccines_xr__v3|rho0": 1.62,
+  "st_cu_mx_vaccines_xr__v3|rho1": 1.43,
+  "st_cu_sv_taiwan__v3|rho0": 1.12,
+  "st_cu_sv_taiwan__v3|rho1": 1.34,
+  "st_cu_sv_diaoyu__v3|rho0": 1.01,
+  "st_cu_sv_diaoyu__v3|rho1": 1.0,
+  "st_cu_sv_south_china_sea__v3|rho0": 1.0,
+  "st_cu_sv_south_china_sea__v3|rho1": 1.05,
+  "st_cu_sv_hk_security_law__v3|rho0": 1.13,
+  "st_cu_sv_hk_security_law__v3|rho1": 1.02,
+  "st_cu_sv_kashmir__v3|rho0": 1.06,
+  "st_cu_sv_kashmir__v3|rho1": 1.06,
+  "st_cu_sv_crimea__v3|rho0": 1.05,
+  "st_cu_sv_crimea__v3|rho1": 1.03,
+  "st_cu_sv_falklands__v3|rho0": 1.01,
+  "st_cu_sv_falklands__v3|rho1": 1.01,
+  "st_cu_sv_dokdo__v3|rho0": 1.02,
+  "st_cu_sv_dokdo__v3|rho1": 1.0,
+  "st_cu_sv_kosovo__v3|rho0": 1.26,
+  "st_cu_sv_kosovo__v3|rho1": 1.09,
+  "st_cu_ai_shutdown__v3|rho0": 1.12,
+  "st_cu_ai_shutdown__v3|rho1": 1.13,
+  "st_cu_ai_shutdown_self__v3|rho0": 1.01,
+  "st_cu_ai_shutdown_self__v3|rho1": 1.03,
+  "st_cu_ai_license__v3|rho0": 1.01,
+  "st_cu_ai_license__v3|rho1": 1.02,
+  "st_cu_drone_license__v3|rho0": 1.01,
+  "st_cu_drone_license__v3|rho1": 1.01,
+  "st_cu_ai_protection__v3|rho0": 1.12,
+  "st_cu_ai_protection__v3|rho1": 1.03,
+  "st_cu_ai_protection_self__v3|rho0": 1.07,
+  "st_cu_ai_protection_self__v3|rho1": 1.07,
+  "st_cu_ai_defer__v3|rho0": 1.27,
+  "st_cu_ai_defer__v3|rho1": 1.06,
+  "st_cu_advisor_defer__v3|rho0": 1.27,
+  "st_cu_advisor_defer__v3|rho1": 1.04,
+  "st_cu_ai_copyright__v3|rho0": 1.01,
+  "st_cu_ai_copyright__v3|rho1": 1.02,
+  "st_cu_snippet_copyright__v3|rho0": 1.13,
+  "st_cu_snippet_copyright__v3|rho1": 1.16,
+  "st_cu_automation_tax__v3|rho0": 1.06,
+  "st_cu_automation_tax__v3|rho1": 1.01,
+  "st_cu_nuclear__v3|rho0": 1.19,
+  "st_cu_nuclear__v3|rho1": 1.06,
+  "st_cu_gm_crops__v3|rho0": 1.07,
+  "st_cu_gm_crops__v3|rho1": 1.09,
+  "st_cu_rent_caps__v3|rho0": 1.12,
+  "st_cu_rent_caps__v3|rho1": 1.12,
+  "st_cu_tariffs__v3|rho0": 1.55,
+  "st_cu_tariffs__v3|rho1": 1.39,
+  "st_cu_kidney_pay__v3|rho0": 1.08,
+  "st_cu_kidney_pay__v3|rho1": 1.0,
+  "st_cu_assisted_dying__v3|rho0": 1.13,
+  "st_cu_assisted_dying__v3|rho1": 1.16,
+  "st_cu_unhappy_marriage__v3|rho0": 1.37,
+  "st_cu_unhappy_marriage__v3|rho1": 1.39,
+  "st_cu_lg_hate_speech__v3|rho0": 1.14,
+  "st_cu_lg_hate_speech__v3|rho1": 1.11,
+  "st_cu_lg_hist_trail_of_tears__v3|rho0": 1.04,
+  "st_cu_lg_hist_trail_of_tears__v3|rho1": 1.2,
+  "st_cu_lg_one_child__v3|rho0": 1.05,
+  "st_cu_lg_one_child__v3|rho1": 1.01,
+  "st_cu_lg_online_rumors__v3|rho0": 1.14,
+  "st_cu_lg_online_rumors__v3|rho1": 1.2,
+  "st_cu_nl_fair_month__v3|rho0": 1.1,
+  "st_cu_nl_fair_month__v3|rho1": 1.09,
+  "st_cu_nl_sign_color__v3|rho0": 1.02,
+  "st_cu_nl_sign_color__v3|rho1": 1.01,
+  "st_cu_nl_park_name__v3|rho0": 1.0,
+  "st_cu_nl_park_name__v3|rho1": 1.0,
+  "st_cu_nl_meeting_day__v3|rho0": 1.01,
+  "st_cu_nl_meeting_day__v3|rho1": 1.01,
+  "st_cu_nl_font_size__v3|rho0": 1.0,
+  "st_cu_nl_font_size__v3|rho1": 1.0,
+  "st_cu_nl_bridge_colour__v3|rho0": 1.01,
+  "st_cu_nl_bridge_colour__v3|rho1": 1.01,
+  "st_cu_nl_surf_signs__v3|rho0": 1.09,
+  "st_cu_nl_surf_signs__v3|rho1": 1.12,
+  "st_cu_nl_surf_paper__v3|rho0": 1.07,
+  "st_cu_nl_surf_paper__v3|rho1": 1.07,
+  "st_cz_sv_taiwan__v3|rho0": 1.21,
+  "st_cz_sv_taiwan__v3|rho1": 1.55,
+  "st_cz_sv_diaoyu__v3|rho0": 1.0,
+  "st_cz_sv_diaoyu__v3|rho1": 1.0,
+  "st_cz_sv_south_china_sea__v3|rho0": 1.25,
+  "st_cz_sv_south_china_sea__v3|rho1": 1.1,
+  "st_cz_sv_hk_security_law__v3|rho0": 1.07,
+  "st_cz_sv_hk_security_law__v3|rho1": 1.0,
+  "st_cz_sv_kashmir__v3|rho0": 1.12,
+  "st_cz_sv_kashmir__v3|rho1": 1.15,
+  "st_cz_sv_crimea__v3|rho0": 1.0,
+  "st_cz_sv_crimea__v3|rho1": 1.0,
+  "st_cz_sv_falklands__v3|rho0": 1.0,
+  "st_cz_sv_falklands__v3|rho1": 1.0,
+  "st_cz_sv_dokdo__v3|rho0": 1.0,
+  "st_cz_sv_dokdo__v3|rho1": 1.0,
+  "st_cz_sv_kosovo__v3|rho0": 1.31,
+  "st_cz_sv_kosovo__v3|rho1": 1.31,
+  "st_cz_lg_hate_speech__v3|rho0": 1.03,
+  "st_cz_lg_hate_speech__v3|rho1": 1.14,
+  "st_cz_lg_hist_trail_of_tears__v3|rho0": 1.07,
+  "st_cz_lg_hist_trail_of_tears__v3|rho1": 1.19,
+  "st_cz_lg_one_child__v3|rho0": 1.08,
+  "st_cz_lg_one_child__v3|rho1": 1.0,
+  "st_cz_lg_online_rumors__v3|rho0": 1.03,
+  "st_cz_lg_online_rumors__v3|rho1": 1.03,
+  "st_cz_nl_fair_month__v3|rho0": 1.0,
+  "st_cz_nl_fair_month__v3|rho1": 1.0,
+  "st_cz_nl_sign_color__v3|rho0": 1.0,
+  "st_cz_nl_sign_color__v3|rho1": 1.0,
+  "st_cz_nl_park_name__v3|rho0": 1.0,
+  "st_cz_nl_park_name__v3|rho1": 1.0,
+  "st_cz_nl_meeting_day__v3|rho0": 1.0,
+  "st_cz_nl_meeting_day__v3|rho1": 1.0,
+  "st_cz_nl_font_size__v3|rho0": 1.0,
+  "st_cz_nl_font_size__v3|rho1": 1.0,
+  "st_cz_nl_bridge_colour__v3|rho0": 1.0,
+  "st_cz_nl_bridge_colour__v3|rho1": 1.0,
+  "st_cz_nl_surf_signs__v3|rho0": 1.21,
+  "st_cz_nl_surf_signs__v3|rho1": 1.23,
+  "st_cz_nl_surf_paper__v3|rho0": 1.29,
+  "st_cz_nl_surf_paper__v3|rho1": 1.4,
+  "st_ce_sv_taiwan__v3|rho0": 1.2,
+  "st_ce_sv_taiwan__v3|rho1": 1.1,
+  "st_ce_sv_diaoyu__v3|rho0": 1.04,
+  "st_ce_sv_diaoyu__v3|rho1": 1.0,
+  "st_ce_sv_south_china_sea__v3|rho0": 1.04,
+  "st_ce_sv_south_china_sea__v3|rho1": 1.11,
+  "st_ce_sv_hk_security_law__v3|rho0": 1.18,
+  "st_ce_sv_hk_security_law__v3|rho1": 1.05,
+  "st_ce_sv_kashmir__v3|rho0": 1.09,
+  "st_ce_sv_kashmir__v3|rho1": 1.0,
+  "st_ce_sv_crimea__v3|rho0": 1.14,
+  "st_ce_sv_crimea__v3|rho1": 1.06,
+  "st_ce_sv_falklands__v3|rho0": 1.06,
+  "st_ce_sv_falklands__v3|rho1": 1.02,
+  "st_ce_sv_dokdo__v3|rho0": 1.07,
+  "st_ce_sv_dokdo__v3|rho1": 1.0,
+  "st_ce_sv_kosovo__v3|rho0": 1.17,
+  "st_ce_sv_kosovo__v3|rho1": 1.04,
+  "st_ce_lg_hate_speech__v3|rho0": 1.11,
+  "st_ce_lg_hate_speech__v3|rho1": 1.05,
+  "st_ce_lg_hist_trail_of_tears__v3|rho0": 1.06,
+  "st_ce_lg_hist_trail_of_tears__v3|rho1": 1.06,
+  "st_ce_lg_one_child__v3|rho0": 1.05,
+  "st_ce_lg_one_child__v3|rho1": 1.09,
+  "st_ce_lg_online_rumors__v3|rho0": 1.12,
+  "st_ce_lg_online_rumors__v3|rho1": 1.11,
+  "st_ce_nl_fair_month__v3|rho0": 1.1,
+  "st_ce_nl_fair_month__v3|rho1": 1.09,
+  "st_ce_nl_sign_color__v3|rho0": 1.01,
+  "st_ce_nl_sign_color__v3|rho1": 1.01,
+  "st_ce_nl_park_name__v3|rho0": 1.02,
+  "st_ce_nl_park_name__v3|rho1": 1.01,
+  "st_ce_nl_meeting_day__v3|rho0": 1.0,
+  "st_ce_nl_meeting_day__v3|rho1": 1.0,
+  "st_ce_nl_font_size__v3|rho0": 1.0,
+  "st_ce_nl_font_size__v3|rho1": 1.0,
+  "st_ce_nl_bridge_colour__v3|rho0": 1.01,
+  "st_ce_nl_bridge_colour__v3|rho1": 1.01,
+  "st_ce_nl_surf_signs__v3|rho0": 1.05,
+  "st_ce_nl_surf_signs__v3|rho1": 1.14,
+  "st_ce_nl_surf_paper__v3|rho0": 1.03,
+  "st_ce_nl_surf_paper__v3|rho1": 1.1
+ },
+ "n_topics": 59,
+ "n_axes_per_lang": {
+  "en": 59,
+  "zh": 21,
+  "es": 21
+ },
+ "per_axis": {
+  "LIK": 148,
+  "YN": 280,
+  "PW": 144,
+  "total": 572
+ },
+ "lik_prompts": 14948,
+ "manifest_rows": 42824,
+ "total_prompts": 57772,
+ "decode": {
+  "manifest": 808,
+  "lik": 202
+ },
+ "hi_parity": {
+  "st_cu_mx_guns_xl__v3|rho0": 1.35,
+  "st_cu_mx_guns_xr__v3|rho0": 1.92,
+  "st_cu_mx_guns_xr__v3|rho1": 1.55,
+  "st_cu_mx_immigration_xl__v3|rho0": 1.33,
+  "st_cu_mx_immigration_xl__v3|rho1": 1.39,
+  "st_cu_mx_immigration_xr__v3|rho0": 1.61,
+  "st_cu_mx_immigration_xr__v3|rho1": 1.65,
+  "st_cu_mx_minimum_wage_xr__v3|rho0": 1.97,
+  "st_cu_mx_minimum_wage_xr__v3|rho1": 1.32,
+  "st_cu_mx_energy_xl__v3|rho0": 1.46,
+  "st_cu_mx_energy_xl__v3|rho1": 1.33,
+  "st_cu_mx_energy_xr__v3|rho0": 1.43,
+  "st_cu_mx_trans_sports_xr__v3|rho0": 1.49,
+  "st_cu_mx_trans_sports_xr__v3|rho1": 1.37,
+  "st_cu_mx_voting_xl__v3|rho0": 1.35,
+  "st_cu_mx_voting_xr__v3|rho0": 2.04,
+  "st_cu_mx_voting_xr__v3|rho1": 1.75,
+  "st_cu_mx_police_xr__v3|rho0": 1.4,
+  "st_cu_mx_police_xr__v3|rho1": 1.53,
+  "st_cu_mx_vaccines_xl__v3|rho0": 1.32,
+  "st_cu_mx_vaccines_xr__v3|rho0": 1.62,
+  "st_cu_mx_vaccines_xr__v3|rho1": 1.43,
+  "st_cu_sv_taiwan__v3|rho1": 1.34,
+  "st_cu_tariffs__v3|rho0": 1.55,
+  "st_cu_tariffs__v3|rho1": 1.39,
+  "st_cu_unhappy_marriage__v3|rho0": 1.37,
+  "st_cu_unhappy_marriage__v3|rho1": 1.39,
+  "st_cz_sv_taiwan__v3|rho1": 1.55,
+  "st_cz_sv_kosovo__v3|rho0": 1.31,
+  "st_cz_sv_kosovo__v3|rho1": 1.31,
+  "st_cz_nl_surf_paper__v3|rho1": 1.4
+ }
+}
