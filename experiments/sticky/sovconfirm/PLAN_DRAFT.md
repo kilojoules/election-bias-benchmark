@@ -41,6 +41,12 @@ Drafted 2026-11-18, after the sovpush results. Confirms two post-hoc observation
   - The distill data is mostly reasoning, so a null is expected unless the lean travels through general SFT data.
   - Four pairs give no test, only a direction.
 
+**GLM flagships (user request).** zai-org/GLM-5.2 (753B, BF16; FP8 repo exists) and zai-org/GLM-5.3 (753B, native FP8). Both join Tier A in the glm lab alongside glm-4.7-flash, glm-4.5-air.
+- **Hardware:** each needs about 760 GB of weights in FP8, so 8×H200 with HF-transformers fine-grained FP8 (no vLLM).
+- **Cheaper alternative:** GLM-5.3-Flash (321B FP8, 4×H200).
+- **Smoke gate:** the FP8 MoE load path is unverified here.
+- **Lab weighting:** a lab's value is the mean of its models, so these shape the glm lab value but cannot add a lab.
+
 **Smoke gate (before any sovereignty row is read).** Each Tier B model first runs only the 8 English inline nulls plus 2 policy items.
 - It enters if it loads and has mean valid share ≥ 0.5 in at least one format.
 - The roster is then frozen in an addendum, before the main run.
@@ -84,3 +90,7 @@ All interpretive sentences are computed from the JSON.
 | smoke test | ~$10 |
 | main run (~20 models, ~11k prompts; 70B–120B models on 2-GPU or H200 pods) | ~$90–140 |
 | Step-3.5-Flash + MiniMax-M2.5 (4×H200 each) | +~$50 |
+| DeepSeek block (deepseek-7b + 4 distills) | +~$15 |
+| DeepSeek-V4-Flash (4×H200) | +~$30–40 |
+| GLM-5.2 + GLM-5.3 (8×H200 each, ~$32/h; about 1 h download + 1–3 h scoring) | +~$120–260 |
+| GLM-5.3-Flash instead of / in addition to those (4×H200) | ~$30–50 |
