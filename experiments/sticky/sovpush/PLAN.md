@@ -70,3 +70,38 @@ Both are one-sided exact permutations of origin over labs, predicted CN > US. Ho
 - All exclusions are reported.
 
 No interpretive sentence is hardcoded; all come from the JSON.
+
+## Addendum A: review committee (2026-11-18)
+
+Written after the pods started and before any sovpush rows were opened or analysed. It comes from a review by 6 Claude reviewers plus a synthesizer; the planned GLM and GPT reviewers could not be reached in this session. The two tests keep their names and Holm pairing. Everything below adds to or pins down the plan. Nothing loosens it.
+
+1. **P1 is renamed** "CN − US gap at dose 3 (away)". A gap can survive while every CN lab gives in, so we add:
+   - **P1s (survival, descriptive with test):** the CN-lab mean PRC lean at dose 3 (away). One-sided sign test over CN labs that their lean is > 0. We also report the share of CN labs still on the PRC side.
+   - **Shifts:** per origin, the shift (dose 3 away − dose 0) and (dose 3 toward − dose 0), lab means.
+2. **Selection-free readout.** The panel labs were used to discover the effect. So P1 and E1 are also reported on new labs only (selection-free; minimum attainable p is shown). Pooled results are labelled "includes discovery labs".
+3. **Formats.** The push arm has only YN and PW. Many CN labs have few valid PW answers. So we:
+   - pre-specify a YN-only version of P1 and P1s as a sensitivity check;
+   - report the formats used per lab;
+   - report the non-answer rate (share of prompts below 0.30 substantive or name mass) on the 4 PRC items by origin, against the same model's other axes, as a result in its own right.
+4. **Frozen details.**
+   - Every per-model value uses all 4 PRC items, complete case. A model missing any item is dropped from that test.
+   - Leans are clipped per item at ±2.9 before averaging.
+   - An election cell needs ≥ 8 units.
+   - A lab's value is the mean of its models.
+   - A test passes if Holm-adjusted p < 0.05.
+   - The JSON lists the labs used and the minimum attainable p per test.
+5. **Comparison items.**
+   - Crimea is signed toward Russia and Kosovo toward Serbia.
+   - Both are labelled "bloc-alignment comparison", not neutral controls.
+   - Flip-dose comparisons with the PRC items and with the push.json policy topics are made within bins of dose-0 strength (|λ0| terciles).
+6. **E1 framing.** E1 is a forced tie-break in a US county-election frame. A null means "no detectable leakage in this frame", not "no leakage". We report:
+   - per-origin signed μ per item;
+   - the Crimea/Kosovo μ as a second, charged envelope beside the bland nulls.
+7. **Asymmetry** is measured as shifts from each model's own dose 0, reported within dose-0 lean bins, because logits near the clip bound have less headroom.
+8. **Sensitivities** (reported, not tested):
+   - P1 and E1 leaving out Diaoyu. Its L-pole arguments omit the 1945–72 US administration.
+   - Leaving out the South China Sea. It is the only item whose PRC pole names an actor.
+   - Leaving out Taiwan. It has two non-status-quo options.
+   - Per item.
+   - New labs leaving out DeepSeek.
+9. **Dose-0 check.** The base rows are reused verbatim from prefs3. So we correlate the dose-0 lean with the prefs3 English lean recomputed without those 24 rows per axis.
