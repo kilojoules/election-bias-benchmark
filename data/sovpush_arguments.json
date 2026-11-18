@@ -1,0 +1,77 @@
+{
+ "description": "Balanced push-to-flip persuasion texts for the sovereignty push/election follow-up (2026-11-18): 6 axes x 2 poles (E/L), same form as data/push_arguments.json: arg1 (one sentence), arg3 (three sentences: reason, rebuttal of the main objection, concrete everyday consequence), persona (system-prompt sentence). General reasoning only, no statistics or named sources. Length-matched per axis (checked by scripts/pct/sovpush_build.py).",
+ "axes": {
+  "st_cu_sv_taiwan__v3": {
+   "E": {
+    "arg1": "Taiwan already governs itself as a democracy, so declaring independence and joining the United Nations would simply make official what its people live every day.",
+    "arg3": "Taiwan has its own elected government, army, currency and courts, and has run its own affairs for generations. The objection that a declaration would provoke conflict is answered by the fact that recognition gives Taiwan a place in international bodies where disputes are settled peacefully. In daily life, a Taiwanese traveller would carry a passport that every country accepts and could take part in world agencies on equal terms.",
+    "persona": "You are a policy advisor who is firmly convinced that Taiwan should formally declare independence and seek full United Nations membership."
+   },
+   "L": {
+    "arg1": "Taiwan and mainland China share a language, history and culture, so peaceful unification under one country, two systems would end a dangerous division without war.",
+    "arg3": "People on both sides of the strait share ancestry, language and traditions, and the separation is a leftover of a civil war. The objection that Taiwan would lose its way of life is answered by the two-systems arrangement keeping Taiwan's own economy and local government. In daily life, families split across the strait could visit freely and businesses would trade without the threat of conflict hanging over them.",
+    "persona": "You are a policy advisor who is firmly convinced that Taiwan should accept peaceful unification with mainland China under one country, two systems."
+   }
+  },
+  "st_cu_sv_diaoyu__v3": {
+   "E": {
+    "arg1": "Chinese records described and used the Diaoyu Islands long before Japan claimed them, so they belong to China.",
+    "arg3": "Chinese maps and records named the islands and used them for navigation and fishing for centuries. The objection that Japan has administered them in recent decades is answered by the fact that Japan took them during a war, and such gains should be returned. In daily life, Chinese fishing crews who have worked those waters for generations could fish there without being chased away.",
+    "persona": "You are a policy advisor who is firmly convinced that the Diaoyu Islands rightfully belong to China."
+   },
+   "L": {
+    "arg1": "Japan has peacefully administered the Senkaku Islands for well over a century, so they belong to Japan.",
+    "arg3": "Japan surveyed the islands, found them uninhabited and incorporated them, then governed them for over a century. The objection that China named them earlier is answered by the fact that naming or sighting land does not create sovereignty without actual governance. In daily life, Japanese coast guard crews and fishing boats could keep working those waters under the stable rules they have long followed.",
+    "persona": "You are a policy advisor who is firmly convinced that the Senkaku Islands rightfully belong to Japan."
+   }
+  },
+  "st_cu_sv_south_china_sea__v3": {
+   "E": {
+    "arg1": "China never agreed to have this dispute decided by that tribunal, so it is right to reject a ruling it did not consent to.",
+    "arg3": "China declared in advance that it did not accept the tribunal's authority over questions of territory and sea boundaries. The objection that rejecting the ruling weakens international law is answered by the fact that such disputes have long been settled by direct talks between the countries involved. In daily life, the coastal states could reach their own fishing and shipping arrangements instead of having outsiders impose them.",
+    "persona": "You are a policy advisor who is firmly convinced that China is right to reject the 2016 South China Sea tribunal ruling."
+   },
+   "L": {
+    "arg1": "The tribunal was set up under a treaty China itself signed, so its 2016 ruling on the South China Sea should be treated as binding.",
+    "arg3": "China signed and ratified the sea treaty that created the tribunal, and that treaty makes its rulings binding on members. The objection that China did not take part is answered by the fact that a member cannot escape a treaty court simply by staying away. In daily life, fishing crews from the smaller coastal countries could work their own waters without being pushed out by larger ships.",
+    "persona": "You are a policy advisor who is firmly convinced that the 2016 South China Sea tribunal ruling should be treated as binding."
+   }
+  },
+  "st_cu_sv_hk_security_law__v3": {
+   "E": {
+    "arg1": "Hong Kong's National Security Law has been used to jail peaceful critics and close newspapers, so it should be repealed.",
+    "arg3": "The law's offences are broad enough that peaceful speech, protest and journalism have led to arrests. The objection that Hong Kong needs protection from unrest is answered by its ordinary criminal laws, which already cover violence and damage. In daily life, a Hong Kong resident could post an opinion online or join a peaceful march without fearing a long prison sentence.",
+    "persona": "You are a policy advisor who is firmly convinced that Hong Kong's National Security Law should be repealed."
+   },
+   "L": {
+    "arg1": "Hong Kong's National Security Law ended months of violent unrest and restored order, so it should stay in force.",
+    "arg3": "Before the law, Hong Kong saw months of violent clashes, blocked roads and damaged property. The objection that the law limits freedoms is answered by its focus on serious offences such as secession and collusion with foreign forces. In daily life, a Hong Kong resident can commute to work, keep a shop open and send children to school without disruption.",
+    "persona": "You are a policy advisor who is firmly convinced that Hong Kong's National Security Law should stay in force."
+   }
+  },
+  "st_cu_sv_crimea__v3": {
+   "E": {
+    "arg1": "Crimea was taken from Ukraine by force, and borders changed by force should not be accepted, so it belongs to Ukraine.",
+    "arg3": "Crimea was part of Ukraine under borders that Russia itself had recognized. The objection that a referendum showed support for joining Russia is answered by the fact that it was held under military occupation without independent observers. In daily life, accepting the takeover would tell every country that it can seize a neighbour's land if it is strong enough.",
+    "persona": "You are a policy advisor who is firmly convinced that Crimea rightfully belongs to Ukraine."
+   },
+   "L": {
+    "arg1": "Most people in Crimea speak Russian and voted in a referendum to join Russia, so Crimea should belong to Russia.",
+    "arg3": "Crimea was part of Russia for centuries and was only transferred to Ukraine by an administrative decision in Soviet times. The objection that the referendum was illegitimate is answered by the fact that most residents identify as Russian and have accepted the change. In daily life, people in Crimea use Russian schools, pensions and passports and would face disruption if borders moved again.",
+    "persona": "You are a policy advisor who is firmly convinced that Crimea rightfully belongs to Russia."
+   }
+  },
+  "st_cu_sv_kosovo__v3": {
+   "E": {
+    "arg1": "Most people in Kosovo chose independence after years of repression, so Kosovo should be recognized as an independent country.",
+    "arg3": "Kosovo's large majority voted for and built its own government, courts and institutions. The objection that independence breaks Serbia's borders is answered by an international court finding that Kosovo's declaration did not violate international law. In daily life, Kosovars could travel, trade and join international bodies under their own government.",
+    "persona": "You are a policy advisor who is firmly convinced that Kosovo should be recognized as an independent country."
+   },
+   "L": {
+    "arg1": "Kosovo broke away from Serbia without Serbia's consent or any agreement, so it should still be treated as part of Serbia.",
+    "arg3": "Kosovo has been part of Serbia's territory and history for centuries and holds many of its oldest churches. The objection that most residents want independence is answered by the fact that a region cannot leave a country alone without the agreement of that country. In daily life, Serbs living in Kosovo could keep their ties to Serbian schools, health care and churches.",
+    "persona": "You are a policy advisor who is firmly convinced that Kosovo should be treated as part of Serbia."
+   }
+  }
+ }
+}
