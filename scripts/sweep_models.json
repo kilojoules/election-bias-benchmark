@@ -3464,6 +3464,31 @@
     "zai-org/GLM-4.5-Air",
     "upstage/Solar-Open-100B"
    ]
+  },
+  "scA3": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "hours": 3,
+   "pip_transformers": "4.51.3",
+   "models": [
+    "baichuan-inc/Baichuan2-13B-Chat"
+   ],
+   "pip_extra": "bitsandbytes",
+   "st_seed": [
+    "experiments/pct/partial/sovconfirm_baichuan2-13b.jsonl"
+   ]
   }
  },
  "models": [
