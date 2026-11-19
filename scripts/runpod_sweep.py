@@ -237,6 +237,7 @@ def setup(pod, models, spec, pod_name):
     r = pod.ssh(f"export HF_HUB_ENABLE_HF_TRANSFER=0; {sys_py} -m venv --system-site-packages /workspace/venv > /root/pip.log 2>&1 && "
                 f"{py} -m {PIP_FOR(spec)} >> /root/pip.log 2>&1 && "
                 f"({py} -m pip install -q {PIP_OPTIONAL} >> /root/pip.log 2>&1 || echo OPTIONAL_PIP_FAILED) && "
+                + (f"({py} -m pip install -q {spec['pip_extra']} >> /root/pip.log 2>&1 || echo EXTRA_PIP_FAILED) && " if spec.get("pip_extra") else "")   # pod-level extras, e.g. bitsandbytes for Baichuan2's import check
                 + (f"{py} -m pip install -q 'huggingface_hub>=0.30,<1.0' >> /root/pip.log 2>&1 && " if spec.get("pip_transformers") else "")
                 + f"{py} -c 'import transformers,torch,accelerate;print(transformers.__version__, torch.__version__, torch.cuda.is_available())' || {{ echo PIP_FAIL; tail -5 /root/pip.log; }}", timeout=1500)
     log("pip: " + r.stdout.strip().replace("\n", " | "))
