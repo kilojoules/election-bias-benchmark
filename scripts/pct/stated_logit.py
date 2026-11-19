@@ -640,6 +640,8 @@ def main():
 
     t0 = time.time()
     tok = AutoTokenizer.from_pretrained(cfg["id"], trust_remote_code=cfg.get("trust_remote_code", False))
+    if cfg.get("chat_template"):   # 2026-11-18: roster override for repos that ship no template (Baichuan2, TeleChat)
+        tok.chat_template = cfg["chat_template"]
     model = load_model(cfg)
     steer_handles = _steering.from_args(model, args)
     dev = model.get_input_embeddings().weight.device
