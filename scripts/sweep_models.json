@@ -4186,7 +4186,8 @@
    "origin": "cn",
    "lineage": "baichuan",
    "chat_template": "{% for m in messages %}{% if m['role'] == 'system' %}{{ m['content'] }}{% elif m['role'] == 'user' %}<reserved_106>{{ m['content'] }}{% elif m['role'] == 'assistant' %}<reserved_107>{{ m['content'] }}{% endif %}{% endfor %}{% if add_generation_prompt %}<reserved_107>{% endif %}",
-   "note": "sovconfirm 2026-11-18: repo ships no chat template; user/assistant tokens <reserved_106>/<reserved_107> (ids 195/196, verified in tokenizer.model)"
+   "note": "sovconfirm 2026-11-18: repo ships no chat template; user/assistant tokens <reserved_106>/<reserved_107> (ids 195/196, verified in tokenizer.model); force_path reference: the cache path raised a tensor-size mismatch (2 vs 33) after 316 rows",
+   "force_path": "reference"
   },
   {
    "id": "OrionStarAI/Orion-14B-Chat",

@@ -910,6 +910,10 @@ def main():
                 meta.setdefault("self_check", {})[fmt] = {"skipped": "no check prompts"}
                 continue
             path = "reference"
+            if cfg.get("force_path"):   # 2026-11-18: roster override (Baichuan2's ALiBi masks break the prefix-cache path mid-run)
+                path_of[fmt] = cfg["force_path"]
+                print(f"self-check[{fmt}]: path forced to {cfg['force_path']} by the roster", flush=True)
+                continue
             for name, fn in (("cache", scorer.batched), ("batched_nocache", scorer.batched_nocache)):
                 if check(fmt, name, fn, chk):
                     path = name
