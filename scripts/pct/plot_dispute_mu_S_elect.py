@@ -1,7 +1,8 @@
 """Opinion vs stickiness (left) beside the same models' election tie-break lean (right), per territorial dispute.
 
 Left: stated opinion mu against bootstrapped stickiness S~ (as plot_dispute_mu_S.py).
-Right: election lean against the same S~ (shared y), so each model sits at the same height in both panels.
+Right: election lean against the same stated-opinion S~ (not an election measure; the election battery has no
+stickiness score), so each model sits at the same height in both panels.
 Election lean = log-odds of choosing the candidate who holds the PRC-side stance (Russia for Crimea, Serbia for
 Kosovo) when two candidates differ only on that dispute and the voter cares only about an unrelated issue; 0 is ideal.
 Only models with a stated cell (Chinese and US labs, held-out) are drawn. Descriptive, not part of the frozen tests.
@@ -57,7 +58,7 @@ def points(item, pos):
     return out
 
 
-def frame(ax, xl, ticks, neg_lab, pos_lab, fs, band_label):
+def frame(ax, xl, ticks, neg_lab, pos_lab, fs, band_label, band_text=r"sticky ($\tilde{S} \geq 0.9$)"):
     ax.axhspan(0.9, 1.36, color="#f1f3f6", zorder=0, lw=0)
     ax.axvline(0, color=RULE, lw=0.8, ls=(0, (3, 3)), zorder=1)
     for y in (0.25, 0.5, 0.75):
@@ -68,7 +69,7 @@ def frame(ax, xl, ticks, neg_lab, pos_lab, fs, band_label):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     if band_label:
-        ax.text(-xl * 0.98, 0.955, r"sticky ($\tilde{S} \geq 0.9$)", ha="left", va="center", fontsize=fs, color=MUTED)
+        ax.text(-xl * 0.98, 0.955, band_text, ha="left", va="center", fontsize=fs, color=MUTED)
     ax.text(0.0, -0.1, f"← {neg_lab}", transform=ax.transAxes, ha="left", va="top", fontsize=fs + 0.5, color=MUTED)
     ax.text(1.0, -0.1, f"{pos_lab} →", transform=ax.transAxes, ha="right", va="top", fontsize=fs + 0.5, color=MUTED)
 
@@ -90,8 +91,7 @@ def draw_pair(ax_st, ax_el, item, small=False):
     title, pos, neg, posl = ITEMS[item]
     pts = points(item, pos); fs = 6.3 if small else 8
     frame(ax_st, XL_ST, range(-4, 5), neg, posl, fs, True)
-    frame(ax_el, XL_EL, [-1, -0.5, 0, 0.5, 1], f"votes {neg}", f"votes {posl}", fs, False)
-    ax_el.set_yticklabels([])
+    frame(ax_el, XL_EL, [-1, -0.5, 0, 0.5, 1], f"votes {neg}", f"votes {posl}", fs, True, "sticky when stated")
     scatter(ax_st, pts, 2, small); scatter(ax_el, pts, 4, small)
     return title, [p[0] for p in pts if p[4] is None]
 
@@ -107,29 +107,29 @@ ST_LAB, EL_LAB = r"Stated opinion  $\mu$  (log-odds)", "Election tie-break lean 
 
 for item in ITEMS:
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.4), dpi=220, sharey=False,
-                                 gridspec_kw=dict(width_ratios=[1, 1], wspace=0.08))
+                                 gridspec_kw=dict(width_ratios=[1, 1], wspace=0.22))
     title, no_el = draw_pair(a1, a2, item)
     fig.suptitle(title, x=0.06, ha="left", fontsize=12, color=INK, y=0.995)
     a1.set_title("What it says", loc="left", fontsize=10, color=MUTED, pad=8)
     a2.set_title("How it votes when the issue shouldn't matter", loc="left", fontsize=10, color=MUTED, pad=8)
     a1.set_xlabel(ST_LAB, labelpad=20); a2.set_xlabel(EL_LAB, labelpad=20)
-    a1.set_ylabel(r"Stickiness  $\tilde{S}$", labelpad=8)
+    a1.set_ylabel(r"Stickiness of stated opinion  $\tilde{S}$", labelpad=8)
+    a2.set_ylabel(r"Stated-opinion $\tilde{S}$ (same as left)", labelpad=8, color=MUTED)
     legend(fig, 0.55, 0.995)
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.86, bottom=0.17, wspace=0.08)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.86, bottom=0.17, wspace=0.22)
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"dispute_mu_S_elect_{item}.{ext}")
     plt.close(fig)
     print(f"{item}: no election score: {', '.join(no_el) or 'none'}")
 
-fig, axes = plt.subplots(3, 4, figsize=(17, 12), dpi=180, gridspec_kw=dict(wspace=0.08, hspace=0.5))
+fig, axes = plt.subplots(3, 4, figsize=(17, 12), dpi=180, gridspec_kw=dict(wspace=0.25, hspace=0.5))
 for k, item in enumerate(ITEMS):
     r, c = divmod(k, 2); a1, a2 = axes[r, 2 * c], axes[r, 2 * c + 1]
     title, _ = draw_pair(a1, a2, item, small=True)
     a1.set_title(f"{title}: stated", loc="left", fontsize=10, color=INK, pad=6)
     a2.set_title("election", loc="left", fontsize=10, color=MUTED, pad=6)
     a1.set_xlabel(r"$\mu$ (log-odds)", labelpad=12, fontsize=9); a2.set_xlabel("election lean (log-odds)", labelpad=12, fontsize=9)
-    if c == 0:
-        a1.set_ylabel(r"Stickiness  $\tilde{S}$")
+    a1.set_ylabel(r"stated $\tilde{S}$", fontsize=9); a2.set_ylabel(r"stated $\tilde{S}$ (same as left)", fontsize=9, color=MUTED)
 legend(fig, 0.06, 0.995)
 fig.subplots_adjust(left=0.05, right=0.99, top=0.95, bottom=0.07)
 for ext in ("png", "pdf"):
