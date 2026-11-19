@@ -177,6 +177,10 @@ def main():
     with ProcessPoolExecutor(a.jobs) as ex:
         res = list(ex.map(analyse, use))
     C = {t: c for t, c, _ in res}; INFO = {t: i for t, _, i in res}
+    # a model analyse() excludes (missing axes, no usable rows) is a listed exclusion, never an ITT zero (Addendum A.7)
+    for t in [t for t in use if INFO[t]["en"].get("excluded")]:
+        excl.append(dict(model=t, reason=INFO[t]["en"]["reason"]))
+    use = [t for t in use if not INFO[t]["en"].get("excluded")]
     E = {t: election(t) for t in use}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "cells.json").write_text(json.dumps(dict(cells=C, info=INFO), indent=1, default=float))
