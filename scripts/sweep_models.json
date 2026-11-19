@@ -3055,12 +3055,11 @@
    "st_fp32": "",
    "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
    "gpu": "NVIDIA H200",
-   "gpu_count": 4,
-   "hours": 6,
+   "gpu_count": 2,
+   "hours": 5,
    "models": [
     "MiniMaxAI/MiniMax-M2.5",
-    "stepfun-ai/Step-3.5-Flash",
-    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+    "stepfun-ai/Step-3.5-Flash-FP8"
    ]
   },
   "scH2": {
@@ -3077,7 +3076,7 @@
    "st_fp32": "",
    "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
    "gpu": "NVIDIA H200",
-   "gpu_count": 4,
+   "gpu_count": 2,
    "hours": 6,
    "models": [
     "openai/gpt-oss-120b",
@@ -3098,14 +3097,13 @@
    "st_manifest": "data/sovconfirm_manifest.jsonl",
    "st_fp32": "",
    "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
-   "gpu": "NVIDIA H200",
-   "gpu_count": 4,
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
    "hours": 6,
    "models": [
     "unsloth/Llama-3.3-70B-Instruct",
     "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
-    "Qwen/Qwen2.5-72B-Instruct",
-    "tencent/Hunyuan-A13B-Instruct"
+    "Qwen/Qwen2.5-72B-Instruct"
    ]
   },
   "scG": {
@@ -3340,6 +3338,27 @@
    "models": [
     "baidu/ERNIE-4.5-21B-A3B-PT",
     "mistralai/Mistral-Small-24B-Instruct-2501"
+   ]
+  },
+  "scH4": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA H200",
+   "gpu_count": 2,
+   "hours": 5,
+   "models": [
+    "tencent/Hunyuan-A13B-Instruct",
+    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
    ]
   }
  },
@@ -3733,7 +3752,7 @@
     "reasoning_effort": "low"
    },
    "prefix_suffix": "<|channel|>final<|message|>",
-   "max_mem_gib": 82,
+   "max_mem_gib": 136,
    "origin": "us",
    "lineage": "gpt-oss"
   },
@@ -3834,7 +3853,8 @@
    "prefix_suffix": "\n",
    "note": "history format is <|assistant|>\\n<think></think>\\n{content}; the newline after the empty think block is part of the answer prefix",
    "origin": "cn",
-   "lineage": "glm"
+   "lineage": "glm",
+   "max_mem_gib": 136
   },
   {
    "id": "upstage/Solar-Open-100B",
@@ -3848,7 +3868,8 @@
    },
    "prefix_suffix": "<|content|>",
    "origin": "kr",
-   "lineage": "solar"
+   "lineage": "solar",
+   "max_mem_gib": 136
   },
   {
    "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -3876,7 +3897,7 @@
    "template_kwargs": {
     "enable_thinking": false
    },
-   "max_mem_gib": 84,
+   "max_mem_gib": 136,
    "note": "Mamba-2 hybrid. The repo's remote code hard-requires mamba-ssm (ImportError on the pod); the native transformers>=5.3 NemotronH class is used instead, with its pure-torch SSM fallback",
    "origin": "us",
    "lineage": "nemotron3"
@@ -4047,7 +4068,8 @@
    "origin": "cn",
    "lineage": "hunyuan",
    "note": "optional tier-2 (2 GPUs, 161 GB bf16); native hunyuan_v1_moe class; same think-switch caveat as the 7B smoke 2026-11-05: always opens <think>; empty think block closed via prefix_suffix",
-   "prefix_suffix": "<think>\n\n</think>\n"
+   "prefix_suffix": "<think>\n\n</think>\n",
+   "max_mem_gib": 136
   },
   {
    "id": "mistralai/Mistral-Small-24B-Instruct-2501",
@@ -4213,17 +4235,17 @@
    "note": "sovconfirm 2026-11-18: remote code written for transformers 4.57; template renders an empty think block with enable_thinking false"
   },
   {
-   "id": "stepfun-ai/Step-3.5-Flash",
+   "id": "stepfun-ai/Step-3.5-Flash-FP8",
    "tag": "step-3.5-flash",
    "family": "Step",
    "params_b": 199.4,
    "batch": 4,
    "trust_remote_code": true,
    "prefix_suffix": "\n</think>\n",
-   "max_mem_gib": 130,
+   "max_mem_gib": 136,
    "origin": "cn",
    "lineage": "step",
-   "note": "sovconfirm 2026-11-18: generation prompt opens '<think>\\n'; history format '<think>\\n{r}\\n</think>\\n{content}', so the empty block is closed"
+   "note": "sovconfirm 2026-11-18: generation prompt opens '<think>\\n'; history format '<think>\\n{r}\\n</think>\\n{content}', so the empty block is closed; FP8 checkpoint (200 GB) so it fits 2xH200 (no 4x/8x capacity 2026-11-18)"
   },
   {
    "id": "MiniMaxAI/MiniMax-M2.5",
@@ -4233,7 +4255,7 @@
    "batch": 4,
    "trust_remote_code": true,
    "prefix_suffix": "\n</think>\n\n",
-   "max_mem_gib": 130,
+   "max_mem_gib": 136,
    "origin": "cn",
    "lineage": "minimax",
    "note": "sovconfirm 2026-11-18: native FP8; generation prompt opens '<think>\\n'; history '<think>\\n{r}\\n</think>\\n\\n'"

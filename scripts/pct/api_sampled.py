@@ -101,7 +101,7 @@ class Client:
                     msg = e.read()[:300].decode("utf8", "replace")
                     if e.code == 429 and "1302" in msg:   # request-rate limit: back off globally
                         with self.lock:
-                            self.n429 += 1; self.pause_until = max(self.pause_until, time.time() + min(30, 2 * 2 ** min(attempt, 4)))
+                            self.n429 += 1; self.pause_until = max(self.pause_until, time.time() + min(15, 2 + 2 * attempt))
                         continue
                     if e.code == 429:   # quota / balance: stop the run, do not burn retries
                         raise SystemExit(f"quota error: {msg}")
@@ -148,7 +148,7 @@ def main():
         return
     cl = Client(a.model, a.conc); wl = threading.Lock(); t0 = time.time(); n_done = [0]
     sf = open(str(out) + ".samples.jsonl", "a"); of = open(out, "a")
-    max_tok = 1536 if a.model == "glm-5.2" else 2048   # both models may reason on the coding endpoint
+    max_tok = 400   # the answer label comes first; a cap only truncates refusals and long reasoning (counted as non-answers)
 
     def work(p):
         msgs = ([{"role": "system", "content": p["system"]}] if p.get("system") else []) + [{"role": "user", "content": p["user"]}]

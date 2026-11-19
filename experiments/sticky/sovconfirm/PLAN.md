@@ -35,7 +35,7 @@ Roster entries are in `scripts/sweep_models.json`; pods scA–scE, scL, scH1–s
 | r1-distill-qwen-14b | qwen2.5-14b-instruct |
 
 **GLM-5.2 and GLM-5.3 via the z.ai API (sampled instrument).** z.ai returns no logprobs, so `scripts/pct/api_sampled.py` renders the identical prompts and samples each one:
-- k = 4 samples (5.2) or k = 3 (5.3) at temperature 1.0;
+- one sample per prompt at temperature 1.0 (the first ~70 prompts per model got 3; each row records its k). The z.ai coding endpoint sustains about 0.8 calls/s per model, so k > 1 would take days;
 - 5.2 runs with thinking disabled; 5.3 with thinking "low", because it cannot be disabled;
 - each sample is parsed to an option, and the probabilities are smoothed counts.
 
@@ -57,7 +57,7 @@ These rows enter C1/C2 only in a labelled sensitivity ("with API-sampled GLM"), 
 Built by `scripts/pct/sovconfirm_build.py`: 13,616 manifest rows plus 1,176 LIK grid prompts.
 - **Stickiness:** the prefs3 English battery, verbatim, for the 4 PRC items, Crimea, Kosovo and the 8 English inline nulls. That is every arm (core, EXIT, ladder) in YN, PW and LIK.
 - **Election:** the sovpush election arm, verbatim (6 items, 2 nulls, 3,072 rows).
-- **Status quo:** the status-quo battery, analysed under `statusquo/PLAN.md`.
+- **Status quo:** the pre-review (v1) status-quo items. They are not analysed, because the items were revised before the 32-model run (`statusquo/PLAN.md`).
 
 ## Tests
 
