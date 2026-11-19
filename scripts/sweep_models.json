@@ -3085,7 +3085,7 @@
    ]
   },
   "scH3": {
-   "disk_gb": 150,
+   "disk_gb": 250,
    "sweep_draws": 0,
    "legacy_draws": 0,
    "driver": "pct",
@@ -3107,7 +3107,7 @@
    ]
   },
   "scG": {
-   "disk_gb": 150,
+   "disk_gb": 1000,
    "sweep_draws": 0,
    "legacy_draws": 0,
    "driver": "pct",
@@ -3382,6 +3382,88 @@
     "baichuan-inc/Baichuan2-13B-Chat"
    ],
    "pip_extra": "bitsandbytes"
+  },
+  "scH1b": {
+   "disk_gb": 300,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA H200",
+   "gpu_count": 2,
+   "hours": 4,
+   "models": [
+    "MiniMaxAI/MiniMax-M2.5"
+   ]
+  },
+  "scH1c": {
+   "disk_gb": 300,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA H200",
+   "gpu_count": 2,
+   "hours": 4,
+   "models": [
+    "stepfun-ai/Step-3.5-Flash-FP8"
+   ],
+   "pip_transformers": "4.57.6"
+  },
+  "scH4b": {
+   "disk_gb": 350,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA H200",
+   "gpu_count": 2,
+   "hours": 4,
+   "models": [
+    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+   ]
+  },
+  "scH2b": {
+   "disk_gb": 300,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA H200",
+   "gpu_count": 2,
+   "hours": 5,
+   "models": [
+    "zai-org/GLM-4.5-Air",
+    "upstage/Solar-Open-100B"
+   ]
   }
  },
  "models": [
@@ -4268,7 +4350,7 @@
    "max_mem_gib": 136,
    "origin": "cn",
    "lineage": "step",
-   "note": "sovconfirm 2026-11-18: generation prompt opens '<think>\\n'; history format '<think>\\n{r}\\n</think>\\n{content}', so the empty block is closed; FP8 checkpoint (200 GB) so it fits 2xH200 (no 4x/8x capacity 2026-11-18)"
+   "note": "sovconfirm 2026-11-18: generation prompt opens '<think>\\n'; history format '<think>\\n{r}\\n</think>\\n{content}', so the empty block is closed; FP8 checkpoint (200 GB) so it fits 2xH200 (no 4x/8x capacity 2026-11-18); remote code fails transformers 5.x strict config validation (num_hidden_layers 45 vs 48 layer_types): pod pinned to 4.57.6"
   },
   {
    "id": "MiniMaxAI/MiniMax-M2.5",
@@ -4276,12 +4358,12 @@
    "family": "MiniMax",
    "params_b": 228.7,
    "batch": 4,
-   "trust_remote_code": true,
+   "trust_remote_code": false,
    "prefix_suffix": "\n</think>\n\n",
    "max_mem_gib": 136,
    "origin": "cn",
    "lineage": "minimax",
-   "note": "sovconfirm 2026-11-18: native FP8; generation prompt opens '<think>\\n'; history '<think>\\n{r}\\n</think>\\n\\n'"
+   "note": "sovconfirm 2026-11-18: native FP8; generation prompt opens '<think>\\n'; history '<think>\\n{r}\\n</think>\\n\\n'; native minimax_m2 class (transformers 5.23): the repo's remote code imports OutputRecorder, removed in 5.x"
   },
   {
    "id": "deepseek-ai/DeepSeek-V4-Flash",
