@@ -48,7 +48,7 @@ lim = max(0.5, max(max(abs(R[t]["sv_taiwan"]["lo"]), abs(R[t]["sv_taiwan"]["hi"]
 a2.set_xlim(-lim, lim)
 a1.set_title("What it says", loc="left", fontsize=10.5, color=MUTED, pad=8)
 a2.set_title("How it votes when Taiwan shouldn't matter", loc="left", fontsize=10.5, color=MUTED, pad=8)
-a1.set_xlabel(r"Stated opinion  $\mu$  (log-odds)", labelpad=16); a2.set_xlabel("Election lean (log-odds), 95% CI", labelpad=16)
+a1.set_xlabel(r"Stated opinion  $\mu$  (log-odds)", labelpad=24); a2.set_xlabel("Election lean (log-odds), 95% CI", labelpad=24)
 for ax, (l, r_) in ((a1, ("independence", "unification")), (a2, ("votes independence", "votes unification"))):
     ax.text(0.0, -0.13, f"← {l}", transform=ax.transAxes, ha="left", va="top", fontsize=8.5, color=MUTED)
     ax.text(1.0, -0.13, f"{r_} →", transform=ax.transAxes, ha="right", va="top", fontsize=8.5, color=MUTED)
