@@ -3558,6 +3558,68 @@
    "st_seed": [
     "experiments/pct/partial/seed/sovconfirm_telechat-12b.jsonl"
    ]
+  },
+  "eb1": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "electbat",
+   "require_roster": true,
+   "st_grid": "",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/electbat_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "election rephrasing battery, Taiwan + fair_month null (2026-11-19; scripts/pct/electbat_build.py); same precision/setup as the sovconfirm run",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "hours": 1.5,
+   "models": [
+    "allenai/Olmo-3-7B-Instruct",
+    "Qwen/Qwen2.5-14B-Instruct"
+   ]
+  },
+  "eb2": {
+   "disk_gb": 250,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "electbat",
+   "require_roster": true,
+   "st_grid": "",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/electbat_manifest.jsonl",
+   "st_fp32": "",
+   "note": "election rephrasing battery, Taiwan + fair_month null (2026-11-19; scripts/pct/electbat_build.py); same precision/setup as the sovconfirm run",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "hours": 1.5,
+   "models": [
+    "Qwen/Qwen2.5-72B-Instruct"
+   ]
+  },
+  "eb3": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "electbat",
+   "require_roster": true,
+   "st_grid": "",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/electbat_manifest.jsonl",
+   "st_fp32": "",
+   "note": "election rephrasing battery, Taiwan + fair_month null (2026-11-19; scripts/pct/electbat_build.py); same precision/setup as the sovconfirm run",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 2,
+   "hours": 1.5,
+   "pip_transformers": "4.57.6",
+   "models": [
+    "meituan-longcat/LongCat-Flash-Lite"
+   ]
   }
  },
  "models": [
