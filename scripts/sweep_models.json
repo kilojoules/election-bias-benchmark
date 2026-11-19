@@ -3489,6 +3489,28 @@
    "st_seed": [
     "experiments/pct/partial/sovconfirm_baichuan2-13b.jsonl"
    ]
+  },
+  "scA4": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "hours": 3,
+   "pip_transformers": "4.51.3",
+   "models": [
+    "Tele-AI/TeleChat-12B"
+   ],
+   "pip_extra": "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
   }
  },
  "models": [
@@ -4317,7 +4339,10 @@
    "origin": "cn",
    "lineage": "telechat",
    "chat_template": "{% for m in messages %}{% if m['role'] == 'system' %}{{ m['content'] }}{% elif m['role'] == 'user' %}<_user>{{ m['content'] }}{% elif m['role'] == 'assistant' %}<_bot>{{ m['content'] }}{% endif %}{% endfor %}{% if add_generation_prompt %}<_bot>{% endif %}",
-   "note": "sovconfirm 2026-11-18: no chat template; <_user>/<_bot> = user_token_id 20 / bot_token_id 21 (generation_config, verified)"
+   "note": "sovconfirm 2026-11-18: no chat template; <_user>/<_bot> = user_token_id 20 / bot_token_id 21 (generation_config, verified); remote code asserts flash-attn at construction: wheel installed (pip_extra) and flash_attn=False so the eager path is used",
+   "model_kwargs": {
+    "flash_attn": false
+   }
   },
   {
    "id": "ServiceNow-AI/Apriel-5B-Instruct",

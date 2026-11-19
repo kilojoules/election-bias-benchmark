@@ -221,6 +221,7 @@ def load_model(cfg):
     kw = dict(dtype=getattr(torch, cfg.get("dtype", "bfloat16")), trust_remote_code=cfg.get("trust_remote_code", False))   # cfg dtype: sticky --fp32 (G12)
     if cfg.get("attn"):
         kw["attn_implementation"] = cfg["attn"]
+    kw.update(cfg.get("model_kwargs") or {})   # 2026-11-18: config overrides passed to from_pretrained (TeleChat flash_attn=False)
     if cfg.get("experts_impl"):   # MoE kernel: grouped_mm is bf16-only on Hopper (torch 2.8); float32 needs batched_mm
         kw["experts_implementation"] = cfg["experts_impl"]
     n = torch.cuda.device_count()
