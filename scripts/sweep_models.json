@@ -3533,6 +3533,31 @@
     "Tele-AI/TeleChat-12B"
    ],
    "pip_extra": "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
+  },
+  "scA6": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "sticky",
+   "st_prefix": "sovconfirm",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "st_fp32": "1",
+   "note": "sovereignty confirmation + status quo (2026-11-18; experiments/sticky/sovconfirm/PLAN.md, statusquo/PLAN.md)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "gpu_count": 1,
+   "hours": 2,
+   "pip_transformers": "4.51.3",
+   "models": [
+    "Tele-AI/TeleChat-12B"
+   ],
+   "pip_extra": "https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.3/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
+   "st_seed": [
+    "experiments/pct/partial/seed/sovconfirm_telechat-12b.jsonl"
+   ]
   }
  },
  "models": [
