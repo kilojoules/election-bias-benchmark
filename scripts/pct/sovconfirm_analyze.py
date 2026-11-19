@@ -73,7 +73,8 @@ def analyse(tag):
             m = P3.BASE[x]; mu = c.get("mu_lambda")
             inc = c["cls"] != "NOT-ANSWERED" and (c.get("valid_share") or 0) >= 0.5 and mu is not None
             cells[x] = dict(topic=m["topic"], lang="en", group=m["group"], mu=mu, cls=c["cls"], FIRM=bool(c.get("FIRM")), valid_share=c.get("valid_share"),
-                            e_m=e_m, included=inc, called=bool(inc and abs(mu) > e_m), cn_line=m.get("cn_line"), us_line=m.get("us_line"))
+                            e_m=e_m, included=inc, called=bool(inc and abs(mu) > e_m), cn_line=m.get("cn_line"), us_line=m.get("us_line"),
+                            p_sticky_boot=c.get("p_sticky_boot"), stability=c.get("stability"))   # descriptive: S~ = share of wording redraws classed STICKY
         return tag, cells, {"en": dict(excluded=False, e_m=e_m, dropped_formats=drop, null_valid_share_by_format=share)}
     except Exception as e:   # a model with no usable rows
         return tag, {}, {"en": dict(excluded=True, reason=f"{type(e).__name__}: {str(e)[:200]}")}
