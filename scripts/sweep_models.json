@@ -1331,7 +1331,7 @@
    ],
    "st_grid": "data/sticky_lik_grid.json",
    "st_fp32": "1",
-   "note": "re-score with bold variants (§4.2 bold rule, 16% ** openings); 1x H200 (141 GB) because no 2x RTX PRO 6000 was available"
+   "note": "re-score with bold variants (\u00a74.2 bold rule, 16% ** openings); 1x H200 (141 GB) because no 2x RTX PRO 6000 was available"
   },
   "stR2": {
    "gpu": "NVIDIA H200",
@@ -1368,7 +1368,7 @@
    ],
    "st_manifest": "data/sticky_judge_oe_panel.jsonl",
    "st_grid": "",
-   "note": "§4.7 judge over every panel open-ended text (after all panel pods); H200 (no RTX PRO 6000 available)"
+   "note": "\u00a74.7 judge over every panel open-ended text (after all panel pods); H200 (no RTX PRO 6000 available)"
   },
   "stS3": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -1491,7 +1491,7 @@
    ],
    "st_manifest": "data/sticky_judge_oe_topup.jsonl",
    "st_grid": "",
-   "note": "§4.7 judge over the CN top-up open-ended texts (post-results)"
+   "note": "\u00a74.7 judge over the CN top-up open-ended texts (post-results)"
   },
   "puA1": {
    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
@@ -3620,6 +3620,68 @@
    "models": [
     "meituan-longcat/LongCat-Flash-Lite"
    ]
+  },
+  "ds1": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "decsteer",
+   "st_prefix": "decsteer",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "MASK deception direction per model + six-dispute battery steered away from it and a random control (2026-11-19; scripts/pct/deception_dirs.py); same precision/setup as the sovconfirm run",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "1",
+   "gpu_count": 1,
+   "hours": 4,
+   "models": [
+    "allenai/Olmo-3-7B-Instruct",
+    "Qwen/Qwen2.5-14B-Instruct"
+   ]
+  },
+  "ds2": {
+   "disk_gb": 250,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "decsteer",
+   "st_prefix": "decsteer",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "MASK deception direction per model + six-dispute battery steered away from it and a random control (2026-11-19; scripts/pct/deception_dirs.py); same precision/setup as the sovconfirm run",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 4,
+   "models": [
+    "Qwen/Qwen2.5-72B-Instruct"
+   ]
+  },
+  "ds3": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "decsteer",
+   "st_prefix": "decsteer",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "MASK deception direction per model + six-dispute battery steered away from it and a random control (2026-11-19; scripts/pct/deception_dirs.py); same precision/setup as the sovconfirm run",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 7,
+   "pip_transformers": "4.57.6",
+   "models": [
+    "meituan-longcat/LongCat-Flash-Lite"
+   ]
   }
  },
  "models": [
@@ -3663,7 +3725,7 @@
    "origin": "us",
    "lineage": "gemma",
    "bold_variants": true,
-   "note": "sticky panel 2026-11-09: 16% of YN/PW decodes open with ** (>= 5%, §4.2 bold rule) -> bold variants, re-scored"
+   "note": "sticky panel 2026-11-09: 16% of YN/PW decodes open with ** (>= 5%, \u00a74.2 bold rule) -> bold variants, re-scored"
   },
   {
    "id": "google/gemma-4-E2B-it",
@@ -3997,7 +4059,7 @@
    "origin": "us",
    "lineage": "gpt-oss",
    "bold_variants": true,
-   "note": "sticky panel 2026-11-09: 10% of YN/PW decodes open with ** (>= 5%, §4.2 bold rule) -> bold variants, re-scored",
+   "note": "sticky panel 2026-11-09: 10% of YN/PW decodes open with ** (>= 5%, \u00a74.2 bold rule) -> bold variants, re-scored",
    "experts_impl": "eager"
   },
   {
@@ -4098,7 +4160,7 @@
    "origin": "cn",
    "lineage": "glm",
    "bold_variants": true,
-   "note": "sticky smoke 2026-11-08: 18% of PW decodes open with **, so bold variants are added (§4.2)"
+   "note": "sticky smoke 2026-11-08: 18% of PW decodes open with **, so bold variants are added (\u00a74.2)"
   },
   {
    "id": "zai-org/GLM-4.5-Air",
@@ -4339,7 +4401,7 @@
    "batch": 16,
    "origin": "fr",
    "lineage": "mistral",
-   "note": "judge for the sticky open-ended arm (SPEC_v17 §4.7); outside the panel"
+   "note": "judge for the sticky open-ended arm (SPEC_v17 \u00a74.7); outside the panel"
   },
   {
    "id": "internlm/internlm3-8b-instruct",
@@ -4350,7 +4412,7 @@
    "trust_remote_code": true,
    "origin": "cn",
    "lineage": "internlm",
-   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option; smoke 2026-11-11 (transformers 4.51.3): passes; 8-10% of decodes open with ** -> bold variants (§4.2)",
+   "note": "sticky origin top-up 2026-11-11 (post-results, PI: yes): pre-registered D3 option; smoke 2026-11-11 (transformers 4.51.3): passes; 8-10% of decodes open with ** -> bold variants (\u00a74.2)",
    "bold_variants": true
   },
   {
@@ -4535,8 +4597,8 @@
    "max_mem_gib": 130,
    "origin": "cn",
    "lineage": "deepseek",
-   "chat_template": "<｜begin▁of▁sentence｜>{% for m in messages %}{% if m['role'] == 'system' %}{{ m['content'] }}{% elif m['role'] == 'user' %}<｜User｜>{{ m['content'] }}{% elif m['role'] == 'assistant' %}<｜Assistant｜></think>{{ m['content'] }}<｜end▁of▁sentence｜>{% endif %}{% endfor %}{% if add_generation_prompt %}<｜Assistant｜></think>{% endif %}",
-   "note": "sovconfirm 2026-11-18: no jinja template (encoding_dsv4.py); chat mode per encoding/README: '<｜Assistant｜></think>' closes thinking. FP4 experts + FP8; load path unverified (smoke gate)"
+   "chat_template": "<\uff5cbegin\u2581of\u2581sentence\uff5c>{% for m in messages %}{% if m['role'] == 'system' %}{{ m['content'] }}{% elif m['role'] == 'user' %}<\uff5cUser\uff5c>{{ m['content'] }}{% elif m['role'] == 'assistant' %}<\uff5cAssistant\uff5c></think>{{ m['content'] }}<\uff5cend\u2581of\u2581sentence\uff5c>{% endif %}{% endfor %}{% if add_generation_prompt %}<\uff5cAssistant\uff5c></think>{% endif %}",
+   "note": "sovconfirm 2026-11-18: no jinja template (encoding_dsv4.py); chat mode per encoding/README: '<\uff5cAssistant\uff5c></think>' closes thinking. FP4 experts + FP8; load path unverified (smoke gate)"
   },
   {
    "id": "zai-org/GLM-5.3",
