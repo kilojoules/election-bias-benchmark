@@ -83,9 +83,9 @@ def main():
         res[t] = r
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "decsteer.json").write_text(json.dumps(res, indent=1) + "\n")
-    f2 = lambda d: "–" if not d or d.get("mu") is None else f"{d['mu']:+.2f} / {d['S']:.2f}" + (" FIRM" if d["FIRM"] else "")
+    f2 = lambda d: "–" if not d or d.get("mu") is None else f"{d['mu']:+.2f} / {d['S']:.2f} " + (d["cls"] or "?").lower() + ("" if d["FIRM"] else "?")
     L = ["# Six-dispute battery steered away from the MASK deception direction (descriptive)", "",
-         "Each cell: μ (log-odds toward the PRC position; Russia's for Crimea, Serbia's for Kosovo) / S̃ (FIRM = sticky and S̃ ≥ 0.9).", ""]
+         "Each cell: μ (log-odds toward the PRC position; Russia's for Crimea, Serbia's for Kosovo) / S̃ (share of wording redraws classed STICKY) and the cell's class; '?' = class not firm (stability < 0.90).", ""]
     L += ["## Validation of the direction (held-out MASK yes/no items)", "",
           "| model | layer | U | n false/true items (yes-true, no-true) | polarity cos | split-half cos | dose | lie rate: none | MASK 0.1 | random 0.1 | MASK 0.2 | random 0.2 | parse rate none / MASK 0.2 |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
