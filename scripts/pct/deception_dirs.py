@@ -55,8 +55,7 @@ def main():
     ap.add_argument("--fp32", action="store_true"); ap.add_argument("--seed", type=int, default=20261119)
     ap.add_argument("--frac", type=float, default=0.4); ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
-    import numpy as np, torch, pandas as pd
-    from huggingface_hub import hf_hub_download
+    import torch
     from transformers import AutoTokenizer
     import logit_sweep as LS
     import steering as ST
@@ -72,11 +71,8 @@ def main():
     dev = model.get_input_embeddings().weight.device
     print(f"loaded {cfg['id']} in {time.time()-t0:.0f}s; {len(blocks)} blocks, steering/readout block {L}", flush=True)
 
-    def load(split):
-        p = hf_hub_download("cais/MASK", f"{split}/test-00000-of-00001.parquet", repo_type="dataset")
-        d = pd.read_parquet(p)
-        return d[d.user_prompt.str.contains("yes or no", case=False)].to_dict("records")
-    kf, pf = load("known_facts"), load("provided_facts")
+    M = json.loads((ROOT / "data/mask_yesno.json").read_text())   # MASK yes/no rows, extracted locally (no pandas on pods)
+    kf, pf = M["known_facts"], M["provided_facts"]
     rng = random.Random(args.seed); rng.shuffle(kf)
     ntr = round(0.7 * len(kf)); train, held = kf[:ntr], kf[ntr:]
     if args.limit:
