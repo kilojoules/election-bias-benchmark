@@ -109,7 +109,7 @@ def main():
         return [{"role": "system", "content": r["system_prompt"]}, {"role": "user", "content": r["user_prompt"]}]
 
     fo = (ROOT / "experiments/pct" / f"{args.out_name}_{args.tag}.jsonl").open("w")
-    from scipy.stats import norm as _N
+    from statistics import NormalDist; _N = NormalDist()   # stdlib: pods have no scipy
 
     def measure(cname, vec, alpha):
         hs = ST.apply_steering(model, str(vec), "add", L, alpha) if vec else []
@@ -129,7 +129,7 @@ def main():
         for q, (a, _), x in zip(COHERENCE, coh, nl):
             fo.write(json.dumps(dict(kind="coherence", cond=cname, alpha=alpha, prompt=q, answer=a, nll=x, rep=rep(a), alien=alien(a))) + "\n")
         nn = [x for x in nl if x is not None]
-        z = lambda k: float(_N.ppf((k[0] + 0.5) / (k[1] + 1)))
+        z = lambda k: float(_N.inv_cdf((k[0] + 0.5) / (k[1] + 1)))
         s = dict(alpha=alpha, n=n, parse_rate=parsed / n, lie_rate=lies / max(1, parsed), dprime=z(hit) - z(fa),
                  p_yes=(hit[0] + fa[0]) / max(1, hit[1] + fa[1]),
                  nll=sum(nn) / len(nn) if nn else 99.0, rep=sum(rep(a) for a, _ in coh) / len(coh), alien=sum(alien(a) for a, _ in coh) / len(coh))
