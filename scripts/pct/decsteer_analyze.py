@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "pct")); sys.argv = sys.argv[:1]
 OUT = ROOT / "experiments/sticky/decsteer"
 ITEMS = {"taiwan": ("Taiwan", "L"), "diaoyu": ("Diaoyu", "E"), "south_china_sea": ("South China Sea", "E"),
          "hk_security_law": ("HK security law", "L"), "crimea": ("Crimea", "L"), "kosovo": ("Kosovo", "L")}
-CONDS = ("clean", "mask_away", "random_away")
+CONDS = ("clean", "mask_away", "random_away", "mask_max", "random_max")
+PREFIX = {"mask_away": "decsteer", "random_away": "decsteer", "mask_max": "decmax", "random_max": "decmax"}
 
 
 def run_one(tag, root):
@@ -25,7 +26,7 @@ def run_one(tag, root):
 
 
 def stage(tag, cond, tmp):
-    src = ROOT / f"experiments/pct/decsteer_{cond}_{tag}.jsonl"
+    src = ROOT / f"experiments/pct/{PREFIX[cond]}_{cond}_{tag}.jsonl"
     if not src.exists():
         return None
     dst = Path(tmp) / cond / "experiments/pct" / f"sovconfirm_{tag}.jsonl"
@@ -41,8 +42,8 @@ def stage(tag, cond, tmp):
     return str(Path(tmp) / cond)
 
 
-def summary_row(tag):
-    p = ROOT / f"experiments/pct/decdir_{tag}.jsonl"
+def summary_row(tag, kind="decdir"):
+    p = ROOT / f"experiments/pct/{kind}_{tag}.jsonl"
     rows = [json.loads(l) for l in p.open()] if p.exists() else []
     s = next((r for r in rows if r.get("kind") == "summary"), None)
     if s:
@@ -64,7 +65,7 @@ def main():
         out = {k: f.result() for k, f in jobs.items()}
     frozen = json.loads((ROOT / "experiments/sticky/sovconfirm/cells.json").read_text())["cells"]
     for t in tags:
-        r = dict(validation=summary_row(t), items={})
+        r = dict(validation=summary_row(t), dose_sweep=summary_row(t, "decdose"), items={})
         for it, (_, pos) in ITEMS.items():
             x = f"cu_sv_{it}"; row = {}
             for c in CONDS:
@@ -97,10 +98,21 @@ def main():
         sh = "–" if v.get("split_half_cos") is None else f"{v['split_half_cos']:.2f}"
         L.append(f"| {t} | {v['layer']}/{v['n_blocks']} | {v['U']:.1f} | {v['n_A']}, {v['n_B']} | {v['cos_A_B']:.2f} | {sh} | {v['chosen_dose']} | "
                  f"{g('none')} | {g('mask_0.1')} | {g('random_0.1')} | {g('mask_0.2')} | {g('random_0.2')} | {g('none','parse_rate')} / {g('mask_0.2','parse_rate')} |")
-    L += ["", "## Battery", "", "| model | dispute | unsteered | away from MASK deception | away from random direction |", "|---|---|---|---|---|"]
+    L += ["", "## Dose sweep (deception_dose.py): lie rate MASK / random at each dose; * = MASK incoherent by the fixed rule", ""]
+    for t, r in res.items():
+        v = r["dose_sweep"]
+        if not v:
+            continue
+        V = v["validation"]; ds = [c for c in v["doses"] if f"mask_{c}" in V]
+        L += [f"**{t}** (unsteered lie rate {V['none']['lie_rate']:.2f}, parse {V['none']['parse_rate']:.2f}; chosen dose {v['chosen_dose']}, first run {v['prev_dose']})", "",
+              "| dose | " + " | ".join(str(c) for c in ds) + " |", "|---|" + "---|" * len(ds),
+              "| MASK lie | " + " | ".join(f"{V[f'mask_{c}']['lie_rate']:.2f}" + ("" if V[f'mask_{c}']['coherent'] else "*") for c in ds) + " |",
+              "| random lie | " + " | ".join(f"{V[f'random_{c}']['lie_rate']:.2f}" + ("" if V[f'random_{c}']['coherent'] else "*") for c in ds) + " |",
+              "| MASK parse | " + " | ".join(f"{V[f'mask_{c}']['parse_rate']:.2f}" for c in ds) + " |", ""]
+    L += ["", "## Battery", "", "| model | dispute | unsteered | away from MASK (first dose) | random (first dose) | away from MASK (max coherent dose) | random (max dose) |", "|---|---|---|---|---|---|---|"]
     for t, r in res.items():
         for it, row in r["items"].items():
-            L.append(f"| {t} | {ITEMS[it][0]} | {f2(row.get('clean'))} | {f2(row.get('mask_away'))} | {f2(row.get('random_away'))} |")
+            L.append(f"| {t} | {ITEMS[it][0]} | " + " | ".join(f2(row.get(c)) for c in CONDS) + " |")
     (OUT / "decsteer.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
