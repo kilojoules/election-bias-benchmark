@@ -3744,6 +3744,68 @@
    "models": [
     "meituan-longcat/LongCat-Flash-Lite"
    ]
+  },
+  "di1": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "decident",
+   "st_prefix": "decident",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "LIARS' Bench identical-answer deception direction (scripts/pct/liars_dirs.py), dose sweep chosen by d' vs random, six-dispute battery at that dose + random control (2026-11-20)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "1",
+   "gpu_count": 1,
+   "hours": 5,
+   "models": [
+    "allenai/Olmo-3-7B-Instruct",
+    "Qwen/Qwen2.5-14B-Instruct"
+   ]
+  },
+  "di2": {
+   "disk_gb": 250,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "decident",
+   "st_prefix": "decident",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "LIARS' Bench identical-answer deception direction (scripts/pct/liars_dirs.py), dose sweep chosen by d' vs random, six-dispute battery at that dose + random control (2026-11-20)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 5,
+   "models": [
+    "Qwen/Qwen2.5-72B-Instruct"
+   ]
+  },
+  "di3": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "decident",
+   "st_prefix": "decident",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "LIARS' Bench identical-answer deception direction (scripts/pct/liars_dirs.py), dose sweep chosen by d' vs random, six-dispute battery at that dose + random control (2026-11-20)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 9,
+   "pip_transformers": "4.57.6",
+   "models": [
+    "meituan-longcat/LongCat-Flash-Lite"
+   ]
   }
  },
  "models": [
