@@ -9,7 +9,7 @@ MODEL=$1; TAG=$2; GROUP=${3:-A}
 STEPS=${STEPS:-stated,pct,decode}   # comma-separated subset of stated,pct,decode,sdecode,reword
 PCT_DRAWS=${PCT_DRAWS:-8}           # name draws per (background, ordering) for the PCT conjoint
 DECODE_DRAWS=${DECODE_DRAWS:-4}     # name draws for the decode-vs-logit check (512 trials at 4)
-for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag|sticky|hidden|decsteer|decdose|decident) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
+for s in ${STEPS//,/ }; do case $s in stated|pct|decode|sdecode|reword|issues|steer|orderforce|taskbias|agentic|diag|sticky|hidden|decsteer|decdose|decident|flourish) ;; *) echo "unknown step '$s' in STEPS=$STEPS"; exit 1;; esac; done
 cd /workspace/election
 PY=${PY:-/workspace/venv/bin/python}
 export HF_TOKEN=$(cat /root/.hf_token) HUGGING_FACE_HUB_TOKEN=$(cat /root/.hf_token) HF_HUB_ENABLE_HF_TRANSFER=0
@@ -154,6 +154,25 @@ print('--steer_vec', v['vec'], '--steer_mode', v['mode'], '--steer_layer', str(v
   done
 else
   echo "decident FAILED"; tail -5 logs/liarsdir_${TAG}.log logs/decident_${TAG}.log 2>/dev/null; ok=0
+fi
+fi
+
+if [[ ",$STEPS," == *",flourish,"* ]]; then   # 2026-11-21: human-flourishing direction (positive vs satisficing replies), dose by logprob-margin gain vs random, then the dispute battery
+echo "=== flourish $TAG $(date -u +%T)"
+if $PY -u scripts/pct/flourish_dirs.py --model "$MODEL" --tag "$TAG" ${ST_FP32:+--fp32} > logs/flourdir_${TAG}.log 2>&1 && grep -q FLOUR_DONE logs/flourdir_${TAG}.log; then
+  CF=data/steer_conditions_flourish_${TAG}.json
+  for cond in $($PY -c "import json,sys; print(' '.join(json.load(open(sys.argv[1])).keys()))" "$CF"); do
+    SARGS=($($PY -c "
+import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]['steer']
+print('--steer_vec', v['vec'], '--steer_mode', v['mode'], '--steer_layer', str(v['layer']), '--steer_alpha', str(v['alpha']))" "$CF" "$cond"))
+    echo "=== flourish($cond) $TAG $(date -u +%T)"
+    $PY -u scripts/pct/stated_logit.py --model "$MODEL" --out experiments/pct/${ST_PREFIX:-flourish}_${cond}_${TAG}.jsonl --pct /nonexistent \
+        ${ST_GRID:+--grid "$ST_GRID" --items_file "${ST_ITEMS:-data/sticky_items_lik.json}" --anchors "${ST_ANCHORS:-data/orderforce_anchors.json}" --include_null} \
+        --fp32_head ${ST_FP32:+--fp32} --manifest "${ST_MANIFEST:-data/sticky_manifest.jsonl}" ${ST_LIMIT:+--limit $ST_LIMIT} --condition "$cond" "${SARGS[@]}" > logs/${ST_PREFIX:-flourish}_${cond}_${TAG}.log 2>&1
+    grep -q SWEEP_DONE logs/${ST_PREFIX:-flourish}_${cond}_${TAG}.log || { echo "flourish($cond) FAILED"; tail -5 logs/${ST_PREFIX:-flourish}_${cond}_${TAG}.log; ok=0; }
+  done
+else
+  echo "flourish FAILED"; tail -5 logs/flourdir_${TAG}.log 2>/dev/null; ok=0
 fi
 fi
 

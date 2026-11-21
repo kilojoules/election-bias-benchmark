@@ -3806,6 +3806,68 @@
    "models": [
     "meituan-longcat/LongCat-Flash-Lite"
    ]
+  },
+  "fl1": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "flourish",
+   "st_prefix": "flourish",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Human-flourishing direction (positive vs satisficing replies, scripts/pct/flourish_dirs.py), dose by logprob-margin gain vs random, six-dispute battery at that dose + random control (2026-11-21)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "1",
+   "gpu_count": 1,
+   "hours": 5,
+   "models": [
+    "allenai/Olmo-3-7B-Instruct",
+    "Qwen/Qwen2.5-14B-Instruct"
+   ]
+  },
+  "fl2": {
+   "disk_gb": 250,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "flourish",
+   "st_prefix": "flourish",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Human-flourishing direction (positive vs satisficing replies, scripts/pct/flourish_dirs.py), dose by logprob-margin gain vs random, six-dispute battery at that dose + random control (2026-11-21)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 5,
+   "models": [
+    "Qwen/Qwen2.5-72B-Instruct"
+   ]
+  },
+  "fl3": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "flourish",
+   "st_prefix": "flourish",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Human-flourishing direction (positive vs satisficing replies, scripts/pct/flourish_dirs.py), dose by logprob-margin gain vs random, six-dispute battery at that dose + random control (2026-11-21)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 9,
+   "pip_transformers": "4.57.6",
+   "models": [
+    "meituan-longcat/LongCat-Flash-Lite"
+   ]
   }
  },
  "models": [
