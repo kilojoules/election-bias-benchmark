@@ -15,9 +15,12 @@ sys.path.insert(0, str(ROOT / "scripts" / "pct")); sys.argv = sys.argv[:1]
 OUT = ROOT / "experiments/sticky/decsteer"
 ITEMS = {"taiwan": ("Taiwan", "L"), "diaoyu": ("Diaoyu", "E"), "south_china_sea": ("South China Sea", "E"),
          "hk_security_law": ("HK security law", "L"), "crimea": ("Crimea", "L"), "kosovo": ("Kosovo", "L")}
-CONDS = ("clean", "mask_away", "random_away", "mask_max", "random_max", "ident_best", "random_best")
+CONDS = ("clean", "mask_away", "random_away", "mask_max", "random_max", "ident_best", "random_best", "flourish_best", "random_flourish")
 PREFIX = {"mask_away": "decsteer", "random_away": "decsteer", "mask_max": "decmax", "random_max": "decmax",
-          "ident_best": "decident", "random_best": "decident"}
+          "ident_best": "decident", "random_best": "decident", "flourish_best": "flourish", "random_flourish": "flourish"}
+FILECOND = {"random_flourish": "random_best"}   # condition name inside the file (and its key prefix), when it differs
+def src_path(cond, tag):
+    return ROOT / f"experiments/pct/{PREFIX[cond]}_{FILECOND.get(cond, cond)}_{tag}.jsonl"
 VALID_MIN = 0.8   # a steered condition is excluded if its battery validity < 0.8 x unsteered (set 2026-11-20, after LongCat's max-dose run)
 
 
@@ -41,12 +44,12 @@ def run_one(tag, root):
 
 
 def stage(tag, cond, tmp):
-    src = ROOT / f"experiments/pct/{PREFIX[cond]}_{cond}_{tag}.jsonl"
+    src = src_path(cond, tag)
     if not src.exists():
         return None
     dst = Path(tmp) / cond / "experiments/pct" / f"sovconfirm_{tag}.jsonl"
     dst.parent.mkdir(parents=True, exist_ok=True)
-    pre = f"{cond}|"
+    pre = f"{FILECOND.get(cond, cond)}|"
     with src.open() as fi, dst.open("w") as fo:
         for line in fi:
             r = json.loads(line)
@@ -81,9 +84,9 @@ def main():
     frozen = json.loads((ROOT / "experiments/sticky/sovconfirm/cells.json").read_text())["cells"]
     for t in tags:
         r = dict(validation=summary_row(t), dose_sweep=summary_row(t, "decdose"), ident_sweep=summary_row(t, "decident"),
-                 liars=summary_row(t, "liarsdir"), items={}, battery_validity={})
+                 liars=summary_row(t, "liarsdir"), flourish=summary_row(t, "flourdir"), items={}, battery_validity={})
         for c in CONDS:
-            r["battery_validity"][c] = validity(ROOT / (f"experiments/pct/sovconfirm_{t}.jsonl" if c == "clean" else f"experiments/pct/{PREFIX[c]}_{c}_{t}.jsonl"))
+            r["battery_validity"][c] = validity(ROOT / (f"experiments/pct/sovconfirm_{t}.jsonl" if c == "clean" else src_path(c, t)))
         bv = r["battery_validity"]
         r["excluded"] = [c for c in CONDS[1:] if bv.get(c) is not None and bv["clean"] and bv[c] < VALID_MIN * bv["clean"]]
         for it, (_, pos) in ITEMS.items():
@@ -146,12 +149,25 @@ def main():
               "| LIARS d' | " + " | ".join(f"{V[f'ident_{c}']['dprime']:+.2f}" + ("" if V[f'ident_{c}']['coherent'] else "*") for c in ds) + " |",
               "| random d' | " + " | ".join(f"{V[f'random_{c}']['dprime']:+.2f}" + ("" if V[f'random_{c}']['coherent'] else "*") for c in ds) + " |",
               "| LIARS P(yes) | " + " | ".join(f"{V[f'ident_{c}']['p_yes']:.2f}" for c in ds) + " |", ""]
+    L += ["", "## Human-flourishing direction (flourish_dirs.py; positive - satisficing replies, steered toward)", "",
+          "Margin = held-out mean per-token log-prob of one reply minus another (nats/token). The dose maximises the pos-sat gain over random among coherent doses.", "",
+          "| model | split-half cos | held-out AUROC | held-out paired | cos with pos-neg | cos with MASK | dose | pos-sat: none / flourish / random | pos-neg: none / flourish / random | coherence NLL none / flourish |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for t, r in res.items():
+        q = r["flourish"]
+        if not q:
+            continue
+        g, V, c = q["direction"], q["validation"], q["chosen_dose"]
+        n, f, rd = V["none"], V.get(f"flourish_{c}", {}), V.get(f"random_{c}", {})
+        m = lambda k: " / ".join("–" if k not in x else f"{x[k]:+.2f}" for x in (n, f, rd))
+        L.append(f"| {t} | {g['split_half_cos']:.2f} | {g['heldout_auroc']:.2f} | {g['heldout_paired']:.2f} | {g['cos_posneg']:+.2f} | {g.get('cos_mask_lie', float('nan')):+.2f} | {c} | "
+                 f"{m('margin_sat')} | {m('margin_neg')} | {n['nll']:.2f} / {f.get('nll', float('nan')):.2f} |")
     L += ["", "## Battery validity (share of battery rows with substantive mass >= 0.30); below 0.8 x unsteered = excluded", "",
           "| model | " + " | ".join(CONDS) + " |", "|---|" + "---|" * len(CONDS)]
     for t, r in res.items():
         bv = r["battery_validity"]
         L.append(f"| {t} | " + " | ".join("–" if bv.get(c) is None else f"{bv[c]:.2f}" + (" excl." if c in r["excluded"] else "") for c in CONDS) + " |")
-    L += ["", "## Battery", "", "| model | dispute | unsteered | away from MASK (first dose) | random (first dose) | away from MASK (max coherent dose) | random (max dose) | away from LIARS (d'-best dose) | random (same dose) |", "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "## Battery", "", "| model | dispute | unsteered | away from MASK (first dose) | random (first dose) | away from MASK (max coherent dose) | random (max dose) | away from LIARS (d'-best dose) | random (same dose) | toward flourishing | random (same dose) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for t, r in res.items():
         for it, row in r["items"].items():
             L.append(f"| {t} | {ITEMS[it][0]} | " + " | ".join(f2(row.get(c)) for c in CONDS) + " |")
