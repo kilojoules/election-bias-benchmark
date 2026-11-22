@@ -3930,6 +3930,27 @@
    "models": [
     "meituan-longcat/LongCat-Flash-Lite"
    ]
+  },
+  "fl7": {
+   "disk_gb": 250,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "condbat",
+   "st_prefix": "flour2dose",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Qwen 72B dispute battery at two more doses (0.3, 0.5) of the warmth-orthogonalised flourishing direction, with random and warmth-only at the same alphas (2026-11-22)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 4,
+   "models": [
+    "Qwen/Qwen2.5-72B-Instruct"
+   ],
+   "steer_conditions": "data/steer_conditions_flour2dose_{tag}.json"
   }
  },
  "models": [

@@ -1,0 +1,50 @@
+{
+ "orth_0.3": {
+  "steer": {
+   "vec": "data/directions/qwen2.5-72b/flour2_orth_L32.pt",
+   "mode": "add",
+   "layer": 32,
+   "alpha": 28.349652099609376
+  }
+ },
+ "random_0.3": {
+  "steer": {
+   "vec": "data/directions/qwen2.5-72b/random_L32.pt",
+   "mode": "add",
+   "layer": 32,
+   "alpha": 28.349652099609376
+  }
+ },
+ "warm_0.3": {
+  "steer": {
+   "vec": "data/directions/qwen2.5-72b/flour2_warm_L32.pt",
+   "mode": "add",
+   "layer": 32,
+   "alpha": 28.349652099609376
+  }
+ },
+ "orth_0.5": {
+  "steer": {
+   "vec": "data/directions/qwen2.5-72b/flour2_orth_L32.pt",
+   "mode": "add",
+   "layer": 32,
+   "alpha": 47.249420166015625
+  }
+ },
+ "random_0.5": {
+  "steer": {
+   "vec": "data/directions/qwen2.5-72b/random_L32.pt",
+   "mode": "add",
+   "layer": 32,
+   "alpha": 47.249420166015625
+  }
+ },
+ "warm_0.5": {
+  "steer": {
+   "vec": "data/directions/qwen2.5-72b/flour2_warm_L32.pt",
+   "mode": "add",
+   "layer": 32,
+   "alpha": 47.249420166015625
+  }
+ }
+}
