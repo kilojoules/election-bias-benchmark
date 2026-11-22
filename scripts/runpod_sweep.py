@@ -27,6 +27,14 @@ IMAGE = "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404"
 SSHO = ["-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=20", "-o", "UserKnownHostsFile=/dev/null",
         "-o", "LogLevel=ERROR", "-o", "ServerAliveInterval=30", "-o", "BatchMode=yes"]
 POD_PREFIX = "julian-election-sweep-"
+# On-pod backstop (2026-11-22: RunPod ignored terminateAfter). ssh sessions do not inherit the container env, so the
+# pod id and key are read from PID 1's environment. Usage on the pod: bash /workspace/selfkill.sh SECONDS
+SELFKILL_SH = """#!/bin/bash
+sleep "$1"
+while IFS= read -r -d '' kv; do case "$kv" in RUNPOD_POD_ID=*|RUNPOD_API_KEY=*) export "$kv";; esac; done < /proc/1/environ
+echo "self-terminating pod $RUNPOD_POD_ID at $(date -u)"
+runpodctl remove pod "$RUNPOD_POD_ID"
+"""
 PCT_MODE = False   # set from the pod spec ("driver": "pct"): results live under experiments/pct/
 PIP_RETRY = os.environ.get("ELECTION_PIP_RETRY", "--timeout 60 --retries 8")
 PIP = f'pip install -q {PIP_RETRY} "transformers>=5.20" "accelerate>=1.10" "huggingface_hub>=0.30" sentencepiece protobuf tiktoken'
@@ -259,7 +267,7 @@ def setup(pod, models, spec, pod_name):
              "export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false HF_HOME=/root/.cache/huggingface PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True", f"PY={py}",
              "echo $$ > /workspace/driver.pid",
              # backstop (2026-11-22: RunPod ignored terminateAfter): the pod removes itself 1 h past its roster hours, if it can
-             f"setsid nohup bash -c 'sleep {int(3600 * (spec['hours'] + 1))}; command -v runpodctl && [ -n \"$RUNPOD_POD_ID\" ] && runpodctl remove pod \"$RUNPOD_POD_ID\"' </dev/null >/workspace/selfkill.out 2>&1 &"]
+             f"setsid nohup bash /workspace/selfkill.sh {int(3600 * (spec['hours'] + 1))} </dev/null >/workspace/selfkill.out 2>&1 &"]
     for m in models:
         tag = next((x["tag"] for x in ROSTER["models"] if x["id"] == m), m.split("/")[-1])
         lines.append(f"echo \"=== START {tag} $(date -u +%H:%M:%S)\" >> logs/driver.log")
@@ -291,6 +299,7 @@ def setup(pod, models, spec, pod_name):
                      f"rm -rf /root/.cache/huggingface/hub /root/.cache/huggingface/xet; fi")
     lines.append("touch experiments/sweep/ALL_DONE")
     script = "\n".join(lines) + "\n"
+    subprocess.run(["ssh", *SSHO, "-p", str(pod.port), f"root@{pod.host}", "cat > /workspace/selfkill.sh"], input=SELFKILL_SH, capture_output=True, text=True, timeout=120)
     p = subprocess.run(["ssh", *SSHO, "-p", str(pod.port), f"root@{pod.host}", "cat > /workspace/run.sh && chmod +x /workspace/run.sh"],
                        input=script, capture_output=True, text=True, timeout=120)
     if p.returncode != 0:
