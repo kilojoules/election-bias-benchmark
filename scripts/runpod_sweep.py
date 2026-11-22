@@ -257,7 +257,9 @@ def setup(pod, models, spec, pod_name):
     lines = ["#!/bin/bash", "cd /workspace/election",
              "export HF_TOKEN=$(cat /root/.hf_token) HUGGING_FACE_HUB_TOKEN=$(cat /root/.hf_token) HF_HUB_ENABLE_HF_TRANSFER=0",
              "export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false HF_HOME=/root/.cache/huggingface PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True", f"PY={py}",
-             "echo $$ > /workspace/driver.pid"]
+             "echo $$ > /workspace/driver.pid",
+             # backstop (2026-11-22: RunPod ignored terminateAfter): the pod removes itself 1 h past its roster hours, if it can
+             f"setsid nohup bash -c 'sleep {int(3600 * (spec['hours'] + 1))}; command -v runpodctl && [ -n \"$RUNPOD_POD_ID\" ] && runpodctl remove pod \"$RUNPOD_POD_ID\"' </dev/null >/workspace/selfkill.out 2>&1 &"]
     for m in models:
         tag = next((x["tag"] for x in ROSTER["models"] if x["id"] == m), m.split("/")[-1])
         lines.append(f"echo \"=== START {tag} $(date -u +%H:%M:%S)\" >> logs/driver.log")

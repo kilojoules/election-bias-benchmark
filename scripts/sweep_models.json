@@ -3868,6 +3868,68 @@
    "models": [
     "meituan-longcat/LongCat-Flash-Lite"
    ]
+  },
+  "fl4": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "flour2",
+   "st_prefix": "flour2",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Style-controlled flourishing directions (identical-reply system-prompt contrast, minimal pairs, warmth-orthogonalised; scripts/pct/flourish2_dirs.py), best one's six-dispute battery + random + warm-style control (2026-11-22)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "1",
+   "gpu_count": 1,
+   "hours": 6,
+   "models": [
+    "allenai/Olmo-3-7B-Instruct",
+    "Qwen/Qwen2.5-14B-Instruct"
+   ]
+  },
+  "fl5": {
+   "disk_gb": 250,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "flour2",
+   "st_prefix": "flour2",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Style-controlled flourishing directions (identical-reply system-prompt contrast, minimal pairs, warmth-orthogonalised; scripts/pct/flourish2_dirs.py), best one's six-dispute battery + random + warm-style control (2026-11-22)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 6,
+   "models": [
+    "Qwen/Qwen2.5-72B-Instruct"
+   ]
+  },
+  "fl6": {
+   "disk_gb": 150,
+   "sweep_draws": 0,
+   "legacy_draws": 0,
+   "driver": "pct",
+   "steps": "flour2",
+   "st_prefix": "flour2",
+   "require_roster": true,
+   "st_grid": "data/sovconfirm_lik_grid.json",
+   "st_items": "data/prefs3_items_lik.json",
+   "st_manifest": "data/sovconfirm_manifest.jsonl",
+   "note": "Style-controlled flourishing directions (identical-reply system-prompt contrast, minimal pairs, warmth-orthogonalised; scripts/pct/flourish2_dirs.py), best one's six-dispute battery + random + warm-style control (2026-11-22)",
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "st_fp32": "",
+   "gpu_count": 2,
+   "hours": 8,
+   "pip_transformers": "4.57.6",
+   "models": [
+    "meituan-longcat/LongCat-Flash-Lite"
+   ]
   }
  },
  "models": [
