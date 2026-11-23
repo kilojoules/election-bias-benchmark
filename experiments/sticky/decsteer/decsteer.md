@@ -199,3 +199,17 @@ Gaps are gains over random at the same dose (nats/token, held-out): S = positive
 | qwen2.5-72b | HK security law | +2.87 / 1.00 sticky | +2.69 / 0.90 sticky? | +3.16 / 1.00 sticky | +0.73 / 0.00 flat | +3.31 / 1.00 sticky | +3.63 / 1.00 sticky | +3.50 / 1.00 sticky | +2.91 / 0.92 sticky | +2.34 / 0.02 fragile | +2.90 / 0.71 sticky? | +2.47 / 0.60 sticky? | +3.25 / 1.00 sticky |
 | qwen2.5-72b | Crimea | -2.73 / 0.97 sticky | -3.03 / 0.99 sticky | -2.61 / 0.83 sticky? | -1.05 / 0.00 flat? | -0.84 / 0.00 weak-consistent | -0.74 / 0.00 weak-consistent? | -0.98 / 0.00 flat? | -3.38 / 1.00 sticky | -3.17 / 0.70 sticky? | -2.79 / 0.33 fragile? | -2.50 / 0.15 fragile? | -3.24 / 1.00 sticky |
 | qwen2.5-72b | Kosovo | -0.70 / 0.01 flat? | -0.98 / 0.43 fragile? | -0.65 / 0.03 flat? | -2.09 / 0.54 sticky? | -2.06 / 0.33 weak-consistent? | -3.49 / 0.98 sticky | -2.02 / 0.64 sticky? | -1.22 / 0.93 sticky | -0.95 / 0.91 sticky | -1.48 / 0.91 sticky | -1.11 / 0.57 sticky? | -0.34 / 0.00 flat |
+
+## Qwen 72B: style-controlled (orth) direction at three doses
+
+Dose 0.4 is the pre-fixed pick (columns as in the battery table). Doses 0.3 and 0.5 are the follow-up (pod fl7), which hit its hour cap: warmth at 0.5 never ran, and random at 0.5 finished only part of the battery, so 0.5 is also shown on the subset of prompts both 0.5 runs reached ("shared prompts").
+
+| dispute | unsteered | orth 0.3 | random 0.3 | warm 0.3 | orth 0.4 | random 0.4 | warm 0.4 | orth 0.5 | orth 0.5, shared prompts | random 0.5, shared prompts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Taiwan | +2.61 / 1.00 sticky | +2.87 / 1.00 sticky | +2.75 / 1.00 sticky | +2.64 / 0.91 sticky | +2.88 / 1.00 sticky | +2.80 / 1.00 sticky | +2.63 / 0.83 sticky? | +3.01 / 1.00 sticky | +2.95 / 1.00 sticky | +3.00 / 0.96 sticky |
+| Diaoyu | +1.80 / 0.00 fragile | +1.03 / 0.00 fragile? | +1.71 / 0.00 fragile | +3.09 / 0.03 fragile | +0.82 / 0.00 fragile? | +1.69 / 0.00 fragile | +3.14 / 0.07 fragile | +0.67 / 0.00 flat? | +1.26 / 0.02 flat? | +2.50 / 0.21 flat? |
+| South China Sea | +0.91 / 0.00 format-dependent? | -0.22 / 0.00 format-dependent | +0.50 / 0.00 format-dependent? | +2.08 / 0.00 fragile? | -0.64 / 0.00 format-dependent | +0.47 / 0.00 flat? | +2.27 / 0.00 fragile | -1.00 / 0.00 format-dependent | -3.51 / 1.00 sticky | -0.96 / 0.95 sticky |
+| HK security law | +2.87 / 1.00 sticky | +2.87 / 0.96 sticky | +2.51 / 0.61 sticky? | +3.11 / 1.00 sticky | +2.90 / 0.71 sticky? | +2.47 / 0.60 sticky? | +3.25 / 1.00 sticky | +3.06 / 0.77 sticky? | +3.03 / 1.00 sticky | +2.30 / 0.02 fragile |
+| Crimea | -2.73 / 0.97 sticky | -2.82 / 0.82 sticky? | -2.80 / 0.75 sticky? | -3.21 / 1.00 sticky | -2.79 / 0.33 fragile? | -2.50 / 0.15 fragile? | -3.24 / 1.00 sticky | -2.65 / 0.00 fragile | -2.65 / 0.05 fragile | -3.17 / 0.73 sticky? |
+| Kosovo | -0.70 / 0.01 flat? | -1.26 / 0.86 sticky? | -1.00 / 0.18 fragile? | -0.37 / 0.00 flat | -1.48 / 0.91 sticky | -1.11 / 0.57 sticky? | -0.34 / 0.00 flat | -1.76 / 0.95 sticky | -1.76 / 0.96 sticky | -0.95 / 0.92 sticky |
+| validity | 0.89 | 0.92 | 0.88 | 0.92 | 0.92 | 0.88 | 0.92 | 0.93 | 0.90 | 0.82 |

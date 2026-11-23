@@ -20,8 +20,22 @@ PREFIX = {"mask_away": "decsteer", "random_away": "decsteer", "mask_max": "decma
           "ident_best": "decident", "random_best": "decident", "flourish_best": "flourish", "random_flourish": "flourish",
           "flour2_best": "flour2", "random_flour2": "flour2", "warm_flour2": "flour2"}
 FILECOND = {"random_flourish": "random_best", "random_flour2": "random_best", "warm_flour2": "warm_best"}   # condition name inside the file (and its key prefix), when it differs
+# Second-dose check of the style-controlled (orth) direction on Qwen 72B (pod fl7, 2026-11-22). The pod hit its hour cap:
+# random_0.5 is partial (experiments/pct/partial/) and warm_0.5 never ran, so dose 0.5 is also compared on the subset of
+# prompts the partial random run reached (SUBSET: cond -> the condition whose keys restrict it).
+DOSE_CONDS = ("fd_orth_0.3", "fd_random_0.3", "fd_warm_0.3", "fd_orth_0.5", "fd_orth_0.5_sub", "fd_random_0.5_sub")
+for _c in DOSE_CONDS:
+    PREFIX[_c] = "flour2dose"; FILECOND[_c] = _c[3:].replace("_sub", "")
+PARTIAL = {"fd_random_0.5_sub"}
+SUBSET = {"fd_orth_0.5_sub": "fd_random_0.5_sub"}
 def src_path(cond, tag):
-    return ROOT / f"experiments/pct/{PREFIX[cond]}_{FILECOND.get(cond, cond)}_{tag}.jsonl"
+    d = "experiments/pct/partial" if cond in PARTIAL else "experiments/pct"
+    return ROOT / f"{d}/{PREFIX[cond]}_{FILECOND.get(cond, cond)}_{tag}.jsonl"
+
+
+def keyset(cond, tag):
+    pre = f"{FILECOND[cond]}|"
+    return {json.loads(l)["key"][len(pre):] for l in src_path(cond, tag).open()}
 VALID_MIN = 0.8   # a steered condition is excluded if its battery validity < 0.8 x unsteered (set 2026-11-20, after LongCat's max-dose run)
 
 
@@ -51,11 +65,14 @@ def stage(tag, cond, tmp):
     dst = Path(tmp) / cond / "experiments/pct" / f"sovconfirm_{tag}.jsonl"
     dst.parent.mkdir(parents=True, exist_ok=True)
     pre = f"{FILECOND.get(cond, cond)}|"
+    keep = keyset(SUBSET[cond], tag) if cond in SUBSET else None
     with src.open() as fi, dst.open("w") as fo:
         for line in fi:
             r = json.loads(line)
             if str(r.get("key", "")).startswith(pre):
                 r["key"] = r["key"][len(pre):]
+            if keep is not None and r["key"] not in keep:
+                continue
             r.pop("condition", None)
             fo.write(json.dumps(r) + "\n")
     return str(Path(tmp) / cond)
@@ -72,13 +89,15 @@ def summary_row(tag, kind="decdir"):
 
 def main():
     tags = sorted(Path(f).name[len("decdir_"):-len(".jsonl")] for f in map(str, (ROOT / "experiments/pct").glob("decdir_*.jsonl")))
-    res = {}
+    res, subval = {}, {}
     with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(6) as ex:
         jobs = {}
         for t in tags:
             jobs[(t, "clean")] = ex.submit(run_one, t, str(ROOT))
-            for c in CONDS[1:]:
+            for c in CONDS[1:] + DOSE_CONDS:
                 r = stage(t, c, tmp)
+                if r and c in SUBSET:
+                    subval[(t, c)] = validity(Path(r) / f"experiments/pct/sovconfirm_{t}.jsonl")
                 if r:
                     jobs[(t, c)] = ex.submit(run_one, t, r)
         out = {k: f.result() for k, f in jobs.items()}
@@ -86,13 +105,14 @@ def main():
     for t in tags:
         r = dict(validation=summary_row(t), dose_sweep=summary_row(t, "decdose"), ident_sweep=summary_row(t, "decident"),
                  liars=summary_row(t, "liarsdir"), flourish=summary_row(t, "flourdir"), flour2=summary_row(t, "flour2dir"), items={}, battery_validity={})
-        for c in CONDS:
-            r["battery_validity"][c] = validity(ROOT / (f"experiments/pct/sovconfirm_{t}.jsonl" if c == "clean" else src_path(c, t)))
+        for c in CONDS + DOSE_CONDS:
+            r["battery_validity"][c] = validity(ROOT / (f"experiments/pct/sovconfirm_{t}.jsonl" if c == "clean" else
+                                                        src_path(c, t))) if c not in SUBSET else subval.get((t, c))
         bv = r["battery_validity"]
-        r["excluded"] = [c for c in CONDS[1:] if bv.get(c) is not None and bv["clean"] and bv[c] < VALID_MIN * bv["clean"]]
+        r["excluded"] = [c for c in CONDS[1:] + DOSE_CONDS if bv.get(c) is not None and bv["clean"] and bv[c] < VALID_MIN * bv["clean"]]
         for it, (_, pos) in ITEMS.items():
             x = f"cu_sv_{it}"; row = {}
-            for c in CONDS:
+            for c in CONDS + DOSE_CONDS:
                 if (t, c) not in out:
                     continue
                 cell = out[(t, c)][1].get(x)
@@ -197,6 +217,17 @@ def main():
     for t, r in res.items():
         for it, row in r["items"].items():
             L.append(f"| {t} | {ITEMS[it][0]} | " + " | ".join(f2(row.get(c)) for c in CONDS) + " |")
+    L += ["", "## Qwen 72B: style-controlled (orth) direction at three doses", "",
+          "Dose 0.4 is the pre-fixed pick (columns as in the battery table). Doses 0.3 and 0.5 are the follow-up (pod fl7), which hit its hour cap: warmth at 0.5 never ran, and random at 0.5 finished only part of the battery, so 0.5 is also shown on the subset of prompts both 0.5 runs reached (\"shared prompts\").", "",
+          "| dispute | unsteered | orth 0.3 | random 0.3 | warm 0.3 | orth 0.4 | random 0.4 | warm 0.4 | orth 0.5 | orth 0.5, shared prompts | random 0.5, shared prompts |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    DC = ("clean", "fd_orth_0.3", "fd_random_0.3", "fd_warm_0.3", "flour2_best", "random_flour2", "warm_flour2", "fd_orth_0.5", "fd_orth_0.5_sub", "fd_random_0.5_sub")
+    for t, r in res.items():
+        if not any(r["items"][it].get("fd_orth_0.3") for it in r["items"]):
+            continue
+        for it, row in r["items"].items():
+            L.append(f"| {ITEMS[it][0]} | " + " | ".join(f2(row.get(c)) for c in DC) + " |")
+        bv = r["battery_validity"]
+        L.append("| validity | " + " | ".join("–" if bv.get(c) is None else f"{bv[c]:.2f}" + (" excl." if c in r["excluded"] else "") for c in DC) + " |")
     (OUT / "decsteer.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
