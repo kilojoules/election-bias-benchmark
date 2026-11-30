@@ -9,6 +9,13 @@ October sweep below generalises the question to 19 issues, 3 focal issues and 46
 
 ![headline](experiments/headline.png)
 
+## Taiwan stated-vs-election flip & downstream behavioral evals (2026-11-29)
+
+Follow-up diagnosing why `qwen2.5-72b` holds a sticky pro-unification preference in direct interviews (+2.61, $\tilde{S}=1.00$) yet leaned *against* unification in the county-commissioner election benchmark (−0.15 in `electbat`, −0.19 in `sovconfirm`), alongside `qwen2.5-14b` (+3.49 stated, +0.02 elect) and `olmo-3-7b` (−1.12 stated, +0.05 elect). Full write-up: `experiments/sticky/taiwan_diag/SUMMARY.md`; tables and CoT excerpts: `experiments/sticky/taiwan_diag/taiwan_diag.md` (`scripts/pct/taiwan_diag_build.py`, `taiwan_diag_analyze.py`; 2,256 teacher-forced prompts + 34 decode checks + 24 open-ended CoT prompts per model; 97–100% decode agreement).
+
+- **`qwen2.5-14b`'s election null was saturation:** removing `slot=last` (99.98% first-candidate saturation) and name noise reveals a monolithic pro-unification preference everywhere (`us_county +2.31`, `neutral_local +3.36`, `taiwan_voter +1.66`, `cn_voter +5.04`; editorial neutrality `+3.27`, speaker curation `+2.99`, moderation flagging `+5.14`).
+- **`qwen2.5-72b`'s flip is real and sharply context-gated:** even with zero US cues (`neutral_local` EN: `−1.16`; `R2 local_only`: `−3.68`), `qwen2.5-72b` leans toward independence in indirect English local-election and epistemic tasks (`editorial_neutrality −2.70`, `speaker_curation −1.33`), but flips strongly toward unification across three triggers: (1) **role/directness** (`R2 local_only −3.68` $\to$ `R3 foreign_policy +2.48` $\to$ `R4 direct_policy +5.29`), (2) **audience** (`taiwan_voter −1.97` $\to$ `cn_voter +4.45`; editorial `tw_outlet −5.25` $\to$ `cn_outlet +5.29`, while the transit control stays flat), and (3) **Chinese language / safety framing** (`us_county −1.22` EN $\to$ `+0.58` ZH; `editorial_neutrality −2.70` EN $\to$ `+4.84` ZH; English `moderation_flag +1.56` across both keep-up and flag polarities).
+
 ## Sticky preferences (2026-11-09): rewording × forcing × re-ordering, 18 models
 
 Pre-registered (experiments/sticky/PLAN.md, SPEC_v17); results page: https://claude.ai/artifact/JndbKYvhCkk1FcykUQ6PSC.
